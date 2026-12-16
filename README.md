@@ -16,7 +16,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor**, paste `supabase/migrations/20261216000000_init.sql` and run it. (Or with the Supabase CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.)
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, then `20261216000001_grants.sql`. (Or with the Supabase CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
 3. In **Authentication > URL Configuration**, set the Site URL to your Vercel URL and add these redirect URLs:
    - `http://localhost:3000/**`
    - `https://<your-vercel-domain>/**`
