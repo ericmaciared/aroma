@@ -1,6 +1,0 @@
-{
-  "rootDirectory": "aroma-app",
-  "installCommand": "cd .. && bun install",
-  "buildCommand": "bun run build",
-  "outputDirectory": ".next"
-}

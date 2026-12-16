@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scent atlas prototype</title>
+<meta name="claude:search" content="An interactive prototype of an editorial perfume directory with six fictional sample perfumes. Switch each perfume between a moving generative scent portrait and a mood board, open an entry to see its notes pyramid, accords, longevity, sillage, season, regional shop prices and reviews, and try like, collection and follow buttons on a sample profile. Looks like a modern fashion magazine with large serif type on white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121110);--ink:light-dark(#141414,#f1eee8);--mute:light-dark(#666,#a39f98);--line:light-dark(#e7e5e0,#2d2b28);--soft:light-dark(#f5f4f1,#1c1b19);--a:#8a6a48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(42px,6vw,64px)}
+h2{font-size:clamp(30px,3.4vw,42px);margin-bottom:20px}
+h3{font-size:24px}
+p{margin:0 0 14px}
+a{color:inherit}
+button,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.band{padding-block:clamp(28px,4vw,64px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:8px;padding:6px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line)}
+.logo{font-family:"Instrument Serif",serif;font-size:28px;text-decoration:none;margin-right:auto;padding:6px 0}
+.top a.l{text-decoration:none;font-weight:500;padding:12px 8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:none;padding:8px 16px;min-height:42px;border-radius:999px;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.mute{color:var(--mute)}
+.small{font-size:13px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 14px;min-height:44px;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.chip[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.dot{width:12px;height:12px;border-radius:50%;flex:none;display:inline-block}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.scroll{overflow-x:auto;scroll-snap-type:x mandatory;display:flex;gap:12px;padding-bottom:8px}
+/* index */
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(20px,4vw,56px);align-items:center}
+.intro p{font-size:18px;max-width:34em}
+.map{position:relative;aspect-ratio:4/3;background:var(--soft);border-radius:4px;overflow:hidden}
+.map .ax{position:absolute;font-size:13px;color:var(--mute)}
+.map a{position:absolute;transform:translate(-50%,-50%);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:14px;font-weight:500;text-align:center;line-height:1.2;padding:4px}
+.map a i{width:clamp(28px,5vw,52px);aspect-ratio:1;border-radius:50%;display:block;box-shadow:0 6px 18px rgba(0,0,0,.18)}
+.fam{flex:none;width:150px;scroll-snap-align:start}
+.fam canvas{width:150px;height:110px;display:block;border-radius:3px}
+.fam b{display:block;font-weight:500;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(16px,2.4vw,32px)}
+.card{text-decoration:none;display:block}
+.card .vis{aspect-ratio:4/5;border-radius:3px;overflow:hidden;position:relative;background:var(--soft)}
+.card canvas{width:100%;height:100%;display:block}
+.card h3{margin-top:12px;font-size:30px}
+.mini{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px;height:100%}
+/* entry */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.stage{position:relative;height:min(84vh,760px);min-height:420px;background:var(--soft)}
+.stage canvas.big{width:100%;height:100%;display:block}
+.info{padding:clamp(24px,4vw,56px) max(5vw,16px);display:flex;flex-direction:column;gap:18px;justify-content:center}
+.info .house{font-weight:600;text-decoration:none}
+.line{font-family:"Instrument Serif",serif;font-style:italic;font-size:26px;line-height:1.2}
+dl.meta{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0;font-size:15px}
+dl.meta dt{color:var(--mute)}dl.meta dd{margin:0}
+.dd{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center}
+.dd input{width:100%;accent-color:var(--a);height:44px}
+.phase{font-size:14px;color:var(--mute);min-width:6.5em}
+.act{display:flex;flex-wrap:wrap;gap:8px}
+.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));grid-auto-flow:dense;gap:4px;height:100%;padding:4px}
+.tile{position:relative;overflow:hidden;border-radius:2px;background:var(--soft)}
+.tile canvas{width:100%;height:100%;display:block}
+.tile.tall{grid-row:span 2}
+.tile .cap{position:absolute;left:8px;bottom:8px;right:8px;color:#fff;font-size:13px;font-weight:500;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.tile.word{display:flex;align-items:flex-end;padding:12px;font-family:"Instrument Serif",serif;font-size:clamp(22px,2.6vw,34px);line-height:1}
+.tile.quote{display:flex;flex-direction:column;justify-content:center;padding:14px;font-family:"Instrument Serif",serif;font-style:italic;font-size:clamp(17px,1.7vw,22px);line-height:1.2;background:var(--bg);border:1px solid var(--line)}
+.tile.quote small{font:13px Inter,sans-serif;font-style:normal;color:var(--mute);margin-top:8px}
+.tile.pal{display:flex}
+.tile.pal span{display:block;height:100%}
+.story{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(20px,5vw,72px);align-items:start}
+.story p{font-size:18px}
+blockquote{margin:0;font-family:"Instrument Serif",serif;font-size:clamp(26px,3vw,36px);line-height:1.15;border-left:3px solid var(--a);padding-left:20px}
+blockquote small{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:12px}
+.pyr{display:grid;gap:14px}
+.tier{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;align-items:center;padding-block:14px;border-top:1px solid var(--line)}
+.tier>b{font-family:"Instrument Serif",serif;font-weight:400;font-size:26px}
+.notes{display:flex;flex-wrap:wrap;gap:8px}
+.notes a{text-decoration:none}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px)}
+.bar{display:grid;grid-template-columns:8em minmax(0,1fr) 2.5em;gap:12px;align-items:center;padding-block:6px;font-size:15px}
+.bar i{display:block;height:14px;border-radius:7px}
+.bar span{text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.big{font-family:"Instrument Serif",serif;font-size:clamp(44px,5vw,64px);line-height:1}
+.track{position:relative;height:18px;border-radius:9px;background:var(--soft);margin:14px 0 6px}
+.track i{position:absolute;inset:0 auto 0 0;border-radius:9px}
+.track b{position:absolute;top:-6px;width:3px;height:30px;background:var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.sil{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.sea{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;align-items:end;height:140px}
+.sea div{display:flex;flex-direction:column;justify-content:flex-end;height:100%;font-size:14px;text-align:center;gap:6px}
+.sea div i{display:block;border-radius:4px 4px 0 0;background:var(--a)}
+.dn{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:10px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:12px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:500;color:var(--mute);font-size:14px}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+select{min-height:44px;font-size:16px;padding:0 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.sim{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sim .vis{aspect-ratio:1}
+.sim h3{font-size:22px}
+.rev{border-top:1px solid var(--line);padding-block:18px}
+.stats{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,48px)}
+.stats div span{display:block;font-size:14px;color:var(--mute)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px 32px;margin:0}
+.facts dt{font-size:14px;color:var(--mute)}.facts dd{margin:0}
+.note{font-size:13px;color:var(--mute)}
+.prof{display:grid;grid-template-columns:auto minmax(0,1fr);gap:24px;align-items:center}
+.av{width:96px;height:96px;border-radius:50%;overflow:hidden}
+.av canvas{width:100%;height:100%;display:block}
+.mos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:8px}
+.mos a{text-decoration:none;font-size:14px}
+.mos .vis{aspect-ratio:1;border-radius:3px;overflow:hidden}
+.mos canvas{width:100%;height:100%;display:block}
+footer{border-top:1px solid var(--line)}
+@media(max-width:860px){
+ .intro,.hero,.story,.two{grid-template-columns:minmax(0,1fr)}
+ .stage{height:auto;aspect-ratio:4/5;min-height:0}
+ .sim{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){table{font-size:14px}.tier{grid-template-columns:minmax(0,1fr);gap:8px}.bar{grid-template-columns:6.5em minmax(0,1fr) 2.2em}}
+</style>
+</head>
+<body>
+<nav class="top">
+ <a class="logo" href="#index">Scent atlas</a>
+ <a class="l" href="#index">Index</a>
+ <a class="l" href="#profile">Profile</a>
+</nav>
+<main id="app"><p class="band">Loading the atlas…</p></main>
+<footer class="band"><div class="wrap note">Prototype. Every perfume, house, perfumer, shop, price, member and review here is fictional sample content. Mood board tiles are drawn placeholders; the product would use AI-generated or licensed images in their place.</div></footer>
+<script>
+{
+const F={
+ citrus:{l:'Citrus',c:['#f2c400','#ff8a1f'],t:'sparkle'},
+ green:{l:'Green',c:['#4f8f34','#a8c95a'],t:'fibre'},
+ aquatic:{l:'Aquatic',c:['#5fb6cc','#8aa6b8'],t:'ripple'},
+ white:{l:'White floral',c:['#efe0b8','#f7c98f'],t:'petal'},
+ rose:{l:'Rose',c:['#c93a5e','#f2a2b4'],t:'petal'},
+ powdery:{l:'Powdery',c:['#a98fd0','#e3b8cc'],t:'haze'},
+ fruity:{l:'Fruity',c:['#ef6a58','#8e3b6e'],t:'drop'},
+ gourmand:{l:'Gourmand',c:['#a3602b','#e0a768'],t:'swirl'},
+ spicy:{l:'Spicy',c:['#c8361e','#f0902a'],t:'ember'},
+ woody:{l:'Woody',c:['#7d5e3e','#c49a6c'],t:'grain'},
+ resinous:{l:'Amber',c:['#d98a1a','#9c4f12'],t:'glass'},
+ smoky:{l:'Smoky and leather',c:['#2e2a2b','#6b2a2a'],t:'smoke'},
+ musky:{l:'Musky',c:['#dcc6b4','#b9a08c'],t:'haze'},
+ aromatic:{l:'Aromatic',c:['#7f9479','#9d8fc0'],t:'brush'}
+};
+const E=[
+{id:'pluie-sur-pierre',name:'Pluie sur Pierre',house:'Maison Oriel',kind:'Niche',year:2023,conc:'Eau de parfum',by:'Inès Varga',seed:11,
+ line:'Wet stone after a spring shower, then warm skin.',
+ story:['Varga wanted the smell of a courtyard ten minutes after rain: cold mineral air, a little green from the cracks, and the powdery hush of iris.','It opens bright and peppery, settles into a cool orris heart, and dries down to vetiver and ambrette that sit close to the skin for most of a day.'],
+ quote:['Like standing under an archway waiting for the rain to stop.','rainydaynotes'],
+ notes:{top:[['Bergamot','citrus'],['Pink pepper','spicy'],['Rain accord','aquatic']],heart:[['Orris butter','powdery'],['Violet leaf','green'],['Wet stone accord','aquatic']],base:[['Vetiver','woody'],['Ambrette','musky'],['Cedar','woody']]},
+ acc:{powdery:80,aquatic:70,woody:58,green:42,musky:38},lon:[5,7,9],sil:2,sea:[.9,.45,.7,.3],day:.7,price:[['30 ml',95],['100 ml',195]],tier:3,rating:4.4,votes:1284,ward:[3120,640,5210],
+ mood:[['rain','April rain'],['stone','Wet stone'],['powder','Cold iris'],['leaves','Violet leaves','#3f6a3a']],words:['Quiet','Grey morning'],
+ facts:[['Bottle','Rounded stone-like flacon'],['Status','Current'],['Gender marketing','Shared'],['Launched','March 2023']]},
+{id:'ember-hours',name:'Ember Hours',house:'Halden & Rue',kind:'Niche',year:2021,conc:'Extrait de parfum',by:'Tomas Ekwall',seed:27,
+ line:'Embers, old leather and a rose left by the fire.',
+ story:['Ekwall built it around birch tar and labdanum, then pushed a saffron-dark rose through the middle so the smoke never turns harsh.','It is loud for the first hours and lasts through the next morning. Members mostly wear it in winter, after dark.'],
+ quote:['A whole evening in a stone house with the fire going.','oudandoak'],
+ notes:{top:[['Saffron','spicy'],['Cardamom','spicy'],['Elemi','resinous']],heart:[['Damask rose','rose'],['Labdanum','resinous'],['Leather','smoky']],base:[['Oud','smoky'],['Birch tar','smoky'],['Benzoin','resinous']]},
+ acc:{smoky:85,resinous:76,spicy:64,rose:48,woody:44},lon:[10,12,16],sil:4,sea:[.2,.05,.8,1],day:.2,price:[['50 ml',260],['100 ml',395]],tier:4,rating:4.6,votes:2210,ward:[4050,890,7720],
+ mood:[['flame','Fireplace'],['smoke','Incense'],['fabric','Oxblood leather','#4a1414'],['petals','Dark rose','#7a1630']],words:['Night','Slow'],
+ facts:[['Bottle','Heavy smoked-glass cylinder'],['Status','Current'],['Gender marketing','Shared'],['Launched','October 2021']]},
+{id:'figue-blanche',name:'Figue Blanche',house:'Atelier Morrow',kind:'Designer',year:2019,conc:'Eau de toilette',by:'Clara Benoît',seed:41,
+ line:'Shade under a fig tree on a white afternoon.',
+ story:['A green, milky fig: the bitter leaf first, then the sweet sap and a little jasmine, then clean sandalwood.','Light and easy to wear, it is the house\'s best-selling summer scent and one of the most worn office fragrances among members.'],
+ quote:['Smells like holidays without trying too hard.','linenandsalt'],
+ notes:{top:[['Fig leaf','green'],['Grapefruit','citrus'],['Blackcurrant bud','fruity']],heart:[['Fig milk','fruity'],['Jasmine','white'],['Maté','green']],base:[['Sandalwood','woody'],['White musk','musky']]},
+ acc:{green:82,fruity:56,white:46,woody:40,musky:34},lon:[4,5,7],sil:2,sea:[.7,1,.35,.1],day:.85,price:[['50 ml',78],['100 ml',112]],tier:2,rating:4.1,votes:3460,ward:[8120,2210,6030],
+ mood:[['leaves','Fig tree in shade','#4f7a2e'],['sun','Late afternoon'],['fruit','Split figs','#6b2f5a'],['fabric','White linen','#e9e4da']],words:['Ease','Holiday'],
+ facts:[['Bottle','Frosted rectangle'],['Status','Current'],['Gender marketing','Shared'],['Launched','May 2019']]},
+{id:'velours-noir',name:'Velours Noir',house:'Casa Velloni',kind:'Designer',year:2022,conc:'Eau de parfum',by:'Marco Siddi and Léa Fournier',seed:53,
+ line:'Black velvet, tuberose and a spoon of praline.',
+ story:['A night-out gourmand: plum and pink pepper up front, a creamy tuberose and praline heart, and a long vanilla and patchouli base.','Members call it glamorous and warm. It projects well for the first few hours and stays on clothes the next day.'],
+ quote:['Getting ready for a party, lipstick on, lights low.','velvetvanilla'],
+ notes:{top:[['Plum','fruity'],['Pink pepper','spicy']],heart:[['Tuberose','white'],['Praline','gourmand'],['Orange blossom','white']],base:[['Vanilla','gourmand'],['Patchouli','woody'],['Tonka bean','gourmand']]},
+ acc:{gourmand:86,white:60,fruity:50,woody:40,spicy:30},lon:[8,10,13],sil:3,sea:[.25,.1,.9,.85],day:.25,price:[['50 ml',98],['100 ml',138]],tier:2,rating:4.2,votes:5120,ward:[11200,3010,9840],
+ mood:[['fabric','Black velvet','#1d1418'],['sugar','Praline'],['petals','Tuberose','#efe3c8'],['moon','Night out']],words:['Glamour','Warm'],
+ facts:[['Bottle','Faceted black glass'],['Status','Current'],['Gender marketing','Feminine'],['Launched','September 2022']]},
+{id:'salt-garden',name:'Salt Garden',house:'Nord Studio',kind:'Niche',year:2020,conc:'Eau de parfum',by:'Annika Holm',seed:67,
+ line:'Herbs by the sea, in wind and sun.',
+ story:['Holm grew up on a coast where lavender and rosemary grew down to the rocks. The perfume puts sea salt and lemon over those herbs and ends in sun-dried driftwood.','Fresh but not sporty, it is the most worn summer daytime scent in the sample set.'],
+ quote:['Wind in your hair on a cliff path.','northshore'],
+ notes:{top:[['Sea salt','aquatic'],['Lemon','citrus'],['Basil','aromatic']],heart:[['Lavender','aromatic'],['Rosemary','aromatic'],['Neroli','white']],base:[['Driftwood','woody'],['Ambergris accord','musky']]},
+ acc:{aquatic:80,aromatic:70,citrus:60,woody:35,musky:30},lon:[5,6,8],sil:3,sea:[.75,1,.3,.1],day:.9,price:[['50 ml',115],['100 ml',165]],tier:3,rating:4.3,votes:1740,ward:[2980,510,4410],
+ mood:[['sea','Salt wind'],['herbs','Lavender rows'],['sun','Midday glare'],['stone','Pebbles']],words:['Bright','Open air'],
+ facts:[['Bottle','Clear glass with rope collar'],['Status','Current'],['Gender marketing','Shared'],['Launched','June 2020']]},
+{id:'the-de-minuit',name:'Thé de Minuit',house:'Maison Oriel',kind:'Niche',year:2024,conc:'Eau de parfum',by:'Inès Varga and Yusuf Demir',seed:83,
+ line:'Smoked tea and apricot skin, read late at night.',
+ story:['A smoky lapsang tea softened by the apricot of osmanthus, over suede and a little labdanum.','Calm rather than dark, it is a quiet evening scent that stays close after the first hour.'],
+ quote:['A cup of tea next to a book you can\'t put down.','pagesandpetals'],
+ notes:{top:[['Black tea','aromatic'],['Bergamot','citrus']],heart:[['Osmanthus','fruity'],['Lapsang smoke','smoky']],base:[['Suede','smoky'],['Tonka bean','gourmand'],['Labdanum','resinous']]},
+ acc:{aromatic:62,smoky:58,fruity:46,resinous:40,musky:30},lon:[7,9,11],sil:2,sea:[.4,.2,.95,.7],day:.3,price:[['30 ml',98],['100 ml',210]],tier:3,rating:4.5,votes:860,ward:[1640,220,3980],
+ mood:[['tea','Lapsang'],['smoke','Embers'],['moon','Midnight'],['fruit','Apricot skin','#e98f3c']],words:['Reading late','Calm'],
+ facts:[['Bottle','Rounded stone-like flacon'],['Status','Current'],['Gender marketing','Shared'],['Launched','February 2024']]}
+];
+const REG={es:{l:'Spain',cur:'€',k:1,shops:['Perfumería Lúa','Aroma Norte','Botica Nueve']},uk:{l:'United Kingdom',cur:'£',k:.86,shops:['Ashby & Lane','Scentroom','Kingsway Beauty']},us:{l:'United States',cur:'$',k:1.08,shops:['Northside Beauty','Cask & Petal','Fifth Street Scents']}};
+const REVS=[['rainydaynotes',5,'Exactly what the description promises. I wear it to work and get asked about it.'],['oudandoak',4,'Beautiful but stays close after lunch. I reapply in the afternoon.'],['linenandsalt',4,'Wish the opening lasted longer. The dry-down is the best part.']];
+
+const $=s=>document.querySelector(s), app=$('#app');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('sa-'+k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem('sa-'+k,JSON.stringify(v))}catch(e){}}};
+let mode=store.get('mode','portrait');
+const rng=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const hx=h=>{h=h.slice(1);if(h.length===3)h=h.replace(/./g,'$&$&');const n=parseInt(h,16);return[n>>16,n>>8&255,n&255]};
+const rgba=(h,a)=>{const[r,g,b]=hx(h);return`rgba(${r},${g},${b},${a})`};
+const mix=(a,b,k)=>{const x=hx(a),y=hx(b);return'#'+x.map((v,i)=>Math.round(v+(y[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const accs=e=>Object.entries(e.acc).sort((a,b)=>b[1]-a[1]);
+const slug=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const allNotes=e=>[...e.notes.top,...e.notes.heart,...e.notes.base];
+const byId=id=>E.find(e=>e.id===id);
+const fmt=n=>n.toLocaleString('en-GB');
+
+/* ---------- generative portrait ---------- */
+function tex(c,type,col,r,b,s,dx){
+ const[x0,y0,x1,y1]=b,P=()=>[x0+r()*(x1-x0)+dx,y0+r()*(y1-y0)];
+ c.lineCap='round';
+ if(type==='sparkle')for(let i=0;i<36;i++){const[x,y]=P();c.fillStyle=i%3?col[0]:'#fff';c.beginPath();c.arc(x,y,(1+r()*2.6)*s,0,7);c.fill()}
+ if(type==='fibre'){c.lineWidth=1.3*s;for(let i=0;i<42;i++){const[x,y]=P(),l=(12+r()*36)*s,a=-1.3+r()*.5;c.strokeStyle=i%2?col[0]:col[1];c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}}
+ if(type==='ripple'){c.lineWidth=1.6*s;for(let i=0;i<10;i++){const[x,y]=P(),rx=(20+r()*50)*s;c.strokeStyle=i%2?'rgba(255,255,255,.8)':col[1];c.beginPath();c.ellipse(x,y,rx,rx*.25,0,Math.PI*1.05,Math.PI*1.95);c.stroke()}}
+ if(type==='petal')for(let i=0;i<13;i++){const[x,y]=P(),rx=(10+r()*26)*s;c.fillStyle=rgba(col[i%2],.55);c.beginPath();c.ellipse(x,y,rx,rx*.5,r()*3,0,7);c.fill()}
+ if(type==='haze')for(let i=0;i<260;i++){const[x,y]=P();c.fillStyle=i%3?rgba(col[i%2],.6):'rgba(255,255,255,.7)';c.beginPath();c.arc(x,y,(.6+r()*1.2)*s,0,7);c.fill()}
+ if(type==='drop')for(let i=0;i<14;i++){const[x,y]=P(),q=(4+r()*10)*s;c.fillStyle=col[i%2];c.beginPath();c.arc(x,y,q,0,7);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.beginPath();c.arc(x-q*.35,y-q*.35,q*.28,0,7);c.fill()}
+ if(type==='swirl')for(let i=0;i<6;i++){const a=P(),b2=P(),k=P();c.lineWidth=(5+r()*7)*s;c.strokeStyle=rgba(col[i%2],.6);c.beginPath();c.moveTo(...a);c.quadraticCurveTo(...k,...b2);c.stroke()}
+ if(type==='ember')for(let i=0;i<50;i++){const[x,y]=P();c.fillStyle=i%2?col[1]:'#ffd27a';c.beginPath();c.arc(x,y,(.8+r()*1.8)*s,0,7);c.fill()}
+ if(type==='grain'){c.lineWidth=1.1*s;for(let i=0;i<12;i++){const y=y0+(i+.5)/12*(y1-y0),ph=r()*6;c.strokeStyle=rgba(col[i%2],.7);c.beginPath();for(let x=x0;x<=x1;x+=14*s)c.lineTo(x+dx,y+Math.sin(x*.02/s+ph)*4*s);c.stroke()}}
+ if(type==='glass')for(let i=0;i<8;i++){const[x,y]=P(),q=(14+r()*28)*s,n=3+(i%2);c.beginPath();for(let j=0;j<n;j++){const a=j/n*6.28+r();c.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}c.closePath();c.fillStyle=rgba(col[0],.35);c.fill();c.strokeStyle=rgba(col[1],.7);c.lineWidth=s;c.stroke()}
+ if(type==='smoke')for(let i=0;i<8;i++){const xa=x0+r()*(x1-x0)+dx;c.lineWidth=(4+r()*18)*s;c.strokeStyle=rgba(col[i%2],.22);c.beginPath();c.moveTo(xa,y1);c.bezierCurveTo(xa+(r()-.5)*160*s,y1-(y1-y0)*.4,xa+(r()-.5)*160*s,y0+(y1-y0)*.3,xa+(r()-.5)*80*s,y0);c.stroke()}
+ if(type==='brush')for(let i=0;i<18;i++){const[x,y]=P(),l=(14+r()*18)*s,a=-.3+r()*.6;c.lineWidth=(5+r()*4)*s;c.strokeStyle=rgba(col[i%2],.65);c.beginPath();c.moveTo(x,y);c.lineTo(x+Math.cos(a)*l,y+Math.sin(a)*l);c.stroke()}
+}
+function portrait(c,w,h,e,p,t){
+ const r=rng(e.seed),s=Math.min(w,h)/500,A=accs(e);
+ const tf=e.notes.top[0][1],bf=e.notes.base[0][1];
+ const g=c.createLinearGradient(0,0,0,h);
+ g.addColorStop(0,mix(F[tf].c[1],'#ffffff',.55));g.addColorStop(.5,mix(F[A[0][0]].c[0],'#ffffff',.4));g.addColorStop(1,mix(F[bf].c[0],'#000000',.1));
+ c.globalAlpha=1;c.fillStyle=g;c.fillRect(0,0,w,h);
+ A.forEach(([f,v],i)=>{for(let k=0;k<3;k++){const x=r()*w+Math.sin(t*.00025+i*2+k)*28*s,y=r()*h+Math.cos(t*.0002+i+k)*20*s,R=(.18+v/100*.38)*Math.max(w,h)*(.75+e.sil*.08);const rg=c.createRadialGradient(x,y,0,x,y,R);rg.addColorStop(0,rgba(F[f].c[k%2],.55*v/100));rg.addColorStop(1,rgba(F[f].c[k%2],0));c.fillStyle=rg;c.fillRect(0,0,w,h)}});
+ const wt=Math.max(0,1-p*1.5),wh=.35+.65*Math.max(0,1-Math.abs(p-.45)/.55),wb=.35+.65*p;
+ [['top',.18,wt,1.6],['heart',.5,wh,1],['base',.82,wb,.5]].forEach(([k,cy,a,sp],bi)=>{
+  const ns=e.notes[k];
+  ns.forEach(([n,f],j)=>{
+   const dx=Math.sin(t*.0004*sp+j+bi)*18*s;
+   const x=(j+.5)/ns.length*w+(r()-.5)*w*.18+dx,y=cy*h+(r()-.5)*h*.1,R=Math.min(w,h)*.26;
+   c.globalAlpha=a;
+   const rg=c.createRadialGradient(x,y,0,x,y,R);rg.addColorStop(0,rgba(F[f].c[0],.5));rg.addColorStop(1,rgba(F[f].c[0],0));c.fillStyle=rg;c.fillRect(x-R,y-R,R*2,R*2);
+   tex(c,F[f].t,F[f].c,r,[x-w*.2,cy*h-h*.13,x+w*.2,cy*h+h*.13],s,dx*.5);
+  });
+ });
+ c.globalAlpha=1;
+}
+/* ---------- mood board scenes (placeholders for real images) ---------- */
+function lg(c,w,h,a,b,y1){const g=c.createLinearGradient(0,0,0,y1||h);g.addColorStop(0,a);g.addColorStop(1,b);c.fillStyle=g;c.fillRect(0,0,w,y1||h)}
+function circ(c,x,y,R,f){c.fillStyle=f;c.beginPath();c.arc(x,y,R,0,7);c.fill()}
+function scene(c,w,h,type,tint,r){
+ const s=Math.min(w,h)/300;c.lineCap='round';c.globalAlpha=1;
+ if(type==='rain'){lg(c,w,h,'#66737f','#b9c4cc');c.strokeStyle='rgba(255,255,255,.4)';c.lineWidth=1;for(let i=0;i<110;i++){const x=r()*w*1.2,y=r()*h;c.beginPath();c.moveTo(x,y);c.lineTo(x-7*s,y+26*s);c.stroke()}for(let i=0;i<22;i++)circ(c,r()*w,r()*h,(1.5+r()*3)*s,'rgba(255,255,255,.5)')}
+ if(type==='stone'){lg(c,w,h,'#8d8a85','#5b5853');for(let i=0;i<10;i++){const x=r()*w,y=r()*h,rx=(26+r()*40)*s;const g=c.createRadialGradient(x-rx*.3,y-rx*.3,0,x,y,rx);g.addColorStop(0,'#c2beb6');g.addColorStop(1,'#6c6862');c.fillStyle=g;c.beginPath();c.ellipse(x,y,rx,rx*.65,r()*3,0,7);c.fill();c.fillStyle='rgba(255,255,255,.28)';c.beginPath();c.ellipse(x-rx*.3,y-rx*.25,rx*.3,rx*.1,-.3,0,7);c.fill()}}
+ if(type==='powder'){lg(c,w,h,'#d6c6e6','#f2e2ea');for(let i=0;i<4;i++){const x=r()*w,y=r()*h,R=(60+r()*80)*s,g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,'rgba(255,255,255,.75)');g.addColorStop(1,'rgba(255,255,255,0)');c.fillStyle=g;c.fillRect(0,0,w,h)}for(let i=0;i<600;i++)circ(c,r()*w,r()*h,(.5+r())*s,i%2?'rgba(255,255,255,.6)':'rgba(150,120,185,.35)')}
+ if(type==='leaves'){const t=tint||'#3f6a3a';lg(c,w,h,mix(t,'#000',.35),mix(t,'#000',.6));for(let i=0;i<14;i++){const L=(30+r()*45)*s;c.save();c.translate(r()*w,r()*h);c.rotate(r()*6.28);c.fillStyle=mix(t,i%2?'#c8e08a':'#0d2a10',r()*.45);c.beginPath();c.moveTo(0,-L);c.quadraticCurveTo(L*.7,0,0,L);c.quadraticCurveTo(-L*.7,0,0,-L);c.fill();c.strokeStyle='rgba(255,255,255,.3)';c.lineWidth=s;c.beginPath();c.moveTo(0,-L);c.lineTo(0,L);c.stroke();c.restore()}}
+ if(type==='sea'){const hz=h*.45;lg(c,w,h,'#cfe3ea','#f6efe2',hz);const g=c.createLinearGradient(0,hz,0,h);g.addColorStop(0,'#3b7f95');g.addColorStop(1,'#1d4a5d');c.fillStyle=g;c.fillRect(0,hz,w,h-hz);c.strokeStyle='rgba(255,255,255,.55)';c.lineWidth=1.4*s;for(let i=0;i<18;i++){const x=r()*w,y=hz+8*s+r()*(h-hz),l=(10+r()*30)*s*(y/h);c.beginPath();c.moveTo(x,y);c.quadraticCurveTo(x+l/2,y-3*s,x+l,y);c.stroke()}}
+ if(type==='flame'){c.fillStyle='#120a06';c.fillRect(0,0,w,h);const cx=w/2,cy=h*.5,g=c.createRadialGradient(cx,cy,0,cx,cy,h*.6);g.addColorStop(0,'rgba(255,154,60,.75)');g.addColorStop(1,'rgba(255,154,60,0)');c.fillStyle=g;c.fillRect(0,0,w,h);const fg=c.createLinearGradient(0,cy-60*s,0,cy+30*s);fg.addColorStop(0,'#fff2c4');fg.addColorStop(.6,'#ff8a1f');fg.addColorStop(1,'#c8361e');c.fillStyle=fg;c.beginPath();c.moveTo(cx,cy-62*s);c.bezierCurveTo(cx+26*s,cy-10*s,cx+22*s,cy+26*s,cx,cy+28*s);c.bezierCurveTo(cx-22*s,cy+26*s,cx-26*s,cy-10*s,cx,cy-62*s);c.fill();c.fillStyle='#e9dfcf';c.fillRect(cx-22*s,cy+34*s,44*s,h);}
+ if(type==='smoke'){lg(c,w,h,'#1c1a1b','#3c3537');for(let i=0;i<12;i++){const x=r()*w;c.lineWidth=(4+r()*20)*s;c.strokeStyle=`rgba(225,214,200,${.08+r()*.14})`;c.beginPath();c.moveTo(x,h);c.bezierCurveTo(x+(r()-.5)*200*s,h*.6,x+(r()-.5)*200*s,h*.3,x+(r()-.5)*90*s,0);c.stroke()}}
+ if(type==='fabric'){const t=tint||'#1a1414',n=9;for(let i=0;i<n;i++){const x=i*w/n,g=c.createLinearGradient(x,0,x+w/n,0);g.addColorStop(0,mix(t,'#000',.35));g.addColorStop(.5,mix(t,'#fff',.22));g.addColorStop(1,mix(t,'#000',.35));c.fillStyle=g;c.fillRect(x,0,w/n+1,h)}const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(255,255,255,.12)');g.addColorStop(1,'rgba(0,0,0,.25)');c.fillStyle=g;c.fillRect(0,0,w,h)}
+ if(type==='moon'){lg(c,w,h,'#0c142e','#243259');for(let i=0;i<70;i++)circ(c,r()*w,r()*h,(.4+r()*1.2)*s,`rgba(255,255,255,${.3+r()*.6})`);const x=w*.68,y=h*.32,R=28*s,g=c.createRadialGradient(x,y,R,x,y,R*3);g.addColorStop(0,'rgba(244,239,224,.35)');g.addColorStop(1,'rgba(244,239,224,0)');c.fillStyle=g;c.fillRect(0,0,w,h);circ(c,x,y,R,'#f4efe0')}
+ if(type==='tea'){lg(c,w,h,'#6b4a2e','#3a2616');const x=w/2,y=h/2;circ(c,x+6*s,y+8*s,96*s,'rgba(0,0,0,.25)');circ(c,x,y,92*s,'#efe9df');circ(c,x,y,68*s,'#faf7f1');const g=c.createRadialGradient(x-15*s,y-15*s,0,x,y,56*s);g.addColorStop(0,'#a8621f');g.addColorStop(1,'#4a2408');circ(c,x,y,56*s,g);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=3*s;c.beginPath();c.arc(x,y,44*s,3.6,4.4);c.stroke()}
+ if(type==='sugar'){lg(c,w,h,'#f4dcae','#e9c78c');c.fillStyle='#a85d1c';c.fillRect(0,0,w,h*.28);for(let i=0;i<8;i++){const x=(i+.2+r()*.6)/8*w,L=h*(.08+r()*.38),q=(6+r()*7)*s;c.fillRect(x-q,h*.27,q*2,L);circ(c,x,h*.27+L,q,'#a85d1c')}c.fillStyle='rgba(255,255,255,.25)';c.fillRect(0,h*.06,w,5*s)}
+ if(type==='herbs'){lg(c,w,h,'#d3d6c6','#a7b096');for(let i=0;i<30;i++){const x=r()*w,top=h*(.15+r()*.4);c.strokeStyle='#5f6e4f';c.lineWidth=1.5*s;c.beginPath();c.moveTo(x,h);c.lineTo(x+(r()-.5)*14*s,top);c.stroke();for(let j=0;j<7;j++)circ(c,x+(r()-.5)*8*s,top+j*5*s,2.6*s,j%2?'#8a76b8':'#6f5ea6')}}
+ if(type==='fruit'){const t=tint||'#6b2f5a';lg(c,w,h,'#ece2d6','#d6c6b4');for(let i=0;i<7;i++){const x=r()*w,y=r()*h,R=(26+r()*24)*s;circ(c,x+5*s,y+6*s,R,'rgba(0,0,0,.15)');const g=c.createRadialGradient(x-R*.3,y-R*.3,0,x,y,R);g.addColorStop(0,mix(t,'#fff',.35));g.addColorStop(1,mix(t,'#000',.3));circ(c,x,y,R,g);circ(c,x-R*.35,y-R*.35,R*.18,'rgba(255,255,255,.5)')}}
+ if(type==='sun'){lg(c,w,h,'#f3b978','#fae9cc');const x=w*.5,y=h*.6,g=c.createRadialGradient(x,y,0,x,y,h*.5);g.addColorStop(0,'rgba(255,246,220,.95)');g.addColorStop(1,'rgba(255,246,220,0)');c.fillStyle=g;c.fillRect(0,0,w,h);circ(c,x,y,40*s,'#fff6dc');c.fillStyle='#b48d5a';c.fillRect(0,h*.75,w,h*.25)}
+ if(type==='petals'){const t=tint||'#c93a5e';lg(c,w,h,mix(t,'#fff',.55),mix(t,'#fff',.25));for(let i=0;i<22;i++){const x=r()*w,y=r()*h,R=(14+r()*26)*s;c.fillStyle=rgba(mix(t,i%2?'#fff':'#000',r()*.3),.55+r()*.4);c.beginPath();c.ellipse(x,y,R,R*.55,r()*3,0,7);c.fill()}}
+}
+/* ---------- canvas plumbing ---------- */
+function fit(cv){const b=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2),w=Math.max(1,b.width),h=Math.max(1,b.height);if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);return[c,w,h]}
+function paint(cv){const k=cv.dataset.k.split('|');const[c,w,h]=fit(cv);
+ if(k[0]==='p'){const e=byId(k[1]);portrait(c,w,h,e,.35,0)}
+ if(k[0]==='s')scene(c,w,h,k[1],k[2]||'',rng(+k[3]||1));
+ if(k[0]==='t'){const f=F[k[1]];c.fillStyle=mix(f.c[1],'#ffffff',.6);c.fillRect(0,0,w,h);const g=c.createRadialGradient(w/2,h/2,0,w/2,h/2,w*.7);g.addColorStop(0,rgba(f.c[0],.6));g.addColorStop(1,rgba(f.c[0],0));c.fillStyle=g;c.fillRect(0,0,w,h);tex(c,f.t,f.c,rng(7),[0,0,w,h],Math.min(w,h)/220,0)}}
+const ro=new ResizeObserver(es=>es.forEach(x=>paint(x.target)));
+function hook(){document.querySelectorAll('canvas[data-k]').forEach(cv=>ro.observe(cv))}
+
+/* ---------- shared bits ---------- */
+const pCanvas=e=>`<canvas data-k="p|${e.id}" aria-label="Generative portrait of ${e.name}"></canvas>`;
+const mini=e=>`<div class="mini">${e.mood.map((m,i)=>`<canvas data-k="s|${m[0]}|${m[2]||''}|${e.seed+i}" aria-hidden="true"></canvas>`).join('')}</div>`;
+const vis=e=>mode==='mood'?mini(e):pCanvas(e);
+const famChip=f=>`<span class="dot" style="background:${F[f].c[0]}"></span>`;
+function board(e){
+ const A=accs(e),tot=A.reduce((s,a)=>s+a[1],0),m=e.mood,sd=e.seed;
+ const sc=(i,cls='')=>`<div class="tile ${cls}"><canvas data-k="s|${m[i][0]}|${m[i][2]||''}|${sd+i}"></canvas><span class="cap">${m[i][1]}</span></div>`;
+ return`<div class="board" role="img" aria-label="Mood board for ${e.name}">
+  ${sc(0,'tall')}${sc(1)}<div class="tile word" style="background:${mix(F[A[0][0]].c[1],'#ffffff',.35)};color:#141414">${e.words[0]}</div>
+  <div class="tile quote">“${e.quote[0]}”<small>@${e.quote[1]}</small></div>${sc(2,'tall')}
+  ${sc(3)}<div class="tile pal tall">${A.map(([f,v])=>`<span style="width:${v/tot*100}%;background:${F[f].c[0]}" title="${F[f].l}"></span>`).join('')}</div>
+  <div class="tile word" style="background:${F[A[2][0]].c[0]};color:#fff">${e.words[1]}</div>
+  <div class="tile"><canvas data-k="t|${A[1][0]}"></canvas><span class="cap">${F[A[1][0]].l} texture</span></div>
+ </div>`}
+const vec=e=>Object.keys(F).map(k=>e.acc[k]||0);
+const cos=(a,b)=>{let d=0,x=0,y=0;a.forEach((v,i)=>{d+=v*b[i];x+=v*v;y+=b[i]*b[i]});return d/Math.sqrt(x*y)};
+const W={citrus:-1,green:-.8,aquatic:-1,aromatic:-.4,white:.1,rose:.2,powdery:.15,fruity:.1,musky:.3,woody:.5,gourmand:1,spicy:.8,resinous:.9,smoky:.95};
+const warmth=e=>{let s=0,t=0;for(const[k,v]of Object.entries(e.acc)){s+=W[k]*v;t+=v}return s/t};
+const dens=e=>e.sil/4+e.lon[1]/14;
+const nx=(v,l)=>(v-Math.min(...l))/(Math.max(...l)-Math.min(...l)||1);
+const ward=()=>store.get('ward',{});
+
+/* ---------- views ---------- */
+function vIndex(filter){
+ const fams=[...new Set(E.flatMap(e=>Object.keys(e.acc)))];
+ const note=filter&&filter.startsWith('note-')?filter.slice(5):null;
+ const fam=filter&&F[filter]?filter:null;
+ const list=E.filter(e=>(!note||allNotes(e).some(n=>slug(n[0])===note))&&(!fam||e.acc[fam]));
+ const noteName=note&&allNotes(E.find(e=>allNotes(e).some(n=>slug(n[0])===note))||E[0]).find(n=>slug(n[0])===note);
+ app.style.setProperty('--a','#7d5e3e');
+ app.innerHTML=`
+ <section class="band"><div class="wrap intro">
+  <div><h1>Perfumes you can see before you smell them</h1>
+  <p class="mute" style="margin-top:18px">Each entry is drawn from its own notes and accords, or set as a mood board from how people describe it. The map places them from fresh to warm and from light to dense.</p>
+  <div class="row" style="margin-top:22px"><span class="small mute">Show perfumes as</span><div class="seg" id="mode"><button data-m="portrait" aria-pressed="${mode==='portrait'}">Portrait</button><button data-m="mood" aria-pressed="${mode==='mood'}">Mood board</button></div></div></div>
+  <div class="map" aria-label="Scent map">
+   <span class="ax" style="left:12px;bottom:8px">Fresh</span><span class="ax" style="right:12px;bottom:8px">Warm</span><span class="ax" style="left:12px;top:8px">Dense</span><span class="ax" style="left:12px;top:50%">Light</span>
+   ${(()=>{const seen=[];return E.map(e=>{const A=accs(e),up=0;let x=14+nx(warmth(e),E.map(warmth))*72,y=84-nx(dens(e),E.map(dens))*66;while(seen.some(([a,b])=>Math.abs(a-x)<16&&Math.abs(b-y)<14))x+=6;seen.push([x,y]);return`<a href="#${e.id}" style="left:${x}%;top:${y}%${up?';flex-direction:row;gap:8px;transform:translate(calc(-1 * clamp(14px,2.5vw,26px)),-50%)':''}"><i style="background:radial-gradient(circle at 35% 35%,${F[A[1][0]].c[1]},${F[A[0][0]].c[0]})"></i>${e.name}</a>`}).join('')})()}
+  </div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap">
+  <h2>The visual language</h2><p class="mute" style="max-width:40em">Every accord family has its own colour and texture. Portraits mix them in the proportions of each perfume, so the same family always looks the same.</p>
+  <div class="scroll" tabindex="0">${Object.entries(F).map(([k,f])=>`<div class="fam"><canvas data-k="t|${k}"></canvas><b>${f.l}</b></div>`).join('')}</div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>${note?`Perfumes with ${noteName?noteName[0]:note}`:fam?`${F[fam].l} perfumes`:'Sample entries'}</h2>
+  <div class="row" style="margin-bottom:24px"><button class="chip" data-f="" aria-pressed="${!fam&&!note}">All</button>${fams.map(f=>`<button class="chip" data-f="${f}" aria-pressed="${fam===f}">${famChip(f)}${F[f].l}</button>`).join('')}</div>
+  <div class="grid">${list.map(e=>`<a class="card" href="#${e.id}"><div class="vis">${vis(e)}</div><h3>${e.name}</h3><div class="mute">${e.house} · ${e.year} · ${e.kind}</div><div class="row small" style="margin-top:6px">${accs(e).slice(0,3).map(([f])=>`${famChip(f)}${F[f].l}`).join(' ')}</div></a>`).join('')||'<p>No sample perfumes match.</p>'}</div>
+ </div></section>`;
+ app.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('mode',mode);vIndex(filter)});
+ app.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{location.hash=b.dataset.f||'index'});
+ hook();
+}
+
+let hero=null;
+function vEntry(e){
+ const A=accs(e),a=F[A[0][0]].c[0],max=A[0][1],w=ward(),mine=w[e.id]||{},reg=store.get('reg','es'),R=REG[reg];
+ const sims=E.filter(x=>x!==e).map(x=>[x,cos(vec(e),vec(x))]).sort((p,q)=>q[1]-p[1]);
+ const pick=[...sims.slice(0,3),sims[sims.length-1]];
+ const sl=['Intimate','Moderate','Strong','Enormous'];
+ app.style.setProperty('--a',a);
+ const base=e.price[e.price.length-1][1];
+ const offers=R.shops.map((s,i)=>[s,Math.round(base*R.k*(1-[.08,.15,.02][i]))]).sort((p,q)=>p[1]-q[1]);
+ app.innerHTML=`
+ <section class="hero">
+  <div class="stage" id="stage"></div>
+  <div class="info">
+   <div><a class="house" href="#index">${e.house}</a> <span class="mute">· ${e.kind}</span></div>
+   <h1>${e.name}</h1>
+   <div class="line">${e.line}</div>
+   <dl class="meta"><dt>Perfumer</dt><dd>${e.by}</dd><dt>Concentration</dt><dd>${e.conc}</dd><dt>Launched</dt><dd>${e.year}</dd><dt>Rating</dt><dd>${e.rating} from ${fmt(e.votes)} members</dd></dl>
+   <div class="seg" id="mode"><button data-m="portrait" aria-pressed="${mode==='portrait'}">Portrait</button><button data-m="mood" aria-pressed="${mode==='mood'}">Mood board</button></div>
+   <div class="dd" id="ddrow"${mode==='mood'?' hidden':''}><button class="chip" id="play">Play dry-down</button><input type="range" id="dd" min="0" max="100" value="35" aria-label="Time on skin"><span class="phase" id="phase">Heart</span></div>
+   <div class="act">
+    <button class="chip" id="like" aria-pressed="${!!mine.like}">${mine.like?'Liked':'Like'}</button>
+    ${['Have','Had','Want','Sampled'].map(s=>`<button class="chip" data-w="${s}" aria-pressed="${mine.col===s}">${s}</button>`).join('')}
+   </div>
+  </div>
+ </section>
+ <section class="band"><div class="wrap story">
+  <div><h2>The story</h2>${e.story.map(p=>`<p>${p}</p>`).join('')}</div>
+  <blockquote>“${e.quote[0]}”<small>@${e.quote[1]}, member review</small></blockquote>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap two">
+  <div><h2>Notes</h2><div class="pyr">${[['Top','top'],['Heart','heart'],['Base','base']].map(([l,k])=>`<div class="tier"><b>${l}</b><div class="notes">${e.notes[k].map(([n,f])=>`<a class="chip" href="#note-${slug(n)}">${famChip(f)}${n}</a>`).join('')}</div></div>`).join('')}</div></div>
+  <div><h2>Accords</h2>${A.map(([f,v])=>`<div class="bar"><span style="text-align:left;color:inherit">${F[f].l}</span><i style="width:${v/max*100}%;background:${F[f].c[0]}"></i><span>${v}</span></div>`).join('')}<p class="note" style="margin-top:12px">The same values set the colours and textures in the portrait.</p></div>
+ </div></section>
+ <section class="band"><div class="wrap two">
+  <div><h2>Performance</h2>
+   <div class="big">${e.lon[1]} hours</div><div class="mute">Longevity, ${e.lon[0]} to ${e.lon[2]} hours in member votes</div>
+   <div class="track"><i style="width:${e.lon[2]/16*100}%;background:linear-gradient(90deg,${a},${rgba(a,.05)})"></i><b style="left:${e.lon[1]/16*100}%"></b></div><div class="ticks"><span>0 h</span><span>4 h</span><span>8 h</span><span>12 h</span><span>16 h</span></div>
+   <div class="sil" style="margin-top:28px"><svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true">${[4,3,2,1].map(i=>`<circle cx="60" cy="60" r="${i*14}" fill="${i<=e.sil?rgba(a,.18+.12*(e.sil-i)):'none'}" stroke="${i<=e.sil?a:'var(--line)'}" stroke-width="1.5"/>`).join('')}</svg><div><div class="big">${sl[e.sil-1]}</div><div class="mute">Sillage, ${e.sil} of 4</div></div></div>
+  </div>
+  <div><h2>When to wear</h2>
+   <div class="sea">${['Spring','Summer','Autumn','Winter'].map((s,i)=>`<div><i style="height:${Math.max(4,e.sea[i]*100)}px;opacity:${.35+e.sea[i]*.65}"></i>${s}</div>`).join('')}</div>
+   <div style="margin-top:28px" class="row"><span>Day ${Math.round(e.day*100)}%</span><span class="mute" style="margin-left:auto">Night ${Math.round((1-e.day)*100)}%</span></div>
+   <div class="dn"><span style="width:${e.day*100}%;background:${mix(a,'#ffffff',.55)}"></span><span style="flex:1;background:#1d2340"></span></div>
+  </div>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap two">
+  <div><h2>Price</h2>
+   <div class="row" style="margin-bottom:12px"><span class="big">${R.cur}${Math.round(base*R.k)}</span><span class="mute">list price, ${e.price[e.price.length-1][0]}</span></div>
+   <div class="row small mute">Price tier ${'<span class="dot" style="background:var(--ink)"></span>'.repeat(e.tier)}${'<span class="dot" style="border:1px solid var(--mute)"></span>'.repeat(4-e.tier)}</div>
+   <table style="margin-top:16px"><thead><tr><th>Size</th><th style="text-align:right">List price</th></tr></thead><tbody>${e.price.map(([s,p])=>`<tr><td>${s}</td><td class="n">${R.cur}${Math.round(p*R.k)}</td></tr>`).join('')}</tbody></table>
+  </div>
+  <div><h2>Where to buy</h2>
+   <label class="row small" for="reg">Shops in <select id="reg">${Object.entries(REG).map(([k,v])=>`<option value="${k}"${k===reg?' selected':''}>${v.l}</option>`).join('')}</select></label>
+   <table style="margin-top:12px"><thead><tr><th>Shop</th><th style="text-align:right">${e.price[e.price.length-1][0]}</th></tr></thead><tbody>${offers.map(([s,p],i)=>`<tr><td>${s}${i===0?' <span class="small" style="color:var(--a);font-weight:600">Lowest</span>':''}</td><td class="n">${R.cur}${p}</td></tr>`).join('')}</tbody></table>
+   <p class="note" style="margin-top:10px">Sample shops and prices, checked today. Links would carry referral codes later.</p>
+  </div>
+ </div></section>
+ <section class="band"><div class="wrap">
+  <h2>Close to this</h2>
+  <div class="sim">${pick.map(([x,v],i)=>`<a class="card" href="#${x.id}"><div class="vis" style="aspect-ratio:1">${vis(x)}</div><h3>${x.name}</h3><div class="mute small">${i===3?'The opposite':Math.round(v*100)+'% similar accords'}</div></a>`).join('')}</div>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap two">
+  <div><h2>Members</h2>
+   <div class="stats"><div><div class="big">${e.rating}</div><span>${fmt(e.votes)} ratings</span></div><div><div class="big">${fmt(e.ward[0]+(mine.col==='Have'?1:0))}</div><span>have it</span></div><div><div class="big">${fmt(e.ward[2]+(mine.col==='Want'?1:0))}</div><span>want it</span></div></div>
+  </div>
+  <div><h2>Reviews</h2>${REVS.map(([u,s,t])=>`<div class="rev"><b>@${u}</b> <span class="mute">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span><p style="margin:6px 0 0">${t}</p></div>`).join('')}<p class="note">Sample reviews.</p></div>
+ </div></section>
+ <section class="band"><div class="wrap"><h2>Facts</h2><dl class="facts">${[['House',e.house],['Perfumer',e.by],['Concentration',e.conc],...e.facts].map(([k,v])=>`<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div></section>`;
+
+ const stage=$('#stage');
+ let p=.35,playing=0,raf=0;
+ const phase=()=>$('#phase').textContent=p<.25?'Opening':p<.65?'Heart':'Dry-down';
+ function show(){
+  cancelAnimationFrame(raf);ro.disconnect();
+  if(mode==='mood'){stage.innerHTML=board(e);hook();return}
+  stage.innerHTML='<canvas class="big" aria-label="Generative portrait of '+e.name+'"></canvas>';
+  const cv=stage.firstChild;
+  const loop=ts=>{if(!cv.isConnected)return;if(playing){p=Math.min(1,(ts-playing)/6000);$('#dd').value=p*100;phase();if(p>=1)playing=0}const[c,w,h]=fit(cv);portrait(c,w,h,e,p,reduce?0:ts);if(!reduce||playing)raf=requestAnimationFrame(loop)};
+  raf=requestAnimationFrame(loop);
+  hero=()=>{if(reduce&&!playing)raf=requestAnimationFrame(loop)};
+  hook();
+ }
+ show();
+ app.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{mode=b.dataset.m;store.set('mode',mode);app.querySelectorAll('#mode button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('#ddrow').hidden=mode==='mood';show();app.querySelectorAll('.sim .vis').forEach((v,i)=>v.innerHTML=vis(pick[i][0]));hook()});
+ $('#dd').oninput=ev=>{playing=0;p=ev.target.value/100;phase();hero&&hero()};
+ $('#play').onclick=()=>{p=0;playing=performance.now();if(reduce)hero()};
+ const save=f=>{const w=ward();w[e.id]={...(w[e.id]||{}),...f};store.set('ward',w);vEntry(e)};
+ $('#like').onclick=()=>save({like:!mine.like});
+ app.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>save({col:mine.col===b.dataset.w?null:b.dataset.w}));
+ $('#reg').onchange=ev=>{store.set('reg',ev.target.value);vEntry(e)};
+}
+
+function vProfile(){
+ const w=ward(),def={'pluie-sur-pierre':{col:'Have',like:true},'the-de-minuit':{col:'Have'},'ember-hours':{col:'Want'},'salt-garden':{col:'Had',like:true}};
+ const all={...def,...w};
+ const grp=s=>E.filter(e=>all[e.id]&&all[e.id].col===s);
+ const liked=E.filter(e=>all[e.id]&&all[e.id].like);
+ let fol=store.get('fol',false);
+ app.style.setProperty('--a','#7d5e3e');
+ const tiles=l=>l.length?`<div class="mos">${l.map(e=>`<a href="#${e.id}"><div class="vis">${vis(e)}</div>${e.name}</a>`).join('')}</div>`:'<p class="mute">Nothing here yet.</p>';
+ app.innerHTML=`
+ <section class="band"><div class="wrap">
+  <div class="prof"><div class="av"><canvas data-k="p|${(grp('Have')[0]||E[0]).id}" aria-hidden="true"></canvas></div>
+   <div><h1 style="font-size:clamp(34px,5vw,52px)">@rainydaynotes</h1><p class="mute" style="margin-top:8px">Iris, rain and quiet woods. Writing short reviews on the train.</p>
+   <div class="row"><button class="chip" id="fol" aria-pressed="${fol}">${fol?'Following':'Follow'}</button><span class="small mute">Sample member. Accounts and logins come with the first deployment.</span></div></div></div>
+  <div class="stats" style="margin-top:28px"><div><div class="big">${214+(fol?1:0)}</div><span>followers</span></div><div><div class="big">180</div><span>following</span></div><div><div class="big">38</div><span>reviews</span></div><div><div class="big">${grp('Have').length}</div><span>in collection</span></div></div>
+ </div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap"><h2>Collection</h2>${tiles(grp('Have'))}</div></section>
+ <section class="band"><div class="wrap two"><div><h2>Wants</h2>${tiles(grp('Want'))}</div><div><h2>Liked</h2>${tiles(liked)}</div></div></section>
+ <section class="band" style="background:var(--soft)"><div class="wrap two"><div><h2>Had and sampled</h2>${tiles([...grp('Had'),...grp('Sampled')])}</div>
+  <div><h2>Recent reviews</h2>${REVS.slice(0,2).map(([u,s,t],i)=>`<div class="rev"><b>${E[i*5].name}</b> <span class="mute">${'★'.repeat(s)}${'☆'.repeat(5-s)}</span><p style="margin:6px 0 0">${t}</p></div>`).join('')}</div></div></section>`;
+ $('#fol').onclick=()=>{store.set('fol',!fol);vProfile()};
+ hook();
+}
+
+function route(){
+ ro.disconnect();
+ const h=location.hash.slice(1),e=byId(h);
+ if(e)vEntry(e);else if(h==='profile')vProfile();else vIndex(h&&h!=='index'?h:null);
+ if(!route.first)scrollTo(0,0);route.first=0;
+}
+route.first=1;
+addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
