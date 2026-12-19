@@ -59,6 +59,7 @@ export default async function Home() {
               <p className="label mute">Fourteen families</p>
               <h2>Browse by <em>accord</em></h2>
             </div>
+            <Link href="/map" className={styles.more}>Explore the scent map</Link>
           </header>
           <div className={styles.tiles}>
             {accords.map(({ key, count }, i) => (

@@ -118,3 +118,10 @@ export async function supabaseRelated(p: PerfumeCard, limit: number): Promise<Pe
     .order("rating_votes", { ascending: false }).limit(limit));
   return (rows as unknown as CardRow[]).map(toCard);
 }
+
+/** Every perfume with a bottle image, most rated first, for the scent map. */
+export async function supabaseAll(): Promise<PerfumeCard[]> {
+  const db = catalogClient()!;
+  const rows = check(await db.from("perfumes").select(CARD).not("image_path", "is", null).order("rating_votes", { ascending: false }).limit(1000));
+  return (rows as unknown as CardRow[]).map(toCard);
+}
