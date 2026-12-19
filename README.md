@@ -20,7 +20,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`. (Or with the Supabase CLI: `bunx supabase link --project-ref <ref>` then `bunx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`, then `20261219000001_dev_dashboard.sql`. (Or with the Supabase CLI: `bunx supabase link --project-ref <ref>` then `bunx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
 3. In **Authentication > URL Configuration**, set the Site URL to your Vercel URL and add these redirect URLs:
    - `http://localhost:3000/**`
    - `https://<your-vercel-domain>/**`
@@ -57,14 +57,21 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
   - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
 - **Loading the full catalogue:** `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs <catalogue.json> <export-dir>` (add `--dry-run` to only count). It follows the rules above, uploads only new or changed bottles, remembered in `<export-dir>/.uploaded-bottles.json` (`--all-images` re-uploads every one), skips after-shaves and body or hair products, and is safe to re-run. It leaves `source_url` empty, so no public row names where the data came from. When two perfumes would share a slug, the less-rated one gets its year appended.
 
-## Dev mode
+## Dev dashboard
 
-`/dev` is a page for whoever builds and loads the site. It shows which catalogue source the pages read and why (Supabase or the fixture), whether Supabase is reachable, row counts, perfumes with data gaps (no bottle, accords, notes, rating, perfumer, tagline or description), the build and environment, and links to the design system, sitemap and share image. Two buttons: refresh the catalogue cache (same as `updateTag("catalog")`), and switch overlays on or off.
+`/dev` is a dashboard for whoever builds and loads the site, with tabs:
 
-Overlays are per browser (an `aroma-dev` cookie): a small bar in the corner of every page with the data source, and a panel under each perfume with its slug, image path, accord strengths, note counts and the raw record.
+- **Overview:** what needs attention (Supabase errors, missing setup, open image reports, missing bottles and note images), which catalogue source the pages read and why, row counts, missing data per field, the build and environment, and links to tools.
+- **Perfumes:** every perfume that is missing something, filterable by field and searchable.
+- **Bottle images:** every bottle in a grid. Missing images are flagged from the data, broken ones as your browser fails to load them, and each tile has a **Report** button (broken, wrong image, poor quality, other, with a comment).
+- **Notes:** every note with its image, or its accord colour until it has one, how many perfumes use it, and the same Report button. Note images go in the public `notes` bucket, with the path in `notes.image_path`.
+- **Reports:** open, fixed and dismissed image reports, each with buttons to mark it fixed, dismiss it or reopen it.
+- **Design system:** links to `/design`.
 
-- **Who gets in:** everyone when running `bun run dev`. On a deployment, only signed-in accounts whose email is in `DEV_EMAILS` (comma separated). Everyone else gets a 404, and the overlays never render for them.
-- The account page links to `/dev` for those accounts.
+The header has **Refresh catalogue cache** (`updateTag("catalog")`, after a load) and **Overlays on/off**. Overlays are per browser (an `aroma-dev` cookie): a small bar in the corner of every page with the data source, and a panel under each perfume with its slug, image path, accord strengths, note counts, the raw record and a Report button for the bottle.
+
+- **Who gets in:** everyone when running `bun run dev`. On a deployment, only signed-in accounts whose email is in `DEV_EMAILS` (comma separated). Everyone else gets a 404, and the overlays never render for them. The account page links to `/dev` for those accounts.
+- **Reports need** the `20261219000001_dev_dashboard.sql` migration and `SUPABASE_SERVICE_ROLE_KEY` in the app's environment (server only; reports are written with the service role and are closed to the public by row level security).
 
 ## Design system
 

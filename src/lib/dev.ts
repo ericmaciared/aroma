@@ -1,5 +1,6 @@
 import { cache } from "react";
 import { cookies } from "next/headers";
+import { notFound } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 
 /** Cookie that shows the dev overlays (the bar and the perfume panels) for someone with dev access. */
@@ -40,4 +41,11 @@ export const devAccess = cache(async (): Promise<DevAccess> => {
 export async function devOverlayOn() {
   if ((await cookies()).get(DEV_COOKIE)?.value !== "1") return false;
   return (await devAccess()).on;
+}
+
+/** For dev pages and actions: the access, or a 404 for everyone else. */
+export async function requireDev() {
+  const access = await devAccess();
+  if (!access.allowed) notFound();
+  return access;
 }

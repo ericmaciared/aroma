@@ -1,57 +1,46 @@
-import type { Metadata } from "next";
-import Link from "next/link";
-import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import Link from "next/link";
 import { version as nextVersion } from "next/package.json";
-import { devAccess } from "@/lib/dev";
+import { requireDev } from "@/lib/dev";
 import { catalogHealth, GAPS } from "@/lib/catalog/health";
-import { refreshCatalogue, toggleOverlay } from "./actions";
+import { adminClient } from "@/lib/admin";
+import { listReports } from "@/lib/reports";
 import styles from "./dev.module.css";
 
-export const metadata: Metadata = { title: "Dev mode", robots: { index: false, follow: false } };
+export const metadata = { title: "Overview" };
 
-export default function DevPage() {
-  return (
-    <main className="wrap band">
-      <Suspense fallback={<p className="mute" role="status">Checking access…</p>}>
-        <Dev />
-      </Suspense>
-    </main>
-  );
-}
-
-/** How many perfumes to list under each gap before cutting the list short. */
-const SHOW = 60;
-
-async function Dev() {
-  const access = await devAccess();
-  if (!access.allowed) notFound();
-  const health = await catalogHealth();
+async function OverviewContent() {
+  await requireDev();
+  const [health, open] = await Promise.all([catalogHealth(), listReports("open")]);
   const { counts, supabase } = health;
   const env = process.env;
   const sha = env.VERCEL_GIT_COMMIT_SHA;
   const repo = env.VERCEL_GIT_REPO_OWNER && env.VERCEL_GIT_REPO_SLUG ? `https://github.com/${env.VERCEL_GIT_REPO_OWNER}/${env.VERCEL_GIT_REPO_SLUG}` : null;
+  const gapCount = (key: string) => health.perfumes.filter((p) => p.gaps.includes(key as never)).length;
+  const notesWithoutImage = health.notes.filter((n) => !n.image).length;
+
+  // Everything that is failing or missing, worst first.
+  const issues: { tone: "bad" | "warn"; text: string; href?: string }[] = [];
+  if (supabase.error) issues.push({ tone: "bad", text: `Supabase can't be reached: ${supabase.error}` });
+  if (!adminClient()) issues.push({ tone: "warn", text: "SUPABASE_SERVICE_ROLE_KEY isn't set, so image reports can't be saved." });
+  else if (open.error) issues.push({ tone: "bad", text: open.error });
+  for (const w of health.warnings) issues.push({ tone: "warn", text: w });
+  if (open.reports.length) issues.push({ tone: "warn", text: `${open.reports.length} open image report${open.reports.length > 1 ? "s" : ""}`, href: "/dev/reports" });
+  if (gapCount("bottle")) issues.push({ tone: "warn", text: `${gapCount("bottle")} perfumes have no bottle image`, href: "/dev/images?show=problems" });
+  if (notesWithoutImage) issues.push({ tone: "warn", text: `${notesWithoutImage} of ${health.notes.length} notes have no image`, href: "/dev/notes" });
 
   return (
     <>
-      <header className={styles.head}>
-        <div>
-          <p className="label mute">Dev mode</p>
-          <h1>Behind the room</h1>
-          <p className="small mute">
-            {access.via === "local" ? "Open because the app runs with next dev." : `Open for ${access.email}, listed in DEV_EMAILS.`}
-          </p>
-        </div>
-        <div className="row">
-          <form action={toggleOverlay}>
-            <button className={`button${access.on ? "" : " ghost"}`} aria-pressed={access.on}>
-              {access.on ? "Overlays on" : "Overlays off"}
-            </button>
-          </form>
-          <form action={refreshCatalogue}><button className="button ghost">Refresh catalogue cache</button></form>
-        </div>
-      </header>
-      <p className="small mute">Overlays add a dev bar to every page and a data panel under each perfume, in this browser only.</p>
+      <section className={styles.section}>
+        <h2 className={styles.h}>Needs attention</h2>
+        {issues.length ? (
+          <ul className={styles.issues}>
+            {issues.map((i) => (
+              <li key={i.text} data-tone={i.tone}>{i.href ? <Link href={i.href}>{i.text}</Link> : i.text}</li>
+            ))}
+          </ul>
+        ) : <p className="mute">Nothing is failing.</p>}
+      </section>
 
       <section className={styles.section}>
         <h2 className={styles.h}>Catalogue</h2>
@@ -60,7 +49,6 @@ async function Dev() {
           <dl className={styles.facts}>
             <dt>Supabase configured</dt><dd>{supabase.configured ? "Yes" : "No"}</dd>
             <dt>Supabase reachable</dt><dd>{supabase.configured ? (supabase.reachable ? "Yes" : "No") : "–"}</dd>
-            {supabase.error && <><dt>Error</dt><dd className={styles.code}>{supabase.error}</dd></>}
             {supabase.projectRef && (
               <><dt>Project</dt><dd><a href={`https://supabase.com/dashboard/project/${supabase.projectRef}/editor`} target="_blank" rel="noreferrer">{supabase.projectRef} ↗</a></dd></>
             )}
@@ -74,27 +62,16 @@ async function Dev() {
       </section>
 
       <section className={styles.section}>
-        <h2 className={styles.h}>Data gaps</h2>
-        <p className="small mute">Perfumes missing something, most rated first. Each opens its page.</p>
+        <h2 className={styles.h}>Missing data</h2>
         <div className={styles.gaps}>
           {GAPS.map(({ key, label }) => {
-            const list = health.gaps[key];
-            const share = counts.perfumes ? Math.round((list.length / Math.max(counts.perfumes, 1)) * 100) : 0;
+            const n = gapCount(key);
+            const share = counts.perfumes ? Math.round((n / counts.perfumes) * 100) : 0;
             return (
-              <details key={key} className={styles.gap}>
-                <summary>
-                  <span>{label}</span>
-                  <span className={styles.count} data-tone={list.length ? "warn" : "ok"}>{list.length}{list.length > 0 && <small> · {share}%</small>}</span>
-                </summary>
-                {list.length > 0 ? (
-                  <ul>
-                    {list.slice(0, SHOW).map((p) => (
-                      <li key={p.slug}><Link href={`/perfume/${p.slug}`}>{p.name}</Link> <span className="mute">{p.house}</span></li>
-                    ))}
-                    {list.length > SHOW && <li className="mute">and {list.length - SHOW} more</li>}
-                  </ul>
-                ) : <p className="small mute">None.</p>}
-              </details>
+              <Link key={key} href={`/dev/perfumes?gap=${key}`} className={styles.gap}>
+                <span>{label}</span>
+                <span className={styles.count} data-tone={n ? "warn" : "ok"}>{n}{n > 0 && <small> · {share}%</small>}</span>
+              </Link>
             );
           })}
         </div>
@@ -111,6 +88,7 @@ async function Dev() {
           </dd>
           <dt>Next.js</dt><dd className={styles.code}>{nextVersion}</dd>
           <dt>CATALOG_SOURCE</dt><dd className={styles.code}>{env.CATALOG_SOURCE ?? "unset"}</dd>
+          <dt>Service role key</dt><dd className={styles.code}>{env.SUPABASE_SERVICE_ROLE_KEY ? "set" : "unset"}</dd>
           <dt>DEV_EMAILS</dt><dd className={styles.code}>{(env.DEV_EMAILS ?? "").split(",").filter((e) => e.trim()).length} listed</dd>
         </dl>
       </section>
@@ -120,7 +98,6 @@ async function Dev() {
         <ul className={styles.tools}>
           <li><Link href="/design">Design system</Link><span className="small mute">Tokens and components, live</span></li>
           <li><Link href="/map">Scent map</Link><span className="small mute">Every perfume on the accord wheel</span></li>
-          <li><Link href="/search">Search</Link><span className="small mute">All filters, from the URL</span></li>
           <li><a href="/sitemap.xml">sitemap.xml</a><span className="small mute">What search engines see</span></li>
           <li><a href="/robots.txt">robots.txt</a><span className="small mute">Crawl rules</span></li>
           <li><a href="/opengraph-image">Share image</a><span className="small mute">The home page card</span></li>
@@ -128,4 +105,8 @@ async function Dev() {
       </section>
     </>
   );
+}
+
+export default function Overview() {
+  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><OverviewContent /></Suspense>;
 }

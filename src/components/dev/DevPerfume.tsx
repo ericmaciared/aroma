@@ -1,5 +1,6 @@
 import type { Perfume } from "@/lib/catalog";
 import { devOverlayOn } from "@/lib/dev";
+import { ReportForm } from "./ReportForm";
 import styles from "./Dev.module.css";
 
 /** Under a perfume page while dev overlays are on: the record as the page received it. */
@@ -24,7 +25,10 @@ export async function DevPerfume({ perfume: p }: { perfume: Perfume }) {
         <dl className={styles.facts}>
           {facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}
         </dl>
-        {ref && <p className="small"><a href={`https://supabase.com/dashboard/project/${ref}/editor`} target="_blank" rel="noreferrer">Open the tables in Supabase ↗</a></p>}
+        <div className={styles.panelActions}>
+          <span className="small">Bottle image: <ReportForm subject="bottle" slug={p.slug} imageUrl={p.image} broken={!p.image} /></span>
+          {ref && <a className="small" href={`https://supabase.com/dashboard/project/${ref}/editor`} target="_blank" rel="noreferrer">Open the tables in Supabase ↗</a>}
+        </div>
         <details>
           <summary className="small mute">Raw record</summary>
           <pre className={styles.raw}>{JSON.stringify(p, null, 2)}</pre>
