@@ -1,0 +1,1 @@
+export { PerfumeGrid } from "./PerfumeGrid";

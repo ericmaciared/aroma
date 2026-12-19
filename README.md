@@ -8,6 +8,9 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 
 ## What works now
 
+- **Home** (`/`): search, the most-rated perfumes, accords and houses.
+- **Search** (`/search?q=&accord=&house=&concentration=&sort=&page=`): server-rendered from the URL, so every result page is a shareable link and works without JavaScript.
+- **Perfume pages** (`/perfume/<slug>`): colour field and bottle, accords, ratings, notes pyramid, perfumers and more from the house. Cards morph into the page.
 - Sign up and sign in with email and password, or with Google.
 - Account page with profile editing (username, display name, bio) and counts for followers, following, collection and reviews.
 - Database schema for the catalogue (houses, perfumers, perfumes, notes pyramid, accords, shops and prices) and the social layer (profiles, follows, likes, collection, reviews), with row level security.
@@ -17,7 +20,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, then `20261216000001_grants.sql`. (Or with the Supabase CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`. (Or with the Supabase CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
 3. In **Authentication > URL Configuration**, set the Site URL to your Vercel URL and add these redirect URLs:
    - `http://localhost:3000/**`
    - `https://<your-vercel-domain>/**`
@@ -39,6 +42,19 @@ Open http://localhost:3000.
 1. Import this repository in Vercel (**Add New > Project**).
 2. Add the environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, or connect the Supabase integration from the Vercel Marketplace, which sets them for you.
 3. Deploy, then add the deployment URL to Supabase's redirect URLs (step 1.3).
+
+## Catalogue
+
+The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached for an hour under the `catalog` tag. Call `revalidateTag("catalog")` after loading new data.
+
+- **Until Supabase has perfumes**, the pages use `src/lib/catalog/fixture.json`: 10 Chanel perfumes from the scrape, stored as the same table rows Supabase holds. Set `CATALOG_SOURCE=fixture` to force it. Rebuild it with `node scripts/fixture.mjs <scrape.json> <webp-dir>`.
+- **Once Supabase has perfumes**, it switches over by itself. Search runs in Postgres through the `search_perfumes` function (trigram matching on names, houses and notes).
+- **Loading rules** (the Supabase loader must match them):
+  - Slug: `slug("<house> <name> <concentration>")`, as in `scripts/fixture.mjs`, e.g. `chanel-bleu-de-chanel-eau-de-parfum`.
+  - Accords: Parfumo's words map onto the 14 families with `src/lib/catalog/accord-map.json`, strength by rank (100, 85, 70, 55, 40). A family that repeats keeps its first rank.
+  - Notes without tiers use the `general` position.
+  - Bottles go in the public `bottles` storage bucket at `<house-slug>/<perfume-slug>.webp`, saved in `perfumes.image_path`.
+  - Parfumo scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
 
 ## Design system
 
