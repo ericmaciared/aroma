@@ -1,5 +1,6 @@
 import { ACCORDS } from "@/design/tokens";
 import data from "./fixture.json";
+import { noteArt } from "./note-art";
 import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
 
 /**
@@ -31,7 +32,7 @@ export function fixturePerfume(slug: string): Perfume | null {
   const pn = data.perfume_notes.filter((n) => n.perfume_id === p.id).sort((a, b) => a.sort - b.sort);
   const at = (pos: string) => pn.filter((n) => n.position === pos).map((n) => {
     const note = notes.get(n.note_id)!;
-    return { slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family as DbFamily) : null };
+    return { slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family as DbFamily) : null, art: noteArt(note.slug) };
   });
   return {
     ...card(p),

@@ -5,6 +5,7 @@ import { supabaseAll, supabaseHasCatalogue, supabaseHome, supabasePerfume, supab
 import type { PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
+export { noteArt } from "./note-art";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
 

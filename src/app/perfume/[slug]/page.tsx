@@ -147,7 +147,7 @@ function Notes({ notes }: { notes: Perfume["notes"] }) {
         {shown.map(([label, list]) => (
           <div key={label}>
             {(shown.length > 1 || label !== "Notes") && <dt className="label mute">{label}</dt>}
-            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} href={searchHref({ q: n.name })}>{n.name}</Chip>)}</dd>
+            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={searchHref({ q: n.name })}>{n.name}</Chip>)}</dd>
           </div>
         ))}
       </dl>
