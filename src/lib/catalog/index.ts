@@ -1,0 +1,70 @@
+import { cacheLife, cacheTag } from "next/cache";
+import { ACCORDS, type AccordKey } from "@/design/tokens";
+import { fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch } from "./fixture";
+import { supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch } from "./supabase";
+import type { PerfumeCard, SearchQuery, Sort } from "./types";
+
+export * from "./types";
+
+/**
+ * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
+ * Chanel fixture until then (or always, with CATALOG_SOURCE=fixture). Results are cached
+ * for an hour under the "catalog" tag: call revalidateTag("catalog") after a load.
+ */
+async function fromSupabase() {
+  if (process.env.CATALOG_SOURCE === "fixture") return false;
+  return supabaseHasCatalogue();
+}
+
+function cached() {
+  cacheLife("hours");
+  cacheTag("catalog");
+}
+
+export async function getPerfume(slug: string) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabasePerfume(slug) : fixturePerfume(slug);
+}
+
+export async function searchPerfumes(query: SearchQuery) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseSearch(query) : fixtureSearch(query);
+}
+
+export async function getHome() {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseHome() : fixtureHome();
+}
+
+export async function getRelated(p: PerfumeCard, limit = 4) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
+}
+
+/** Reads /search's URL parameters into a query, dropping anything unknown. */
+export function parseSearch(params: Record<string, string | string[] | undefined>): SearchQuery {
+  const one = (k: string) => { const v = params[k]; return (Array.isArray(v) ? v[0] : v)?.trim() || undefined; };
+  const accord = one("accord");
+  const sort = one("sort");
+  const page = Number(one("page"));
+  return {
+    q: one("q")?.slice(0, 100),
+    accord: accord && (ACCORDS as string[]).includes(accord) ? (accord as AccordKey) : undefined,
+    house: one("house"),
+    concentration: one("concentration"),
+    sort: sort === "newest" || sort === "name" ? (sort as Sort) : "popular",
+    page: Number.isInteger(page) && page > 1 ? Math.min(page, 500) : 1,
+  };
+}
+
+/** A /search URL for a query; empty values are left out. */
+export function searchHref(query: SearchQuery) {
+  const p = new URLSearchParams();
+  for (const [k, v] of Object.entries(query)) if (v && !(k === "sort" && v === "popular") && !(k === "page" && v === 1)) p.set(k, String(v));
+  const s = p.toString();
+  return s ? `/search?${s}` : "/search";
+}

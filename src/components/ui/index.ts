@@ -1,5 +1,6 @@
 export { AccordBars } from "./AccordBars";
-export { BottleCard } from "./BottleCard";
+export { BottleCard, BottleCardSkeleton } from "./BottleCard";
+export { FadeImage } from "./FadeImage";
 export { Button } from "./Button";
 export { Chip } from "./Chip";
 export { Nav } from "./Nav";
