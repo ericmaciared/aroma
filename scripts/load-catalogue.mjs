@@ -4,7 +4,8 @@
 //   <export-dir>      folder the export's image paths are relative to (images/webp/...)
 // Safe to re-run: houses, perfumers, notes and perfumes are upserted by slug, and each loaded
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
-// (product_kind "ancillary") are skipped. Run `revalidateTag("catalog")` or redeploy afterwards.
+// (product_kind "ancillary") are skipped. Nothing public names the data source: slugs and bottle
+// paths come from house, name and concentration, and source_url is left empty. Run `revalidateTag("catalog")` or redeploy afterwards.
 import fs from "node:fs";
 import path from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -85,7 +86,9 @@ const perfumeRows = perfumes.map((p) => {
     image_path: imagePath.get(p._slug) ?? null, gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
-    source_url: p.source_url ?? null,
+    // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.
+    // The export JSON keeps source_url for our own re-scrapes.
+    source_url: null,
   };
 });
 const perfumeIds = await upsert("perfumes", perfumeRows, "slug");
