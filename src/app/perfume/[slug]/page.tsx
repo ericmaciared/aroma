@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
-import { AccordBars, Chip, ScentField } from "@/components/ui";
-import { PerfumeGrid } from "@/components/catalog";
+import { AccordBars, Chip, FadeImage, ScentField } from "@/components/ui";
+import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import styles from "./perfume.module.css";
 
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: PageProps<"/perfume/[slug]">)
 
 export default function PerfumePage(props: PageProps<"/perfume/[slug]">) {
   return (
-    <Suspense fallback={<main className={styles.page}><div className={styles.field} /></main>}>
+    <Suspense fallback={<PerfumeSkeleton />}>
       <PerfumeDetails params={props.params} />
     </Suspense>
   );
@@ -41,7 +40,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
-            {p.image && <Image className={styles.bottle} src={p.image} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />}
+            {p.image && <FadeImage className={styles.bottle} src={p.image} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />}
           </ScentField>
         </ViewTransition>
 
@@ -81,7 +80,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           {p.sourceUrl && <p className="small mute">Notes and scores out of 10 from <a href={p.sourceUrl} rel="noopener" target="_blank">Parfumo</a>.</p>}
         </div>
       </main>
-      <Suspense>
+      <Suspense fallback={<section className="band"><div className="wrap"><div className={styles.more}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
         <Related perfume={p} />
       </Suspense>
     </>
@@ -120,5 +119,20 @@ async function Related({ perfume }: { perfume: Perfume }) {
         <PerfumeGrid perfumes={related} />
       </div>
     </section>
+  );
+}
+
+function PerfumeSkeleton() {
+  const line = (width: string, height = 14) => <i className={`${styles.ghostLine} pulse`} style={{ width, height }} />;
+  return (
+    <main className={styles.page} role="status" aria-label="Loading perfume">
+      <div className={`${styles.field} pulse`} />
+      <div className={styles.info}>
+        {line("40%", 12)}
+        {line("75%", 56)}
+        <div className="row" style={{ marginBlock: 0 }}>{[0, 1, 2].map((i) => <i key={i} className={`${styles.ghostChip} pulse`} />)}</div>
+        {[90, 75, 60, 45, 30].map((w) => <div key={w}>{line(`${w}%`, 6)}</div>)}
+      </div>
+    </main>
   );
 }

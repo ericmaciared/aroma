@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
+import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ACCORDS, accordLabel } from "@/design/tokens";
 import { Button, Chip, SearchField } from "@/components/ui";
-import { PerfumeGrid } from "@/components/catalog";
+import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
 import { AutoSubmit } from "./AutoSubmit";
 import styles from "./search.module.css";
@@ -14,7 +15,7 @@ export default function SearchPage(props: PageProps<"/search">) {
   return (
     <main className="band">
       <div className="wrap">
-        <Suspense fallback={<><h1 className={styles.title}>Search</h1><div className={styles.form}><SearchField /></div></>}>
+        <Suspense fallback={<SearchSkeleton />}>
           <Results searchParams={props.searchParams} />
         </Suspense>
       </div>
@@ -26,9 +27,8 @@ const SORTS = [["popular", "Most rated"], ["newest", "Newest"], ["name", "A to Z
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
   const query = parseSearch(await searchParams);
-  const [result, { houses }] = await Promise.all([searchPerfumes(query), getHome()]);
+  const { houses } = await getHome();
   const house = houses.find((h) => h.slug === query.house);
-  const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
   const filtered = !!(query.q || query.accord || query.house || query.concentration);
   const with_ = (change: Partial<SearchQuery>) => searchHref({ ...query, page: 1, ...change });
 
@@ -36,7 +36,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
     <>
       <h1 className={styles.title}>{house && !query.q && !query.accord ? house.name : query.q ? `“${query.q}”` : "Search"}</h1>
 
-      <form action="/search" className={styles.form} role="search">
+      <Form key={`form:${searchHref(query)}`} action="/search" className={styles.form} role="search">
         <SearchField defaultValue={query.q} />
         {query.accord && <input type="hidden" name="accord" value={query.accord} />}
         <div className={styles.filters}>
@@ -63,7 +63,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
           <noscript><Button type="submit" size="sm">Apply</Button></noscript>
         </div>
         <AutoSubmit />
-      </form>
+      </Form>
 
       <nav className={styles.accords} aria-label="Filter by accord">
         {ACCORDS.map((k) => (
@@ -71,6 +71,18 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
         ))}
       </nav>
 
+      <Suspense key={`grid:${searchHref(query)}`} fallback={<><div className={styles.summary}><p className="small mute">Searching…</p></div><PerfumeGridSkeleton /></>}>
+        <Grid query={query} filtered={filtered} />
+      </Suspense>
+    </>
+  );
+}
+
+async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean }) {
+  const result = await searchPerfumes(query);
+  const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
+  return (
+    <>
       <div className={styles.summary}>
         <p className="small mute" aria-live="polite">{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</p>
         {filtered && <Link href="/search" className="small">Clear all</Link>}
@@ -93,6 +105,18 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
           {result.page < pages ? <Button variant="ghost" size="sm" href={searchHref({ ...query, page: result.page + 1 })}>Next</Button> : <span />}
         </nav>
       )}
+    </>
+  );
+}
+
+function SearchSkeleton() {
+  return (
+    <>
+      <h1 className={styles.title}>Search</h1>
+      <div className={styles.form}><SearchField /><div className={styles.filters}>{[0, 1, 2].map((i) => <i key={i} className={`${styles.ghostSelect} pulse`} />)}</div></div>
+      <div className={styles.accords}>{Array.from({ length: 8 }, (_, i) => <i key={i} className={`${styles.ghostChip} pulse`} />)}</div>
+      <div className={styles.summary}><p className="small mute">Searching…</p></div>
+      <PerfumeGridSkeleton />
     </>
   );
 }

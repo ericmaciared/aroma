@@ -9,3 +9,5 @@
 .summary { display: flex; justify-content: space-between; align-items: baseline; margin: var(--space-5) 0 var(--space-4); }
 .empty { padding-block: var(--space-8); display: grid; gap: var(--space-2); }
 .pages { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-7); }
+.ghostSelect { display: block; width: 150px; height: var(--layout-tap); border-radius: var(--radius-pill); margin-top: 20px; }
+.ghostChip { display: block; flex-shrink: 0; width: 84px; height: var(--layout-tap); border-radius: var(--radius-pill); }

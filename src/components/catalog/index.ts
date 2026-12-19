@@ -1,1 +1,1 @@
-export { PerfumeGrid } from "./PerfumeGrid";
+export { PerfumeGrid, PerfumeGridSkeleton } from "./PerfumeGrid";

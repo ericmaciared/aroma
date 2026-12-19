@@ -1,3 +1,4 @@
+import Form from "next/form";
 import Link from "next/link";
 import { accordLabel } from "@/design/tokens";
 import { Chip, SearchField } from "@/components/ui";
@@ -13,9 +14,9 @@ export default async function Home() {
         <div className={`wrap ${styles.hero}`}>
           <h1>Every perfume, in one open room.</h1>
           <p className="lead">{total.toLocaleString("en")} perfumes so far, each with its notes, accords and how long it lasts.</p>
-          <form action="/search" role="search" className={styles.search}>
+          <Form action="/search" role="search" className={styles.search}>
             <SearchField />
-          </form>
+          </Form>
         </div>
       </section>
 

@@ -15,3 +15,5 @@
   .page { grid-template-columns: 1fr; padding-top: 0; }
   .field { position: relative; top: 0; margin-inline: calc(var(--layout-gutter) * -1); border-radius: 0; }
 }
+.ghostLine { display: block; border-radius: var(--radius-sm); }
+.ghostChip { display: block; width: 96px; height: 44px; border-radius: var(--radius-pill); }

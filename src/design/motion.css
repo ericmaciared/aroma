@@ -28,3 +28,14 @@
 /* Card-to-page morph (React <ViewTransition share="morph">): liquid timing. */
 ::view-transition-group(.morph) { animation-duration: var(--dur-liquid); animation-timing-function: var(--ease-liquid); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-move); animation-timing-function: var(--ease-snap); }
+
+/* Loading placeholders: a slow breathe, steady with reduced motion. */
+.pulse { background: var(--color-line); opacity: 0.55; }
+@media (prefers-reduced-motion: no-preference) {
+  .pulse { animation: aroma-pulse calc(var(--dur-liquid) * 3) var(--ease-drift) infinite alternate; }
+}
+@keyframes aroma-pulse { to { opacity: 0.25; } }
+
+/* Images that fade in once decoded, so bottles settle onto their field instead of popping. */
+.fade-in { opacity: 0; transition: opacity var(--dur-liquid) var(--ease-liquid); }
+.fade-in[data-loaded] { opacity: 1; }
