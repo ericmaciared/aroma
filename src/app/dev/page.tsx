@@ -27,7 +27,7 @@ async function OverviewContent() {
   for (const w of health.warnings) issues.push({ tone: "warn", text: w });
   if (open.reports.length) issues.push({ tone: "warn", text: `${open.reports.length} open image report${open.reports.length > 1 ? "s" : ""}`, href: "/dev/reports" });
   if (gapCount("bottle")) issues.push({ tone: "warn", text: `${gapCount("bottle")} perfumes have no bottle image`, href: "/dev/images?show=problems" });
-  if (notesWithoutImage) issues.push({ tone: "warn", text: `${notesWithoutImage} of ${health.notes.length} notes have no image`, href: "/dev/notes" });
+  if (notesWithoutImage) issues.push({ tone: "warn", text: `${notesWithoutImage} of ${health.notes.length} notes have no painting yet`, href: "/dev/notes" });
 
   return (
     <>

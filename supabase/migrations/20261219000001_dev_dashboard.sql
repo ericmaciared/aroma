@@ -1,12 +1,4 @@
--- Dev dashboard: image reports, and room for note images.
-
--- ---------- note images ----------
--- Path in the public "notes" storage bucket, e.g. sicilian-lemon.webp. Empty until note art exists.
-alter table public.notes add column image_path text;
-
-insert into storage.buckets (id, name, public)
-values ('notes', 'notes', true)
-on conflict (id) do nothing;
+-- Dev dashboard: image reports.
 
 -- ---------- image reports ----------
 -- Someone with dev access flags a bottle or note image as broken, wrong or poor.

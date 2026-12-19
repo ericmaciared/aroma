@@ -16,8 +16,8 @@ async function NotesContent() {
   return (
     <section className={styles.section}>
       <p className="small mute">
-        {withImage} of {notes.length} notes have an image. Note images go in the public <code>notes</code> bucket, with the path in <code>notes.image_path</code>.
-        Until then each tile shows its accord colour.
+        {withImage} of {notes.length} notes have a painting, from <code>src/lib/catalog/note-art.json</code> (rebuilt by <code>scripts/note-art.mjs</code>).
+        Notes without one show their accord colour, most used first.
       </p>
       <ImageGrid tiles={notes.map((n) => ({
         subject: "note", slug: n.slug, title: n.name,

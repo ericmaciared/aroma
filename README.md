@@ -64,7 +64,7 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
 - **Overview:** what needs attention (Supabase errors, missing setup, open image reports, missing bottles and note images), which catalogue source the pages read and why, row counts, missing data per field, the build and environment, and links to tools.
 - **Perfumes:** every perfume that is missing something, filterable by field and searchable.
 - **Bottle images:** every bottle in a grid. Missing images are flagged from the data, broken ones as your browser fails to load them, and each tile has a **Report** button (broken, wrong image, poor quality, other, with a comment).
-- **Notes:** every note with its image, or its accord colour until it has one, how many perfumes use it, and the same Report button. Note images go in the public `notes` bucket, with the path in `notes.image_path`.
+- **Notes:** every note with its gouache painting from `src/lib/catalog/note-art.json` (variants share one, so atlas cedar shows cedar), or its accord colour until it has one, how many perfumes use it, and the same Report button.
 - **Reports:** open, fixed and dismissed image reports, each with buttons to mark it fixed, dismiss it or reopen it.
 - **Design system:** links to `/design`.
 

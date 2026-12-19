@@ -1,5 +1,6 @@
 import type { AccordKey } from "@/design/tokens";
 import data from "./fixture.json";
+import { noteArt } from "./note-art";
 import { catalogClient } from "./supabase";
 import { familyToKey, type DbFamily } from "./types";
 
@@ -19,7 +20,8 @@ export const GAPS: { key: Gap; label: string }[] = [
 ];
 
 export type PerfumeRow = { slug: string; name: string; house: string; image: string | null; imagePath: string | null; gaps: Gap[] };
-export type NoteRow = { slug: string; name: string; family: AccordKey | null; uses: number; image: string | null; imagePath: string | null };
+/** A note and its gouache illustration from note-art.json, which variants share (atlas-cedar uses cedar). */
+export type NoteRow = { slug: string; name: string; family: AccordKey | null; uses: number; image: string | null };
 
 export type CatalogHealth = {
   source: "supabase" | "fixture";
@@ -62,7 +64,7 @@ function fixtureCatalog() {
   }, (path) => `/bottles/${path}`));
   const notes = data.notes.map((n) => ({
     slug: n.slug, name: n.name, family: n.family ? familyToKey(n.family as DbFamily) : null,
-    uses: data.perfume_notes.filter((x) => x.note_id === n.id).length, image: null, imagePath: null,
+    uses: data.perfume_notes.filter((x) => x.note_id === n.id).length, image: noteArt(n.slug, 512),
   })).sort((a, b) => b.uses - a.uses || a.name.localeCompare(b.name));
   const counts = { perfumes: perfumes.length, houses: data.houses.length, notes: notes.length, perfumers: data.perfumers.length, shops: 0, offers: 0 };
   return { counts, perfumes, notes };
@@ -93,22 +95,16 @@ export async function catalogHealth(): Promise<CatalogHealth> {
     db.from("perfumes")
       .select("slug, name, image_path, rating, tagline, description, house:houses!inner(name), perfume_accords(count), perfume_notes(count), perfume_perfumers(count)")
       .order("rating_votes", { ascending: false }).limit(10000),
-    db.from("notes").select("slug, name, family, image_path, perfume_notes(count)").limit(10000),
+    db.from("notes").select("slug, name, family, perfume_notes(count)").limit(10000),
   ]);
   if (p.error) throw new Error(`Catalogue health query failed: ${p.error.message}`);
   type P = {
     slug: string; name: string; image_path: string | null; rating: number | null; tagline: string | null; description: string | null;
     house: { name: string }; perfume_accords: { count: number }[]; perfume_notes: { count: number }[]; perfume_perfumers: { count: number }[];
   };
-  type N = { slug: string; name: string; family: DbFamily | null; image_path?: string | null; perfume_notes: { count: number }[] };
-  let noteRows = n.data as N[] | null;
-  if (n.error) {
-    // notes.image_path arrives with the dev dashboard migration; read the notes without it until then.
-    warnings.push("notes.image_path is missing: run supabase/migrations/20261219000001_dev_dashboard.sql.");
-    const retry = await db.from("notes").select("slug, name, family, perfume_notes(count)").limit(10000);
-    noteRows = (retry.data as N[] | null) ?? [];
-  }
-  const bottle = storage("bottles"), noteImage = storage("notes");
+  type N = { slug: string; name: string; family: DbFamily | null; perfume_notes: { count: number }[] };
+  if (n.error) warnings.push(`Couldn't read notes: ${n.error.message}`);
+  const bottle = storage("bottles");
   return {
     source: "supabase", reason: "Supabase has perfumes, so the site reads it.", supabase, warnings,
     counts: {
@@ -120,9 +116,8 @@ export async function catalogHealth(): Promise<CatalogHealth> {
       accords: r.perfume_accords[0]?.count ?? 0, notes: r.perfume_notes[0]?.count ?? 0, perfumers: r.perfume_perfumers[0]?.count ?? 0,
       rating: r.rating !== null, tagline: !!r.tagline, description: !!r.description,
     }, bottle)),
-    notes: (noteRows ?? []).map((r) => ({
-      slug: r.slug, name: r.name, family: r.family ? familyToKey(r.family) : null, uses: r.perfume_notes[0]?.count ?? 0,
-      imagePath: r.image_path ?? null, image: r.image_path ? noteImage(r.image_path) : null,
+    notes: ((n.data as N[] | null) ?? []).map((r) => ({
+      slug: r.slug, name: r.name, family: r.family ? familyToKey(r.family) : null, uses: r.perfume_notes[0]?.count ?? 0, image: noteArt(r.slug, 512),
     })).sort((a, b) => b.uses - a.uses || a.name.localeCompare(b.name)),
   };
 }
