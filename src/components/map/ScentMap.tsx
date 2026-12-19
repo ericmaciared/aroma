@@ -20,31 +20,38 @@ const clamp = ({ x, y }: Pt): Pt => {
 const conic = `conic-gradient(from 0deg, ${[...WHEEL, WHEEL[0]].map((k, i) => `${accordColor(k)} ${(i / WHEEL.length) * 100}%`).join(", ")})`;
 
 function describe(blend: Accord[]) {
-  const [a, b] = blend;
+  const [a, b, c] = [...blend].sort((x, y) => y.strength - x.strength);
   if (!a) return "A soft blend of everything";
-  if (!b || b.strength < 25) return accordLabel(a.key);
-  if (b.strength > 85) return `${accordLabel(a.key)} and ${accordLabel(b.key).toLowerCase()}, in equal parts`;
-  return `${accordLabel(a.key)}, leaning ${accordLabel(b.key).toLowerCase()}`;
+  const rel = (x?: Accord) => (x ? x.strength / Math.max(1, a.strength) : 0);
+  let out = accordLabel(a.key);
+  if (b && rel(b) >= 0.25) out = rel(b) > 0.85 ? `${out} and ${accordLabel(b.key).toLowerCase()}` : `${out}, leaning ${accordLabel(b.key).toLowerCase()}`;
+  if (b && c && rel(b) >= 0.25 && rel(c) >= 0.2) out += rel(c) > 0.85 ? ` and ${accordLabel(c.key).toLowerCase()}` : `, with a touch of ${accordLabel(c.key).toLowerCase()}`;
+  return out;
 }
 
-/** A chosen blend: a main accord, optionally leaning into a second by `lean` (0 to 100). */
-type Pick = { a: AccordKey; b: AccordKey | null; lean: number };
+/** A chosen blend: up to three accords, each with its own strength (10 to 100). */
+type Pick = Accord[];
+const MAX_MIX = 3;
 const isAccord = (v: string | null): v is AccordKey => !!v && (WHEEL as string[]).includes(v);
-const pickAccords = ({ a, b, lean }: Pick): Accord[] => (b ? [{ key: a, strength: 100 }, { key: b, strength: lean }] : [{ key: a, strength: 100 }]);
+const level = (n: number) => Math.max(10, Math.min(100, Math.round(n / 5) * 5 || 50));
 
 const noop = () => () => {};
+/** Reads ?mix=amber:100,musky:50,spicy:30 from a URL query. */
 function readPick(search: string): Pick | null {
-  const u = new URLSearchParams(search);
-  const a = u.get("a"), b = u.get("b");
-  if (!isAccord(a)) return null;
-  const lean = Math.max(10, Math.min(100, Number(u.get("lean")) || 50));
-  return { a, b: isAccord(b) && b !== a ? b : null, lean };
+  const seen = new Set<string>();
+  const mix = (new URLSearchParams(search).get("mix") ?? "").split(",").flatMap((part) => {
+    const [k, v] = part.split(":");
+    if (!isAccord(k) || seen.has(k)) return [];
+    seen.add(k);
+    return [{ key: k, strength: level(Number(v)) }];
+  }).slice(0, MAX_MIX);
+  return mix.length ? mix : null;
 }
 function writePick(p: Pick | null) {
   const u = new URL(location.href);
-  for (const k of ["a", "b", "lean"]) u.searchParams.delete(k);
-  if (p) { u.searchParams.set("a", p.a); if (p.b) { u.searchParams.set("b", p.b); u.searchParams.set("lean", String(p.lean)); } }
-  history.replaceState(history.state, "", u);
+  u.searchParams.delete("mix");
+  if (p?.length) u.searchParams.set("mix", p.map((a) => `${a.key}:${a.strength}`).join(","));
+  history.replaceState(history.state, "", u.toString().replace(/%3A/g, ":").replace(/%2C/g, ","));
 }
 
 /**
@@ -115,7 +122,7 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
 
   // Rounded so the nearest list and the blend change in steps, not every frame.
   const qx = q.x, qy = q.y;
-  const wanted = useMemo(() => (pick ? pickAccords(pick) : null), [pick]);
+  const wanted = useMemo(() => (pick ? [...pick].sort((a, b) => b.strength - a.strength) : null), [pick]);
   const matches = useMemo(
     () => wanted && points.map((p) => ({ p, d: 1 - likeness(p.accords, wanted) })).sort((a, b) => a.d - b.d).slice(0, NEAR),
     [points, wanted],
@@ -243,38 +250,47 @@ const Dots = memo(function Dots({ points, near, focus }: { points: MapPoint[]; n
 });
 
 function Picker({ pick, onChange }: { pick: Pick | null; onChange: (p: Pick | null) => void }) {
-  const a = pick?.a ?? "";
-  const b = pick?.b ?? "";
-  const lean = pick?.lean ?? 50;
+  const mix = pick ?? [];
+  const used = new Set(mix.map((a) => a.key));
+  const set = (i: number, change: Partial<Accord>) => onChange(mix.map((a, j) => (j === i ? { ...a, ...change } : a)));
+  const remove = (i: number) => { const next = mix.filter((_, j) => j !== i); onChange(next.length ? next : null); };
+  const add = () => {
+    // Suggest the free accord nearest on the wheel to the last one picked.
+    const from = WHEEL.indexOf(mix[mix.length - 1].key);
+    const next = [1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6, 7].map((d) => WHEEL[(from + d + WHEEL.length) % WHEEL.length]).find((k) => !used.has(k))!;
+    onChange([...mix, { key: next, strength: mix.length === 1 ? 50 : 25 }]);
+  };
   return (
-    <form className={styles.picker} aria-label="Pick a blend" onSubmit={(e) => e.preventDefault()}>
-      <span className={styles.pickLabel}>Or pick a blend</span>
-      <label className={styles.select} style={{ ["--c" as string]: a ? accordColor(a) : "transparent" }}>
-        <span className="sr-only">Main accord</span>
-        <select value={a} onChange={(e) => {
-          const v = e.target.value;
-          onChange(isAccord(v) ? { a: v, b: pick?.b === v ? null : pick?.b ?? null, lean } : null);
-        }}>
-          <option value="">Any accord</option>
-          {WHEEL.map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
-        </select>
-      </label>
-      <span className="mute">leaning</span>
-      <label className={styles.select} style={{ ["--c" as string]: b ? accordColor(b) : "transparent" }}>
-        <span className="sr-only">Second accord</span>
-        <select value={b} disabled={!pick} onChange={(e) => pick && onChange({ ...pick, b: isAccord(e.target.value) ? e.target.value : null })}>
-          <option value="">Nothing else</option>
-          {WHEEL.filter((k) => k !== a).map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
-        </select>
-      </label>
-      <label className={styles.lean} data-off={!pick?.b || undefined}>
-        <span className="small mute">A touch</span>
-        <input type="range" min={10} max={100} step={5} value={lean} disabled={!pick?.b}
-          aria-label="How far it leans" aria-valuetext={`${lean} percent`}
-          onChange={(e) => pick && onChange({ ...pick, lean: Number(e.target.value) })} />
-        <span className="small mute">Equal</span>
-      </label>
-      {pick && <button type="button" className={styles.clear} onClick={() => onChange(null)}>Clear</button>}
+    <form className={styles.picker} aria-label="Build a blend" onSubmit={(e) => e.preventDefault()}>
+      <span className={styles.pickLabel}>{mix.length ? "Your blend" : "Or build a blend"}</span>
+      {mix.length === 0 && (
+        <AccordSelect value="" taken={used} label="First accord" onPick={(k) => onChange([{ key: k, strength: 100 }])} empty="Pick an accord" />
+      )}
+      {mix.map((a, i) => (
+        <div key={i} className={styles.row} style={{ ["--c" as string]: accordColor(a.key) }}>
+          <AccordSelect value={a.key} taken={used} label={`Accord ${i + 1}`} onPick={(k) => set(i, { key: k })} />
+          <input type="range" min={10} max={100} step={5} value={a.strength} className={styles.amount}
+            aria-label={`How much ${accordLabel(a.key).toLowerCase()}`} aria-valuetext={`${a.strength} percent`}
+            onChange={(e) => set(i, { strength: Number(e.target.value) })} />
+          <button type="button" className={styles.remove} onClick={() => remove(i)} aria-label={`Remove ${accordLabel(a.key).toLowerCase()}`}>×</button>
+        </div>
+      ))}
+      <div className={styles.actions}>
+        {mix.length > 0 && mix.length < MAX_MIX && <button type="button" className={styles.add} onClick={add}>+ Add an accord</button>}
+        {mix.length > 0 && <button type="button" className={styles.clear} onClick={() => onChange(null)}>Clear</button>}
+      </div>
     </form>
+  );
+}
+
+function AccordSelect({ value, taken, label, onPick, empty }: { value: AccordKey | ""; taken: Set<AccordKey>; label: string; onPick: (k: AccordKey) => void; empty?: string }) {
+  return (
+    <label className={styles.select} style={{ ["--c" as string]: value ? accordColor(value) : "transparent" }}>
+      <span className="sr-only">{label}</span>
+      <select value={value} onChange={(e) => isAccord(e.target.value) && onPick(e.target.value)}>
+        {empty && <option value="">{empty}</option>}
+        {WHEEL.filter((k) => k === value || !taken.has(k)).map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
+      </select>
+    </label>
   );
 }
