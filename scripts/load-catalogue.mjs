@@ -1,19 +1,23 @@
 // Loads a Parfumo catalogue export into Supabase, with the same rules as scripts/fixture.mjs.
-// Usage: SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run]
+// Usage: SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run] [--all-images]
 //   <catalogue.json>  the export (one object per perfume, as the scraper writes it)
 //   <export-dir>      folder the export's image paths are relative to (images/webp/...)
 // Safe to re-run: houses, perfumers, notes and perfumes are upserted by slug, and each loaded
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
 // (product_kind "ancillary") are skipped. Nothing public names the data source: slugs and bottle
 // paths come from house, name and concentration, and source_url is left empty. Run `revalidateTag("catalog")` or redeploy afterwards.
+// Bottles: only new or changed images are uploaded (compared with the bucket's stored checksums).
+// --all-images uploads every bottle again.
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
+const allImages = args.includes("--all-images");
 const [catalogPath, exportDir] = args.filter((a) => !a.startsWith("--"));
-if (!catalogPath || !exportDir) throw new Error("usage: node scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run]");
+if (!catalogPath || !exportDir) throw new Error("usage: bun scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run] [--all-images]");
 
 const accordMap = JSON.parse(fs.readFileSync("src/lib/catalog/accord-map.json", "utf8"));
 const slug = (s) =>
@@ -63,19 +67,44 @@ const houseIds = await upsert("houses", houses, "slug");
 const perfumerIds = await upsert("perfumers", perfumers, "slug");
 const noteIds = await upsert("notes", notes, "slug");
 
-// Bottles: upload each WebP to the public bottles bucket at <house-slug>/<perfume-slug>.webp.
+// Bottles: upload each new or changed WebP to the public bottles bucket at <house-slug>/<perfume-slug>.webp,
+// a few at a time. A file whose MD5 matches the stored object's ETag is already there and is skipped.
+async function storedChecksums(folders) {
+  const sums = new Map();
+  for (const folder of folders)
+    for (let offset = 0; ; offset += 1000) {
+      const { data, error } = await db.storage.from("bottles").list(folder, { limit: 1000, offset });
+      if (error) throw new Error(`list ${folder}: ${error.message}`);
+      for (const o of data) if (o.metadata?.eTag) sums.set(`${folder}/${o.name}`, o.metadata.eTag.replaceAll('"', ""));
+      if (data.length < 1000) break;
+    }
+  return sums;
+}
 const imagePath = new Map();
-let uploaded = 0;
+const todo = [];
 for (const p of perfumes) {
   const rel = p.image?.webp_720x900;
   if (!rel) continue;
   const file = path.join(exportDir, rel);
   if (!fs.existsSync(file)) continue;
   const key = `${slug(p.house)}/${p._slug}.webp`;
-  const { error } = await db.storage.from("bottles").upload(key, fs.readFileSync(file), { contentType: "image/webp", upsert: true });
-  if (error) throw new Error(`upload ${key}: ${error.message}`);
   imagePath.set(p._slug, key);
-  if (++uploaded % 100 === 0) console.log(`  ${uploaded} bottles uploaded`);
+  todo.push({ key, file });
+}
+const stored = allImages ? new Map() : await storedChecksums(new Set(todo.map((t) => t.key.split("/")[0])));
+const changed = todo.filter((t) => {
+  t.body = fs.readFileSync(t.file);
+  return stored.get(t.key) !== crypto.createHash("md5").update(t.body).digest("hex");
+});
+console.log(`${changed.length} bottles to upload, ${todo.length - changed.length} unchanged`);
+let uploaded = 0;
+for (const part of chunks(changed, 8)) {
+  await Promise.all(part.map(async ({ key, body }) => {
+    const { error } = await db.storage.from("bottles").upload(key, body, { contentType: "image/webp", upsert: true });
+    if (error) throw new Error(`upload ${key}: ${error.message}`);
+  }));
+  uploaded += part.length;
+  if (uploaded % 96 === 0) console.log(`  ${uploaded} bottles uploaded`);
 }
 
 const perfumeRows = perfumes.map((p) => {
