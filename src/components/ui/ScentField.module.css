@@ -1,0 +1,2 @@
+.field { position: relative; overflow: hidden; border-radius: var(--radius-md); isolation: isolate; color: var(--color-on-field); }
+.layer { position: absolute; inset: -12%; z-index: -1; transform: scale(1.15); will-change: transform; }

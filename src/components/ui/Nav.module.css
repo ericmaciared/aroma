@@ -1,0 +1,5 @@
+.nav { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-4); min-height: var(--layout-nav); padding: 0 var(--layout-gutter); background: color-mix(in srgb, var(--color-stone) 86%, transparent); backdrop-filter: blur(12px); }
+.home { text-decoration: none; margin-right: auto; padding: 10px 0; }
+.links { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
+.links a { text-decoration: none; padding: 10px 12px; border-radius: var(--radius-pill); font-size: 15px; white-space: nowrap; transition: background-color var(--dur-snap) var(--ease-snap); }
+@media (hover: hover) { .links a:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); } }
