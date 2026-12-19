@@ -57,6 +57,15 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
   - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
 - **Loading the full catalogue:** `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs <catalogue.json> <export-dir>` (add `--dry-run` to only count). It follows the rules above, uploads only new or changed bottles, remembered in `<export-dir>/.uploaded-bottles.json` (`--all-images` re-uploads every one), skips after-shaves and body or hair products, and is safe to re-run. It leaves `source_url` empty, so no public row names where the data came from. When two perfumes would share a slug, the less-rated one gets its year appended.
 
+## Dev mode
+
+`/dev` is a page for whoever builds and loads the site. It shows which catalogue source the pages read and why (Supabase or the fixture), whether Supabase is reachable, row counts, perfumes with data gaps (no bottle, accords, notes, rating, perfumer, tagline or description), the build and environment, and links to the design system, sitemap and share image. Two buttons: refresh the catalogue cache (same as `updateTag("catalog")`), and switch overlays on or off.
+
+Overlays are per browser (an `aroma-dev` cookie): a small bar in the corner of every page with the data source, and a panel under each perfume with its slug, image path, accord strengths, note counts and the raw record.
+
+- **Who gets in:** everyone when running `bun run dev`. On a deployment, only signed-in accounts whose email is in `DEV_EMAILS` (comma separated). Everyone else gets a 404, and the overlays never render for them.
+- The account page links to `/dev` for those accounts.
+
 ## Design system
 
 One source of truth: `src/design/tokens.json` (colours with light and dark values, the 14 accord families, type scale, spacing, radius, shadows, motion, layout).

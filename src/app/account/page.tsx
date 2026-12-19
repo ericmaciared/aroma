@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { signOut } from "../login/actions";
 import { updateProfile } from "./actions";
+import Link from "next/link";
+import { devAccess } from "@/lib/dev";
 
 export const metadata = { title: "Your account" };
 
@@ -61,7 +63,10 @@ async function Content({ searchParams }: PageProps<"/account">) {
         <div className="row"><button className="button">Save profile</button></div>
       </form>
 
-      <form action={signOut}><button className="button ghost">Sign out</button></form>
+      <div className="row">
+        <form action={signOut}><button className="button ghost">Sign out</button></form>
+        {(await devAccess()).allowed && <Link href="/dev" className="button ghost">Dev mode</Link>}
+      </div>
     </main>
   );
 }
