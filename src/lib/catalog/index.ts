@@ -93,3 +93,8 @@ export function searchHref(query: SearchQuery) {
   const s = p.toString();
   return s ? `/search?${s}` : "/search";
 }
+
+/** Which source the pages are reading right now: for the dev bar. */
+export async function catalogSource(): Promise<"supabase" | "fixture"> {
+  return (await fromSupabase()) ? "supabase" : "fixture";
+}

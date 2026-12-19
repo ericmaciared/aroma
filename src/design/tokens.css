@@ -26,6 +26,7 @@
   --accord-aromatic: #b8c4a8;
   --font-sans: var(--font-manrope), system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-display: var(--font-instrument), "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --type-hero-family: var(--font-display);
   --type-hero-size: clamp(52px, 7vw + 8px, 120px);
   --type-hero-weight: 400;

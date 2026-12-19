@@ -5,6 +5,7 @@ import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
 import { AccordBars, Chip, FadeImage, ScentField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
+import { DevPerfume } from "@/components/dev";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { SITE_URL } from "@/lib/site";
@@ -103,6 +104,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           )}
         </div>
       </main>
+      <Suspense fallback={null}><DevPerfume perfume={p} /></Suspense>
       <Suspense fallback={<section className="band"><div className="wrap"><div className={`${styles.more} rise`}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
         <Related perfume={p} />
       </Suspense>

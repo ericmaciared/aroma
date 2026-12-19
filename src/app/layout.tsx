@@ -5,6 +5,7 @@ import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
 import { Nav } from "@/components/ui";
 import { Footer } from "@/components/site";
+import { DevBar } from "@/components/dev";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -41,6 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Nav account={<Suspense fallback={<Link href="/login">Sign in</Link>}><AuthLink /></Suspense>} />
         {children}
         <Footer />
+        <Suspense fallback={null}><DevBar /></Suspense>
       </body>
     </html>
   );
