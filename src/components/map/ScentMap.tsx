@@ -1,10 +1,11 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import { memo, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { accordColor, accordLabel, type AccordKey } from "@/design/tokens";
 import { scentField } from "@/design/field";
-import { WHEEL, anchor, blendAt, type MapPoint } from "@/lib/catalog/map";
+import { WHEEL, anchor, blendAt, likeness, sumAccords, type MapPoint } from "@/lib/catalog/map";
+import type { Accord } from "@/lib/catalog/types";
 import styles from "./ScentMap.module.css";
 
 type Pt = { x: number; y: number };
@@ -18,10 +19,32 @@ const clamp = ({ x, y }: Pt): Pt => {
 };
 const conic = `conic-gradient(from 0deg, ${[...WHEEL, WHEEL[0]].map((k, i) => `${accordColor(k)} ${(i / WHEEL.length) * 100}%`).join(", ")})`;
 
-function describe(blend: { key: AccordKey }[]) {
+function describe(blend: Accord[]) {
   const [a, b] = blend;
   if (!a) return "A soft blend of everything";
-  return b ? `${accordLabel(a.key)}, leaning ${accordLabel(b.key).toLowerCase()}` : accordLabel(a.key);
+  if (!b || b.strength < 25) return accordLabel(a.key);
+  if (b.strength > 85) return `${accordLabel(a.key)} and ${accordLabel(b.key).toLowerCase()}, in equal parts`;
+  return `${accordLabel(a.key)}, leaning ${accordLabel(b.key).toLowerCase()}`;
+}
+
+/** A chosen blend: a main accord, optionally leaning into a second by `lean` (0 to 100). */
+type Pick = { a: AccordKey; b: AccordKey | null; lean: number };
+const isAccord = (v: string | null): v is AccordKey => !!v && (WHEEL as string[]).includes(v);
+const pickAccords = ({ a, b, lean }: Pick): Accord[] => (b ? [{ key: a, strength: 100 }, { key: b, strength: lean }] : [{ key: a, strength: 100 }]);
+
+const noop = () => () => {};
+function readPick(search: string): Pick | null {
+  const u = new URLSearchParams(search);
+  const a = u.get("a"), b = u.get("b");
+  if (!isAccord(a)) return null;
+  const lean = Math.max(10, Math.min(100, Number(u.get("lean")) || 50));
+  return { a, b: isAccord(b) && b !== a ? b : null, lean };
+}
+function writePick(p: Pick | null) {
+  const u = new URL(location.href);
+  for (const k of ["a", "b", "lean"]) u.searchParams.delete(k);
+  if (p) { u.searchParams.set("a", p.a); if (p.b) { u.searchParams.set("b", p.b); u.searchParams.set("lean", String(p.lean)); } }
+  history.replaceState(history.state, "", u);
 }
 
 /**
@@ -38,6 +61,12 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
   // Snapped to a 0.02 grid: React re-renders only when this changes, the point itself moves every frame.
   const [q, setQ] = useState<Pt>(START);
   const [dragging, setDragging] = useState(false);
+  // A shared link opens on its blend (read from the URL after hydration); once someone picks, their choice wins.
+  const search = useSyncExternalStore(noop, () => location.search, () => "");
+  const [chosen, setChosen] = useState<Pick | null | undefined>(undefined);
+  const fromUrl = useMemo(() => readPick(search), [search]);
+  const pick = chosen === undefined ? fromUrl : chosen;
+  const setPick = useCallback((p: Pick | null) => { setChosen(p); writePick(p); }, []);
 
   useEffect(() => {
     const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -64,7 +93,8 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
     return () => cancelAnimationFrame(raf);
   }, []);
 
-  const move = (to: Pt) => { touched.current = true; target.current = clamp(to); };
+  const go = (to: Pt) => { touched.current = true; target.current = clamp(to); };
+  const move = (to: Pt) => { if (pick) setPick(null); go(to); };
   const fromEvent = (e: PointerEvent) => {
     const box = stage.current!.getBoundingClientRect();
     const r = parseFloat(getComputedStyle(stage.current!).getPropertyValue("--r")) / 100 || 0.4;
@@ -85,17 +115,41 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
 
   // Rounded so the nearest list and the blend change in steps, not every frame.
   const qx = q.x, qy = q.y;
-  const near = useMemo(
+  const wanted = useMemo(() => (pick ? pickAccords(pick) : null), [pick]);
+  const matches = useMemo(
+    () => wanted && points.map((p) => ({ p, d: 1 - likeness(p.accords, wanted) })).sort((a, b) => a.d - b.d).slice(0, NEAR),
+    [points, wanted],
+  );
+  const closest = useMemo(
     () => points.map((p) => ({ p, d: Math.hypot(p.x - qx, p.y - qy) })).sort((a, b) => a.d - b.d).slice(0, NEAR),
     [points, qx, qy],
   );
-  const blend = useMemo(() => blendAt(qx, qy), [qx, qy]);
+  const near = matches ?? closest;
+  // Wandering: the wheel's pull, mixed toward the real accords of the closest perfumes as you near the centre.
+  const blend = useMemo(() => {
+    if (wanted) return wanted;
+    const r = Math.min(1, Math.hypot(qx, qy));
+    const wheel = blendAt(qx, qy);
+    const around = sumAccords(closest.map(({ p, d }) => ({ accords: p.accords, w: 1 / (d + 0.15) })));
+    return sumAccords([{ accords: wheel, w: r }, { accords: around, w: 1 - r * 0.8 }]).slice(0, 3);
+  }, [wanted, qx, qy, closest]);
   const label = describe(blend);
+
+  // A chosen blend moves the point to where its best matches sit.
+  useEffect(() => {
+    if (!matches?.length) return;
+    const w = matches.map(({ d }) => Math.max(0.05, 1 - d));
+    const sum = w.reduce((a, b) => a + b, 0);
+    go({ x: matches.reduce((s, { p }, i) => s + p.x * w[i], 0) / sum, y: matches.reduce((s, { p }, i) => s + p.y * w[i], 0) / sum });
+  }, [matches]);
+
+
   const nearKey = near.map((n) => n.p.slug).join(" ");
   const tint = blend[0] ? accordColor(blend[0].key) : "#e6d6c8";
 
   return (
     <div className={styles.map}>
+      <div className={styles.left}>
       <div
         ref={stage}
         className={styles.stage}
@@ -123,7 +177,7 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
           );
         })}
 
-        <Dots points={points} near={nearKey} />
+        <Dots points={points} near={nearKey} focus={!!pick} />
 
         <div className={styles.thumbs} aria-hidden>
           {near.slice(0, 3).map(({ p }, i) => p.image && (
@@ -144,14 +198,16 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
           onKeyDown={onKey}
         />
       </div>
+      <Picker pick={pick} onChange={setPick} />
+      </div>
 
       <aside className={styles.panel}>
         <div className={styles.field} style={{ background: scentField({ accords: blend.length ? blend : [{ key: "musky", strength: 100 }], seed: "map" }) }} aria-hidden />
         <div className={styles.panelBody}>
-          <p className="label mute">You are in</p>
+          <p className="label mute">{pick ? "Closest to" : "You are in"}</p>
           <p className={styles.where} aria-live="polite">{label}</p>
           <ol className={styles.list}>
-            {near.map(({ p }) => (
+            {near.map(({ p, d }) => (
               <li key={p.slug} className={styles.item}>
                 <Link href={`/perfume/${p.slug}`} prefetch className={styles.card}>
                   <span className={styles.bottle}>
@@ -159,7 +215,7 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
                   </span>
                   <span>
                     <span className={styles.name}>{p.name}</span>
-                    <span className="small mute">{p.house}</span>
+                    <span className="small mute">{p.house}{matches && ` · ${Math.round((1 - d) * 100)}% match`}</span>
                   </span>
                 </Link>
               </li>
@@ -174,10 +230,10 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
   );
 }
 
-const Dots = memo(function Dots({ points, near }: { points: MapPoint[]; near: string }) {
+const Dots = memo(function Dots({ points, near, focus }: { points: MapPoint[]; near: string; focus: boolean }) {
   const set = new Set(near.split(" "));
   return (
-    <div className={styles.dots} aria-hidden>
+    <div className={styles.dots} data-focus={focus || undefined} aria-hidden>
       {points.map((p) => (
         <span key={p.slug} className={styles.dot} data-near={set.has(p.slug) || undefined}
           style={{ ...at(p), ["--c" as string]: accordColor(p.top) }} />
@@ -185,3 +241,40 @@ const Dots = memo(function Dots({ points, near }: { points: MapPoint[]; near: st
     </div>
   );
 });
+
+function Picker({ pick, onChange }: { pick: Pick | null; onChange: (p: Pick | null) => void }) {
+  const a = pick?.a ?? "";
+  const b = pick?.b ?? "";
+  const lean = pick?.lean ?? 50;
+  return (
+    <form className={styles.picker} aria-label="Pick a blend" onSubmit={(e) => e.preventDefault()}>
+      <span className={styles.pickLabel}>Or pick a blend</span>
+      <label className={styles.select} style={{ ["--c" as string]: a ? accordColor(a) : "transparent" }}>
+        <span className="sr-only">Main accord</span>
+        <select value={a} onChange={(e) => {
+          const v = e.target.value;
+          onChange(isAccord(v) ? { a: v, b: pick?.b === v ? null : pick?.b ?? null, lean } : null);
+        }}>
+          <option value="">Any accord</option>
+          {WHEEL.map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
+        </select>
+      </label>
+      <span className="mute">leaning</span>
+      <label className={styles.select} style={{ ["--c" as string]: b ? accordColor(b) : "transparent" }}>
+        <span className="sr-only">Second accord</span>
+        <select value={b} disabled={!pick} onChange={(e) => pick && onChange({ ...pick, b: isAccord(e.target.value) ? e.target.value : null })}>
+          <option value="">Nothing else</option>
+          {WHEEL.filter((k) => k !== a).map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
+        </select>
+      </label>
+      <label className={styles.lean} data-off={!pick?.b || undefined}>
+        <span className="small mute">A touch</span>
+        <input type="range" min={10} max={100} step={5} value={lean} disabled={!pick?.b}
+          aria-label="How far it leans" aria-valuetext={`${lean} percent`}
+          onChange={(e) => pick && onChange({ ...pick, lean: Number(e.target.value) })} />
+        <span className="small mute">Equal</span>
+      </label>
+      {pick && <button type="button" className={styles.clear} onClick={() => onChange(null)}>Clear</button>}
+    </form>
+  );
+}

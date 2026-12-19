@@ -26,6 +26,8 @@ export type MapPoint = {
   y: number;
   /** Strongest accord, for the dot colour. */
   top: AccordKey;
+  /** Up to four accords, strongest first: for matching a blend. */
+  accords: Accord[];
 };
 
 function jitter(s: string) {
@@ -59,6 +61,7 @@ export function placePerfumes(cards: PerfumeCard[]): MapPoint[] {
       slug: c.slug, name: c.name, house: c.house.name, image: c.image,
       x: Math.cos(t) * stretched, y: Math.sin(t) * stretched,
       top: c.accords[0].key,
+      accords: c.accords.slice(0, 4),
     };
   });
 }
@@ -75,4 +78,21 @@ export function blendAt(x: number, y: number): Accord[] {
   })
     .filter((a) => a.strength > 0)
     .sort((a, b) => b.strength - a.strength);
+}
+
+/** How alike two accord mixes are, from 0 to 1 (cosine similarity over the 14 families). */
+export function likeness(a: Accord[], b: Accord[]) {
+  const m = new Map(b.map((x) => [x.key, x.strength]));
+  let dot = 0;
+  for (const x of a) dot += x.strength * (m.get(x.key) ?? 0);
+  const n = (v: Accord[]) => Math.sqrt(v.reduce((s, x) => s + x.strength * x.strength, 0));
+  return dot / (n(a) * n(b) || 1);
+}
+
+/** Adds up accord mixes with weights, strongest first. */
+export function sumAccords(mixes: { accords: Accord[]; w: number }[]): Accord[] {
+  const total = new Map<AccordKey, number>();
+  for (const { accords, w } of mixes) for (const a of accords) total.set(a.key, (total.get(a.key) ?? 0) + a.strength * w);
+  const max = Math.max(1, ...total.values());
+  return [...total].map(([key, v]) => ({ key, strength: Math.round((100 * v) / max) })).sort((a, b) => b.strength - a.strength);
 }
