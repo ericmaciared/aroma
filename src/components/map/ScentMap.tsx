@@ -6,6 +6,7 @@ import { accordColor, accordLabel, type AccordKey } from "@/design/tokens";
 import { scentField } from "@/design/field";
 import { WHEEL, anchor, blendAt, likeness, sumAccords, type MapPoint } from "@/lib/catalog/map";
 import type { Accord } from "@/lib/catalog/types";
+import { AccordMenu } from "./AccordMenu";
 import styles from "./ScentMap.module.css";
 
 type Pt = { x: number; y: number };
@@ -264,11 +265,11 @@ function Picker({ pick, onChange }: { pick: Pick | null; onChange: (p: Pick | nu
     <form className={styles.picker} aria-label="Build a blend" onSubmit={(e) => e.preventDefault()}>
       <span className={styles.pickLabel}>{mix.length ? "Your blend" : "Or build a blend"}</span>
       {mix.length === 0 && (
-        <AccordSelect value="" taken={used} label="First accord" onPick={(k) => onChange([{ key: k, strength: 100 }])} empty="Pick an accord" />
+        <div className={styles.first}><AccordMenu value={null} taken={used} label="First accord" placeholder="Pick an accord" onPick={(k) => onChange([{ key: k, strength: 100 }])} /></div>
       )}
       {mix.map((a, i) => (
         <div key={i} className={styles.row} style={{ ["--c" as string]: accordColor(a.key) }}>
-          <AccordSelect value={a.key} taken={used} label={`Accord ${i + 1}`} onPick={(k) => set(i, { key: k })} />
+          <AccordMenu value={a.key} taken={used} label={`Accord ${i + 1}`} onPick={(k) => set(i, { key: k })} />
           <input type="range" min={10} max={100} step={5} value={a.strength} className={styles.amount}
             aria-label={`How much ${accordLabel(a.key).toLowerCase()}`} aria-valuetext={`${a.strength} percent`}
             onChange={(e) => set(i, { strength: Number(e.target.value) })} />
@@ -280,17 +281,5 @@ function Picker({ pick, onChange }: { pick: Pick | null; onChange: (p: Pick | nu
         {mix.length > 0 && <button type="button" className={styles.clear} onClick={() => onChange(null)}>Clear</button>}
       </div>
     </form>
-  );
-}
-
-function AccordSelect({ value, taken, label, onPick, empty }: { value: AccordKey | ""; taken: Set<AccordKey>; label: string; onPick: (k: AccordKey) => void; empty?: string }) {
-  return (
-    <label className={styles.select} style={{ ["--c" as string]: value ? accordColor(value) : "transparent" }}>
-      <span className="sr-only">{label}</span>
-      <select value={value} onChange={(e) => isAccord(e.target.value) && onPick(e.target.value)}>
-        {empty && <option value="">{empty}</option>}
-        {WHEEL.filter((k) => k === value || !taken.has(k)).map((k) => <option key={k} value={k}>{accordLabel(k)}</option>)}
-      </select>
-    </label>
   );
 }

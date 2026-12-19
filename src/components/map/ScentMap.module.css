@@ -1,5 +1,5 @@
 .map { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr); gap: var(--space-6); align-items: center; }
-.left { display: grid; gap: var(--space-4); min-width: 0; }
+.left { position: relative; z-index: 1; display: grid; gap: var(--space-4); min-width: 0; }
 
 /* The wheel. Coordinates are percentages of a square stage; the wheel fills the middle 80%. */
 .stage { --r: 40%; --label: 46%; position: relative; aspect-ratio: 1; width: clamp(420px, calc(100svh - var(--layout-nav) - 230px), 100%); justify-self: center; touch-action: none; user-select: none; cursor: crosshair; }
@@ -50,14 +50,10 @@
 
 /* Blend mixer: up to three accords, each with its own amount. */
 .picker { display: grid; justify-items: center; gap: var(--space-2); }
+.first { width: 220px; }
 .pickLabel { font-family: var(--type-title-family); font-size: 22px; font-style: italic; }
 .row { display: grid; grid-template-columns: 170px minmax(120px, 200px) 32px; align-items: center; gap: var(--space-3); }
-.select { position: relative; display: inline-flex; align-items: center; }
-.select::before { content: ""; position: absolute; left: 12px; width: 10px; height: 10px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 16%, transparent); pointer-events: none; }
-.select select { appearance: none; width: 100%; font: inherit; font-size: 15px; color: var(--color-ink); background: var(--color-paper) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%236c6a64' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right 12px center; border: 1px solid var(--color-line); border-radius: var(--radius-pill); padding: 0 32px 0 30px; min-height: var(--layout-tap); cursor: pointer; }
-.row .select { width: 100%; }
-.select select:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
-/* The slider's filled part takes the accord's colour. */
+.row /* The slider's filled part takes the accord's colour. */
 .amount { width: 100%; accent-color: color-mix(in srgb, var(--c) 70%, #1d1c1a); }
 .remove { width: 32px; height: 32px; border-radius: 50%; border: 0; background: none; color: var(--color-mute); font-size: 20px; line-height: 1; cursor: pointer; }
 .remove:hover { background: var(--color-paper); color: var(--color-ink); }
@@ -66,7 +62,7 @@
 .add { font: inherit; font-size: 14px; color: var(--color-ink); background: none; border: 1px dashed var(--color-line); border-radius: var(--radius-pill); min-height: 36px; padding: 0 var(--space-4); cursor: pointer; }
 .add:hover { border-style: solid; background: var(--color-paper); }
 .clear { font: inherit; font-size: 14px; background: none; border: 0; color: var(--color-ink); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: var(--layout-tap); padding: 0 var(--space-2); }
-@media (prefers-reduced-motion: no-preference) { .row { animation: map-drift-in var(--dur-liquid) var(--ease-liquid) both; } }
+@media (prefers-reduced-motion: no-preference) { .row { animation: map-drift-in var(--dur-liquid) var(--ease-liquid) backwards; } }
 
 @media (prefers-reduced-motion: reduce) {
   .thumb, .item { animation: none; }
@@ -76,9 +72,7 @@
   .map { grid-template-columns: 1fr; gap: var(--space-4); }
   .stage { --r: 34%; --label: 42%; width: 100%; }
   .row { grid-template-columns: 140px minmax(0, 1fr) 32px; width: 100%; }
-  .select select { font-size: 14px; padding: 0 26px 0 26px; background-position: right 10px center; }
-  .select::before { left: 10px; width: 9px; height: 9px; }
-  .accord { font-size: 11px; padding: 3px 7px; gap: 4px; min-height: 24px; background: color-mix(in srgb, var(--color-stone) 85%, transparent); translate: calc(-50% - var(--x) * 38%) -50%; }
+      .accord { font-size: 11px; padding: 3px 7px; gap: 4px; min-height: 24px; background: color-mix(in srgb, var(--color-stone) 85%, transparent); translate: calc(-50% - var(--x) * 38%) -50%; }
   .accord::before { width: 6px; height: 6px; }
   .panel { min-height: 0; }
   .panelBody { padding: var(--space-5) var(--space-4); }
