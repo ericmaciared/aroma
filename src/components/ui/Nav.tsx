@@ -6,7 +6,7 @@ import styles from "./Nav.module.css";
 /** Top bar: wordmark, main links and an account slot. Scrolls sideways on small phones rather than wrapping. */
 export function Nav({ account }: { account?: ReactNode }) {
   return (
-    <nav className={styles.nav}>
+    <nav className={styles.nav} style={{ viewTransitionName: "site-nav" }}>
       <Link href="/" className={styles.home} aria-label="Aroma home"><Wordmark /></Link>
       <div className={styles.links}>
         <Link href="/search">Search</Link>

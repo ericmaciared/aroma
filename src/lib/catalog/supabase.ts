@@ -106,6 +106,12 @@ export async function supabaseHome(): Promise<Home> {
   };
 }
 
+export async function supabaseSlugs(): Promise<string[]> {
+  const db = catalogClient()!;
+  const rows = check(await db.from("perfumes").select("slug").order("rating_votes", { ascending: false }).limit(10000)) as { slug: string }[];
+  return rows.map((r) => r.slug);
+}
+
 export async function supabaseRelated(p: PerfumeCard, limit: number): Promise<PerfumeCard[]> {
   const db = catalogClient()!;
   const rows = check(await db.from("perfumes").select(CARD).eq("house.slug", p.house.slug).neq("slug", p.slug)

@@ -67,6 +67,8 @@ export function fixtureHome(): Home {
   };
 }
 
+export const fixtureSlugs = () => data.perfumes.map((p) => p.slug);
+
 export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {
   return cards.filter((c) => c.house.slug === p.house.slug && c.slug !== p.slug).sort(byPopular).slice(0, limit);
 }

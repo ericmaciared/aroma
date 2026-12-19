@@ -10,7 +10,7 @@ export function PerfumeGrid({ perfumes, priority = 0, editorial }: { perfumes: P
       {perfumes.map((p, i) => (
         <BottleCard key={p.slug} href={`/perfume/${p.slug}`} name={p.name} house={p.house.name} image={p.image}
           accords={p.accords} seed={p.slug} priority={i < priority}
-          feature={editorial && i === 0} meta={p.year ? String(p.year) : undefined} />
+          feature={editorial && i === 0} meta={p.year ? String(p.year) : undefined} reveal={i % 4} />
       ))}
     </div>
   );

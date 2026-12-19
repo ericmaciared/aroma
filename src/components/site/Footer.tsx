@@ -8,7 +8,7 @@ export function Footer() {
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Wordmark size={40} />
-          <p className={styles.line}>Every perfume, <em>in one open room.</em></p>
+          <p className={`${styles.line} rise`}>Every perfume, <em>in one open room.</em></p>
         </div>
         <nav className={styles.links} aria-label="Footer">
           <Link href="/search">Search</Link>

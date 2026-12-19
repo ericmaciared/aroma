@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch } from "./fixture";
-import { supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch } from "./supabase";
+import { fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch, fixtureSlugs } from "./fixture";
+import { supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch, supabaseSlugs } from "./supabase";
 import type { PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
@@ -51,6 +51,13 @@ export async function getRelated(p: PerfumeCard, limit = 4) {
   "use cache";
   cached();
   return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
+}
+
+/** Every perfume slug, most rated first: for the sitemap. */
+export async function listPerfumeSlugs() {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseSlugs() : fixtureSlugs();
 }
 
 /** Reads /search's URL parameters into a query, dropping anything unknown. */

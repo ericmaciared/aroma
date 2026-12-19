@@ -63,7 +63,7 @@ export function HeroStage({ slides, children }: { slides: HeroSlide[]; children:
 
         <div className={styles.bottles}>
           {slides.map((s, i) => (
-            <Link key={s.slug} href={`/perfume/${s.slug}`} className={styles.bottle} data-on={i === active || undefined}
+            <Link key={s.slug} href={`/perfume/${s.slug}`} prefetch className={styles.bottle} data-on={i === active || undefined}
               tabIndex={i === active ? 0 : -1} aria-hidden={i !== active} aria-label={`${s.name} by ${s.house}`}>
               <Image src={s.image} alt="" width={720} height={900} priority={i === 0} sizes="(max-width: 800px) 80vw, 40vw" />
             </Link>
@@ -72,7 +72,7 @@ export function HeroStage({ slides, children }: { slides: HeroSlide[]; children:
       </div>
 
       <div className={styles.caption}>
-        <Link href={`/perfume/${current.slug}`} className={styles.now} aria-live="polite">
+        <Link href={`/perfume/${current.slug}`} prefetch className={styles.now} aria-live="polite">
           <span className="label">{current.house}{current.year ? ` · ${current.year}` : ""}</span>
           <span className={styles.name}>{current.name}</span>
         </Link>

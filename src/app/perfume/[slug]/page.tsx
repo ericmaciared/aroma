@@ -6,6 +6,8 @@ import { accordLabel } from "@/design/tokens";
 import { AccordBars, Chip, FadeImage, ScentField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
 export async function generateStaticParams() {
@@ -17,14 +19,22 @@ export async function generateMetadata({ params }: PageProps<"/perfume/[slug]">)
   const p = await getPerfume((await params).slug);
   if (!p) return { title: "Not found" };
   const line = [p.house.name, p.concentration, p.year].filter(Boolean).join(" · ");
-  return { title: `${p.name} by ${p.house.name}`, description: `${p.name}, ${line}. ${p.accords.slice(0, 3).map((a) => accordLabel(a.key)).join(", ")}.` };
+  const description = `${p.tagline ?? summary(p)} ${line}.`;
+  return {
+    title: `${p.name} by ${p.house.name}`,
+    description,
+    alternates: { canonical: `/perfume/${p.slug}` },
+    openGraph: { title: `${p.name} by ${p.house.name}`, description, url: `/perfume/${p.slug}`, type: "article" },
+  };
 }
 
 export default function PerfumePage(props: PageProps<"/perfume/[slug]">) {
   return (
-    <Suspense fallback={<PerfumeSkeleton />}>
-      <PerfumeDetails params={props.params} />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<SkeletonOut><PerfumeSkeleton /></SkeletonOut>}>
+        <ContentIn><div><PerfumeDetails params={props.params} /></div></ContentIn>
+      </Suspense>
+    </PageTransition>
   );
 }
 
@@ -35,8 +45,19 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
   const p = await getPerfume((await params).slug);
   if (!p) notFound();
   const field = { accords: p.accords, seed: p.slug };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    brand: { "@type": "Brand", name: p.house.name },
+    category: ["Perfume", p.concentration].filter(Boolean).join(" > "),
+    description: p.tagline ?? summary(p),
+    ...(p.image ? { image: new URL(p.image, SITE_URL).toString() } : {}),
+    ...(p.year ? { releaseDate: String(p.year) } : {}),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
@@ -82,7 +103,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           )}
         </div>
       </main>
-      <Suspense fallback={<section className="band"><div className="wrap"><div className={styles.more}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
+      <Suspense fallback={<section className="band"><div className="wrap"><div className={`${styles.more} rise`}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
         <Related perfume={p} />
       </Suspense>
     </>
@@ -120,7 +141,7 @@ function Notes({ notes }: { notes: Perfume["notes"] }) {
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} rise`}>
       <h2 className={styles.h}>Notes</h2>
       <dl className={styles.pyramid}>
         {shown.map(([label, list]) => (
@@ -140,7 +161,7 @@ async function Related({ perfume }: { perfume: Perfume }) {
   return (
     <section className="band">
       <div className="wrap">
-        <div className={styles.more}>
+        <div className={`${styles.more} rise`}>
           <h2>More from {perfume.house.name}</h2>
           <Link href={searchHref({ house: perfume.house.slug })} className="small">See all</Link>
         </div>

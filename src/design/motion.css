@@ -39,3 +39,45 @@
 /* Images that fade in once decoded, so bottles settle onto their field instead of popping. */
 .fade-in { opacity: 0; transition: opacity var(--dur-liquid) var(--ease-liquid); }
 .fade-in[data-loaded] { opacity: 1; }
+
+/* ---------- Page transitions (React <ViewTransition>) ---------- */
+/* The nav stays put while pages change under it. */
+::view-transition-group(site-nav) { animation: none; z-index: 100; }
+::view-transition-old(site-nav) { display: none; }
+::view-transition-new(site-nav) { animation: none; }
+/* Clicks pass through to the live page while a transition runs. */
+::view-transition { pointer-events: none; }
+
+/* Leaving pages fade quickly; arriving pages rise and settle. */
+::view-transition-old(.page) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
+::view-transition-new(.page) { animation: var(--dur-liquid) var(--ease-liquid) calc(var(--dur-snap) * 0.6) both aroma-page-in; }
+/* Loading placeholders hand over to content: skeleton sinks away, content rises in. */
+::view-transition-old(.skeleton-out) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
+::view-transition-new(.content-in) { animation: var(--dur-liquid) var(--ease-liquid) both aroma-page-in; }
+@keyframes aroma-fade-out { to { opacity: 0; } }
+@keyframes aroma-page-in { from { opacity: 0; transform: translateY(18px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+}
+
+/* ---------- Scroll-led reveals ---------- */
+/* Elements rise into place as they enter the viewport, driven by scroll position (no JavaScript).
+   --i staggers siblings, such as cards in a row. Browsers without scroll timelines show everything at once. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise {
+      animation: aroma-rise linear both;
+      animation-timeline: view();
+      animation-range: entry calc(var(--i, 0) * 6%) entry calc(55% + var(--i, 0) * 6%);
+    }
+  }
+}
+@keyframes aroma-rise { from { opacity: 0; transform: translateY(40px); } }
+
+/* ---------- Headline entrance ---------- */
+/* Words of a headline arrive one after another on load. */
+@media (prefers-reduced-motion: no-preference) {
+  .words > span { display: inline-block; animation: aroma-word calc(var(--dur-liquid) * 1.6) var(--ease-liquid) both; animation-delay: calc(120ms + var(--i, 0) * 70ms); }
+}
+@keyframes aroma-word { from { opacity: 0; transform: translateY(0.45em); } }
