@@ -6,8 +6,9 @@
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
 // (product_kind "ancillary") are skipped. Nothing public names the data source: slugs and bottle
 // paths come from house, name and concentration, and source_url is left empty. Run `revalidateTag("catalog")` or redeploy afterwards.
-// Bottles: only new or changed images are uploaded (compared with the bucket's stored checksums).
-// --all-images uploads every bottle again.
+// Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
+// project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
+// the bucket already holds a file of the same size. --all-images uploads every bottle again.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
@@ -68,18 +69,23 @@ const perfumerIds = await upsert("perfumers", perfumers, "slug");
 const noteIds = await upsert("notes", notes, "slug");
 
 // Bottles: upload each new or changed WebP to the public bottles bucket at <house-slug>/<perfume-slug>.webp,
-// a few at a time. A file whose MD5 matches the stored object's ETag is already there and is skipped.
-async function storedChecksums(folders) {
-  const sums = new Map();
+// eight at a time. (The bucket's own ETags aren't plain MD5s, so changes are tracked here instead.)
+async function storedSizes(folders) {
+  const sizes = new Map();
   for (const folder of folders)
     for (let offset = 0; ; offset += 1000) {
       const { data, error } = await db.storage.from("bottles").list(folder, { limit: 1000, offset });
       if (error) throw new Error(`list ${folder}: ${error.message}`);
-      for (const o of data) if (o.metadata?.eTag) sums.set(`${folder}/${o.name}`, o.metadata.eTag.replaceAll('"', ""));
+      for (const o of data) if (o.metadata?.size != null) sizes.set(`${folder}/${o.name}`, Number(o.metadata.size));
       if (data.length < 1000) break;
     }
-  return sums;
+  return sizes;
 }
+const manifestPath = path.join(exportDir, ".uploaded-bottles.json");
+const manifests = fs.existsSync(manifestPath) ? JSON.parse(fs.readFileSync(manifestPath, "utf8")) : {};
+const project = new URL(process.env.SUPABASE_URL).host;
+const record = (manifests[project] ??= {});
+const saveManifest = () => fs.writeFileSync(manifestPath, JSON.stringify(manifests));
 const imagePath = new Map();
 const todo = [];
 for (const p of perfumes) {
@@ -89,21 +95,27 @@ for (const p of perfumes) {
   if (!fs.existsSync(file)) continue;
   const key = `${slug(p.house)}/${p._slug}.webp`;
   imagePath.set(p._slug, key);
-  todo.push({ key, file });
+  const body = fs.readFileSync(file);
+  todo.push({ key, body, hash: crypto.createHash("md5").update(body).digest("hex") });
 }
-const stored = allImages ? new Map() : await storedChecksums(new Set(todo.map((t) => t.key.split("/")[0])));
+const sizes = allImages ? new Map() : await storedSizes(new Set(todo.map((t) => t.key.split("/")[0])));
 const changed = todo.filter((t) => {
-  t.body = fs.readFileSync(t.file);
-  return stored.get(t.key) !== crypto.createHash("md5").update(t.body).digest("hex");
+  if (allImages) return true;
+  if (record[t.key]) return record[t.key] !== t.hash || !sizes.has(t.key);
+  if (sizes.get(t.key) === t.body.length) { record[t.key] = t.hash; return false; }   // uploaded before this record existed
+  return true;
 });
+saveManifest();
 console.log(`${changed.length} bottles to upload, ${todo.length - changed.length} unchanged`);
 let uploaded = 0;
 for (const part of chunks(changed, 8)) {
-  await Promise.all(part.map(async ({ key, body }) => {
+  await Promise.all(part.map(async ({ key, body, hash }) => {
     const { error } = await db.storage.from("bottles").upload(key, body, { contentType: "image/webp", upsert: true });
     if (error) throw new Error(`upload ${key}: ${error.message}`);
+    record[key] = hash;
   }));
   uploaded += part.length;
+  saveManifest();
   if (uploaded % 96 === 0) console.log(`  ${uploaded} bottles uploaded`);
 }
 
