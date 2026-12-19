@@ -47,7 +47,10 @@ export type SearchQuery = { q?: string; accord?: AccordKey; house?: string; conc
 export type SearchResult = { items: PerfumeCard[]; total: number; page: number; pageSize: number };
 
 export type HouseSummary = HouseRef & { count: number };
-export type Home = { featured: PerfumeCard[]; houses: HouseSummary[]; accords: AccordKey[]; total: number };
+/** An accord family and how many perfumes have it among their top three. */
+export type AccordSummary = { key: AccordKey; count: number };
+export type Home = { featured: PerfumeCard[]; houses: HouseSummary[]; accords: AccordSummary[]; total: number };
+export const FEATURED = 9;
 
 export const PAGE_SIZE = 24;
 export const CONCENTRATIONS = ["Extrait de Parfum", "Parfum", "Eau de Parfum", "Eau de Toilette", "Eau de Cologne"];

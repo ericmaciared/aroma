@@ -60,7 +60,7 @@ export default function DesignPage() {
           {Object.entries(tokens.type).map(([k, v]) => (
             <div key={k}>
               <span className="small mute">{k} · {v.size.startsWith("clamp") ? v.size.split(",").pop()!.replace(")", "").trim() : v.size} · {v.weight}</span>
-              <p style={{ fontSize: `var(--type-${k}-size)`, fontWeight: `var(--type-${k}-weight)` as never, lineHeight: `var(--type-${k}-leading)`, letterSpacing: `var(--type-${k}-tracking)` }}>
+              <p style={{ fontFamily: `var(--type-${k}-family)`, fontSize: `var(--type-${k}-size)`, fontWeight: `var(--type-${k}-weight)` as never, lineHeight: `var(--type-${k}-leading)`, letterSpacing: `var(--type-${k}-tracking)` }}>
                 {k === "wordmark" ? "aroma." : k === "label" ? "Lasts 7 hours · moderate trail" : k === "body" || k === "small" ? "Wet stone after a spring shower, then warm skin." : "By the Fireplace"}
               </p>
             </div>

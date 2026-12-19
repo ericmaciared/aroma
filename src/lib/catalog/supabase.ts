@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCORDS } from "@/design/tokens";
-import { familyToKey, keyToFamily, PAGE_SIZE, type DbFamily, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
+import { familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
 
 /**
  * The catalogue read from Supabase. Catalogue data is public, so this uses a cookie-less
@@ -90,18 +90,18 @@ export async function supabaseSearch({ q, accord, house, concentration, sort = "
 
 export async function supabaseHome(): Promise<Home> {
   const db = catalogClient()!;
-  const [featured, houses, total, families] = await Promise.all([
-    db.from("perfumes").select(CARD).not("image_path", "is", null).order("rating_votes", { ascending: false }).limit(8),
+  // Accords are stored with strength by rank (100, 85, 70, ...), so 70 and up is the top three.
+  const [featured, houses, total, ...families] = await Promise.all([
+    db.from("perfumes").select(CARD).not("image_path", "is", null).order("rating_votes", { ascending: false }).limit(FEATURED),
     db.from("houses").select("slug, name, perfumes(count)").order("name"),
     db.from("perfumes").select("id", { count: "exact", head: true }),
-    db.from("perfume_accords").select("family").gte("strength", 70).limit(1000),
+    ...ACCORDS.map((k) => db.from("perfume_accords").select("perfume_id", { count: "exact", head: true }).eq("family", keyToFamily(k)).gte("strength", 70)),
   ]);
-  const present = new Set((check(families) as { family: DbFamily }[]).map((f) => familyToKey(f.family)));
   return {
     featured: (check(featured) as unknown as CardRow[]).map(toCard),
     houses: (check(houses) as { slug: string; name: string; perfumes: { count: number }[] }[])
       .map((h) => ({ slug: h.slug, name: h.name, count: h.perfumes[0]?.count ?? 0 })),
-    accords: ACCORDS.filter((k) => present.has(k)),
+    accords: ACCORDS.map((key, i) => ({ key, count: families[i].count ?? 0 })).filter((a) => a.count > 0),
     total: total.count ?? 0,
   };
 }

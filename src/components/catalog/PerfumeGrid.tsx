@@ -3,12 +3,14 @@ import type { PerfumeCard } from "@/lib/catalog";
 import styles from "./PerfumeGrid.module.css";
 
 /** Perfume cards in a responsive grid. Each card morphs into its perfume page. */
-export function PerfumeGrid({ perfumes, priority = 0 }: { perfumes: PerfumeCard[]; priority?: number }) {
+/** `editorial` makes the first perfume a large lead card on a fixed four-column grid. */
+export function PerfumeGrid({ perfumes, priority = 0, editorial }: { perfumes: PerfumeCard[]; priority?: number; editorial?: boolean }) {
   return (
-    <div className={styles.grid}>
+    <div className={`${styles.grid} ${editorial ? styles.editorial : ""}`}>
       {perfumes.map((p, i) => (
         <BottleCard key={p.slug} href={`/perfume/${p.slug}`} name={p.name} house={p.house.name} image={p.image}
-          accords={p.accords} seed={p.slug} priority={i < priority} />
+          accords={p.accords} seed={p.slug} priority={i < priority}
+          feature={editorial && i === 0} meta={p.year ? String(p.year) : undefined} />
       ))}
     </div>
   );

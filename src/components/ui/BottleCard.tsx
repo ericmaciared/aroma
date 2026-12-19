@@ -5,19 +5,20 @@ import { FadeImage } from "./FadeImage";
 import { ScentField } from "./ScentField";
 import styles from "./BottleCard.module.css";
 
-type Props = FieldInput & { href: string; name: string; house: string; image: string | null; priority?: boolean };
+type Props = FieldInput & { href: string; name: string; house: string; image: string | null; priority?: boolean; feature?: boolean; meta?: string };
 
 /** A perfume in a grid: its bottle standing on its colour field. Morphs into the perfume page via a shared view transition. */
-export function BottleCard({ href, name, house, image, priority, ...field }: Props) {
+/** `feature` makes it the large lead card of an editorial grid (spans two columns and rows). */
+export function BottleCard({ href, name, house, image, priority, feature, meta, ...field }: Props) {
   return (
-    <Link href={href} className={styles.card}>
+    <Link href={href} className={`${styles.card} ${feature ? styles.feature : ""}`}>
       <ViewTransition name={`field-${field.seed}`} share="morph" default="none">
         <ScentField {...field} className={styles.field}>
-          {image && <FadeImage className={styles.bottle} src={image} alt="" width={720} height={900} sizes="(max-width: 700px) 50vw, 25vw" priority={priority} />}
+          {image && <FadeImage className={styles.bottle} src={image} alt="" width={720} height={900} sizes={feature ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"} priority={priority} />}
         </ScentField>
       </ViewTransition>
       <span className={styles.meta}>
-        <span className={`${styles.house} label`}>{house}</span>
+        <span className={`${styles.house} label`}>{house}{meta ? <span className={styles.extra}> · {meta}</span> : null}</span>
         <span className={styles.name}>{name}</span>
       </span>
     </Link>

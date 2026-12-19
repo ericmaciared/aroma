@@ -28,7 +28,7 @@ export default function PerfumePage(props: PageProps<"/perfume/[slug]">) {
   );
 }
 
-const GENDER = { women: "For women", men: "For men", unisex: "Shared" } as const;
+const GENDER = { women: "Made for women", men: "Made for men", unisex: "Made to share" } as const;
 const score = (n: number | null) => (n === null ? "–" : n.toFixed(1));
 
 async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "params">) {
@@ -50,7 +50,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             {[p.concentration, p.year].filter(Boolean).map((x) => ` · ${x}`)}
           </p>
           <h1>{p.name}</h1>
-          {p.tagline && <p className="lead">{p.tagline}</p>}
+          <p className={styles.tagline}>{p.tagline ?? summary(p)}</p>
           {p.gender && <p className="small mute">{GENDER[p.gender]}</p>}
 
           {p.accords.length > 0 && (
@@ -63,10 +63,13 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           )}
 
           {p.votes > 0 && (
-            <section className={styles.stats} aria-label="Ratings">
-              <div><span className="big">{score(p.rating)}</span><span className="small mute">Rating · {p.votes.toLocaleString("en")} votes</span></div>
-              <div><span className="big">{score(p.longevity)}</span><span className="small mute">Longevity</span></div>
-              <div><span className="big">{score(p.sillage)}</span><span className="small mute">Sillage</span></div>
+            <section className={styles.profile} aria-label="How it wears">
+              <div className={styles.rating}>
+                <span className={styles.score}>{score(p.rating)}<small>/10</small></span>
+                <span className="small mute">{p.votes.toLocaleString("en")} ratings</span>
+              </div>
+              <Meter label="Longevity" value={p.longevity} words={LONGEVITY} />
+              <Meter label="Sillage" value={p.sillage} words={SILLAGE} />
             </section>
           )}
 
@@ -85,6 +88,32 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       </Suspense>
     </>
   );
+}
+
+/** Words for a 0 to 10 score, from the lowest band up. */
+const LONGEVITY = ["Fleeting", "Short", "Moderate", "Long-lasting", "Very long-lasting"];
+const SILLAGE = ["Close to the skin", "Soft", "Moderate", "Strong", "Fills the room"];
+const band = (v: number, words: string[]) => words[Math.min(words.length - 1, Math.max(0, Math.floor((v - 3) / 1.4)))];
+
+function Meter({ label, value, words }: { label: string; value: number | null; words: string[] }) {
+  if (value === null) return null;
+  return (
+    <div className={styles.meter}>
+      <span className="label mute">{label}</span>
+      <span className={styles.meterWord}>{band(value, words)}</span>
+      <span className={styles.meterBar} role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={value} aria-label={`${label} ${value} out of 10`}>
+        {Array.from({ length: 10 }, (_, i) => <i key={i} data-on={i < Math.round(value) || undefined} />)}
+      </span>
+    </div>
+  );
+}
+
+/** A one-line portrait from the accords, used until a perfume has its own tagline. */
+function summary(p: Perfume) {
+  const [a, b, c] = p.accords.map((x) => accordLabel(x.key).toLowerCase());
+  if (!a) return "";
+  const article = /^[aeiou]/.test(a) ? "An" : "A";
+  return `${article} ${a} perfume${b ? ` with ${c ? `${b} and ${c}` : b} facets` : ""}.`;
 }
 
 function Notes({ notes }: { notes: Perfume["notes"] }) {

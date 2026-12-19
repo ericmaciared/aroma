@@ -36,379 +36,379 @@
    "id": 1,
    "slug": "sicilian-lemon",
    "name": "Sicilian lemon",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 2,
    "slug": "mandarin-orange",
    "name": "Mandarin orange",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 3,
    "slug": "new-caledonian-sandalwood",
    "name": "New Caledonian sandalwood",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 4,
    "slug": "woody-notes",
    "name": "Woody notes",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 5,
    "slug": "cedar",
    "name": "Cedar",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 6,
    "slug": "haitian-vetiver",
    "name": "Haitian vetiver",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 7,
    "slug": "venezuelan-tonka-bean",
    "name": "Venezuelan tonka bean",
-   "family": null
+   "family": "gourmand"
   },
   {
    "id": 8,
    "slug": "vanilla",
    "name": "Vanilla",
-   "family": null
+   "family": "gourmand"
   },
   {
    "id": 9,
    "slug": "aldehydes",
    "name": "Aldehydes",
-   "family": null
+   "family": "powdery"
   },
   {
    "id": 10,
    "slug": "bergamot",
    "name": "Bergamot",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 11,
    "slug": "lemon",
    "name": "Lemon",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 12,
    "slug": "neroli",
    "name": "Neroli",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 13,
    "slug": "grasse-jasmine",
    "name": "Grasse jasmine",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 14,
    "slug": "iris",
    "name": "Iris",
-   "family": null
+   "family": "powdery"
   },
   {
    "id": 15,
    "slug": "lily-of-the-valley",
    "name": "Lily of the valley",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 16,
    "slug": "may-rose",
    "name": "May rose",
-   "family": null
+   "family": "rose"
   },
   {
    "id": 17,
    "slug": "amber",
    "name": "Amber",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 18,
    "slug": "sandalwood",
    "name": "Sandalwood",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 19,
    "slug": "vetiver",
    "name": "Vetiver",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 20,
    "slug": "orange",
    "name": "Orange",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 21,
    "slug": "orange-blossom",
    "name": "Orange blossom",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 22,
    "slug": "jasmine",
    "name": "Jasmine",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 23,
    "slug": "mimosa",
    "name": "Mimosa",
-   "family": null
+   "family": "powdery"
   },
   {
    "id": 24,
    "slug": "rose",
    "name": "Rose",
-   "family": null
+   "family": "rose"
   },
   {
    "id": 25,
    "slug": "ylang-ylang",
    "name": "Ylang-ylang",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 26,
    "slug": "patchouli",
    "name": "Patchouli",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 27,
    "slug": "white-musk",
    "name": "White musk",
-   "family": null
+   "family": "musky"
   },
   {
    "id": 28,
    "slug": "opoponax",
    "name": "Opoponax",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 29,
    "slug": "tonka-bean",
    "name": "Tonka bean",
-   "family": null
+   "family": "gourmand"
   },
   {
    "id": 30,
    "slug": "grapefruit",
    "name": "Grapefruit",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 31,
    "slug": "geranium",
    "name": "Geranium",
-   "family": null
+   "family": "rose"
   },
   {
    "id": 32,
    "slug": "frankincense",
    "name": "Frankincense",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 33,
    "slug": "quince",
    "name": "Quince",
-   "family": null
+   "family": "fruity"
   },
   {
    "id": 34,
    "slug": "hyacinth",
    "name": "Hyacinth",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 35,
    "slug": "musk",
    "name": "Musk",
-   "family": null
+   "family": "musky"
   },
   {
    "id": 36,
    "slug": "cedarwood",
    "name": "Cedarwood",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 37,
    "slug": "seawater",
    "name": "Seawater",
-   "family": null
+   "family": "aquatic"
   },
   {
    "id": 38,
    "slug": "pepper",
    "name": "Pepper",
-   "family": null
+   "family": "spicy"
   },
   {
    "id": 39,
    "slug": "lavender",
    "name": "Lavender",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 40,
    "slug": "petitgrain",
    "name": "Petitgrain",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 41,
    "slug": "rosemary",
    "name": "Rosemary",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 42,
    "slug": "clary-sage",
    "name": "Clary sage",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 43,
    "slug": "galbanum",
    "name": "Galbanum",
-   "family": null
+   "family": "green"
   },
   {
    "id": 44,
    "slug": "oakmoss",
    "name": "Oakmoss",
-   "family": null
+   "family": "green"
   },
   {
    "id": 45,
    "slug": "bitter-orange",
    "name": "Bitter orange",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 46,
    "slug": "citrus-fruits",
    "name": "Citrus fruits",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 47,
    "slug": "orris-root",
    "name": "Orris root",
-   "family": null
+   "family": "powdery"
   },
   {
    "id": 48,
    "slug": "benzoin",
    "name": "Benzoin",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 49,
    "slug": "white-chocolate",
    "name": "White chocolate",
-   "family": null
+   "family": "gourmand"
   },
   {
    "id": 50,
    "slug": "woods",
    "name": "Woods",
-   "family": null
+   "family": "woody"
   },
   {
    "id": 51,
    "slug": "coriander",
    "name": "Coriander",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 52,
    "slug": "myrrh",
    "name": "Myrrh",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 53,
    "slug": "lime",
    "name": "Lime",
-   "family": null
+   "family": "citrus"
   },
   {
    "id": 54,
    "slug": "thyme",
    "name": "Thyme",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 55,
    "slug": "basil",
    "name": "Basil",
-   "family": null
+   "family": "aromatic"
   },
   {
    "id": 56,
    "slug": "castoreum",
    "name": "Castoreum",
-   "family": null
+   "family": "smoky_leather"
   },
   {
    "id": 57,
    "slug": "labdanum",
    "name": "Labdanum",
-   "family": null
+   "family": "amber"
   },
   {
    "id": 58,
    "slug": "frangipani",
    "name": "Frangipani",
-   "family": null
+   "family": "white_floral"
   },
   {
    "id": 59,
    "slug": "pimento",
    "name": "Pimento",
-   "family": null
+   "family": "spicy"
   },
   {
    "id": 60,
    "slug": "angelica",
    "name": "Angelica",
-   "family": null
+   "family": "green"
   },
   {
    "id": 61,
    "slug": "cinnamon",
    "name": "Cinnamon",
-   "family": null
+   "family": "spicy"
   },
   {
    "id": 62,
    "slug": "honey",
    "name": "Honey",
-   "family": null
+   "family": "gourmand"
   },
   {
    "id": 63,
    "slug": "civet",
    "name": "Civet",
-   "family": null
+   "family": "musky"
   }
  ],
  "perfumes": [
