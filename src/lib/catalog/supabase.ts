@@ -1,6 +1,7 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCORDS } from "@/design/tokens";
 import { familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
+import { noteArt } from "./note-art";
 
 /**
  * The catalogue read from Supabase. Catalogue data is public, so this uses a cookie-less
@@ -59,7 +60,7 @@ export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   if (!row) return null;
   const notes = [...row.perfume_notes].sort((a, b) => a.sort - b.sort);
   const at = (pos: string): NoteRef[] => notes.filter((n) => n.position === pos)
-    .map(({ note }) => ({ slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null }));
+    .map(({ note }) => ({ slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug) }));
   return {
     ...toCard(row), gender: row.gender, tagline: row.tagline, description: row.description,
     perfumers: row.perfume_perfumers.map((p) => p.perfumer),

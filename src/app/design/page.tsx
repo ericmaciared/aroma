@@ -3,6 +3,7 @@ import Image from "next/image";
 import { tokens, ACCORDS, accordColor, accordLabel } from "@/design/tokens";
 import { fieldAccent } from "@/design/field";
 import { AccordBars, BottleCard, Button, Chip, ScentField, SearchField, Wordmark } from "@/components/ui";
+import { noteArt } from "@/lib/catalog/note-art";
 import { SAMPLES } from "./samples";
 import { ThemeToggle } from "./ThemeToggle";
 import { ChipDemo } from "./ChipDemo";
@@ -93,7 +94,7 @@ export default function DesignPage() {
           <div className={styles.panel}>
             <h3>Notes</h3>
             <div className="row">
-              <Chip accord="citrus">Bergamot</Chip><Chip accord="powdery">Orris</Chip><Chip accord="aquatic">Rain accord</Chip><Chip accord="woody">Vetiver</Chip><Chip>Plain chip</Chip>
+              <Chip accord="citrus" art={noteArt("bergamot")}>Bergamot</Chip><Chip accord="rose" art={noteArt("rose")}>Rose</Chip><Chip accord="spicy" art={noteArt("saffron")}>Saffron</Chip><Chip accord="citrus">Bergamot</Chip><Chip accord="powdery">Orris</Chip><Chip accord="aquatic">Rain accord</Chip><Chip accord="woody">Vetiver</Chip><Chip>Plain chip</Chip>
             </div>
             <p className="small mute">As filters (tap to toggle):</p>
             <ChipDemo />
