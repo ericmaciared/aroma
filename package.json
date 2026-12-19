@@ -3,11 +3,11 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "node scripts/tokens.mjs && next dev",
-    "build": "node scripts/tokens.mjs --check && next build",
+    "dev": "bun scripts/tokens.mjs && next dev",
+    "build": "bun scripts/tokens.mjs --check && next build",
     "start": "next start",
-    "lint": "node scripts/tokens.mjs --check && eslint",
-    "tokens": "node scripts/tokens.mjs"
+    "lint": "bun scripts/tokens.mjs --check && eslint",
+    "tokens": "bun scripts/tokens.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
