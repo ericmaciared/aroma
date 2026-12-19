@@ -21,7 +21,7 @@ export default function DesignPage() {
             <ThemeToggle />
           </div>
           <h1 className={styles.hero}>The house stays quiet. Each perfume brings the colour.</h1>
-          <p className="lead" style={{ marginTop: 20 }}>Every value on this page comes from <code>src/design/tokens.json</code>. Change a token there, run <code>npm run tokens</code>, and the app and this page change together.</p>
+          <p className="lead" style={{ marginTop: 20 }}>Every value on this page comes from <code>src/design/tokens.json</code>. Change a token there, run <code>bun run tokens</code>, and the app and this page change together.</p>
         </div>
       </section>
 

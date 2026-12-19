@@ -20,7 +20,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`. (Or with the Supabase CLI: `npx supabase link --project-ref <ref>` then `npx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`. (Or with the Supabase CLI: `bunx supabase link --project-ref <ref>` then `bunx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
 3. In **Authentication > URL Configuration**, set the Site URL to your Vercel URL and add these redirect URLs:
    - `http://localhost:3000/**`
    - `https://<your-vercel-domain>/**`
@@ -31,8 +31,8 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 
 ```bash
 cp .env.example .env.local   # then fill in the two values
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 Open http://localhost:3000.
@@ -47,7 +47,7 @@ Open http://localhost:3000.
 
 The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached for an hour under the `catalog` tag. Call `revalidateTag("catalog")` after loading new data.
 
-- **Until Supabase has perfumes**, the pages use `src/lib/catalog/fixture.json`: 10 Chanel perfumes from the scrape, stored as the same table rows Supabase holds. Set `CATALOG_SOURCE=fixture` to force it. Rebuild it with `node scripts/fixture.mjs <scrape.json> <webp-dir>`.
+- **Until Supabase has perfumes**, the pages use `src/lib/catalog/fixture.json`: 10 Chanel perfumes from the scrape, stored as the same table rows Supabase holds. Set `CATALOG_SOURCE=fixture` to force it. Rebuild it with `bun scripts/fixture.mjs <scrape.json> <webp-dir>`.
 - **Once Supabase has perfumes**, it switches over by itself. Search runs in Postgres through the `search_perfumes` function (trigram matching on names, houses and notes).
 - **Loading rules** (the Supabase loader must match them):
   - Slug: `slug("<house> <name> <concentration>")`, as in `scripts/fixture.mjs`, e.g. `chanel-bleu-de-chanel-eau-de-parfum`.
@@ -55,13 +55,13 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
   - Notes without tiers use the `general` position.
   - Bottles go in the public `bottles` storage bucket at `<house-slug>/<perfume-slug>.webp`, saved in `perfumes.image_path`.
   - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
-- **Loading the full catalogue:** `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... node scripts/load-catalogue.mjs <catalogue.json> <export-dir>` (add `--dry-run` to only count). It follows the rules above, uploads the bottles, skips after-shaves and body or hair products, and is safe to re-run. It leaves `source_url` empty, so no public row names where the data came from. When two perfumes would share a slug, the less-rated one gets its year appended.
+- **Loading the full catalogue:** `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs <catalogue.json> <export-dir>` (add `--dry-run` to only count). It follows the rules above, uploads the bottles, skips after-shaves and body or hair products, and is safe to re-run. It leaves `source_url` empty, so no public row names where the data came from. When two perfumes would share a slug, the less-rated one gets its year appended.
 
 ## Design system
 
 One source of truth: `src/design/tokens.json` (colours with light and dark values, the 14 accord families, type scale, spacing, radius, shadows, motion, layout).
 
-- `npm run tokens` turns it into `src/design/tokens.css` (CSS custom properties). `dev` runs it for you; `build` and `lint` fail if the CSS is out of date.
+- `bun run tokens` turns it into `src/design/tokens.css` (CSS custom properties). `dev` runs it for you; `build` and `lint` fail if the CSS is out of date.
 - `src/design/tokens.ts` exposes the same values to TypeScript; `src/design/field.ts` builds a perfume's colour field from its accords (deterministic per perfume).
 - `src/design/motion.css`: lift, press, drift, float and reveal, plus the card-to-page morph timing for React `<ViewTransition>`. Only transform and opacity animate; reduced motion turns it off.
 - Components in `src/components/ui/` (CSS Modules, tokens only, no raw colours): `Wordmark`, `Button`, `Chip`, `AccordBars`, `ScentField`, `BottleCard`, `SearchField`, `Nav`.
