@@ -1,8 +1,15 @@
-.card { display: grid; gap: var(--space-3); text-decoration: none; border-radius: var(--radius-md); }
-.field { aspect-ratio: 4 / 5; }
-.bottle { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(var(--shadow-bottle)); transition: transform var(--dur-move) var(--ease-liquid); }
-@media (hover: hover) { .card:hover .bottle { transform: translateY(-6px) scale(1.02); } }
-.meta { display: grid; gap: 2px; padding-inline: 2px; }
+.card { display: grid; gap: var(--space-3); align-content: start; text-decoration: none; border-radius: var(--radius-md); }
+.field { aspect-ratio: 4 / 5; transition: transform var(--dur-move) var(--ease-liquid), box-shadow var(--dur-move) var(--ease-liquid); }
+.bottle { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(var(--shadow-bottle)); transition: transform var(--dur-move) var(--ease-liquid), opacity var(--dur-liquid) var(--ease-liquid); }
+/* Only the field lifts; the name below stays put so the grid's rhythm holds. */
+@media (hover: hover) {
+  .card:hover .field { transform: translateY(-4px); box-shadow: var(--shadow-lift); }
+  .card:hover .bottle { transform: translateY(-6px) scale(1.02); }
+}
+.card:active .field { transform: scale(0.98); transition-duration: var(--dur-snap); }
+.meta { display: grid; gap: var(--space-1); padding-inline: 2px; }
 .house { color: var(--color-mute); }
 .name { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
-.card:hover { box-shadow: none; }
+.ghost { border-radius: var(--radius-md); }
+.line { display: block; height: 12px; border-radius: var(--radius-sm); }
+.lineBig { height: 20px; }

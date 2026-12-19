@@ -1,0 +1,28 @@
+{
+  "$description": "Parfumo accord words mapped onto Aroma's 14 accord families (the accord_family enum). The scrape lists up to five accords, strongest first, with no strength; strength comes from rank. Shared by the site's fixture script and the Supabase loader.",
+  "strengthByRank": [100, 85, 70, 55, 40],
+  "map": {
+    "Animal": "musky",
+    "Aquatic": "aquatic",
+    "Chypre": "green",
+    "Citrus": "citrus",
+    "Creamy": "gourmand",
+    "Earthy": "woody",
+    "Floral": "white_floral",
+    "Fougère": "aromatic",
+    "Fresh": "green",
+    "Fruity": "fruity",
+    "Gourmand": "gourmand",
+    "Green": "green",
+    "Herbal": "aromatic",
+    "Leathery": "smoky_leather",
+    "Oriental": "amber",
+    "Powdery": "powdery",
+    "Resinous": "amber",
+    "Smoky": "smoky_leather",
+    "Spicy": "spicy",
+    "Sweet": "gourmand",
+    "Synthetic": "musky",
+    "Woody": "woody"
+  }
+}

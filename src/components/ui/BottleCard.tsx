@@ -1,19 +1,19 @@
 import Link from "next/link";
-import Image from "next/image";
 import { ViewTransition } from "react";
 import type { FieldInput } from "@/design/field";
+import { FadeImage } from "./FadeImage";
 import { ScentField } from "./ScentField";
 import styles from "./BottleCard.module.css";
 
-type Props = FieldInput & { href: string; name: string; house: string; image: string; priority?: boolean };
+type Props = FieldInput & { href: string; name: string; house: string; image: string | null; priority?: boolean };
 
 /** A perfume in a grid: its bottle standing on its colour field. Morphs into the perfume page via a shared view transition. */
 export function BottleCard({ href, name, house, image, priority, ...field }: Props) {
   return (
-    <Link href={href} className={`${styles.card} lift`}>
+    <Link href={href} className={styles.card}>
       <ViewTransition name={`field-${field.seed}`} share="morph" default="none">
         <ScentField {...field} className={styles.field}>
-          <Image className={styles.bottle} src={image} alt="" width={720} height={900} sizes="(max-width: 700px) 50vw, 25vw" priority={priority} />
+          {image && <FadeImage className={styles.bottle} src={image} alt="" width={720} height={900} sizes="(max-width: 700px) 50vw, 25vw" priority={priority} />}
         </ScentField>
       </ViewTransition>
       <span className={styles.meta}>
@@ -21,5 +21,18 @@ export function BottleCard({ href, name, house, image, priority, ...field }: Pro
         <span className={styles.name}>{name}</span>
       </span>
     </Link>
+  );
+}
+
+/** A card-shaped placeholder while a grid loads. */
+export function BottleCardSkeleton() {
+  return (
+    <div className={styles.card} aria-hidden>
+      <div className={`${styles.field} ${styles.ghost} pulse`} />
+      <span className={styles.meta}>
+        <i className={`${styles.line} pulse`} style={{ width: "30%" }} />
+        <i className={`${styles.line} ${styles.lineBig} pulse`} style={{ width: "70%" }} />
+      </span>
+    </div>
   );
 }
