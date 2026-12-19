@@ -1,5 +1,5 @@
 {
-  "$description": "Parfumo accord words and note names mapped onto Aroma's 14 accord families (the accord_family enum). Accords: up to five, strongest first, strength by rank. Notes: the first keyword contained in the lowercased note name wins. Shared by the site's fixture script and the Supabase loader.",
+  "$description": "Source accord words and note names mapped onto Aroma's 14 accord families (the accord_family enum). Accords: up to five, strongest first, strength by rank. Notes: the first keyword contained in the lowercased note name wins. Shared by the site's fixture script and the Supabase loader.",
   "strengthByRank": [
     100,
     85,

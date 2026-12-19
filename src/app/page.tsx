@@ -12,7 +12,9 @@ import styles from "./home.module.css";
 
 export default async function Home() {
   const { featured, houses, accords, total } = await getHome();
-  const slides: HeroSlide[] = featured.filter((p) => p.image).slice(0, 5).map((p) => {
+  // The hero leads with the best-rated perfumes, so it doesn't repeat the grid's lead card.
+  const byRating = featured.filter((p) => p.image && p.slug !== featured[0]?.slug).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+  const slides: HeroSlide[] = byRating.slice(0, 5).map((p) => {
     const field = { accords: p.accords, seed: p.slug };
     return { slug: p.slug, name: p.name, house: p.house.name, year: p.year, image: p.image!, field: scentField(field), accent: fieldAccent(field) };
   });

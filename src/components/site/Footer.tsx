@@ -14,10 +14,9 @@ export function Footer() {
           <Link href="/search">Search</Link>
           <Link href="/search?sort=newest">Newest</Link>
           <Link href="/login">Sign in</Link>
-          <Link href="/design">Design system</Link>
         </nav>
       </div>
-      <p className={`${styles.fine} small mute`}>Notes, accords and scores from Parfumo. Bottle images belong to their houses.</p>
+      <p className={`${styles.fine} small mute`}>Bottle images and perfume names belong to their houses.</p>
     </footer>
   );
 }

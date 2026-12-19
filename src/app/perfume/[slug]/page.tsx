@@ -80,7 +80,6 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           {p.perfumers.length > 0 && (
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x) => x.name).join(", ")}</p>
           )}
-          {p.sourceUrl && <p className="small mute">Notes and scores out of 10 from <a href={p.sourceUrl} rel="noopener" target="_blank">Parfumo</a>.</p>}
         </div>
       </main>
       <Suspense fallback={<section className="band"><div className="wrap"><div className={styles.more}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>

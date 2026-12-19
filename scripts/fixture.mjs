@@ -1,4 +1,4 @@
-// Turns a Parfumo scrape (JSON list) into catalogue table rows for the site's offline fixture.
+// Turns a catalogue scrape (JSON list) into catalogue table rows for the site's offline fixture.
 // Usage: node scripts/fixture.mjs <scrape.json> <webp-dir>
 // Writes src/lib/catalog/fixture.json and copies bottles to public/bottles/<house>/<slug>.webp.
 // The Supabase loader should follow the same rules: slug(), accords by rank, 'general' notes.
@@ -46,7 +46,7 @@ scrape.forEach((p, i) => {
     image_path, gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
-    source_url: p.source_url ?? null,
+    source_url: null, // sources stay private: never shipped with the site
   });
   for (const name of p.perfumers ?? []) {
     const perfumer_id = idOf(perfumers, rows.perfumers, slug(name), () => ({ slug: slug(name), name }));

@@ -13,6 +13,14 @@ export * from "./types";
  */
 async function fromSupabase() {
   if (process.env.CATALOG_SOURCE === "fixture") return false;
+  return catalogueReady();
+}
+
+/** Checked once and cached, so an empty or unreachable Supabase doesn't slow every uncached query. */
+async function catalogueReady() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
   return supabaseHasCatalogue();
 }
 

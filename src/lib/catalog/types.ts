@@ -25,7 +25,7 @@ export type PerfumeCard = {
   image: string | null;
   /** Strongest first. */
   accords: Accord[];
-  /** Out of 10, from Parfumo. */
+  /** Out of 10, from aggregated community ratings. */
   rating: number | null;
   votes: number;
 };
@@ -36,7 +36,7 @@ export type Perfume = PerfumeCard & {
   description: string | null;
   perfumers: { slug: string; name: string }[];
   notes: { top: NoteRef[]; heart: NoteRef[]; base: NoteRef[]; general: NoteRef[] };
-  /** Out of 10, from Parfumo. */
+  /** Out of 10, from aggregated community ratings. */
   longevity: number | null;
   sillage: number | null;
   sourceUrl: string | null;

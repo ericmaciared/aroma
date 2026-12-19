@@ -10,7 +10,6 @@ export function Nav({ account }: { account?: ReactNode }) {
       <Link href="/" className={styles.home} aria-label="Aroma home"><Wordmark /></Link>
       <div className={styles.links}>
         <Link href="/search">Search</Link>
-        <Link href="/design">Design</Link>
         {account}
       </div>
     </nav>
