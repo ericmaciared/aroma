@@ -51,10 +51,10 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
 - **Once Supabase has perfumes**, it switches over by itself. Search runs in Postgres through the `search_perfumes` function (trigram matching on names, houses and notes).
 - **Loading rules** (the Supabase loader must match them):
   - Slug: `slug("<house> <name> <concentration>")`, as in `scripts/fixture.mjs`, e.g. `chanel-bleu-de-chanel-eau-de-parfum`.
-  - Accords: Parfumo's words map onto the 14 families with `src/lib/catalog/accord-map.json`, strength by rank (100, 85, 70, 55, 40). A family that repeats keeps its first rank.
+  - Accords: the source's accord words map onto the 14 families with `src/lib/catalog/accord-map.json`, strength by rank (100, 85, 70, 55, 40). A family that repeats keeps its first rank.
   - Notes without tiers use the `general` position.
   - Bottles go in the public `bottles` storage bucket at `<house-slug>/<perfume-slug>.webp`, saved in `perfumes.image_path`.
-  - Parfumo scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
+  - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
 
 ## Design system
 

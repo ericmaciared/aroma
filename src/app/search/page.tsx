@@ -6,20 +6,23 @@ import { ACCORDS, accordLabel } from "@/design/tokens";
 import { Button, Chip, SearchField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
+import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AutoSubmit } from "./AutoSubmit";
 import styles from "./search.module.css";
 
-export const metadata: Metadata = { title: "Search" };
+export const metadata: Metadata = { title: "Search", description: "Search perfumes by name, house or note, and filter by accord and concentration." };
 
 export default function SearchPage(props: PageProps<"/search">) {
   return (
-    <main className="band">
-      <div className="wrap">
-        <Suspense fallback={<SearchSkeleton />}>
-          <Results searchParams={props.searchParams} />
-        </Suspense>
-      </div>
-    </main>
+    <PageTransition>
+      <main className="band">
+        <div className="wrap">
+          <Suspense fallback={<SearchSkeleton />}>
+            <Results searchParams={props.searchParams} />
+          </Suspense>
+        </div>
+      </main>
+    </PageTransition>
   );
 }
 
@@ -71,8 +74,8 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
         ))}
       </nav>
 
-      <Suspense key={`grid:${searchHref(query)}`} fallback={<><div className={styles.summary}><p className="small mute">Searching…</p></div><PerfumeGridSkeleton /></>}>
-        <Grid query={query} filtered={filtered} />
+      <Suspense key={`grid:${searchHref(query)}`} fallback={<SkeletonOut><div><div className={styles.summary}><p className="small mute">Searching…</p></div><PerfumeGridSkeleton /></div></SkeletonOut>}>
+        <ContentIn><div><Grid query={query} filtered={filtered} /></div></ContentIn>
       </Suspense>
     </>
   );

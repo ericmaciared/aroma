@@ -1,16 +1,22 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Manrope } from "next/font/google";
+import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
 import { Nav } from "@/components/ui";
+import { Footer } from "@/components/site";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const manrope = Manrope({ variable: "--font-manrope", weight: ["400", "500", "600"], subsets: ["latin", "latin-ext"] });
+const instrument = Instrument_Serif({ variable: "--font-instrument", weight: "400", style: ["normal", "italic"], subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: { default: "Aroma", template: "%s · Aroma" },
-  description: "Every perfume, in one open room.",
+  metadataBase: SITE_URL,
+  title: { default: "Aroma: every perfume, in one open room", template: "%s · Aroma" },
+  description: "An open, visual atlas of perfumes: notes, accords, how long each one lasts, and what it feels like to wear.",
+  openGraph: { siteName: "Aroma", type: "website" },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = {
@@ -30,10 +36,11 @@ async function AuthLink() {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={manrope.variable}>
+    <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
         <Nav account={<Suspense fallback={<Link href="/login">Sign in</Link>}><AuthLink /></Suspense>} />
         {children}
+        <Footer />
       </body>
     </html>
   );

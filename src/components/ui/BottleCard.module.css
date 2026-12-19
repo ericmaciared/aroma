@@ -9,7 +9,12 @@
 .card:active .field { transform: scale(0.98); transition-duration: var(--dur-snap); }
 .meta { display: grid; gap: var(--space-1); padding-inline: 2px; }
 .house { color: var(--color-mute); }
-.name { font-size: 20px; font-weight: 500; letter-spacing: -0.02em; line-height: 1.15; }
+.name { font-family: var(--type-title-family); font-size: 26px; font-weight: 400; letter-spacing: -0.01em; line-height: 1.05; }
+.extra { font-weight: 500; }
+.feature { grid-column: span 2; grid-row: span 2; grid-template-rows: 1fr auto; }
+.feature .field { aspect-ratio: auto; min-height: 100%; }
+.feature .name { font-size: var(--type-title-size); }
+@media (max-width: 1000px) { .feature { grid-row: auto; } .feature .field { aspect-ratio: 5 / 4; min-height: 0; } }
 .ghost { border-radius: var(--radius-md); }
 .line { display: block; height: 12px; border-radius: var(--radius-sm); }
 .lineBig { height: 20px; }

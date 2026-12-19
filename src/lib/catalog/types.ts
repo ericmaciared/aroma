@@ -25,7 +25,7 @@ export type PerfumeCard = {
   image: string | null;
   /** Strongest first. */
   accords: Accord[];
-  /** Out of 10, from Parfumo. */
+  /** Out of 10, from aggregated community ratings. */
   rating: number | null;
   votes: number;
 };
@@ -36,7 +36,7 @@ export type Perfume = PerfumeCard & {
   description: string | null;
   perfumers: { slug: string; name: string }[];
   notes: { top: NoteRef[]; heart: NoteRef[]; base: NoteRef[]; general: NoteRef[] };
-  /** Out of 10, from Parfumo. */
+  /** Out of 10, from aggregated community ratings. */
   longevity: number | null;
   sillage: number | null;
   sourceUrl: string | null;
@@ -47,7 +47,10 @@ export type SearchQuery = { q?: string; accord?: AccordKey; house?: string; conc
 export type SearchResult = { items: PerfumeCard[]; total: number; page: number; pageSize: number };
 
 export type HouseSummary = HouseRef & { count: number };
-export type Home = { featured: PerfumeCard[]; houses: HouseSummary[]; accords: AccordKey[]; total: number };
+/** An accord family and how many perfumes have it among their top three. */
+export type AccordSummary = { key: AccordKey; count: number };
+export type Home = { featured: PerfumeCard[]; houses: HouseSummary[]; accords: AccordSummary[]; total: number };
+export const FEATURED = 9;
 
 export const PAGE_SIZE = 24;
 export const CONCENTRATIONS = ["Extrait de Parfum", "Parfum", "Eau de Parfum", "Eau de Toilette", "Eau de Cologne"];

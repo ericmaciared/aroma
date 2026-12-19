@@ -1,7 +1,9 @@
 import { Button } from "@/components/ui";
+import { PageTransition } from "@/components/motion";
 
 export default function NotFound() {
   return (
+    <PageTransition>
     <main className="band">
       <div className="wrap">
         <p className="label mute">Not found</p>
@@ -10,5 +12,6 @@ export default function NotFound() {
         <div className="row"><Button href="/search">Search the catalogue</Button><Button href="/" variant="ghost">Home</Button></div>
       </div>
     </main>
+    </PageTransition>
   );
 }

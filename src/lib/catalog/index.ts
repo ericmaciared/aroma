@@ -1,10 +1,12 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch } from "./fixture";
-import { supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch } from "./supabase";
+import { fixtureAll, fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch, fixtureSlugs } from "./fixture";
+import { supabaseAll, supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch, supabaseSlugs } from "./supabase";
 import type { PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
+export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
+import { placePerfumes } from "./map";
 
 /**
  * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
@@ -13,6 +15,14 @@ export * from "./types";
  */
 async function fromSupabase() {
   if (process.env.CATALOG_SOURCE === "fixture") return false;
+  return catalogueReady();
+}
+
+/** Checked once and cached, so an empty or unreachable Supabase doesn't slow every uncached query. */
+async function catalogueReady() {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("catalog");
   return supabaseHasCatalogue();
 }
 
@@ -43,6 +53,20 @@ export async function getRelated(p: PerfumeCard, limit = 4) {
   "use cache";
   cached();
   return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
+}
+
+/** Every perfume with a bottle, placed on the accord wheel. */
+export async function getMapPoints() {
+  "use cache";
+  cached();
+  return placePerfumes((await fromSupabase()) ? await supabaseAll() : fixtureAll());
+}
+
+/** Every perfume slug, most rated first: for the sitemap. */
+export async function listPerfumeSlugs() {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseSlugs() : fixtureSlugs();
 }
 
 /** Reads /search's URL parameters into a query, dropping anything unknown. */

@@ -1,4 +1,4 @@
-// Turns a Parfumo scrape (JSON list) into catalogue table rows for the site's offline fixture.
+// Turns a catalogue scrape (JSON list) into catalogue table rows for the site's offline fixture.
 // Usage: node scripts/fixture.mjs <scrape.json> <webp-dir>
 // Writes src/lib/catalog/fixture.json and copies bottles to public/bottles/<house>/<slug>.webp.
 // The Supabase loader should follow the same rules: slug(), accords by rank, 'general' notes.
@@ -16,6 +16,10 @@ export const slug = (s) =>
 
 const houses = new Map(), perfumers = new Map(), notes = new Map();
 const rows = { houses: [], perfumers: [], notes: [], perfumes: [], perfume_perfumers: [], perfume_notes: [], perfume_accords: [] };
+const noteFamily = (name) => {
+  const n = ` ${name.toLowerCase()} `;
+  return accordMap.notes.find(([k]) => n.includes(k))?.[1] ?? null;
+};
 const idOf = (map, list, key, make) => {
   if (!map.has(key)) { const row = { id: list.length + 1, ...make() }; map.set(key, row.id); list.push(row); }
   return map.get(key);
@@ -42,7 +46,7 @@ scrape.forEach((p, i) => {
     image_path, gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
-    source_url: p.source_url ?? null,
+    source_url: null, // sources stay private: never shipped with the site
   });
   for (const name of p.perfumers ?? []) {
     const perfumer_id = idOf(perfumers, rows.perfumers, slug(name), () => ({ slug: slug(name), name }));
@@ -50,7 +54,7 @@ scrape.forEach((p, i) => {
   }
   for (const position of ["top", "heart", "base", "unstructured"]) {
     (p.notes?.[position] ?? []).forEach((name, sort) => {
-      const note_id = idOf(notes, rows.notes, slug(name), () => ({ slug: slug(name), name, family: null }));
+      const note_id = idOf(notes, rows.notes, slug(name), () => ({ slug: slug(name), name, family: noteFamily(name) }));
       rows.perfume_notes.push({ perfume_id: id, note_id, position: position === "unstructured" ? "general" : position, sort });
     });
   }
