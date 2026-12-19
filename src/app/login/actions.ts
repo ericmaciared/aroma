@@ -21,7 +21,7 @@ export async function signIn(form: FormData) {
     email: field(form, "email"),
     password: String(form.get("password") ?? ""),
   });
-  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/login?error=${encodeURIComponent(error.code ?? "unknown")}`);
   const next = field(form, "next");
   redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
 }
@@ -33,7 +33,7 @@ export async function signUp(form: FormData) {
     password: String(form.get("password") ?? ""),
     options: { emailRedirectTo: `${await origin()}/auth/callback` },
   });
-  if (error) redirect(`/login?error=${encodeURIComponent(error.message)}`);
+  if (error) redirect(`/login?error=${encodeURIComponent(error.code ?? "unknown")}`);
   redirect("/login?check=email");
 }
 

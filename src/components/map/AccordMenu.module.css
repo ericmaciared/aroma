@@ -1,0 +1,26 @@
+.menu { position: relative; width: 100%; }
+
+.trigger { display: flex; align-items: center; gap: 10px; width: 100%; min-height: var(--layout-tap); padding: 0 14px 0 12px; font: inherit; font-size: 15px; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-pill); cursor: pointer; text-align: left; transition: border-color var(--dur-snap) var(--ease-snap), box-shadow var(--dur-snap) var(--ease-snap); }
+.trigger:hover { border-color: color-mix(in srgb, var(--color-ink) 35%, transparent); }
+.trigger[aria-expanded="true"] { border-color: var(--color-ink); }
+.trigger:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; }
+.trigger > span:nth-child(2) { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.swatch { width: 18px; height: 18px; flex: none; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(29, 28, 26, 0.12); }
+.swatch[data-empty] { background: conic-gradient(#f2d55c, #a9cf86, #a8d4de, #d9cdf0, #eeb1c0, #f2a38f, #e9b45e, #6f5e5a, #c4a585, #f2d55c); }
+.chevron { color: var(--color-mute); flex: none; transition: rotate var(--dur-snap) var(--ease-snap); }
+.trigger[aria-expanded="true"] .chevron { rotate: 180deg; }
+
+/* The swatch panel: accord colours, always with dark text, like the home tiles. */
+.panel { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: 300px; max-width: calc(100vw - 2 * var(--layout-gutter)); display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; padding: 8px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift); outline: none; transform-origin: top left; animation: menu-in var(--dur-move) var(--ease-liquid) both; }
+.option { display: flex; align-items: center; justify-content: space-between; gap: 6px; min-height: 40px; padding: 0 12px; border-radius: var(--radius-md); background: var(--c); color: #1d1c1a; font-size: 14px; cursor: pointer; transition: transform var(--dur-snap) var(--ease-snap), box-shadow var(--dur-snap) var(--ease-snap); }
+.option[data-active] { box-shadow: 0 0 0 2px var(--color-paper), 0 0 0 4px var(--color-ink); }
+.option[aria-disabled] { opacity: 0.3; cursor: not-allowed; }
+.option[aria-selected="true"] { font-weight: 600; }
+/* Smoky is the one dark accord: light text on it. */
+.option:nth-child(13) { color: #f6f4ef; }
+
+@keyframes menu-in { from { opacity: 0; transform: translateY(-6px) scale(0.98); } }
+@media (prefers-reduced-motion: no-preference) {
+  .option { animation: menu-option-in var(--dur-move) var(--ease-liquid) both; animation-delay: calc(var(--i) * 12ms); }
+}
+@keyframes menu-option-in { from { opacity: 0; transform: translateY(4px); } }

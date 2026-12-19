@@ -6,6 +6,8 @@ import { accordLabel } from "@/design/tokens";
 import { AccordBars, Chip, FadeImage, ScentField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
 export async function generateStaticParams() {
@@ -17,26 +19,45 @@ export async function generateMetadata({ params }: PageProps<"/perfume/[slug]">)
   const p = await getPerfume((await params).slug);
   if (!p) return { title: "Not found" };
   const line = [p.house.name, p.concentration, p.year].filter(Boolean).join(" · ");
-  return { title: `${p.name} by ${p.house.name}`, description: `${p.name}, ${line}. ${p.accords.slice(0, 3).map((a) => accordLabel(a.key)).join(", ")}.` };
+  const description = `${p.tagline ?? summary(p)} ${line}.`;
+  return {
+    title: `${p.name} by ${p.house.name}`,
+    description,
+    alternates: { canonical: `/perfume/${p.slug}` },
+    openGraph: { title: `${p.name} by ${p.house.name}`, description, url: `/perfume/${p.slug}`, type: "article" },
+  };
 }
 
 export default function PerfumePage(props: PageProps<"/perfume/[slug]">) {
   return (
-    <Suspense fallback={<PerfumeSkeleton />}>
-      <PerfumeDetails params={props.params} />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<SkeletonOut><PerfumeSkeleton /></SkeletonOut>}>
+        <ContentIn><div><PerfumeDetails params={props.params} /></div></ContentIn>
+      </Suspense>
+    </PageTransition>
   );
 }
 
-const GENDER = { women: "For women", men: "For men", unisex: "Shared" } as const;
+const GENDER = { women: "Made for women", men: "Made for men", unisex: "Made to share" } as const;
 const score = (n: number | null) => (n === null ? "–" : n.toFixed(1));
 
 async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "params">) {
   const p = await getPerfume((await params).slug);
   if (!p) notFound();
   const field = { accords: p.accords, seed: p.slug };
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: p.name,
+    brand: { "@type": "Brand", name: p.house.name },
+    category: ["Perfume", p.concentration].filter(Boolean).join(" > "),
+    description: p.tagline ?? summary(p),
+    ...(p.image ? { image: new URL(p.image, SITE_URL).toString() } : {}),
+    ...(p.year ? { releaseDate: String(p.year) } : {}),
+  };
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
@@ -50,7 +71,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             {[p.concentration, p.year].filter(Boolean).map((x) => ` · ${x}`)}
           </p>
           <h1>{p.name}</h1>
-          {p.tagline && <p className="lead">{p.tagline}</p>}
+          <p className={styles.tagline}>{p.tagline ?? summary(p)}</p>
           {p.gender && <p className="small mute">{GENDER[p.gender]}</p>}
 
           {p.accords.length > 0 && (
@@ -63,10 +84,13 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           )}
 
           {p.votes > 0 && (
-            <section className={styles.stats} aria-label="Ratings">
-              <div><span className="big">{score(p.rating)}</span><span className="small mute">Rating · {p.votes.toLocaleString("en")} votes</span></div>
-              <div><span className="big">{score(p.longevity)}</span><span className="small mute">Longevity</span></div>
-              <div><span className="big">{score(p.sillage)}</span><span className="small mute">Sillage</span></div>
+            <section className={styles.profile} aria-label="How it wears">
+              <div className={styles.rating}>
+                <span className={styles.score}>{score(p.rating)}<small>/10</small></span>
+                <span className="small mute">{p.votes.toLocaleString("en")} ratings</span>
+              </div>
+              <Meter label="Longevity" value={p.longevity} words={LONGEVITY} />
+              <Meter label="Sillage" value={p.sillage} words={SILLAGE} />
             </section>
           )}
 
@@ -77,14 +101,39 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           {p.perfumers.length > 0 && (
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x) => x.name).join(", ")}</p>
           )}
-          {p.sourceUrl && <p className="small mute">Notes and scores out of 10 from <a href={p.sourceUrl} rel="noopener" target="_blank">Parfumo</a>.</p>}
         </div>
       </main>
-      <Suspense fallback={<section className="band"><div className="wrap"><div className={styles.more}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
+      <Suspense fallback={<section className="band"><div className="wrap"><div className={`${styles.more} rise`}><h2>More from {p.house.name}</h2></div><PerfumeGridSkeleton count={4} /></div></section>}>
         <Related perfume={p} />
       </Suspense>
     </>
   );
+}
+
+/** Words for a 0 to 10 score, from the lowest band up. */
+const LONGEVITY = ["Fleeting", "Short", "Moderate", "Long-lasting", "Very long-lasting"];
+const SILLAGE = ["Close to the skin", "Soft", "Moderate", "Strong", "Fills the room"];
+const band = (v: number, words: string[]) => words[Math.min(words.length - 1, Math.max(0, Math.floor((v - 3) / 1.4)))];
+
+function Meter({ label, value, words }: { label: string; value: number | null; words: string[] }) {
+  if (value === null) return null;
+  return (
+    <div className={styles.meter}>
+      <span className="label mute">{label}</span>
+      <span className={styles.meterWord}>{band(value, words)}</span>
+      <span className={styles.meterBar} role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={value} aria-label={`${label} ${value} out of 10`}>
+        {Array.from({ length: 10 }, (_, i) => <i key={i} data-on={i < Math.round(value) || undefined} />)}
+      </span>
+    </div>
+  );
+}
+
+/** A one-line portrait from the accords, used until a perfume has its own tagline. */
+function summary(p: Perfume) {
+  const [a, b, c] = p.accords.map((x) => accordLabel(x.key).toLowerCase());
+  if (!a) return "";
+  const article = /^[aeiou]/.test(a) ? "An" : "A";
+  return `${article} ${a} perfume${b ? ` with ${c ? `${b} and ${c}` : b} facets` : ""}.`;
 }
 
 function Notes({ notes }: { notes: Perfume["notes"] }) {
@@ -92,7 +141,7 @@ function Notes({ notes }: { notes: Perfume["notes"] }) {
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
   return (
-    <section className={styles.section}>
+    <section className={`${styles.section} rise`}>
       <h2 className={styles.h}>Notes</h2>
       <dl className={styles.pyramid}>
         {shown.map(([label, list]) => (
@@ -112,7 +161,7 @@ async function Related({ perfume }: { perfume: Perfume }) {
   return (
     <section className="band">
       <div className="wrap">
-        <div className={styles.more}>
+        <div className={`${styles.more} rise`}>
           <h2>More from {perfume.house.name}</h2>
           <Link href={searchHref({ house: perfume.house.slug })} className="small">See all</Link>
         </div>

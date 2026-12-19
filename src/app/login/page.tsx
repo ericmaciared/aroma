@@ -4,6 +4,19 @@ import { signIn, signInWithGoogle, signUp } from "./actions";
 
 export const metadata = { title: "Sign in" };
 
+/** Known error codes only: the URL never decides what the page says. */
+const ERRORS: Record<string, string> = {
+  invalid_credentials: "That email and password don't match. Try again, or create an account.",
+  email_not_confirmed: "Confirm your email first: the link is in your inbox.",
+  user_already_exists: "There's already an account with that email. Sign in instead.",
+  weak_password: "Choose a longer password, at least 8 characters.",
+  over_request_rate_limit: "Too many tries. Wait a minute and try again.",
+  auth: "That sign-in link expired. Try again.",
+  confirm: "That confirmation link expired. Sign in to get a new one.",
+  google: "Google sign-in didn't start. Try again.",
+  unknown: "Something went wrong signing in. Try again.",
+};
+
 export default function LoginPage(props: PageProps<"/login">) {
   return (
     <Suspense fallback={<main className="narrow band" />}>
@@ -21,10 +34,10 @@ async function Content({ searchParams }: PageProps<"/login">) {
   return (
     <main className="narrow band">
       <h1>Sign in</h1>
-      <p className="mute">Keep your collection, follow people and write reviews.</p>
+      <p className="mute" style={{ marginTop: 16 }}>Keep your collection, follow people and write reviews.</p>
 
       {checkEmail && <p className="notice">Check your email for a link to confirm your account.</p>}
-      {error && <p className="notice error">Sign in failed: {error === "auth" ? "the link expired, try again" : error}</p>}
+      {error && <p className="notice error" role="alert">{ERRORS[error] ?? ERRORS.unknown}</p>}
 
       <form action={signInWithGoogle}>
         <button className="button wide">Continue with Google</button>

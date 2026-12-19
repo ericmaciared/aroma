@@ -9,10 +9,12 @@ body {
   overflow-x: clip; -webkit-font-smoothing: antialiased;
 }
 h1, h2, h3, p { margin: 0; }
-h1 { font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); letter-spacing: var(--type-display-tracking); }
-h2 { font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-leading); letter-spacing: var(--type-title-tracking); }
-h3 { font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-leading); letter-spacing: var(--type-heading-tracking); }
+h1 { font-family: var(--type-display-family); font-size: var(--type-display-size); font-weight: var(--type-display-weight); line-height: var(--type-display-leading); letter-spacing: var(--type-display-tracking); }
+h2 { font-family: var(--type-title-family); font-size: var(--type-title-size); font-weight: var(--type-title-weight); line-height: var(--type-title-leading); letter-spacing: var(--type-title-tracking); }
+h3 { font-family: var(--type-heading-family); font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); line-height: var(--type-heading-leading); letter-spacing: var(--type-heading-tracking); }
 a { color: inherit; }
+h1 em, h2 em, .hero-type em { font-style: italic; }
+.hero-type { font-family: var(--type-hero-family); font-size: var(--type-hero-size); font-weight: var(--type-hero-weight); line-height: var(--type-hero-leading); letter-spacing: var(--type-hero-tracking); }
 img { max-width: 100%; display: block; }
 :focus-visible { outline: 2px solid var(--color-ink); outline-offset: 2px; border-radius: var(--radius-sm); }
 ::selection { background: var(--color-pollen); color: var(--color-on-field); }
@@ -42,3 +44,5 @@ input, textarea { font: inherit; font-size: 16px; min-height: var(--layout-tap);
 .stats { display: flex; flex-wrap: wrap; gap: clamp(20px, 4vw, 40px); margin-block: var(--space-5); }
 .stats div { display: grid; }
 .big { font-size: 44px; font-weight: 500; letter-spacing: -0.04em; line-height: 1; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }

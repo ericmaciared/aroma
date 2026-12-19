@@ -1,6 +1,6 @@
 import { ACCORDS } from "@/design/tokens";
 import data from "./fixture.json";
-import { familyToKey, PAGE_SIZE, type DbFamily, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
+import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
 
 /**
  * The catalogue read from src/lib/catalog/fixture.json: the same table rows Supabase holds,
@@ -58,15 +58,19 @@ export function fixtureSearch({ q, accord, house, concentration, sort = "popular
 }
 
 export function fixtureHome(): Home {
-  const present = new Set(cards.flatMap((c) => c.accords.slice(0, 3).map((a) => a.key)));
+  const top3 = cards.flatMap((c) => c.accords.slice(0, 3).map((a) => a.key));
   return {
-    featured: [...cards].sort(byPopular).slice(0, 8),
+    featured: cards.filter((c) => c.image).sort(byPopular).slice(0, FEATURED),
     houses: data.houses.map((h) => ({ slug: h.slug, name: h.name, count: data.perfumes.filter((p) => p.house_id === h.id).length })),
-    accords: ACCORDS.filter((k) => present.has(k)),
+    accords: ACCORDS.map((key) => ({ key, count: top3.filter((k) => k === key).length })).filter((a) => a.count > 0),
     total: cards.length,
   };
 }
 
+export const fixtureSlugs = () => data.perfumes.map((p) => p.slug);
+
 export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {
   return cards.filter((c) => c.house.slug === p.house.slug && c.slug !== p.slug).sort(byPopular).slice(0, limit);
 }
+
+export const fixtureAll = (): PerfumeCard[] => cards.filter((c) => c.image);

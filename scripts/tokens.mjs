@@ -12,9 +12,9 @@ const add = (name, value) => lines.push(`  --${name}: ${value};`);
 
 for (const [k, v] of Object.entries(t.color)) add(`color-${kebab(k)}`, v.light === v.dark ? v.light : `light-dark(${v.light}, ${v.dark})`);
 for (const [k, v] of Object.entries(t.accord)) add(`accord-${k}`, v.color);
-add("font-sans", t.font.sans);
+for (const [k, v] of Object.entries(t.font)) add(`font-${k}`, v);
 for (const [k, v] of Object.entries(t.type)) {
-  add(`type-${k}-size`, v.size); add(`type-${k}-weight`, v.weight);
+  add(`type-${k}-family`, `var(--font-${v.family})`); add(`type-${k}-size`, v.size); add(`type-${k}-weight`, v.weight);
   add(`type-${k}-leading`, v.leading); add(`type-${k}-tracking`, v.tracking);
 }
 for (const [k, v] of Object.entries(t.space)) add(`space-${k}`, v);
