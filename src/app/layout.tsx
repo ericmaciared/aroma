@@ -1,19 +1,26 @@
 import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Instrument_Serif, Inter } from "next/font/google";
+import { Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
+import { Nav } from "@/components/ui";
 import "./globals.css";
 
-const serif = Instrument_Serif({ variable: "--font-serif", weight: "400", subsets: ["latin"] });
-const sans = Inter({ variable: "--font-sans", subsets: ["latin"] });
+const manrope = Manrope({ variable: "--font-manrope", weight: ["400", "500", "600"], subsets: ["latin", "latin-ext"] });
 
 export const metadata: Metadata = {
-  title: { default: "Scent atlas", template: "%s · Scent atlas" },
-  description: "An editorial, visual perfume directory.",
+  title: { default: "Aroma", template: "%s · Aroma" },
+  description: "Every perfume, in one open room.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f3f2ee" },
+    { media: "(prefers-color-scheme: dark)", color: "#161614" },
+  ],
+};
 
 async function AuthLink() {
   const supabase = await createClient();
@@ -23,14 +30,9 @@ async function AuthLink() {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
+    <html lang="en" className={manrope.variable}>
       <body>
-        <nav className="top">
-          <Link className="logo" href="/">Scent atlas</Link>
-          <Suspense fallback={<Link href="/login">Sign in</Link>}>
-            <AuthLink />
-          </Suspense>
-        </nav>
+        <Nav account={<Suspense fallback={<Link href="/login">Sign in</Link>}><AuthLink /></Suspense>} />
         {children}
       </body>
     </html>

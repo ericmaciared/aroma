@@ -1,12 +1,13 @@
 {
-  "name": "perfume-directory",
+  "name": "aroma",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/tokens.mjs && next dev",
+    "build": "node scripts/tokens.mjs --check && next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "node scripts/tokens.mjs --check && eslint",
+    "tokens": "node scripts/tokens.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",

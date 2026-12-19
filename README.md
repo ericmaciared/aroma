@@ -1,9 +1,10 @@
-# Scent atlas
+# Aroma
 
 An editorial, visual perfume directory with social features. Next.js (App Router) on Vercel, with Supabase for the database and accounts.
 
 - **Concept and decisions:** see the product concept doc in the project thread.
-- **Visual prototype:** `design/prototype.html` (open it in a browser). Six fictional perfumes, each shown as a generative portrait or a mood board.
+- **Design system:** live at `/design` when the app runs. Tokens live in `src/design/tokens.json`; see [Design system](#design-system).
+- **Visual prototype:** `design/prototype.html` (an early exploration, superseded by the design system).
 
 ## What works now
 
@@ -39,6 +40,18 @@ Open http://localhost:3000.
 2. Add the environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, or connect the Supabase integration from the Vercel Marketplace, which sets them for you.
 3. Deploy, then add the deployment URL to Supabase's redirect URLs (step 1.3).
 
+## Design system
+
+One source of truth: `src/design/tokens.json` (colours with light and dark values, the 14 accord families, type scale, spacing, radius, shadows, motion, layout).
+
+- `npm run tokens` turns it into `src/design/tokens.css` (CSS custom properties). `dev` runs it for you; `build` and `lint` fail if the CSS is out of date.
+- `src/design/tokens.ts` exposes the same values to TypeScript; `src/design/field.ts` builds a perfume's colour field from its accords (deterministic per perfume).
+- `src/design/motion.css`: lift, press, drift, float and reveal, plus the card-to-page morph timing for React `<ViewTransition>`. Only transform and opacity animate; reduced motion turns it off.
+- Components in `src/components/ui/` (CSS Modules, tokens only, no raw colours): `Wordmark`, `Button`, `Chip`, `AccordBars`, `ScentField`, `BottleCard`, `SearchField`, `Nav`.
+- `/design` shows everything live, and `/design/<slug>` is a sample perfume page that the cards morph into.
+
+Rule of thumb: never write a raw colour, size or duration in a component. Add a token instead.
+
 ## Structure
 
 ```
@@ -50,7 +63,11 @@ src/
   app/auth/confirm/         token-hash email confirmation (for custom email templates)
   app/account/              account page and profile update
 supabase/migrations/        database schema and security policies
-design/prototype.html       visual prototype
+src/design/                 tokens (json, generated css, ts), colour field, motion
+src/components/ui/          design-system components
+src/app/design/             live style page and sample perfume pages
+public/bottles/             sample bottle cut-outs for the style page
+design/prototype.html       early visual prototype
 ```
 
 ## Next steps

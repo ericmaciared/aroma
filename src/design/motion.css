@@ -1,0 +1,30 @@
+/* Aroma motion. Only transform and opacity animate. Durations come from tokens and drop to 0 with reduced motion. */
+
+/* Lift on hover: snappy. */
+.lift { transition: transform var(--dur-snap) var(--ease-snap), box-shadow var(--dur-snap) var(--ease-snap); }
+@media (hover: hover) { .lift:hover { transform: translateY(-4px); box-shadow: var(--shadow-lift); } }
+
+/* Press: a quick squeeze, back on release. */
+.press { transition: transform var(--dur-snap) var(--ease-snap); }
+.press:active { transform: scale(0.97); }
+
+/* Ambient drift for colour fields and floating bottles: slow, airy, never on reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .drift { animation: aroma-drift var(--dur-drift) var(--ease-drift) infinite alternate; }
+  .float { animation: aroma-float calc(var(--dur-drift) * 0.6) var(--ease-drift) infinite alternate; }
+}
+@keyframes aroma-drift {
+  from { transform: translate(-6%, -4%) rotate(0deg) scale(1.15); }
+  to   { transform: translate(6%, 5%) rotate(8deg) scale(1.25); }
+}
+@keyframes aroma-float { to { transform: translateY(-10px); } }
+
+/* Reveal on enter: a short rise and fade. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { animation: aroma-reveal var(--dur-liquid) var(--ease-liquid) both; }
+}
+@keyframes aroma-reveal { from { opacity: 0; transform: translateY(12px); } }
+
+/* Card-to-page morph (React <ViewTransition share="morph">): liquid timing. */
+::view-transition-group(.morph) { animation-duration: var(--dur-liquid); animation-timing-function: var(--ease-liquid); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-move); animation-timing-function: var(--ease-snap); }

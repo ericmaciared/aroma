@@ -1,0 +1,2 @@
+.word { font-size: var(--type-wordmark-size); font-weight: var(--type-wordmark-weight); line-height: var(--type-wordmark-leading); letter-spacing: var(--type-wordmark-tracking); white-space: nowrap; }
+.dot { color: var(--color-pollen-ink); transition: color var(--dur-liquid) var(--ease-liquid); }

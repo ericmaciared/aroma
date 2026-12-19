@@ -1,0 +1,5 @@
+.bars { display: grid; gap: var(--space-2); }
+.bar { display: grid; grid-template-columns: 7em minmax(0, 1fr); gap: var(--space-3); align-items: center; font-size: 14px; }
+.bar i { display: block; height: 8px; width: var(--w); border-radius: 4px; transform-origin: left; }
+@media (prefers-reduced-motion: no-preference) { .bar i { animation: grow var(--dur-liquid) var(--ease-liquid) both; } }
+@keyframes grow { from { transform: scaleX(0); } }
