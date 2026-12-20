@@ -7,7 +7,7 @@ import { AccordBars, BottleImage, Chip, ScentField } from "@/components/ui";
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
-import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { entityHref, getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
@@ -69,7 +69,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
 
         <div className={`${styles.info} reveal`}>
           <p className="label mute">
-            <Link href={searchHref({ house: p.house.slug })}>{p.house.name}</Link>
+            <Link href={entityHref("house", p.house.slug)}>{p.house.name}</Link>
             {[p.concentration, p.year].filter(Boolean).map((x) => ` · ${x}`)}
           </p>
           <h1>{p.name}</h1>
@@ -101,7 +101,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           {p.description && <p>{p.description}</p>}
 
           {p.perfumers.length > 0 && (
-            <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x) => x.name).join(", ")}</p>
+            <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={entityHref("perfumer", x.slug)}>{x.name}</Link></span>)}</p>
           )}
         </div>
       </main>
@@ -150,7 +150,7 @@ function Notes({ notes }: { notes: Perfume["notes"] }) {
         {shown.map(([label, list]) => (
           <div key={label}>
             {(shown.length > 1 || label !== "Notes") && <dt className="label mute">{label}</dt>}
-            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={searchHref({ q: n.name })}>{n.name}</Chip>)}</dd>
+            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}</dd>
           </div>
         ))}
       </dl>
@@ -166,7 +166,7 @@ async function Related({ perfume }: { perfume: Perfume }) {
       <div className="wrap">
         <div className={`${styles.more} rise`}>
           <h2>More from {perfume.house.name}</h2>
-          <Link href={searchHref({ house: perfume.house.slug })} className="small">See all</Link>
+          <Link href={entityHref("house", perfume.house.slug)} className="small">See all</Link>
         </div>
         <PerfumeGrid perfumes={related} />
       </div>

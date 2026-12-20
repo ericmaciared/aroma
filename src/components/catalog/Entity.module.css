@@ -1,0 +1,81 @@
+.page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(24px, 4vw, 64px); padding: var(--space-4) var(--layout-gutter) var(--space-6); max-width: var(--layout-max); margin-inline: auto; align-items: start; }
+.field { aspect-ratio: 4 / 5; position: sticky; top: calc(var(--layout-nav) + var(--space-4)); border-radius: var(--radius-lg); overflow: hidden; }
+.info { display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-4); }
+.info a { text-decoration-color: var(--color-line); text-underline-offset: 3px; }
+.facts { display: flex; flex-wrap: wrap; gap: var(--space-3) clamp(24px, 4vw, 48px); margin: var(--space-2) 0 0; padding-block: var(--space-4); border-block: 1px solid var(--color-line); }
+.facts div { display: grid; gap: var(--space-1); }
+.facts dd { margin: 0; font-family: var(--type-title-family); font-size: 28px; line-height: 1.1; }
+.story { display: grid; gap: var(--space-3); font-size: 18px; line-height: 1.6; max-width: 36em; }
+.story p, .noteLead p { margin: 0; }
+.section { display: grid; gap: var(--space-3); margin-top: var(--space-3); }
+.h { font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); letter-spacing: var(--type-heading-tracking); }
+.chips { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+
+/* The header picture */
+.initial { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--type-title-family); font-style: italic; font-size: clamp(120px, 18vw, 260px); line-height: 1; color: color-mix(in srgb, var(--color-ink) 70%, transparent); }
+.bottles { position: absolute; inset: 0; }
+.bottle { position: absolute; bottom: 8%; width: 46%; aspect-ratio: 4 / 5; filter: drop-shadow(var(--shadow-bottle)); transition: transform var(--dur-move) var(--ease-liquid); }
+.bottle img, .bottle svg { width: 100%; height: 100%; object-fit: contain; }
+/* The most rated stands in front and in the middle; the others flank it a little smaller and higher. */
+.bottle:nth-child(1) { left: 20%; width: 60%; bottom: 6%; z-index: 3; }
+.bottle:nth-child(2) { left: -2%; width: 46%; bottom: 14%; z-index: 2; }
+.bottle:nth-child(3) { left: 56%; width: 46%; bottom: 14%; z-index: 1; }
+.bottles[data-count="1"] .bottle { left: 12%; width: 76%; }
+.bottles[data-count="2"] .bottle:nth-child(1) { left: 4%; width: 56%; }
+.bottles[data-count="2"] .bottle:nth-child(2) { left: 44%; width: 52%; }
+@media (hover: hover) { .bottle:hover { transform: translateY(-8px); } }
+
+/* A note: a full-width colour field with its painting, then its facts in columns and how it's made */
+.noteHero { position: relative; overflow: hidden; }
+.noteInner { position: relative; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; padding: clamp(32px, 6vw, 88px) var(--layout-gutter); }
+.noteCopy { display: grid; gap: var(--space-4); align-content: center; }
+.noteCopy a { text-underline-offset: 3px; }
+.noteName { margin: 0; font-size: clamp(56px, 7vw + 12px, 120px); line-height: 0.95; }
+.noteLead { display: grid; gap: var(--space-3); font-family: var(--type-title-family); font-size: clamp(20px, 1.2vw + 14px, 26px); line-height: 1.3; max-width: 26em; }
+.noteArt { position: relative; aspect-ratio: 1; max-width: 520px; width: 100%; justify-self: center; }
+.noteArt img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(var(--shadow-bottle)); }
+.noteFacts { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(24px, 4vw, 64px); align-items: start; }
+.noteFacts > section { margin-top: 0; }
+.about { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr); gap: clamp(24px, 4vw, 64px); margin-top: var(--space-7); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+.aboutText { display: grid; gap: var(--space-5); align-content: start; }
+.about p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 34em; }
+
+.pairs { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-2); }
+.pairs li { display: grid; grid-template-columns: minmax(0, 11.5em) minmax(40px, 1fr) 3em; align-items: center; gap: var(--space-3); }
+.pairs li > a { justify-self: start; max-width: 100%; }
+.pairBar { display: block; height: 6px; border-radius: 3px; background: var(--color-line); overflow: hidden; }
+.pairBar i { display: block; height: 100%; width: var(--w); background: var(--color-ink); }
+.pairShare { font-family: var(--type-display-family); font-size: 22px; text-align: right; }
+
+/* Where a note sits */
+.tiers { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.tiers > div { display: grid; gap: var(--space-1); }
+.tierShare { font-family: var(--type-display-family); font-size: 36px; line-height: 1; letter-spacing: -0.03em; }
+.tierBar { display: block; height: 6px; border-radius: 3px; background: var(--color-line); overflow: hidden; }
+.tierBar i { display: block; height: 100%; width: var(--w); background: var(--color-ink); }
+
+/* Houses and perfumers */
+.names { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.names li { white-space: nowrap; }
+
+/* The perfumes */
+.gridHead { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3) var(--space-4); margin-bottom: var(--space-5); }
+.sorts { display: flex; gap: var(--space-4); font-size: var(--type-small-size); }
+.sorts a { color: var(--color-mute); text-decoration: none; padding-block: 4px; border-bottom: 1px solid transparent; }
+.sorts a[aria-current] { color: var(--color-ink); border-bottom-color: var(--color-ink); }
+.pages { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-7); }
+
+.ghostField { background: color-mix(in srgb, var(--color-line) 45%, transparent); }
+.ghostLine { display: block; border-radius: var(--radius-sm); }
+
+@media (max-width: 900px) {
+  .noteFacts { grid-template-columns: 1fr 1fr; }
+  .noteFacts > section:last-child { grid-column: 1 / -1; }
+}
+@media (max-width: 800px) {
+  .noteInner { grid-template-columns: 1fr; }
+  .noteArt { max-width: 280px; grid-row: 1; }
+  .noteFacts, .about { grid-template-columns: 1fr; }
+  .page { grid-template-columns: 1fr; padding-top: 0; }
+  .field { position: relative; top: 0; margin-inline: calc(var(--layout-gutter) * -1); border-radius: 0; aspect-ratio: 5 / 4; }
+}

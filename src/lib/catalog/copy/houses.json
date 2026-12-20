@@ -1,0 +1,78 @@
+{
+  "chanel": {
+    "founded": 1910,
+    "country": "France",
+    "description": "Gabrielle Chanel opened her first boutique in Paris in 1910, and in 1921 she asked Ernest Beaux for a perfume that smelled of a woman rather than a flower. No. 5, built on a cloud of aldehydes, became the most famous perfume in the world. Since then Chanel has kept its perfumers in-house, from Beaux to Henri Robert, Jacques Polge and now his son Olivier, and still grows its own jasmine and May rose in Grasse."
+  },
+  "guerlain": {
+    "founded": 1828,
+    "country": "France",
+    "description": "Pierre-François Pascal Guerlain opened his perfumery on the rue de Rivoli in 1828, and five generations of the family wrote its perfumes after him. Aimé's Jicky, Jacques's Shalimar and Mitsouko, and Jean-Paul's Vetiver and Habit Rouge share a family accord, the Guerlinade, of bergamot, iris, vanilla and tonka. Thierry Wasser became its first perfumer from outside the family in 2008."
+  },
+  "dior": {
+    "founded": 1946,
+    "country": "France",
+    "description": "Christian Dior launched his couture house in 1946 and his first perfume, Miss Dior, a year later, wanting women to leave a trail of his dresses behind them. Edmond Roudnitska's Diorissimo and Eau Sauvage set the house's taste for clear, airy compositions. François Demachy led its perfumery for fifteen years and wrote Sauvage, and Francis Kurkdjian took over in 2021."
+  },
+  "yves-saint-laurent": {
+    "founded": 1961,
+    "country": "France",
+    "description": "Yves Saint Laurent founded his couture house in 1961 and launched his first perfume, Y, in 1964. Opium, in 1977, was a scandal and a sensation, and Kouros, Paris and Black Opium carried the same appetite for provocation. The perfumes have always followed the clothes: bold, a little louche and made for the night."
+  },
+  "giorgio-armani": {
+    "founded": 1975,
+    "country": "Italy",
+    "description": "Giorgio Armani founded his house in Milan in 1975 and brought its soft tailoring to perfume. Acqua di Giò, in 1996, captured the Mediterranean in a bottle and defined a generation of fresh perfumes. The Armani Privé collection, begun in 2004, is its quieter, more precious side, built around single materials such as oud, iris and incense."
+  },
+  "hermes": {
+    "founded": 1837,
+    "country": "France",
+    "description": "Hermès began in 1837 as a harness maker in Paris, and its first perfume, Eau d'Hermès, arrived in 1951 smelling of the leather inside a handbag. Jean-Claude Ellena, its in-house perfumer from 2004, gave it a style of light, transparent sketches, from Terre d'Hermès to the Jardin series. Christine Nagel has led its perfumery since 2016, with a warmer, more tactile hand."
+  },
+  "tom-ford": {
+    "country": "United States",
+    "description": "Tom Ford launched his beauty line in 2006 with Black Orchid, dark and opulent, and followed it with the Private Blend collection a year later. Tobacco Vanille, Oud Wood and Lost Cherry made luxury niche perfume a mainstream idea. The perfumes are unapologetically sensual: rich materials, high concentration and names that promise a little trouble."
+  },
+  "jo-malone": {
+    "country": "United Kingdom",
+    "description": "Jo Malone began by making scented bath oils and facials for her London clients, and opened her first shop on Walton Street in 1994. Her colognes are simple by design, built around one or two ideas such as lime with basil or wood sage with sea salt, so they can be layered together. The cream and black boxes became a British gift-giving ritual."
+  },
+  "jean-paul-gaultier": {
+    "country": "France",
+    "description": "Jean Paul Gaultier, the enfant terrible of Paris fashion, launched Classique in 1993 in a bottle shaped like a corseted torso. Le Male followed in 1995, a lavender and vanilla fougère by Francis Kurkdjian in a sailor-striped torso, and became one of the best-selling men's perfumes ever. The house still plays with the same codes: sailors, corsets, tins and a wink."
+  },
+  "diptyque": {
+    "founded": 1961,
+    "country": "France",
+    "description": "Three friends, a painter, a decorator and a set designer, opened a fabric shop at 34 boulevard Saint-Germain in 1961. They made scented candles first and their first eau, L'Eau, in 1968, inspired by a pomander recipe from the sixteenth century. Diptyque's perfumes are travel diaries: Greek fig trees, Indian tuberose, Japanese incense, each in an oval label drawn by hand."
+  },
+  "l-artisan-parfumeur": {
+    "founded": 1976,
+    "country": "France",
+    "description": "Jean Laporte founded L'Artisan Parfumeur in Paris in 1976, one of the first houses to make perfume outside the big fashion brands. Mûre et Musc, in 1978, made a cult of blackberry and musk, and Olivia Giacobetti's Premier Figuier invented the fig perfume in 1994. Its perfumes read like small stories, often signed by the perfumer, from Bertrand Duchaufour's Timbuktu to the Voyage collection."
+  },
+  "byredo": {
+    "founded": 2006,
+    "country": "Sweden",
+    "description": "Ben Gorham founded Byredo in Stockholm in 2006, with no training in perfumery and a clear idea of what he wanted to remember. Gypsy Water, Bal d'Afrique and Mojave Ghost turn memories and places into clean, minimal perfumes. The bottles, with their black stoppers and plain labels, are as Scandinavian as the scents."
+  },
+  "le-labo": {
+    "founded": 2006,
+    "country": "United States",
+    "description": "Edouard Roschi and Fabrice Penot opened Le Labo in New York in 2006, mixing each bottle by hand in the shop and labelling it with your name and the date. Each perfume is named after its main material and the number of ingredients in it, so Santal 33 has thirty-three. City Exclusives, sold only in one city each, made the house a reason to travel."
+  },
+  "creed": {
+    "country": "United Kingdom",
+    "description": "Creed traces its story to a London tailoring house said to date from 1760, and moved its perfume making to Paris in the twentieth century. Green Irish Tweed, Silver Mountain Water and above all Aventus, in 2010, made it the reference for fresh, polished men's perfume. The perfumes lean on generous natural materials, citrus and smooth woods."
+  },
+  "maison-francis-kurkdjian": {
+    "founded": 2009,
+    "country": "France",
+    "description": "Francis Kurkdjian wrote Le Male at twenty-five, and in 2009 opened his own house in Paris with Marc Chaya. His perfumes are luminous and precise, from the cologne-like Aqua Universalis to the amber, saffron and cedar of Baccarat Rouge 540, which became one of the most recognised scents of its decade. Many come in several versions, from cologne to extrait."
+  },
+  "maison-crivelli": {
+    "founded": 2018,
+    "country": "France",
+    "description": "Thibaud Crivelli founded his Paris house in 2018 around what he calls sensory journeys: each perfume starts from a memorable encounter with a raw material, then follows it somewhere unexpected. The compositions are vivid and contrasted, pairing a familiar material with something that surprises it."
+  }
+}

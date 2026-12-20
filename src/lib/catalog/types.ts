@@ -55,3 +55,45 @@ export const FEATURED = 9;
 
 export const PAGE_SIZE = 24;
 export const CONCENTRATIONS = ["Extrait de Parfum", "Parfum", "Eau de Parfum", "Eau de Toilette", "Eau de Cologne"];
+
+/** A house, note or perfumer: each has a page listing its perfumes. */
+export type EntityKind = "house" | "note" | "perfumer";
+export type Counted<T> = T & { count: number };
+
+/** An entity page's header: its written copy, plus what its perfumes say about it (most rated first). */
+export type Entity = {
+  kind: EntityKind;
+  slug: string;
+  name: string;
+  /** How many perfumes it has in the catalogue. */
+  total: number;
+  /** First and latest launch year, or null when no perfume has one. */
+  years: [number, number] | null;
+  /** Up to three of its most rated perfumes with a bottle, for the header. */
+  showcase: PerfumeCard[];
+  /** Written copy from src/lib/catalog/copy, or null where there is none yet. */
+  description: string | null;
+  /** Houses: the year it was founded and its country. */
+  founded: number | null;
+  country: string | null;
+  /** Houses: the perfumers behind it. Perfumers: the houses they worked for. Most perfumes first. */
+  people: Counted<HouseRef>[];
+  /** Notes: its family, painting (512 px), the accords of its perfumes, the notes it's paired with, where it sits, and how it's made. */
+  family: AccordKey | null;
+  art: string | null;
+  accords: Accord[];
+  /** The notes most often listed with it; count out of `sample`, the perfumes the portrait was drawn from. */
+  pairs: Counted<NoteRef>[];
+  sample: number;
+  tiers: { top: number; heart: number; base: number; general: number } | null;
+  origin: string | null;
+  /** Notes: where it is grown or found, for the origin map. */
+  places: Place[];
+  extraction: string | null;
+};
+
+/** Where a note comes from: a place name, its country, the country's ISO 3166 numeric code (for the map) and [longitude, latitude]. */
+export type Place = { name: string; country: string; id?: string; at: [number, number] };
+
+/** One entry on /houses, /notes or /perfumers. */
+export type EntitySummary = { slug: string; name: string; count: number; family: AccordKey | null };

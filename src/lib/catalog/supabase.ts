@@ -1,7 +1,8 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCORDS } from "@/design/tokens";
-import { familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
+import { familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { noteArt } from "./note-art";
+import { summarise, type EntityRow } from "./entity";
 
 /**
  * The catalogue read from Supabase. Catalogue data is public, so this uses a cookie-less
@@ -109,7 +110,8 @@ export async function supabaseHome(): Promise<Home> {
 
 export async function supabaseSlugs(): Promise<string[]> {
   const db = catalogClient()!;
-  const rows = check(await db.from("perfumes").select("slug").order("rating_votes", { ascending: false }).limit(10000)) as { slug: string }[];
+  // Read in pages: the Data API returns at most 1000 rows per request, whatever the limit asks for.
+  const rows = await everyRow<{ slug: string }>((from, to) => db.from("perfumes").select("slug").order("rating_votes", { ascending: false }).order("slug").range(from, to));
   return rows.map((r) => r.slug);
 }
 
@@ -125,4 +127,75 @@ export async function supabaseAll(): Promise<PerfumeCard[]> {
   const db = catalogClient()!;
   const rows = check(await db.from("perfumes").select(CARD).not("image_path", "is", null).order("rating_votes", { ascending: false }).limit(1000));
   return (rows as unknown as CardRow[]).map(toCard);
+}
+
+// ---------- houses, notes and perfumers ----------
+
+const TABLE = { house: "houses", note: "notes", perfumer: "perfumers" } as const;
+/** The inner join that keeps only one entity's perfumes, aliased "m" so the full note and perfumer lists stay whole. */
+const MATCH = {
+  house: "m:houses!inner(slug)",
+  note: "m:perfume_notes!inner(position, note:notes!inner(slug))",
+  perfumer: "m:perfume_perfumers!inner(perfumer:perfumers!inner(slug))",
+} as const;
+const MATCH_SLUG = { house: "m.slug", note: "m.note.slug", perfumer: "m.perfumer.slug" } as const;
+/** Up to this many of an entity's most rated perfumes make its portrait. */
+const SUMMARY_ROWS = 1000;
+
+/** Every row of a table, read 1000 at a time (the Data API's page limit). */
+async function everyRow<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
+  const rows: T[] = [];
+  for (let from = 0; ; from += 1000) {
+    const page = check(await read(from, from + 999));
+    rows.push(...page);
+    if (page.length < 1000) return rows;
+  }
+}
+
+export async function supabaseEntity(kind: EntityKind, slug: string): Promise<Entity | null> {
+  const db = catalogClient()!;
+  const self = check(await db.from(TABLE[kind]).select(kind === "note" ? "slug, name, family" : "slug, name").eq("slug", slug).maybeSingle()) as
+    { slug: string; name: string; family?: DbFamily | null } | null;
+  if (!self) return null;
+  const res = await db.from("perfumes")
+    .select(`${CARD}, ${MATCH[kind]}, perfume_notes(position, note:notes(slug, name, family)), perfume_perfumers(perfumer:perfumers(slug, name))`, { count: "exact" })
+    .eq(MATCH_SLUG[kind], slug)
+    .order("rating_votes", { ascending: false }).order("name").limit(SUMMARY_ROWS);
+  const rows = check(res) as unknown as (CardRow & {
+    perfume_notes: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
+    perfume_perfumers: { perfumer: { slug: string; name: string } }[];
+  })[];
+  const entityRows: EntityRow[] = rows.map((r) => ({
+    card: toCard(r),
+    notes: r.perfume_notes.map(({ position, note }) => ({
+      position, slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug),
+    })),
+    perfumers: r.perfume_perfumers.map((p) => p.perfumer),
+  }));
+  return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family) : null }, entityRows, res.count ?? rows.length);
+}
+
+/** One page of an entity's perfumes. */
+export async function supabaseEntityPerfumes(kind: EntityKind, slug: string, sort: Sort, page: number): Promise<SearchResult> {
+  if (kind === "house") return supabaseSearch({ house: slug, sort, page });
+  const db = catalogClient()!;
+  let q = db.from("perfumes").select(`${CARD}, ${MATCH[kind]}`, { count: "exact" }).eq(MATCH_SLUG[kind], slug);
+  q = sort === "name" ? q.order("name")
+    : sort === "newest" ? q.order("launch_year", { ascending: false, nullsFirst: false }).order("name")
+    : q.order("rating_votes", { ascending: false }).order("name");
+  const res = await q.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
+  return { items: (check(res) as unknown as CardRow[]).map(toCard), total: res.count ?? 0, page, pageSize: PAGE_SIZE };
+}
+
+/** Every house, note or perfumer that has at least one perfume, A to Z, with its perfume count. */
+export async function supabaseIndex(kind: EntityKind): Promise<EntitySummary[]> {
+  const db = catalogClient()!;
+  const join = { house: "perfumes(count)", note: "perfume_notes(count)", perfumer: "perfume_perfumers(count)" }[kind];
+  const rows = await everyRow((from, to) =>
+    db.from(TABLE[kind]).select(`slug, name, ${kind === "note" ? "family, " : ""}${join}`).order("name").range(from, to)) as unknown as
+    ({ slug: string; name: string; family?: DbFamily | null } & Record<string, { count: number }[]>)[];
+  const key = join.split("(")[0];
+  return rows
+    .map((r) => ({ slug: r.slug, name: r.name, count: r[key][0]?.count ?? 0, family: r.family ? familyToKey(r.family) : null }))
+    .filter((r) => r.count > 0);
 }

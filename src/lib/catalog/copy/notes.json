@@ -1,0 +1,987 @@
+{
+  "bergamot": {
+    "description": "The bright, slightly bitter citrus at the start of countless perfumes, greener and more floral than lemon. It is the backbone of the eau de cologne and the opening of most chypres.",
+    "origin": "A small, sour citrus grown almost entirely along the coast of Calabria, in southern Italy.",
+    "extraction": "Cold pressed from the peel. Perfumers usually use a bergapten-free version, with the compound that makes skin sensitive to sunlight removed.",
+    "places": [
+      {
+        "name": "Calabria",
+        "country": "Italy",
+        "at": [
+          16.3,
+          38.9
+        ],
+        "id": "380"
+      }
+    ]
+  },
+  "vanilla": {
+    "description": "Sweet, creamy and warm, with a woody, slightly smoky depth when it is natural. The most comforting note in perfumery, and the heart of the gourmand family.",
+    "origin": "The cured seed pod of a climbing orchid native to Mexico, now grown mainly in Madagascar, Réunion, Tahiti and Indonesia.",
+    "extraction": "The green pods are cured for months until they darken and form vanillin, then extracted with solvents or CO2. Synthetic vanillin, first made in 1874, is far more common.",
+    "places": [
+      {
+        "name": "SAVA region",
+        "country": "Madagascar",
+        "at": [
+          50.0,
+          -14.3
+        ],
+        "id": "450"
+      },
+      {
+        "name": "Réunion",
+        "country": "France",
+        "at": [
+          55.5,
+          -21.1
+        ]
+      },
+      {
+        "name": "Tahiti",
+        "country": "French Polynesia",
+        "at": [
+          -149.4,
+          -17.6
+        ]
+      },
+      {
+        "name": "Java",
+        "country": "Indonesia",
+        "at": [
+          110.4,
+          -7.4
+        ],
+        "id": "360"
+      },
+      {
+        "name": "Papantla, Veracruz",
+        "country": "Mexico",
+        "at": [
+          -97.3,
+          20.4
+        ],
+        "id": "484"
+      }
+    ]
+  },
+  "jasmine": {
+    "description": "Rich, heady and slightly animalic, the most important white flower in perfume. Jasmine gives warmth and radiance to almost any floral composition.",
+    "origin": "Jasminum grandiflorum, grown in Grasse, Egypt and India and picked by hand at dawn, when the scent is strongest.",
+    "extraction": "Too delicate to distil, the flowers are extracted with solvents to make an absolute. It takes several million flowers for one kilo.",
+    "places": [
+      {
+        "name": "Grasse",
+        "country": "France",
+        "at": [
+          6.92,
+          43.66
+        ],
+        "id": "250"
+      },
+      {
+        "name": "Nile Delta",
+        "country": "Egypt",
+        "at": [
+          31.0,
+          30.6
+        ],
+        "id": "818"
+      },
+      {
+        "name": "Tamil Nadu",
+        "country": "India",
+        "at": [
+          78.6,
+          11.0
+        ],
+        "id": "356"
+      }
+    ]
+  },
+  "rose": {
+    "description": "The oldest story in perfume, from fresh and dewy to jammy and spiced. Rose can be romantic, dark, metallic or lemony depending on the variety and what surrounds it.",
+    "origin": "Mainly the Damask rose of Bulgaria and Turkey and the Centifolia, or May rose, of Grasse and Morocco.",
+    "extraction": "Steam distilled into rose oil, or otto, or solvent extracted into a deeper, honeyed absolute. Around four tonnes of petals make one kilo of oil.",
+    "places": [
+      {
+        "name": "Rose Valley, Kazanlak",
+        "country": "Bulgaria",
+        "at": [
+          25.4,
+          42.6
+        ],
+        "id": "100"
+      },
+      {
+        "name": "Isparta",
+        "country": "Turkey",
+        "at": [
+          30.55,
+          37.76
+        ],
+        "id": "792"
+      },
+      {
+        "name": "Grasse",
+        "country": "France",
+        "at": [
+          6.92,
+          43.66
+        ],
+        "id": "250"
+      },
+      {
+        "name": "Kelaat M'Gouna",
+        "country": "Morocco",
+        "at": [
+          -6.1,
+          31.2
+        ],
+        "id": "504"
+      }
+    ]
+  },
+  "musk": {
+    "description": "Soft, skin-like and clean, the warmth that holds a perfume close to the body and makes it last. Modern musks smell of warm skin and fresh laundry.",
+    "origin": "Once taken from the gland of the musk deer, a practice long since banned. Today all musk in perfume is synthetic.",
+    "extraction": "Made in the laboratory, in families such as macrocyclic and polycyclic musks, each with its own shade of softness."
+  },
+  "patchouli": {
+    "description": "Earthy, dark and woody, with hints of chocolate, camphor and wet soil. Patchouli anchors chypres and orientals and gives them depth.",
+    "origin": "The leaves of a bushy herb in the mint family, grown mostly in Indonesia.",
+    "extraction": "The leaves are dried and fermented, then steam distilled. The oil improves with age, and fractionated versions strip out its earthier side.",
+    "places": [
+      {
+        "name": "Sulawesi",
+        "country": "Indonesia",
+        "at": [
+          120.5,
+          -2.5
+        ],
+        "id": "360"
+      },
+      {
+        "name": "Sumatra",
+        "country": "Indonesia",
+        "at": [
+          99.0,
+          2.0
+        ],
+        "id": "360"
+      }
+    ]
+  },
+  "sandalwood": {
+    "description": "Creamy, soft and milky wood, smooth rather than dry. It rounds off a perfume and gives a warm, enveloping base.",
+    "origin": "Indian sandalwood from Mysore was the reference, but its overharvesting led to strict limits. Most now comes from Australian plantations or New Caledonia, or is made synthetically.",
+    "extraction": "Steam distilled from the heartwood and roots of mature trees, which take decades to grow.",
+    "places": [
+      {
+        "name": "Mysore, Karnataka",
+        "country": "India",
+        "at": [
+          76.6,
+          12.3
+        ],
+        "id": "356"
+      },
+      {
+        "name": "Western Australia",
+        "country": "Australia",
+        "at": [
+          116.0,
+          -28.0
+        ],
+        "id": "036"
+      },
+      {
+        "name": "New Caledonia",
+        "country": "New Caledonia",
+        "at": [
+          165.6,
+          -21.3
+        ],
+        "id": "540"
+      }
+    ]
+  },
+  "vetiver": {
+    "description": "Dry, earthy and smoky, with a green, rooty edge and sometimes a hint of grapefruit. Vetiver gives perfumes an elegant, cool and grounded base.",
+    "origin": "The roots of a tall grass, grown mainly in Haiti, Java and Réunion, where it is known as bourbon vetiver.",
+    "extraction": "The roots are washed, dried and steam distilled. Haitian vetiver is the cleanest, Javanese the smokiest.",
+    "places": [
+      {
+        "name": "Haiti",
+        "country": "Haiti",
+        "at": [
+          -73.7,
+          18.5
+        ],
+        "id": "332"
+      },
+      {
+        "name": "Java",
+        "country": "Indonesia",
+        "at": [
+          110.0,
+          -7.5
+        ],
+        "id": "360"
+      },
+      {
+        "name": "Réunion",
+        "country": "France",
+        "at": [
+          55.5,
+          -21.1
+        ]
+      }
+    ]
+  },
+  "amber": {
+    "description": "Warm, resinous and sweet, the glow at the heart of the amber family. Amber in perfume is not fossilised resin but an accord, a blend built to smell golden and warm.",
+    "origin": "An accord, usually of labdanum, benzoin and vanilla, sometimes with modern ambery woods.",
+    "extraction": "Composed by the perfumer from resins and synthetics rather than taken from a single material."
+  },
+  "iris": {
+    "description": "Powdery, cool and buttery, with a faint scent of violets and carrot. One of the most precious and refined materials in perfume.",
+    "origin": "The rhizome, or root, of Iris pallida and Iris germanica, grown in Tuscany and Morocco.",
+    "extraction": "The roots are dried for around three years, then ground and steam distilled into orris butter. It is among the most expensive materials in perfumery.",
+    "places": [
+      {
+        "name": "Tuscany",
+        "country": "Italy",
+        "at": [
+          11.25,
+          43.5
+        ],
+        "id": "380"
+      },
+      {
+        "name": "Morocco",
+        "country": "Morocco",
+        "at": [
+          -5.0,
+          33.0
+        ],
+        "id": "504"
+      }
+    ]
+  },
+  "tonka-bean": {
+    "description": "Sweet, warm and almond-like, with notes of hay, vanilla and tobacco. Tonka gives fougères and orientals their cosy, rounded base.",
+    "origin": "The seed of a tree native to South America, grown mainly in Venezuela and Brazil.",
+    "extraction": "The beans are soaked in alcohol and dried, then solvent extracted. Its main scent molecule, coumarin, was one of the first synthetics used in perfume.",
+    "places": [
+      {
+        "name": "Venezuela",
+        "country": "Venezuela",
+        "at": [
+          -66.0,
+          6.0
+        ],
+        "id": "862"
+      },
+      {
+        "name": "Brazil",
+        "country": "Brazil",
+        "at": [
+          -55.0,
+          -5.0
+        ],
+        "id": "076"
+      }
+    ]
+  },
+  "mandarin-orange": {
+    "description": "Sweet, juicy and gentler than orange, with a soft floral side. It adds a cheerful, sunny brightness to a perfume's opening.",
+    "origin": "A citrus fruit from China, now grown in Italy, Spain and Brazil.",
+    "extraction": "Cold pressed from the peel.",
+    "places": [
+      {
+        "name": "Sicily",
+        "country": "Italy",
+        "at": [
+          14.2,
+          37.5
+        ],
+        "id": "380"
+      },
+      {
+        "name": "Valencia",
+        "country": "Spain",
+        "at": [
+          -0.4,
+          39.5
+        ],
+        "id": "724"
+      },
+      {
+        "name": "São Paulo",
+        "country": "Brazil",
+        "at": [
+          -47.5,
+          -22.0
+        ],
+        "id": "076"
+      }
+    ]
+  },
+  "orange-blossom": {
+    "description": "Honeyed, heady and white-floral, with a fresh, slightly green side. It smells of spring weddings and Mediterranean gardens.",
+    "origin": "The flowers of the bitter orange tree, grown mainly in Tunisia, Morocco and Egypt.",
+    "extraction": "Solvent extracted into orange blossom absolute. Steam distilled, the same flowers give the fresher neroli.",
+    "places": [
+      {
+        "name": "Cap Bon, Nabeul",
+        "country": "Tunisia",
+        "at": [
+          10.7,
+          36.5
+        ],
+        "id": "788"
+      },
+      {
+        "name": "Morocco",
+        "country": "Morocco",
+        "at": [
+          -6.8,
+          34.0
+        ],
+        "id": "504"
+      },
+      {
+        "name": "Nile Delta",
+        "country": "Egypt",
+        "at": [
+          31.0,
+          30.6
+        ],
+        "id": "818"
+      }
+    ]
+  },
+  "ylang-ylang": {
+    "description": "Creamy, sweet and exotic, with hints of banana and custard. Ylang-ylang adds a sunny, voluptuous body to white floral perfumes.",
+    "origin": "The flowers of a tropical tree grown in the Comoros, Madagascar and Mayotte.",
+    "extraction": "Steam distilled in stages. The first and finest fraction is called extra, the later ones first to third.",
+    "places": [
+      {
+        "name": "Comoros",
+        "country": "Comoros",
+        "at": [
+          43.9,
+          -11.9
+        ]
+      },
+      {
+        "name": "Nosy Be",
+        "country": "Madagascar",
+        "at": [
+          48.3,
+          -13.3
+        ],
+        "id": "450"
+      },
+      {
+        "name": "Mayotte",
+        "country": "France",
+        "at": [
+          45.15,
+          -12.8
+        ]
+      }
+    ]
+  },
+  "lemon": {
+    "description": "Sharp, zesty and clean, the brightest of the citrus notes. Lemon makes a perfume sparkle, but fades fast.",
+    "origin": "Grown around the Mediterranean, especially in Sicily, and in Argentina and California.",
+    "extraction": "Cold pressed from the peel.",
+    "places": [
+      {
+        "name": "Sicily",
+        "country": "Italy",
+        "at": [
+          14.2,
+          37.5
+        ],
+        "id": "380"
+      },
+      {
+        "name": "Tucumán",
+        "country": "Argentina",
+        "at": [
+          -65.2,
+          -26.8
+        ],
+        "id": "032"
+      },
+      {
+        "name": "California",
+        "country": "United States",
+        "at": [
+          -118.5,
+          34.5
+        ],
+        "id": "840"
+      }
+    ]
+  },
+  "cedar": {
+    "description": "Dry, pencil-shaving woodiness with a clean, upright feel. Cedar gives structure and a calm, straight-backed base.",
+    "origin": "Atlas cedar from Morocco and the Virginia and Texas cedars of North America, which are actually junipers.",
+    "extraction": "Steam distilled from the wood, often from sawdust and offcuts.",
+    "places": [
+      {
+        "name": "Atlas Mountains",
+        "country": "Morocco",
+        "at": [
+          -5.0,
+          33.0
+        ],
+        "id": "504"
+      },
+      {
+        "name": "Virginia",
+        "country": "United States",
+        "at": [
+          -78.0,
+          37.5
+        ],
+        "id": "840"
+      },
+      {
+        "name": "Texas",
+        "country": "United States",
+        "at": [
+          -99.0,
+          31.0
+        ],
+        "id": "840"
+      }
+    ]
+  },
+  "white-musk": {
+    "description": "The cleanest of the musks: soft, powdery and soapy, like freshly washed cotton. It gives perfumes a gentle, skin-close trail.",
+    "origin": "Entirely synthetic, built from a blend of musk molecules.",
+    "extraction": "Made in the laboratory."
+  },
+  "pink-pepper": {
+    "description": "Rosy, peppery and sparkling, more fruit than spice. Pink pepper gives openings a modern, fizzy lift.",
+    "origin": "The dried berries of the Peruvian and Brazilian pepper trees. It is not related to black pepper.",
+    "extraction": "Steam distilled or CO2 extracted from the berries.",
+    "places": [
+      {
+        "name": "Peru",
+        "country": "Peru",
+        "at": [
+          -75.0,
+          -10.0
+        ],
+        "id": "604"
+      },
+      {
+        "name": "Brazil",
+        "country": "Brazil",
+        "at": [
+          -40.0,
+          -15.0
+        ],
+        "id": "076"
+      }
+    ]
+  },
+  "neroli": {
+    "description": "Fresh, green and lightly floral, brighter and less sweet than orange blossom. A classic of eaux de cologne.",
+    "origin": "The flowers of the bitter orange tree, from Tunisia, Morocco and the Mediterranean.",
+    "extraction": "Steam distilled. The same flowers extracted with solvents give orange blossom absolute.",
+    "places": [
+      {
+        "name": "Cap Bon, Nabeul",
+        "country": "Tunisia",
+        "at": [
+          10.7,
+          36.5
+        ],
+        "id": "788"
+      },
+      {
+        "name": "Morocco",
+        "country": "Morocco",
+        "at": [
+          -6.8,
+          34.0
+        ],
+        "id": "504"
+      }
+    ]
+  },
+  "frankincense": {
+    "description": "Smoky, lemony and resinous, the scent of churches and temples. Frankincense gives perfumes a cool, spiritual and airy depth.",
+    "origin": "A resin from Boswellia trees growing in Oman, Somalia and Ethiopia.",
+    "extraction": "The tree is cut and the resin left to harden into tears, which are steam distilled or extracted with solvents.",
+    "places": [
+      {
+        "name": "Dhofar",
+        "country": "Oman",
+        "at": [
+          54.0,
+          17.2
+        ],
+        "id": "512"
+      },
+      {
+        "name": "Somalia",
+        "country": "Somalia",
+        "at": [
+          48.0,
+          10.0
+        ],
+        "id": "706"
+      },
+      {
+        "name": "Ethiopia",
+        "country": "Ethiopia",
+        "at": [
+          38.7,
+          9.0
+        ],
+        "id": "231"
+      }
+    ]
+  },
+  "violet": {
+    "description": "Powdery, sweet and a little candied, with a cool, green side from its leaves. Violet is nostalgic and soft.",
+    "origin": "The flower gives almost no oil, so violet is recreated with ionones, molecules first made in 1893.",
+    "extraction": "Synthetic, sometimes paired with natural violet leaf absolute for greenness."
+  },
+  "leather": {
+    "description": "Smoky, dry and animalic, the scent of tanned hides and old saddles. Leather perfumes range from soft suede to dark, tarry birch.",
+    "origin": "An accord, historically built from birch tar used to tan Russian leather, now also from synthetics such as isobutyl quinoline.",
+    "extraction": "Composed by the perfumer rather than taken from leather itself."
+  },
+  "lily-of-the-valley": {
+    "description": "Fresh, green and dewy, the most delicate of the white flowers. It smells of spring and clean air.",
+    "origin": "The flower yields no usable oil, so its scent is rebuilt from synthetic molecules.",
+    "extraction": "Recreated in the laboratory. Several classic molecules have been restricted, so perfumers now use newer ones."
+  },
+  "benzoin": {
+    "description": "Warm, sweet and vanilla-like, with a soft balsamic glow. Benzoin rounds off ambers and orientals.",
+    "origin": "A resin from Styrax trees in Laos, Thailand and Sumatra.",
+    "extraction": "The bark is cut and the hardened resin collected, then extracted with solvents into a resinoid.",
+    "places": [
+      {
+        "name": "Laos",
+        "country": "Laos",
+        "at": [
+          102.6,
+          19.9
+        ],
+        "id": "418"
+      },
+      {
+        "name": "Thailand",
+        "country": "Thailand",
+        "at": [
+          100.0,
+          15.0
+        ],
+        "id": "764"
+      },
+      {
+        "name": "Sumatra",
+        "country": "Indonesia",
+        "at": [
+          99.0,
+          2.0
+        ],
+        "id": "360"
+      }
+    ]
+  },
+  "lavender": {
+    "description": "Herbal, clean and slightly floral, with a calming freshness. Lavender is the heart of the fougère and of most classic men's perfumes.",
+    "origin": "Grown on the high plateaus of Provence, and in Bulgaria. Lavandin, a hybrid, is more common and sharper.",
+    "extraction": "Steam distilled from the flowering tops.",
+    "places": [
+      {
+        "name": "Provence",
+        "country": "France",
+        "at": [
+          5.9,
+          44.0
+        ],
+        "id": "250"
+      },
+      {
+        "name": "Bulgaria",
+        "country": "Bulgaria",
+        "at": [
+          25.5,
+          42.7
+        ],
+        "id": "100"
+      }
+    ]
+  },
+  "oakmoss": {
+    "description": "Earthy, damp and inky, with a forest-floor depth. Oakmoss is the base of every chypre.",
+    "origin": "A lichen that grows on oak trees in the Balkans and central Europe.",
+    "extraction": "Solvent extracted into an absolute. Its use is now restricted, so modern versions remove the allergens or rebuild it.",
+    "places": [
+      {
+        "name": "The Balkans",
+        "country": "Bosnia and Herzegovina",
+        "at": [
+          17.8,
+          44.0
+        ],
+        "id": "070"
+      }
+    ]
+  },
+  "cardamom": {
+    "description": "Fresh, spicy and aromatic, with a cool, eucalyptus-like lift. Cardamom brightens a perfume without warming it.",
+    "origin": "The seed pods of a plant in the ginger family, grown in Guatemala, India and Sri Lanka.",
+    "extraction": "Steam distilled or CO2 extracted from the seeds.",
+    "places": [
+      {
+        "name": "Guatemala",
+        "country": "Guatemala",
+        "at": [
+          -90.3,
+          15.5
+        ],
+        "id": "320"
+      },
+      {
+        "name": "Kerala",
+        "country": "India",
+        "at": [
+          76.5,
+          10.0
+        ],
+        "id": "356"
+      },
+      {
+        "name": "Sri Lanka",
+        "country": "Sri Lanka",
+        "at": [
+          80.7,
+          7.5
+        ],
+        "id": "144"
+      }
+    ]
+  },
+  "aldehydes": {
+    "description": "Sparkling, waxy and soapy, like the fizz of champagne or freshly ironed linen. Aldehydes made Chanel No. 5 famous and give perfumes a bright, abstract glow.",
+    "origin": "A family of molecules found in small amounts in nature, used in perfume in synthetic form.",
+    "extraction": "Made in the laboratory."
+  },
+  "orange": {
+    "description": "Juicy, sweet and sunny, the most cheerful of the citrus notes. It adds warmth to a perfume's opening.",
+    "origin": "Sweet orange from Brazil, Florida and the Mediterranean.",
+    "extraction": "Cold pressed from the peel, usually as a by-product of the juice industry.",
+    "places": [
+      {
+        "name": "São Paulo",
+        "country": "Brazil",
+        "at": [
+          -48.0,
+          -21.0
+        ],
+        "id": "076"
+      },
+      {
+        "name": "Florida",
+        "country": "United States",
+        "at": [
+          -81.5,
+          28.0
+        ],
+        "id": "840"
+      }
+    ]
+  },
+  "grapefruit": {
+    "description": "Tart, bitter and juicy, with a sparkling, almost sulphurous edge. Grapefruit gives a fresh, modern lift.",
+    "origin": "Grown in the United States, Israel and South Africa.",
+    "extraction": "Cold pressed from the peel. Much of its character comes from nootkatone, now also made synthetically.",
+    "places": [
+      {
+        "name": "Florida",
+        "country": "United States",
+        "at": [
+          -81.5,
+          28.0
+        ],
+        "id": "840"
+      },
+      {
+        "name": "Israel",
+        "country": "Israel",
+        "at": [
+          34.8,
+          31.5
+        ],
+        "id": "376"
+      },
+      {
+        "name": "South Africa",
+        "country": "South Africa",
+        "at": [
+          30.0,
+          -25.0
+        ],
+        "id": "710"
+      }
+    ]
+  },
+  "cinnamon": {
+    "description": "Warm, sweet and spicy, the scent of baking and mulled wine. Cinnamon adds glow and a festive warmth.",
+    "origin": "The bark of trees grown in Sri Lanka, and cassia from China and Vietnam.",
+    "extraction": "Steam distilled from the bark or leaves, which smell quite different.",
+    "places": [
+      {
+        "name": "Sri Lanka",
+        "country": "Sri Lanka",
+        "at": [
+          80.7,
+          7.5
+        ],
+        "id": "144"
+      },
+      {
+        "name": "Guangxi",
+        "country": "China",
+        "at": [
+          108.3,
+          23.0
+        ],
+        "id": "156"
+      },
+      {
+        "name": "Northern Vietnam",
+        "country": "Vietnam",
+        "at": [
+          105.0,
+          21.5
+        ],
+        "id": "704"
+      }
+    ]
+  },
+  "ginger": {
+    "description": "Zesty, peppery and fresh, with a lemony bite. Ginger gives a perfume energy and a spicy sparkle.",
+    "origin": "The rhizome of a tropical plant grown in China, India and Nigeria.",
+    "extraction": "Steam distilled or CO2 extracted from the dried root.",
+    "places": [
+      {
+        "name": "China",
+        "country": "China",
+        "at": [
+          105.0,
+          30.0
+        ],
+        "id": "156"
+      },
+      {
+        "name": "Kerala",
+        "country": "India",
+        "at": [
+          76.5,
+          10.0
+        ],
+        "id": "356"
+      },
+      {
+        "name": "Nigeria",
+        "country": "Nigeria",
+        "at": [
+          8.0,
+          10.0
+        ],
+        "id": "566"
+      }
+    ]
+  },
+  "tuberose": {
+    "description": "Creamy, narcotic and buttery, the most opulent of the white flowers. Tuberose is a diva, often with a rubbery, almost camphorous side.",
+    "origin": "A night-blooming flower grown mainly in India and Mexico.",
+    "extraction": "Solvent extracted into an absolute, one of the most expensive in perfumery.",
+    "places": [
+      {
+        "name": "Tamil Nadu",
+        "country": "India",
+        "at": [
+          78.6,
+          11.0
+        ],
+        "id": "356"
+      },
+      {
+        "name": "Mexico",
+        "country": "Mexico",
+        "at": [
+          -102.0,
+          21.0
+        ],
+        "id": "484"
+      }
+    ]
+  },
+  "saffron": {
+    "description": "Leathery, honeyed and metallic, with a dry spice. Saffron gives depth and warmth, and often pairs with oud and rose.",
+    "origin": "The stigmas of a crocus flower, grown in Iran, Kashmir and Spain.",
+    "extraction": "Natural saffron extract is rare and costly, so perfumes mostly use synthetic safraleine.",
+    "places": [
+      {
+        "name": "Khorasan",
+        "country": "Iran",
+        "at": [
+          59.0,
+          34.0
+        ],
+        "id": "364"
+      },
+      {
+        "name": "Kashmir",
+        "country": "India",
+        "at": [
+          74.9,
+          34.0
+        ],
+        "id": "356"
+      },
+      {
+        "name": "La Mancha",
+        "country": "Spain",
+        "at": [
+          -3.0,
+          39.4
+        ],
+        "id": "724"
+      }
+    ]
+  },
+  "carnation": {
+    "description": "Spicy, clove-like and peppery, a flower that smells of spice. Carnation was a mainstay of classic perfumery.",
+    "origin": "Grown in Egypt and the Netherlands, though the natural absolute is now rare.",
+    "extraction": "Usually rebuilt from eugenol, the molecule in clove, with rose and spice.",
+    "places": [
+      {
+        "name": "Egypt",
+        "country": "Egypt",
+        "at": [
+          31.0,
+          30.0
+        ],
+        "id": "818"
+      },
+      {
+        "name": "Netherlands",
+        "country": "Netherlands",
+        "at": [
+          5.3,
+          52.1
+        ],
+        "id": "528"
+      }
+    ]
+  },
+  "geranium": {
+    "description": "Rosy, green and minty, with a crisp, metallic freshness. Geranium bridges florals and fougères.",
+    "origin": "The leaves of Pelargonium, grown in Egypt, China and Réunion, where it is called bourbon geranium.",
+    "extraction": "Steam distilled from the leaves and stems.",
+    "places": [
+      {
+        "name": "Egypt",
+        "country": "Egypt",
+        "at": [
+          31.0,
+          29.5
+        ],
+        "id": "818"
+      },
+      {
+        "name": "China",
+        "country": "China",
+        "at": [
+          110.0,
+          28.0
+        ],
+        "id": "156"
+      },
+      {
+        "name": "Réunion",
+        "country": "France",
+        "at": [
+          55.5,
+          -21.1
+        ]
+      }
+    ]
+  },
+  "peach": {
+    "description": "Soft, velvety and juicy, with a creamy, lactonic sweetness. Peach gives a perfume a warm, golden roundness.",
+    "origin": "The fruit yields no usable oil, so peach is a fantasy built in the laboratory.",
+    "extraction": "Recreated from lactones, molecules with a creamy, fruity scent."
+  },
+  "woody-notes": {
+    "description": "A broad, abstract woodiness without one named tree: dry, warm and clean. It gives a perfume backbone and lasting power.",
+    "origin": "An accord built from natural woods and modern woody synthetics such as Iso E Super and ambroxan.",
+    "extraction": "Composed by the perfumer."
+  },
+  "black-pepper": {
+    "description": "Dry, sharp and aromatic, with a woody bite. Black pepper adds tension and freshness to a perfume's opening.",
+    "origin": "The dried berries of a climbing vine from India, Madagascar and Vietnam.",
+    "extraction": "Steam distilled or CO2 extracted from the crushed berries.",
+    "places": [
+      {
+        "name": "Kerala",
+        "country": "India",
+        "at": [
+          76.5,
+          10.0
+        ],
+        "id": "356"
+      },
+      {
+        "name": "Madagascar",
+        "country": "Madagascar",
+        "at": [
+          47.0,
+          -19.0
+        ],
+        "id": "450"
+      },
+      {
+        "name": "Vietnam",
+        "country": "Vietnam",
+        "at": [
+          107.0,
+          12.5
+        ],
+        "id": "704"
+      }
+    ]
+  },
+  "labdanum": {
+    "description": "Resinous, leathery and ambery, with a dark, animalic warmth. Labdanum is the heart of amber accords and chypres.",
+    "origin": "A sticky resin from the rockrose shrub, grown in Spain and around the Mediterranean.",
+    "extraction": "The branches are boiled to release the gum, which is then extracted with solvents into a resinoid or absolute.",
+    "places": [
+      {
+        "name": "Andalusia",
+        "country": "Spain",
+        "at": [
+          -5.5,
+          38.0
+        ],
+        "id": "724"
+      }
+    ]
+  }
+}
