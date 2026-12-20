@@ -12,7 +12,8 @@ export function Nav({ account }: { account?: ReactNode }) {
       <div className={styles.links}>
         <Link href="/map">Scent map</Link>
         <Link href="/search">Search</Link>
-        {account}
+        {/* Fixed width, so the links don't shift when "Sign in" or "Account" arrives. */}
+        <span className={styles.account}>{account}</span>
       </div>
     </nav>
   );
