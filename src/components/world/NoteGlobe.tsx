@@ -189,7 +189,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
         />
 
         <header className={styles.head}>
-          <p className="label mute"><Link href="/notes">Notes</Link> · Explore</p>
+          <p className="label mute"><Link href="/notes">Notes</Link> · <Link href="/notes/atlas">Atlas</Link> · Explore</p>
           <h1 className={styles.title}>Where perfume <em>grows.</em></h1>
           <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or find a note.</p>
         </header>

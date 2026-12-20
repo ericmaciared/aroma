@@ -97,11 +97,11 @@ export function NotesAtlas({ notes, chapters }: { notes: GlobeNote[]; chapters: 
 
       <div className={styles.text}>
         <header className={`${styles.chapter} ${styles.intro}`} data-chapter="intro">
-          <p className="label mute">Notes</p>
+          <p className="label mute"><Link href="/notes">Notes</Link> · Atlas</p>
           <h1 className={styles.hero}>Every note comes from <em>somewhere.</em></h1>
           <p className={styles.lead}>Bergamot from one stretch of Italian coast, rose from two valleys, vanilla pollinated by hand on islands in the Indian Ocean. Find a note, or scroll to travel.</p>
           <Finder notes={notes} className={styles.find} onNote={(i) => router.push(`/notes/world?note=${notes[i].slug}`)} onPerfume={(slug) => router.push(`/notes/world?perfume=${slug}`)} />
-          <a href="#every-note" className={styles.skip}>Or skip to every note, A to Z ↓</a>
+          <Link href="/notes" className={styles.skip}>Or see every note, A to Z →</Link>
         </header>
 
         {chapters.map((c, k) => (
@@ -127,6 +127,7 @@ export function NotesAtlas({ notes, chapters }: { notes: GlobeNote[]; chapters: 
           <h2 className={styles.title}>Where does your perfume come from?</h2>
           <p className={styles.body}>Pick a perfume and watch its notes travel from their fields to the house that made it.</p>
           <Finder notes={notes} className={styles.find} placeholder="Find a perfume" onPerfume={(slug) => router.push(`/notes/world?perfume=${slug}`)} />
+          <Link href="/notes" className={styles.skip}>Every note, A to Z →</Link>
         </section>
       </div>
     </section>

@@ -12,23 +12,20 @@ const COPY: Record<EntityKind, { label: string; title: string; emphasis: string;
 };
 
 /** /houses, /notes and /perfumers: everything of one kind, A to Z, each linking to its page. */
-/** `intro`, when given, goes above the list, full width: the notes atlas on /notes. */
-export async function EntityIndex({ kind, intro }: { kind: EntityKind; intro?: ReactNode }) {
+/** `feature`, when given, sits between the most used notes and the A to Z: the atlas band on /notes. */
+export async function EntityIndex({ kind, feature }: { kind: EntityKind; feature?: ReactNode }) {
   const all = await getIndex(kind);
   const copy = COPY[kind];
   return (
     <PageTransition>
-      <main>
-        {intro}
-        <div className="band" id={intro ? `every-${kind}` : undefined}>
+      <main className="band">
         <div className="wrap">
           <header className={styles.head}>
             <p className="label mute">{copy.label}</p>
-            <Words as={intro ? "h2" : "h1"} text={copy.title} emphasis={copy.emphasis} />
+            <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
           </header>
-          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} /> : <Letters kind={kind} list={all} />}
-        </div>
+          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} feature={feature} /> : <Letters kind={kind} list={all} />}
         </div>
       </main>
     </PageTransition>
@@ -48,7 +45,7 @@ function Houses({ list }: { list: EntitySummary[] }) {
 }
 
 /** The most used notes as chips with their paintings, then every note A to Z. */
-function Notes({ list }: { list: EntitySummary[] }) {
+function Notes({ list, feature }: { list: EntitySummary[]; feature?: ReactNode }) {
   const top = [...list].sort((a, b) => b.count - a.count).slice(0, 30);
   return (
     <>
@@ -58,6 +55,7 @@ function Notes({ list }: { list: EntitySummary[] }) {
           {top.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={noteArt(n.slug)} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
         </div>
       </section>
+      {feature}
       <Letters kind="note" list={list} />
     </>
   );
