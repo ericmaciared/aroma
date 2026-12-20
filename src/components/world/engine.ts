@@ -231,8 +231,7 @@ export class GlobeEngine {
   };
 
   private wheel = (e: WheelEvent) => {
-    // Scrolling zooms. Once fully zoomed out, scrolling on down moves the page to the list below.
-    if (e.deltaY > 0 && this.zoom <= MIN_ZOOM + 0.001 && !this.fly) return;
+    // Scrolling zooms, and never scrolls the page, even when fully zoomed out.
     e.preventDefault();
     this.touch();
     this.fly = null;

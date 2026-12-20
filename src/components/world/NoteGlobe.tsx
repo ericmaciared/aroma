@@ -14,7 +14,7 @@ import styles from "./NoteGlobe.module.css";
  */
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-type Found = { slug: string; name: string; house: string; image: string | null };
+type Found = { slug: string; name: string; house: string; concentration: string | null; image: string | null };
 
 export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
   const markers = useMemo<Marker[]>(() => notes.flatMap((n, ni) => n.places.map((p, pi) => ({
@@ -174,7 +174,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
           ref={canvas}
           className={styles.canvas}
           role="img"
-          aria-label={`A globe of the ${markers.length} places where ${notes.length} perfume notes are grown. Every place is listed below the globe.`}
+          aria-label={`A globe of the ${markers.length} places where ${notes.length} perfume notes are grown. Search for a note to fly to it.`}
           tabIndex={0}
           onKeyDown={(e) => {
             const g = engine.current;
@@ -190,10 +190,10 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
         <header className={styles.head}>
           <p className="label mute"><Link href="/notes">Notes</Link> · World</p>
           <h1 className={styles.title}>Where perfume <em>grows.</em></h1>
-          <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or trace a perfume back to its fields.</p>
+          <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or find a note.</p>
         </header>
 
-        <Trace onPick={trace} busy={tracing !== null} error={traceError} />
+        <Finder notes={notes} onNote={(i) => showNote(i)} onPerfume={trace} busy={tracing !== null} error={traceError} />
 
         <div className={styles.zoom}>
           <button type="button" aria-label="Zoom in" onClick={() => engine.current?.zoomBy(1.5)}>+</button>
@@ -241,27 +241,6 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
         )}
       </div>
 
-      <section className={`band ${styles.index}`} aria-labelledby="every-place">
-        <div className="wrap">
-          <h2 id="every-place">Every place</h2>
-          <p className="mute">Each note, where it is grown or gathered, and the months it is picked.</p>
-          <ul className={styles.list}>
-            {notes.map((n, ni) => (
-              <li key={n.slug} style={{ ["--tint" as string]: accordColor(n.accord) } as CSSProperties}>
-                <a href={`?note=${n.slug}`} className={styles.listNote} onClick={(e) => { e.preventDefault(); showNote(ni); stage.current?.scrollIntoView({ behavior: "smooth" }); }}>
-                  {n.art ? <Image src={n.art} alt="" width={40} height={40} /> : <span className={styles.dot} aria-hidden>{n.name.charAt(0)}</span>}
-                  <span>{n.name}</span>
-                </a>
-                <ul>
-                  {n.places.map((p) => (
-                    <li key={p.name}><span>{p.name}{p.name !== p.country && <span className="mute">, {p.country}</span>}</span><Months harvest={p.harvest} small /></li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
     </div>
   );
 }
@@ -273,13 +252,13 @@ function sample(ms: Marker[]) {
 }
 
 /** Twelve cells, the harvest months filled. */
-function Months({ harvest, small }: { harvest?: number[]; small?: boolean }) {
+function Months({ harvest }: { harvest?: number[] }) {
   if (!harvest?.length) return null;
   const set = new Set(harvest);
   const label = harvest.length === 12 ? "All year" : `Picked in ${harvest.map((m) => MONTHS[m - 1]).join(", ")}`;
   return (
-    <span className={small ? `${styles.months12} ${styles.small}` : styles.months12} role="img" aria-label={label} title={label}>
-      {MONTHS.map((m, i) => <span key={m} data-on={set.has(i + 1) || undefined}>{small ? "" : m.charAt(0)}</span>)}
+    <span className={styles.months12} role="img" aria-label={label} title={label}>
+      {MONTHS.map((m, i) => <span key={m} data-on={set.has(i + 1) || undefined}>{m.charAt(0)}</span>)}
     </span>
   );
 }
@@ -363,52 +342,82 @@ function Share() {
   );
 }
 
-/** Find a perfume by name and trace it. */
-function Trace({ onPick, busy, error }: { onPick: (slug: string) => void; busy: boolean; error: boolean }) {
+type Hit = { kind: "note"; index: number; note: GlobeNote } | { kind: "perfume"; perfume: Found };
+
+/** Notes whose name matches, those starting with the words first. */
+function matchNotes(notes: GlobeNote[], term: string) {
+  const t = term.toLowerCase();
+  return notes.map((note, index) => ({ note, index, at: note.name.toLowerCase().indexOf(t) }))
+    .filter((n) => n.at >= 0).sort((a, b) => Number(a.at > 0) - Number(b.at > 0) || a.note.name.localeCompare(b.note.name)).slice(0, 6);
+}
+
+/** Find a note and fly to it; perfumes come second, quieter, to trace their notes back to their fields. */
+function Finder({ notes, onNote, onPerfume, busy, error }: { notes: GlobeNote[]; onNote: (i: number) => void; onPerfume: (slug: string) => void; busy: boolean; error: boolean }) {
   const [q, setQ] = useState("");
   const [found, setFound] = useState<Found[]>([]);
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
+  const term = q.trim();
   useEffect(() => {
-    const term = q.trim();
     if (term.length < 2) return;
     const ctl = new AbortController();
     const t = setTimeout(() => {
       fetch(`/notes/world/trace?q=${encodeURIComponent(term)}`, { signal: ctl.signal })
-        .then((r) => r.json()).then((r: Found[]) => { setFound(r); setActive(0); }).catch(() => {});
-    }, 180);
+        .then((r) => r.json()).then((r: Found[]) => setFound(r)).catch(() => {});
+    }, 220);
     return () => { clearTimeout(t); ctl.abort(); };
-  }, [q]);
-  const shown = q.trim().length < 2 ? [] : found;
-  const pick = (f: Found) => { setOpen(false); setQ(f.name); onPick(f.slug); };
+  }, [term]);
+  const noteHits: Hit[] = term ? matchNotes(notes, term).map((n) => ({ kind: "note", index: n.index, note: n.note })) : [];
+  const perfumeHits: Hit[] = term.length < 2 ? [] : found.slice(0, 3).map((perfume) => ({ kind: "perfume", perfume }));
+  const hits = [...noteHits, ...perfumeHits];
+  const at = Math.min(active, Math.max(0, hits.length - 1));
+  const pick = (h: Hit) => {
+    setOpen(false);
+    if (h.kind === "note") { setQ(""); onNote(h.index); }
+    else { setQ(h.perfume.name); onPerfume(h.perfume.slug); }
+  };
+  const row = (h: Hit, i: number) => (
+    <li key={h.kind === "note" ? h.note.slug : h.perfume.slug} id={`find-${i}`} role="option" aria-selected={i === at}
+      className={h.kind === "perfume" ? styles.perfumeHit : undefined}
+      onMouseDown={(e) => { e.preventDefault(); pick(h); }} onMouseEnter={() => setActive(i)}>
+      {h.kind === "note" ? (
+        <>
+          {h.note.art ? <Image src={h.note.art} alt="" width={28} height={28} className={styles.hitArt} /> : <span className={`${styles.hitArt} ${styles.dot}`} style={{ ["--tint" as string]: accordColor(h.note.accord) } as CSSProperties} aria-hidden>{h.note.name.charAt(0)}</span>}
+          <span><strong>{h.note.name}</strong><span className="mute small"> · {h.note.places.length} {h.note.places.length === 1 ? "place" : "places"}</span></span>
+        </>
+      ) : (
+        <>
+          {h.perfume.image ? <Image src={h.perfume.image} alt="" width={22} height={28} className={styles.hitBottle} /> : <span className={styles.noBottle} />}
+          <span>{h.perfume.name}<span className="mute"> · {h.perfume.house}{h.perfume.concentration && `, ${h.perfume.concentration}`}</span></span>
+        </>
+      )}
+    </li>
+  );
   return (
     <div className={styles.trace}>
       <label className={styles.traceField}>
-        <span className="sr-only">Trace a perfume</span>
+        <span className="sr-only">Find a note</span>
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
         <input
-          type="search" value={q} placeholder="Trace a perfume" autoComplete="off"
-          role="combobox" aria-expanded={open && shown.length > 0} aria-controls="trace-results" aria-busy={busy}
-          onChange={(e) => { setQ(e.target.value); setOpen(true); }}
+          type="search" value={q} placeholder="Find a note" autoComplete="off"
+          role="combobox" aria-expanded={open && hits.length > 0} aria-controls="find-results" aria-activedescendant={open && hits.length ? `find-${at}` : undefined} aria-busy={busy}
+          onChange={(e) => { setQ(e.target.value); setOpen(true); setActive(0); }}
           onFocus={() => setOpen(true)}
           onBlur={() => setTimeout(() => setOpen(false), 150)}
           onKeyDown={(e) => {
-            if (e.key === "ArrowDown") { e.preventDefault(); setActive((a) => Math.min(shown.length - 1, a + 1)); }
-            if (e.key === "ArrowUp") { e.preventDefault(); setActive((a) => Math.max(0, a - 1)); }
-            if (e.key === "Enter" && shown[active]) { e.preventDefault(); pick(shown[active]); }
+            if (e.key === "ArrowDown") { e.preventDefault(); setActive(Math.min(hits.length - 1, at + 1)); }
+            if (e.key === "ArrowUp") { e.preventDefault(); setActive(Math.max(0, at - 1)); }
+            if (e.key === "Enter" && hits[at]) { e.preventDefault(); pick(hits[at]); }
             if (e.key === "Escape") setOpen(false);
           }}
         />
       </label>
       {error && <p className={styles.traceError}>That perfume couldn&apos;t be traced. Try another.</p>}
-      {open && shown.length > 0 && (
-        <ul id="trace-results" role="listbox" className={styles.results}>
-          {shown.map((f, i) => (
-            <li key={f.slug} role="option" aria-selected={i === active} onMouseDown={(e) => { e.preventDefault(); pick(f); }} onMouseEnter={() => setActive(i)}>
-              {f.image ? <Image src={f.image} alt="" width={28} height={36} /> : <span className={styles.noBottle} />}
-              <span><strong>{f.name}</strong><span className="mute small"> · {f.house}</span></span>
-            </li>
-          ))}
+      {open && hits.length > 0 && (
+        <ul id="find-results" role="listbox" className={styles.results}>
+          {noteHits.map(row)}
+          {perfumeHits.length > 0 && <li role="presentation" className={styles.resultsLabel} data-first={noteHits.length === 0 || undefined}>Where a perfume&apos;s notes come from</li>}
+          {perfumeHits.map((h, i) => row(h, noteHits.length + i))}
         </ul>
       )}
     </div>

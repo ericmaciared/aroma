@@ -15,5 +15,5 @@ export async function GET(request: NextRequest) {
   const q = params.get("q")?.trim().slice(0, 100);
   if (!q) return Response.json([]);
   const { items } = await searchPerfumes({ q, sort: "popular", page: 1 });
-  return Response.json(items.slice(0, 6).map((p) => ({ slug: p.slug, name: p.name, house: p.house.name, image: p.image })));
+  return Response.json(items.slice(0, 6).map((p) => ({ slug: p.slug, name: p.name, house: p.house.name, concentration: p.concentration, image: p.image })));
 }
