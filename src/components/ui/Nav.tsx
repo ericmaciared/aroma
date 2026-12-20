@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { AccountGuess } from "./AccountGuess";
 import { Wordmark } from "./Wordmark";
 import styles from "./Nav.module.css";
 
@@ -17,12 +18,12 @@ export function Nav({ account }: { account?: ReactNode }) {
   );
 }
 
-/** Holds the account link's place while the session is read. */
+/** Holds the account link's place while the session is read, guessing from the session cookie once it can. */
 export function NavPending() {
-  return <span className={styles.pending} aria-hidden>Account</span>;
+  return <AccountGuess placeholderClassName={styles.pending} />;
 }
 
-/** The account link once the session is known: Account when signed in, Sign in otherwise. Fades in. */
+/** The account link once the server knows the session: Account when signed in, Sign in otherwise. */
 export function NavAccount({ signedIn }: { signedIn: boolean }) {
-  return signedIn ? <Link href="/account" className={styles.appear}>Account</Link> : <Link href="/login" className={styles.appear}>Sign in</Link>;
+  return signedIn ? <Link href="/account">Account</Link> : <Link href="/login">Sign in</Link>;
 }

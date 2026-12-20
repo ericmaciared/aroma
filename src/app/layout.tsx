@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
-import { FieldMemory, Nav, NavAccount, NavPending } from "@/components/ui";
+import { AccountGuess, FieldMemory, Nav, NavAccount, NavPending } from "@/components/ui";
 import { Footer } from "@/components/site";
 import { DevBar } from "@/components/dev";
 import { SITE_URL } from "@/lib/site";
@@ -40,7 +40,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <Nav account={<Suspense fallback={<NavPending />}><AuthLink /></Suspense>} />
         {children}
-        <Footer account={<Suspense fallback={<span aria-hidden style={{ visibility: "hidden" }}>Account</span>}><AuthLink /></Suspense>} />
+        <Footer account={<Suspense fallback={<AccountGuess />}><AuthLink /></Suspense>} />
         <FieldMemory />
         <Suspense fallback={null}><DevBar /></Suspense>
       </body>

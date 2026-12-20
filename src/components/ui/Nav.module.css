@@ -3,9 +3,5 @@
 .links { display: flex; gap: var(--space-1); overflow-x: auto; scrollbar-width: none; }
 .links a { text-decoration: none; padding: 10px 12px; border-radius: var(--radius-pill); font-size: 15px; white-space: nowrap; transition: background-color var(--dur-snap) var(--ease-snap); }
 @media (hover: hover) { .links a:hover { background: color-mix(in srgb, var(--color-ink) 6%, transparent); } }
-/* The account link depends on the session, so it streams in. Hold its space blank until then, rather than saying "Sign in" to someone who is signed in. */
-.pending { display: inline-block; padding: 10px 12px; font-size: 15px; white-space: nowrap; visibility: hidden; }
-@media (prefers-reduced-motion: no-preference) {
-  .appear { animation: nav-appear var(--dur-snap) var(--ease-snap) both; }
-}
-@keyframes nav-appear { from { opacity: 0; } }
+/* Holds the account link's space while the session is read (see AccountGuess). */
+.pending { display: inline-block; padding: 10px 12px; font-size: 15px; white-space: nowrap; }
