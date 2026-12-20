@@ -6,7 +6,7 @@ import { entityCopy } from "./copy";
 export type EntityRow = { card: PerfumeCard; notes: (NoteRef & { position: string })[]; perfumers: HouseRef[] };
 
 /** How many paired notes, and perfumers or houses, an entity header lists. */
-const LIST = { pairs: 16, people: 12 };
+const LIST = { pairs: 5, people: 12 };
 
 function tally<T extends { slug: string; name: string }>(items: T[], limit: number): Counted<T>[] {
   const counts = new Map<string, Counted<T>>();
@@ -63,8 +63,10 @@ export function summarise(
     art: note ? noteArt(self.slug, 512) : null,
     accords: note ? accordProfile(cards) : [],
     pairs: tally(pairs, LIST.pairs),
+    sample: rows.length,
     tiers: note ? tiers : null,
     origin: copy.origin ?? null,
+    places: copy.places ?? [],
     extraction: copy.extraction ?? null,
   };
 }

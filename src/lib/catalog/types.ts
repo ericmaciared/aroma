@@ -82,11 +82,18 @@ export type Entity = {
   family: AccordKey | null;
   art: string | null;
   accords: Accord[];
+  /** The notes most often listed with it; count out of `sample`, the perfumes the portrait was drawn from. */
   pairs: Counted<NoteRef>[];
+  sample: number;
   tiers: { top: number; heart: number; base: number; general: number } | null;
   origin: string | null;
+  /** Notes: where it is grown or found, for the origin map. */
+  places: Place[];
   extraction: string | null;
 };
+
+/** Where a note comes from: a place name, its country, the country's ISO 3166 numeric code (for the map) and [longitude, latitude]. */
+export type Place = { name: string; country: string; id?: string; at: [number, number] };
 
 /** One entry on /houses, /notes or /perfumers. */
 export type EntitySummary = { slug: string; name: string; count: number; family: AccordKey | null };

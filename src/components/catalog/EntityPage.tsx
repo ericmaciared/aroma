@@ -3,11 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { accordLabel } from "@/design/tokens";
+import { accordColor, accordLabel } from "@/design/tokens";
 import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/ui";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { entityHref, getEntity, getEntityPerfumes, parseSearch, type Entity, type EntityKind, type Sort } from "@/lib/catalog";
 import { PerfumeGrid, PerfumeGridSkeleton } from "./PerfumeGrid";
+import { NoteMap } from "./NoteMap";
 import styles from "./Entity.module.css";
 
 /*
@@ -124,27 +125,45 @@ function NoteHead({ entity: e }: { entity: Entity }) {
               <AccordBars accords={e.accords} />
             </section>
           )}
-          {e.pairs.length > 0 && (
-            <section className={styles.section}>
-              <h2 className={styles.h}>Paired with</h2>
-              <div className={styles.chips}>
-                {e.pairs.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
-              </div>
-            </section>
-          )}
+          {e.pairs.length > 0 && <Pairs entity={e} />}
         </div>
-        {about.length > 0 && (
+        {(about.length > 0 || e.places.length > 0) && (
           <div className={`wrap ${styles.about}`}>
-            {about.map(([title, text]) => (
-              <section key={title} className={styles.section}>
-                <h2 className={styles.h}>{title}</h2>
-                <Prose text={text!} />
-              </section>
-            ))}
+            <div className={styles.aboutText}>
+              {about.map(([title, text]) => (
+                <section key={title} className={styles.section}>
+                  <h2 className={styles.h}>{title}</h2>
+                  <Prose text={text!} />
+                </section>
+              ))}
+            </div>
+            {e.places.length > 0 && <NoteMap places={e.places} name={e.name} color={accordColor(e.family ?? e.accords[0]?.key ?? "woody")} />}
           </div>
         )}
       </section>
     </>
+  );
+}
+
+/** The notes most often listed alongside this one, with the share of its perfumes that list both. */
+function Pairs({ entity: e }: { entity: Entity }) {
+  return (
+    <section className={styles.section}>
+      <h2 className={styles.h}>Most paired with</h2>
+      <ol className={styles.pairs}>
+        {e.pairs.map((n) => {
+          const share = Math.round((n.count / e.sample) * 100);
+          return (
+            <li key={n.slug}>
+              <Chip accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>
+              <span className={styles.pairBar} aria-hidden><i style={{ ["--w" as string]: `${share}%` }} /></span>
+              <span className={styles.pairShare}>{share}%</span>
+            </li>
+          );
+        })}
+      </ol>
+      <p className="small mute">Share of {e.name.toLowerCase()} perfumes that also list each note.</p>
+    </section>
   );
 }
 
