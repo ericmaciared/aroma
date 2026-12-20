@@ -23,6 +23,7 @@
 .traceField:focus-within { border-color: var(--color-ink); }
 .traceError { margin-top: var(--space-2); font-size: var(--type-small-size); color: var(--color-danger); }
 .results {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 5;
   list-style: none; margin: 6px 0 0; padding: 6px; background: var(--color-paper); border: 1px solid var(--color-line);
   border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
 }
@@ -113,5 +114,5 @@
   .months { gap: 1px; }
   .months button { min-width: 24px; height: 30px; padding: 0 5px; }
   .card { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
-  .results { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; margin: 0; }
+  .trace .results { top: auto; bottom: calc(100% + 6px); margin: 0; }
 }

@@ -1,8 +1,8 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { PageTransition, Words } from "@/components/motion";
 import { entityHref, getIndex, noteArt, type EntityKind, type EntitySummary } from "@/lib/catalog";
-import { NotesTabs } from "./NotesTabs";
 import styles from "./EntityIndex.module.css";
 
 const COPY: Record<EntityKind, { label: string; title: string; emphasis: string; lead: (n: number) => string }> = {
@@ -12,19 +12,23 @@ const COPY: Record<EntityKind, { label: string; title: string; emphasis: string;
 };
 
 /** /houses, /notes and /perfumers: everything of one kind, A to Z, each linking to its page. */
-export async function EntityIndex({ kind }: { kind: EntityKind }) {
+/** `intro`, when given, goes above the list, full width: the notes atlas on /notes. */
+export async function EntityIndex({ kind, intro }: { kind: EntityKind; intro?: ReactNode }) {
   const all = await getIndex(kind);
   const copy = COPY[kind];
   return (
     <PageTransition>
-      <main className="band">
+      <main>
+        {intro}
+        <div className="band" id={intro ? `every-${kind}` : undefined}>
         <div className="wrap">
           <header className={styles.head}>
-            {kind === "note" ? <NotesTabs active="list" /> : <p className="label mute">{copy.label}</p>}
-            <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
+            <p className="label mute">{copy.label}</p>
+            <Words as={intro ? "h2" : "h1"} text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
           </header>
           {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} /> : <Letters kind={kind} list={all} />}
+        </div>
         </div>
       </main>
     </PageTransition>

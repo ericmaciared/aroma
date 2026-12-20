@@ -78,6 +78,8 @@ export class GlobeEngine {
     private markers: Marker[],
     private on: { select: (i: number | null) => void; hover: (i: number | null) => void },
     private reduced: boolean,
+    /** On a page that scrolls, the wheel and a finger's drag belong to the page: only a mouse turns the globe. */
+    private embedded = false,
   ) {
     this.ctx = canvas.getContext("2d")!;
     this.loadSprites();
@@ -143,7 +145,7 @@ export class GlobeEngine {
     const from: [number, number] = [this.rot[0], this.rot[1]];
     to[0] = from[0] + wrap(to[0] - from[0]);
     const angle = Math.hypot(to[0] - from[0], to[1] - from[1]);
-    this.fly = { from, to, z0: this.zoom, z1: clamp(zoom, MIN_ZOOM, MAX_ZOOM), t0: performance.now(), ms: this.reduced ? 0 : clamp(500 + angle * 9, 700, 1900) };
+    this.fly = { from, to, z0: this.zoom, z1: clamp(zoom, 0.6, MAX_ZOOM), t0: performance.now(), ms: this.reduced ? 0 : clamp(500 + angle * 9, 700, 1900) };
   }
   zoomBy(f: number) {
     this.touch();
@@ -168,6 +170,7 @@ export class GlobeEngine {
   }
 
   private down = (e: PointerEvent) => {
+    if (this.embedded && e.pointerType !== "mouse") return;
     this.canvas.setPointerCapture(e.pointerId);
     const p = this.local(e);
     this.pointers.set(e.pointerId, p);
@@ -231,6 +234,7 @@ export class GlobeEngine {
   };
 
   private wheel = (e: WheelEvent) => {
+    if (this.embedded) return;
     // Scrolling zooms, and never scrolls the page, even when fully zoomed out.
     e.preventDefault();
     this.touch();
@@ -292,7 +296,7 @@ export class GlobeEngine {
       if (Math.hypot(...this.vel) < 0.0005) this.vel = [0, 0];
       return;
     }
-    const idle = now - this.lastInput > IDLE_MS && this.selected === null && !this.journey && !this.drag && !this.pinch;
+    const idle = now - this.lastInput > IDLE_MS && this.selected === null && !this.journey && !this.highlight && !this.drag && !this.pinch;
     if (idle && !this.reduced) this.rot = [this.rot[0] + (SPIN * dt) / 1000, this.rot[1] + (-18 - this.rot[1]) * 0.002 * (dt / 16)];
   }
 
@@ -351,17 +355,25 @@ export class GlobeEngine {
   /** Which markers stand out right now: the focused note's, the journey's, or those picked this month. */
   private lit(i: number) {
     const m = this.markers[i];
+    if (this.dim) return false;
     if (this.journey) return this.journeyMarkers.has(i);
+    if (this.highlight) return this.highlight.has(i);
     if (this.focus !== null) return m.note === this.focus;
     if (this.month) return m.harvest.has(this.month);
     return true;
   }
   private journeyMarkers = new Set<number>();
+  private highlight: Set<number> | null = null;
+  private dim = false;
+  /** Lights just these markers as paintings (a chapter's notes), or none, dimming everything (the lab). */
+  setHighlight(markers: number[] | null, dim = false) { this.highlight = markers && new Set(markers); this.dim = dim; }
 
   /** Whether a marker shows its painting: hovered, selected, or one of the focused note's or the journey's places. */
   private iconic(i: number) {
     if (i === this.hover || i === this.selected) return true;
+    if (this.dim) return false;
     if (this.journey) return this.journeyMarkers.has(i);
+    if (this.highlight) return this.highlight.has(i);
     return this.focus !== null && this.markers[i].note === this.focus;
   }
   /** How far each marker has opened from a point into its painting, 0 to 1, eased per frame. */
