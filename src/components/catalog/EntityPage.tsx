@@ -44,70 +44,22 @@ export function entityPage(kind: EntityKind) {
   return { generateMetadata, Page };
 }
 
-/** One line about the entity, from its numbers. Also the page's meta description. */
+/** The meta description: the written copy's first sentence, or the plain facts. */
 function lead(e: Entity) {
+  if (e.description) return e.description.split(/(?<=\.)\s/)[0];
   const n = `${e.total.toLocaleString("en")} ${e.total === 1 ? "perfume" : "perfumes"}`;
-  const span = e.years ? (e.years[0] === e.years[1] ? ` from ${e.years[0]}` : `, ${e.years[0]} to ${e.years[1]}`) : "";
-  const [a, b, c] = e.accords.map((x) => accordLabel(x.key).toLowerCase());
-  const mostly = a ? ` Mostly ${[a, b, c].filter(Boolean).join(", ").replace(/, ([^,]*)$/, " and $1")}.` : "";
-  if (e.kind === "note") {
-    const tiers = e.tiers ? (Object.entries(e.tiers) as [string, number][]).filter(([t]) => t !== "general").sort((x, y) => y[1] - x[1]) : [];
-    const tier = tiers[0]?.[1] ? `, most often as a ${tiers[0][0]} note` : "";
-    return `${e.name} appears in ${n}${tier}.${a ? ` Its perfumes lean ${[a, b].filter(Boolean).join(" and ")}.` : ""}`;
-  }
-  if (e.kind === "perfumer") {
-    const houses = e.houses.length ? ` for ${e.houses.length} ${e.houses.length === 1 ? "house" : "houses"}` : "";
-    return `${n}${houses}${span}.${mostly}`;
-  }
-  return `${n}${span}.${mostly}`;
+  return e.kind === "note" ? `${e.name} in ${n}.` : e.kind === "perfumer" ? `${n} by ${e.name}.` : `${n} from ${e.name}.`;
 }
 
 async function Head({ kind, params, searchParams }: { kind: EntityKind } & Props) {
   const e = await getEntity(kind, (await params).slug);
   if (!e) notFound();
-  const noteList = kind === "note" ? "Often paired with" : "Signature notes";
-
   return (
     <>
-      <main className={styles.page}>
-        <ScentField accords={e.accords} seed={e.slug} drift className={styles.field}>
-          <Showcase entity={e} />
-        </ScentField>
-
-        <div className={`${styles.info} reveal`}>
-          <p className="label mute"><Link href={`/${kind}s`}>{KIND_LABEL[kind]}s</Link></p>
-          <h1>{e.name}</h1>
-          <p className={styles.lead}>{lead(e)}</p>
-
-          {e.accords.length > 0 && (
-            <section className={styles.section} aria-label="Accords">
-              <div className="row" style={{ marginBlock: 0 }}>
-                {kind === "note" && e.family && <Chip accord={e.family}>{accordLabel(e.family)} family</Chip>}
-                {e.accords.slice(0, 3).map((a) => <Chip key={a.key} accord={a.key} href={`/search?accord=${a.key}`}>{accordLabel(a.key)}</Chip>)}
-              </div>
-              <AccordBars accords={e.accords} />
-            </section>
-          )}
-
-          {e.tiers && <Tiers tiers={e.tiers} />}
-
-          {e.notes.length > 0 && (
-            <section className={styles.section}>
-              <h2 className={styles.h}>{noteList}</h2>
-              <div className={styles.chips}>
-                {e.notes.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
-              </div>
-            </section>
-          )}
-
-          {e.houses.length > 0 && <Names title={kind === "perfumer" ? "Worked for" : "Houses"} kind="house" list={e.houses} />}
-          {e.perfumers.length > 0 && <Names title={kind === "perfumer" ? "Worked with" : "Perfumers"} kind="perfumer" list={e.perfumers} />}
-        </div>
-      </main>
-
+      {kind === "note" ? <NoteHead entity={e} /> : <ProfileHead entity={e} />}
       <section className="band">
         <div className="wrap">
-          <Suspense fallback={<GridSkeleton total={e.total} />}>
+          <Suspense fallback={<GridSkeleton entity={e} />}>
             <Perfumes entity={e} searchParams={searchParams} />
           </Suspense>
         </div>
@@ -116,9 +68,93 @@ async function Head({ kind, params, searchParams }: { kind: EntityKind } & Props
   );
 }
 
-/** The header picture: a note's painting, or the three most rated bottles standing together. */
+const span = (years: Entity["years"]) => (years ? (years[0] === years[1] ? String(years[0]) : `${years[0]}–${years[1]}`) : null);
+
+/** A house or a perfumer: their bottles, a few facts, their story and the people or houses around them. */
+function ProfileHead({ entity: e }: { entity: Entity }) {
+  const house = e.kind === "house";
+  const facts: [string, string | null][] = house
+    ? [["Founded", e.founded ? String(e.founded) : null], ["Perfumes", e.total.toLocaleString("en")], ["Country", e.country]]
+    : [["Perfumes", e.total.toLocaleString("en")], ["Houses", e.people.length ? String(e.people.length) : null], ["Years", span(e.years)]];
+  return (
+    <main className={styles.page}>
+      <ScentField accords={e.showcase[0]?.accords ?? []} seed={e.slug} drift className={styles.field}>
+        <Showcase entity={e} />
+      </ScentField>
+
+      <div className={`${styles.info} reveal`}>
+        <p className="label mute"><Link href={`/${e.kind}s`}>{KIND_LABEL[e.kind]}s</Link></p>
+        <h1>{e.name}</h1>
+        <dl className={styles.facts}>
+          {facts.filter(([, v]) => v).map(([label, value]) => (
+            <div key={label}><dt className="label mute">{label}</dt><dd>{value}</dd></div>
+          ))}
+        </dl>
+        {e.description && <Prose text={e.description} className={styles.story} />}
+        {e.people.length > 0 && <Names title={house ? "Perfumers" : "Worked for"} kind={house ? "perfumer" : "house"} list={e.people} />}
+      </div>
+    </main>
+  );
+}
+
+/** A note: its painting on its colour field, what it is, where it sits, what it's paired with, and how it's made. */
+function NoteHead({ entity: e }: { entity: Entity }) {
+  const about = ([["Origin", e.origin], ["How it's made", e.extraction]] as const).filter(([, t]) => t);
+  return (
+    <>
+      <ScentField accords={e.accords} seed={e.slug} drift className={styles.noteHero}>
+        <div className={`wrap ${styles.noteInner}`}>
+          <div className={`${styles.noteCopy} reveal`}>
+            <p className="label"><Link href="/notes">Notes</Link>{e.family && ` · ${accordLabel(e.family)}`}</p>
+            <h1 className={styles.noteName}>{e.name}</h1>
+            {e.description ? <Prose text={e.description} className={styles.noteLead} /> : <p className={styles.noteLead}>In {e.total.toLocaleString("en")} {e.total === 1 ? "perfume" : "perfumes"}.</p>}
+          </div>
+          <div className={styles.noteArt}>
+            {e.art ? <Image src={e.art} alt="" width={512} height={512} priority /> : <span className={styles.initial} aria-hidden>{e.name.charAt(0)}</span>}
+          </div>
+        </div>
+      </ScentField>
+
+      <section className="band">
+        <div className={`wrap ${styles.noteFacts}`}>
+          {e.tiers && <Tiers tiers={e.tiers} />}
+          {e.accords.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.h}>Accords</h2>
+              <AccordBars accords={e.accords} />
+            </section>
+          )}
+          {e.pairs.length > 0 && (
+            <section className={styles.section}>
+              <h2 className={styles.h}>Paired with</h2>
+              <div className={styles.chips}>
+                {e.pairs.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
+              </div>
+            </section>
+          )}
+        </div>
+        {about.length > 0 && (
+          <div className={`wrap ${styles.about}`}>
+            {about.map(([title, text]) => (
+              <section key={title} className={styles.section}>
+                <h2 className={styles.h}>{title}</h2>
+                <Prose text={text!} />
+              </section>
+            ))}
+          </div>
+        )}
+      </section>
+    </>
+  );
+}
+
+/** Copy split into paragraphs on blank lines. */
+function Prose({ text, className }: { text: string; className?: string }) {
+  return <div className={className}>{text.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</div>;
+}
+
+/** The header picture of a house or perfumer: their three most rated bottles standing together. */
 function Showcase({ entity: e }: { entity: Entity }) {
-  if (e.art) return <Image src={e.art} alt="" width={512} height={512} className={styles.art} priority />;
   if (!e.showcase.length) return <span className={styles.initial} aria-hidden>{e.name.charAt(0)}</span>;
   return (
     <div className={styles.bottles} data-count={e.showcase.length}>
@@ -152,7 +188,7 @@ function Tiers({ tiers }: { tiers: NonNullable<Entity["tiers"]> }) {
   );
 }
 
-function Names({ title, kind, list }: { title: string; kind: EntityKind; list: Entity["houses"] }) {
+function Names({ title, kind, list }: { title: string; kind: EntityKind; list: Entity["people"] }) {
   return (
     <section className={styles.section}>
       <h2 className={styles.h}>{title}</h2>
@@ -179,7 +215,7 @@ async function Perfumes({ entity: e, searchParams }: { entity: Entity; searchPar
   return (
     <>
       <div className={styles.gridHead}>
-        <h2>All {result.total.toLocaleString("en")} <em>{result.total === 1 ? "perfume" : "perfumes"}</em></h2>
+        <GridTitle entity={e} total={result.total} />
         <nav className={styles.sorts} aria-label="Sort">
           {SORTS.map(([s, label]) => (
             <Link key={s} href={href(s)} aria-current={s === sort ? "true" : undefined} scroll={false}>{label}</Link>
@@ -198,11 +234,18 @@ async function Perfumes({ entity: e, searchParams }: { entity: Entity; searchPar
   );
 }
 
-function GridSkeleton({ total }: { total: number }) {
+function GridTitle({ entity: e, total }: { entity: Entity; total: number }) {
+  const n = total.toLocaleString("en");
+  return e.kind === "note"
+    ? <h2>{n} {total === 1 ? "perfume" : "perfumes"} with <em>{e.name.toLowerCase()}</em></h2>
+    : <h2>All {n} <em>{total === 1 ? "perfume" : "perfumes"}</em></h2>;
+}
+
+function GridSkeleton({ entity }: { entity: Entity }) {
   return (
     <>
-      <div className={styles.gridHead}><h2>All {total.toLocaleString("en")} <em>{total === 1 ? "perfume" : "perfumes"}</em></h2></div>
-      <PerfumeGridSkeleton count={Math.min(8, total)} />
+      <div className={styles.gridHead}><GridTitle entity={entity} total={entity.total} /></div>
+      <PerfumeGridSkeleton count={Math.min(8, entity.total)} />
     </>
   );
 }

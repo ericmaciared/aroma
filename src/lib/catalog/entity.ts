@@ -1,11 +1,12 @@
 import type { Accord, Counted, Entity, EntityKind, HouseRef, NoteRef, PerfumeCard } from "./types";
 import { noteArt } from "./note-art";
+import { entityCopy } from "./copy";
 
 /** One perfume as the entity summary sees it: its card, its notes (with the tier they sit in) and its perfumers. */
 export type EntityRow = { card: PerfumeCard; notes: (NoteRef & { position: string })[]; perfumers: HouseRef[] };
 
-/** How many notes, houses and perfumers an entity header lists. */
-const LIST = { notes: 14, houses: 12, perfumers: 12 };
+/** How many paired notes, and perfumers or houses, an entity header lists. */
+const LIST = { pairs: 16, people: 12 };
 
 function tally<T extends { slug: string; name: string }>(items: T[], limit: number): Counted<T>[] {
   const counts = new Map<string, Counted<T>>();
@@ -28,7 +29,7 @@ export function accordProfile(cards: PerfumeCard[]): Accord[] {
 }
 
 /**
- * The header of a house, note or perfumer page, from its perfumes (most rated first).
+ * The header of a house, note or perfumer page, from its written copy and its perfumes (most rated first).
  * `self` is the entity's own record; for a note, pass its family.
  */
 export function summarise(
@@ -39,25 +40,31 @@ export function summarise(
 ): Entity {
   const cards = rows.map((r) => r.card);
   const years = cards.map((c) => c.year).filter((y): y is number => !!y);
-  const notes = rows.flatMap((r) => {
-    // A note listed in two tiers of one perfume counts once.
-    const unique = new Map(r.notes.map((n) => [n.slug, n]));
-    return [...unique.values()].filter((n) => !(kind === "note" && n.slug === self.slug)).map((n) => ({ slug: n.slug, name: n.name, family: n.family, art: n.art }));
-  });
+  const copy = entityCopy(kind, self.slug);
+  const note = kind === "note";
   const tiers = { top: 0, heart: 0, base: 0, general: 0 };
-  if (kind === "note")
-    for (const r of rows) for (const n of r.notes) if (n.slug === self.slug && n.position in tiers) tiers[n.position as keyof typeof tiers]++;
+  if (note) for (const r of rows) for (const n of r.notes) if (n.slug === self.slug && n.position in tiers) tiers[n.position as keyof typeof tiers]++;
+  // A note listed in two tiers of one perfume counts once.
+  const pairs = note
+    ? rows.flatMap((r) => [...new Map(r.notes.filter((n) => n.slug !== self.slug).map((n) => [n.slug, n])).values()])
+        .map((n) => ({ slug: n.slug, name: n.name, family: n.family, art: n.art }))
+    : [];
 
   return {
     kind, slug: self.slug, name: self.name, total,
-    accords: accordProfile(cards),
     years: years.length ? [Math.min(...years), Math.max(...years)] : null,
     showcase: cards.filter((c) => c.image).slice(0, 3),
-    notes: tally(notes, LIST.notes),
-    houses: kind === "house" ? [] : tally(cards.map((c) => c.house), LIST.houses),
-    perfumers: tally(rows.flatMap((r) => r.perfumers).filter((p) => !(kind === "perfumer" && p.slug === self.slug)), LIST.perfumers),
-    family: kind === "note" ? (self.family ?? null) : null,
-    art: kind === "note" ? noteArt(self.slug, 512) : null,
-    tiers: kind === "note" ? tiers : null,
+    description: copy.description ?? null,
+    founded: copy.founded ?? null,
+    country: copy.country ?? null,
+    people: kind === "house" ? tally(rows.flatMap((r) => r.perfumers), LIST.people)
+      : kind === "perfumer" ? tally(cards.map((c) => c.house), LIST.people) : [],
+    family: note ? (self.family ?? null) : null,
+    art: note ? noteArt(self.slug, 512) : null,
+    accords: note ? accordProfile(cards) : [],
+    pairs: tally(pairs, LIST.pairs),
+    tiers: note ? tiers : null,
+    origin: copy.origin ?? null,
+    extraction: copy.extraction ?? null,
   };
 }
