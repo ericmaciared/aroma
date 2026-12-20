@@ -37,6 +37,9 @@ const canon = (raw) => {
 
 const available = new Set(fs.readdirSync(keyedDir).filter((f) => f.endsWith(".160.webp")).map((f) => f.slice(0, -".160.webp".length)));
 fs.mkdirSync("public/notes", { recursive: true });
+// Drop paintings that were pulled for a repaint, so a stale one never ships.
+for (const f of fs.readdirSync("public/notes"))
+  if (!available.has(f.replace(/\.(160|512)\.webp$/, ""))) fs.rmSync(path.join("public/notes", f));
 for (const art of available)
   for (const size of [160, 512]) fs.copyFileSync(path.join(keyedDir, `${art}.${size}.webp`), path.join("public/notes", `${art}.${size}.webp`));
 
