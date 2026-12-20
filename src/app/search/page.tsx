@@ -8,16 +8,19 @@ import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AutoSubmit } from "./AutoSubmit";
+import { SearchHead, SearchHeadGhost } from "./SearchHead";
 import styles from "./search.module.css";
 
 export const metadata: Metadata = { title: "Search", description: "Search perfumes by name, house or note, and filter by accord and concentration." };
 
-export default function SearchPage(props: PageProps<"/search">) {
+export default async function SearchPage(props: PageProps<"/search">) {
+  // Cached, so it is part of the page's shell: the loading state can name the house straight away.
+  const { houses } = await getHome();
   return (
     <PageTransition>
       <main className="band">
         <div className="wrap">
-          <Suspense fallback={<SearchSkeleton />}>
+          <Suspense fallback={<SearchSkeleton houses={houses} />}>
             <Results searchParams={props.searchParams} />
           </Suspense>
         </div>
@@ -112,11 +115,10 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
   );
 }
 
-function SearchSkeleton() {
+function SearchSkeleton({ houses }: { houses: { slug: string; name: string }[] }) {
   return (
     <>
-      <h1 className={styles.title}>Search</h1>
-      <div className={styles.form}><SearchField /><div className={styles.filters}>{[0, 1, 2].map((i) => <i key={i} className={`${styles.ghostSelect} pulse`} />)}</div></div>
+      <Suspense fallback={<SearchHeadGhost />}><SearchHead houses={houses.map(({ slug, name }) => ({ slug, name }))} /></Suspense>
       <div className={styles.accords}>{Array.from({ length: 8 }, (_, i) => <i key={i} className={`${styles.ghostChip} pulse`} />)}</div>
       <div className={styles.summary}><p className="small mute">Searching…</p></div>
       <PerfumeGridSkeleton />

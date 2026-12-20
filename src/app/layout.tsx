@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import Link from "next/link";
 import { Suspense } from "react";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
-import { Nav } from "@/components/ui";
+import { Nav, NavAccount, NavPending } from "@/components/ui";
 import { Footer } from "@/components/site";
 import { DevBar } from "@/components/dev";
 import { SITE_URL } from "@/lib/site";
@@ -32,14 +31,14 @@ export const viewport: Viewport = {
 async function AuthLink() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  return data?.claims ? <Link href="/account">Account</Link> : <Link href="/login">Sign in</Link>;
+  return <NavAccount signedIn={!!data?.claims} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
-        <Nav account={<Suspense fallback={<Link href="/login">Sign in</Link>}><AuthLink /></Suspense>} />
+        <Nav account={<Suspense fallback={<NavPending />}><AuthLink /></Suspense>} />
         {children}
         <Footer />
         <Suspense fallback={null}><DevBar /></Suspense>

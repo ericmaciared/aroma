@@ -11,3 +11,4 @@
 .pages { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-7); }
 .ghostSelect { display: block; width: 150px; height: var(--layout-tap); border-radius: var(--radius-pill); margin-top: 20px; }
 .ghostChip { display: block; flex-shrink: 0; width: 84px; height: var(--layout-tap); border-radius: var(--radius-pill); }
+.ghostTitle { display: block; width: min(360px, 60%); height: 0.9em; font-size: var(--type-display-size); border-radius: var(--radius-sm); }

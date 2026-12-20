@@ -5,14 +5,45 @@ import { signOut } from "../login/actions";
 import { updateProfile } from "./actions";
 import Link from "next/link";
 import { devAccess } from "@/lib/dev";
+import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 
 export const metadata = { title: "Your account" };
 
 export default function AccountPage(props: PageProps<"/account">) {
   return (
-    <Suspense fallback={<main className="narrow band" />}>
-      <Content {...props} />
-    </Suspense>
+    <PageTransition>
+      <Suspense fallback={<SkeletonOut><AccountSkeleton /></SkeletonOut>}>
+        <ContentIn><div><Content {...props} /></div></ContentIn>
+      </Suspense>
+    </PageTransition>
+  );
+}
+
+const STAT_LABELS = ["followers", "following", "in collection", "reviews"] as const;
+
+/** The account page's shape while the session and profile load: same headings and fields, ghosted values. */
+function AccountSkeleton() {
+  return (
+    <main className="narrow band" role="status" aria-label="Loading your account">
+      <i className="ghost-line pulse" style={{ width: "55%", height: "calc(var(--type-display-size) * 0.9)" }} />
+      <i className="ghost-line pulse" style={{ width: "45%", height: 14, marginTop: 16 }} />
+      <div className="stats">
+        {STAT_LABELS.map((label) => (
+          <div key={label}><i className="ghost-line pulse" style={{ width: 36, height: 44 }} /><span className="mute">{label}</span></div>
+        ))}
+      </div>
+      <h2>Profile</h2>
+      <div className="stack-form">
+        {["Username", "Display name", "Bio"].map((label) => (
+          <div key={label} style={{ display: "contents" }}>
+            <label>{label}</label>
+            <i className="ghost-field pulse" style={label === "Bio" ? { height: 96 } : undefined} />
+          </div>
+        ))}
+        <div className="row"><i className="ghost-pill pulse" style={{ width: 128 }} /></div>
+      </div>
+      <div className="row"><i className="ghost-pill pulse" style={{ width: 96 }} /></div>
+    </main>
   );
 }
 
@@ -31,12 +62,8 @@ async function Content({ searchParams }: PageProps<"/account">) {
     supabase.from("reviews").select("*", { count: "exact", head: true }).eq("user_id", claims.sub),
   ]);
 
-  const stats = [
-    ["followers", followers.count ?? 0],
-    ["following", following.count ?? 0],
-    ["in collection", collection.count ?? 0],
-    ["reviews", reviews.count ?? 0],
-  ] as const;
+  const counts = [followers, following, collection, reviews].map((r) => r.count ?? 0);
+  const stats = STAT_LABELS.map((label, i) => [label, counts[i]] as const);
 
   return (
     <main className="narrow band">

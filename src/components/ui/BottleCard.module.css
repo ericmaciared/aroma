@@ -15,6 +15,6 @@
 .feature .field { aspect-ratio: auto; min-height: 100%; }
 .feature .name { font-size: var(--type-title-size); }
 @media (max-width: 1000px) { .feature { grid-row: auto; } .feature .field { aspect-ratio: 5 / 4; min-height: 0; } }
-.ghost { border-radius: var(--radius-md); }
+.ghost { position: relative; border-radius: var(--radius-md); background: color-mix(in srgb, var(--color-line) 45%, transparent); }
 .line { display: block; height: 12px; border-radius: var(--radius-sm); }
 .lineBig { height: 20px; }

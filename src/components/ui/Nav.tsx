@@ -16,3 +16,13 @@ export function Nav({ account }: { account?: ReactNode }) {
     </nav>
   );
 }
+
+/** Holds the account link's place while the session is read. */
+export function NavPending() {
+  return <span className={styles.pending} aria-hidden>Account</span>;
+}
+
+/** The account link once the session is known: Account when signed in, Sign in otherwise. Fades in. */
+export function NavAccount({ signedIn }: { signedIn: boolean }) {
+  return signedIn ? <Link href="/account" className={styles.appear}>Account</Link> : <Link href="/login" className={styles.appear}>Sign in</Link>;
+}

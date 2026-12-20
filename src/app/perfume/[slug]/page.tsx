@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
-import { AccordBars, Chip, FadeImage, ScentField } from "@/components/ui";
+import { AccordBars, BottleImage, BottleSilhouette, Chip, ScentField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
@@ -62,7 +62,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
-            {p.image && <FadeImage className={styles.bottle} src={p.image} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />}
+            <BottleImage key={p.image ?? "none"} className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />
           </ScentField>
         </ViewTransition>
 
@@ -177,7 +177,7 @@ function PerfumeSkeleton() {
   const line = (width: string, height = 14) => <i className={`${styles.ghostLine} pulse`} style={{ width, height }} />;
   return (
     <main className={styles.page} role="status" aria-label="Loading perfume">
-      <div className={`${styles.field} pulse`} />
+      <div className={`${styles.field} ${styles.ghostField}`}><BottleSilhouette variant="ghost" onLine /></div>
       <div className={styles.info}>
         {line("40%", 12)}
         {line("75%", 56)}

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ViewTransition } from "react";
 import type { FieldInput } from "@/design/field";
-import { FadeImage } from "./FadeImage";
+import { BottleImage, BottleSilhouette } from "./Bottle";
 import { ScentField } from "./ScentField";
 import styles from "./BottleCard.module.css";
 
@@ -14,7 +14,7 @@ export function BottleCard({ href, name, house, image, priority, feature, meta, 
     <Link href={href} prefetch className={`${styles.card} ${feature ? styles.feature : ""} ${reveal !== undefined ? "rise" : ""}`} style={reveal !== undefined ? { ["--i" as string]: reveal } : undefined}>
       <ViewTransition name={`field-${field.seed}`} share="morph" default="none">
         <ScentField {...field} className={styles.field}>
-          {image && <FadeImage className={styles.bottle} src={image} alt="" width={720} height={900} sizes={feature ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"} priority={priority} />}
+          <BottleImage key={image ?? "none"} className={styles.bottle} src={image} initial={house.charAt(0)} alt="" width={720} height={900} sizes={feature ? "(max-width: 700px) 100vw, 50vw" : "(max-width: 700px) 50vw, 25vw"} priority={priority} />
         </ScentField>
       </ViewTransition>
       <span className={styles.meta}>
@@ -29,7 +29,7 @@ export function BottleCard({ href, name, house, image, priority, feature, meta, 
 export function BottleCardSkeleton() {
   return (
     <div className={styles.card} aria-hidden>
-      <div className={`${styles.field} ${styles.ghost} pulse`} />
+      <div className={`${styles.field} ${styles.ghost}`}><BottleSilhouette variant="ghost" onLine /></div>
       <span className={styles.meta}>
         <i className={`${styles.line} pulse`} style={{ width: "30%" }} />
         <i className={`${styles.line} ${styles.lineBig} pulse`} style={{ width: "70%" }} />
