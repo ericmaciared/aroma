@@ -8,16 +8,20 @@ import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AutoSubmit } from "./AutoSubmit";
+import { SearchBusy } from "./SearchBusy";
+import { SearchHead, SearchHeadGhost } from "./SearchHead";
 import styles from "./search.module.css";
 
 export const metadata: Metadata = { title: "Search", description: "Search perfumes by name, house or note, and filter by accord and concentration." };
 
-export default function SearchPage(props: PageProps<"/search">) {
+export default async function SearchPage(props: PageProps<"/search">) {
+  // Cached, so it is part of the page's shell: the loading state can name the house straight away.
+  const { houses } = await getHome();
   return (
     <PageTransition>
       <main className="band">
         <div className="wrap">
-          <Suspense fallback={<SearchSkeleton />}>
+          <Suspense fallback={<SearchSkeleton houses={houses} />}>
             <Results searchParams={props.searchParams} />
           </Suspense>
         </div>
@@ -36,7 +40,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const with_ = (change: Partial<SearchQuery>) => searchHref({ ...query, page: 1, ...change });
 
   return (
-    <>
+    <SearchBusy>
       <h1 className={styles.title}>{house && !query.q && !query.accord ? house.name : query.q ? `“${query.q}”` : "Search"}</h1>
 
       <Form key={`form:${searchHref(query)}`} action="/search" className={styles.form} role="search">
@@ -77,7 +81,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       <Suspense key={`grid:${searchHref(query)}`} fallback={<SkeletonOut><div><div className={styles.summary}><p className="small mute">Searching…</p></div><PerfumeGridSkeleton /></div></SkeletonOut>}>
         <ContentIn><div><Grid query={query} filtered={filtered} /></div></ContentIn>
       </Suspense>
-    </>
+    </SearchBusy>
   );
 }
 
@@ -87,14 +91,17 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
   return (
     <>
       <div className={styles.summary}>
-        <p className="small mute" aria-live="polite">{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</p>
+        <p className="small mute" aria-live="polite">
+          <span className={styles.count}>{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</span>
+          <span className={styles.searching}>Searching…</span>
+        </p>
         {filtered && <Link href="/search" className="small">Clear all</Link>}
       </div>
 
       {result.items.length ? (
-        <PerfumeGrid perfumes={result.items} priority={4} />
+        <div className={styles.results}><PerfumeGrid perfumes={result.items} priority={4} /></div>
       ) : (
-        <div className={styles.empty}>
+        <div className={`${styles.empty} ${styles.results}`}>
           <h2>Nothing matches yet.</h2>
           <p className="mute">Try fewer filters, or another spelling.</p>
           <div className="row"><Button href="/search" variant="ghost">Clear search</Button></div>
@@ -112,11 +119,10 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
   );
 }
 
-function SearchSkeleton() {
+function SearchSkeleton({ houses }: { houses: { slug: string; name: string }[] }) {
   return (
     <>
-      <h1 className={styles.title}>Search</h1>
-      <div className={styles.form}><SearchField /><div className={styles.filters}>{[0, 1, 2].map((i) => <i key={i} className={`${styles.ghostSelect} pulse`} />)}</div></div>
+      <Suspense fallback={<SearchHeadGhost />}><SearchHead houses={houses.map(({ slug, name }) => ({ slug, name }))} /></Suspense>
       <div className={styles.accords}>{Array.from({ length: 8 }, (_, i) => <i key={i} className={`${styles.ghostChip} pulse`} />)}</div>
       <div className={styles.summary}><p className="small mute">Searching…</p></div>
       <PerfumeGridSkeleton />

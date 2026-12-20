@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { DevTabs } from "@/components/dev/DevTabs";
+import { DevSkeleton } from "@/components/dev";
 import { requireDev } from "@/lib/dev";
 import { listReports } from "@/lib/reports";
 import { refreshCatalogue, toggleOverlay } from "./actions";
@@ -11,7 +12,7 @@ export const metadata: Metadata = { title: { default: "Dev dashboard", template:
 export default function DevLayout({ children }: { children: ReactNode }) {
   return (
     <main className="wrap band">
-      <Suspense fallback={<p className="mute" role="status">Checking access…</p>}>
+      <Suspense fallback={<DevSkeleton variant="head" />}>
         <Gate>{children}</Gate>
       </Suspense>
     </main>

@@ -11,3 +11,14 @@
 .pages { display: flex; justify-content: space-between; align-items: center; margin-top: var(--space-7); }
 .ghostSelect { display: block; width: 150px; height: var(--layout-tap); border-radius: var(--radius-pill); margin-top: 20px; }
 .ghostChip { display: block; flex-shrink: 0; width: 84px; height: var(--layout-tap); border-radius: var(--radius-pill); }
+.ghostTitle { display: block; width: min(360px, 60%); height: 0.9em; font-size: var(--type-display-size); border-radius: var(--radius-sm); }
+/* While a new search loads, the old results step back and the count reads "Searching…". */
+.searching { display: none; }
+.busyArea[data-busy] .count { display: none; }
+.busyArea[data-busy] .searching { display: inline; }
+.results, .pages { transition: opacity var(--dur-snap) var(--ease-snap), filter var(--dur-snap) var(--ease-snap); }
+.busyArea[data-busy] .results, .busyArea[data-busy] .pages { opacity: 0.35; filter: saturate(0.6); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .busyArea[data-busy] .searching { animation: searching calc(var(--dur-liquid) * 2) var(--ease-drift) infinite alternate; }
+}
+@keyframes searching { to { opacity: 0.4; } }

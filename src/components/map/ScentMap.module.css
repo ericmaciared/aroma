@@ -20,7 +20,7 @@
 .dots[data-focus] .dot:not([data-near]) { opacity: 0.3; }
 
 .thumb { position: absolute; width: 56px; height: 70px; translate: -50% -88%; animation: map-thumb-in var(--dur-liquid) var(--ease-liquid) both; animation-delay: calc(var(--i) * 50ms); }
-.thumb img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(29, 28, 26, 0.25)); }
+.thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 8px 10px rgba(29, 28, 26, 0.25)); }
 @keyframes map-thumb-in { from { opacity: 0; transform: translateY(10px) scale(0.8); } }
 
 .point { position: absolute; width: 44px; height: 44px; translate: -50% -50%; border-radius: 50%; background: color-mix(in srgb, var(--c) 55%, transparent); border: 2px solid #fff; box-shadow: 0 0 0 1px rgba(29, 28, 26, 0.25), var(--shadow-lift); backdrop-filter: blur(6px); cursor: grab; outline: none; transition: background var(--dur-move) var(--ease-move); }
@@ -43,8 +43,8 @@
 .card { display: grid; grid-template-columns: 56px 1fr; gap: var(--space-3); align-items: center; padding: 6px 8px; border-radius: var(--radius-md); text-decoration: none; transition: background var(--dur-snap) var(--ease-snap); }
 .card:hover { background: rgba(255, 255, 255, 0.35); }
 .card > span:last-child { display: grid; gap: 1px; }
-.bottle { width: 56px; height: 70px; }
-.bottle img { width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(29, 28, 26, 0.2)); }
+.bottle { position: relative; flex-shrink: 0; width: 56px; height: 70px; }
+.bottle img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(0 6px 8px rgba(29, 28, 26, 0.2)); }
 .name { font-family: var(--type-title-family); font-size: 21px; line-height: 1.1; }
 .all { margin-top: var(--space-3); font-size: 14px; text-underline-offset: 4px; }
 

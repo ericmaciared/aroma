@@ -1,9 +1,8 @@
 import Form from "next/form";
-import Image from "next/image";
 import Link from "next/link";
 import { accordColor, accordLabel } from "@/design/tokens";
 import { fieldAccent, mix, scentField } from "@/design/field";
-import { SearchField } from "@/components/ui";
+import { BottleImage, SearchField } from "@/components/ui";
 import { PerfumeGrid } from "@/components/catalog";
 import { HeroStage, type HeroSlide } from "@/components/home";
 import { getHome, searchHref, searchPerfumes } from "@/lib/catalog";
@@ -114,7 +113,7 @@ async function Spotlight({ accord, count }: { accord: Parameters<typeof accordLa
         <div className={styles.spotBottles}>
           {bottles.map((p, i) => (
             <Link key={p.slug} href={`/perfume/${p.slug}`} prefetch className={`${styles.spotBottle} rise`} style={{ ["--i" as string]: i + 1 }} aria-label={`${p.name} by ${p.house.name}`}>
-              <Image src={p.image!} alt="" width={360} height={450} sizes="(max-width: 800px) 40vw, 16vw" />
+              <span className={styles.spotArt}><BottleImage src={p.image} initial={p.house.name.charAt(0)} alt="" width={360} height={450} sizes="(max-width: 800px) 40vw, 16vw" /></span>
               <span className="small">{p.name}</span>
             </Link>
           ))}

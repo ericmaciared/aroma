@@ -1,0 +1,20 @@
+/* A generic perfume bottle drawn in SVG, laid over a colour field the same way the cut-outs are. */
+.silhouette { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* Loading: a soft bottle shape breathing where the image will land, so bottles settle in instead of popping. */
+.ghost { color: var(--color-on-field); opacity: 0.16; transition: opacity var(--dur-liquid) var(--ease-liquid); }
+@media (prefers-reduced-motion: no-preference) {
+  .ghost:not([data-done]) { animation: bottle-breathe calc(var(--dur-liquid) * 3) var(--ease-drift) infinite alternate; }
+}
+.ghost[data-done] { opacity: 0; }
+@keyframes bottle-breathe { from { opacity: 0.2; } to { opacity: 0.08; } }
+/* On a plain skeleton card (no colour field yet) the shape uses the page's line colour. */
+.onLine { color: var(--color-ink); }
+
+/* No image: a frosted glass bottle with the house's initial on its label. */
+.empty { color: #ffffff; }
+.empty .glass { fill: currentColor; fill-opacity: 0.28; stroke: currentColor; stroke-opacity: 0.7; stroke-width: 0.8; }
+.empty .cap { fill: currentColor; fill-opacity: 0.5; }
+.empty .label { fill: currentColor; fill-opacity: 0.75; }
+.empty .initial { fill: var(--color-on-field); fill-opacity: 0.7; font-family: var(--type-title-family); font-size: 9px; }
+.empty .shadow { fill: var(--color-on-field); fill-opacity: 0.1; }

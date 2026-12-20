@@ -2,6 +2,7 @@
 
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import { refresh } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 async function origin() {
@@ -22,6 +23,9 @@ export async function signIn(form: FormData) {
     password: String(form.get("password") ?? ""),
   });
   if (error) redirect(`/login?error=${encodeURIComponent(error.code ?? "unknown")}`);
+  // The nav and footer live in the root layout, which the browser keeps between pages: rerun it so
+  // they say "Account" straight away. refresh() leaves the cached catalogue alone.
+  refresh();
   const next = field(form, "next");
   redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
 }
@@ -50,5 +54,6 @@ export async function signInWithGoogle() {
 export async function signOut() {
   const supabase = await createClient();
   await supabase.auth.signOut();
+  refresh();
   redirect("/");
 }

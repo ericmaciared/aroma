@@ -1,7 +1,7 @@
 "use client";
 import Image from "next/image";
 import Link from "next/link";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { accordColor, type AccordKey } from "@/design/tokens";
 import styles from "./Chip.module.css";
 
@@ -13,7 +13,7 @@ type Props = { accord?: AccordKey; children: ReactNode; pressed?: boolean; onTog
  */
 export function Chip({ accord, children, pressed, onToggle, href, art }: Props) {
   const style = accord ? { background: accordColor(accord) } : undefined;
-  const content = art ? <><Image src={art} alt="" width={40} height={40} className={styles.art} />{children}</> : children;
+  const content = art ? <><ChipArt src={art} />{children}</> : children;
   const withArt = art ? styles.withArt : "";
   if (href)
     return (
@@ -28,4 +28,15 @@ export function Chip({ accord, children, pressed, onToggle, href, art }: Props) 
       </button>
     );
   return <span className={`${styles.chip} ${accord ? "" : styles.plain} ${withArt}`} style={style}>{content}</span>;
+}
+
+/** A note's painting. A soft tinted dot holds its place until it loads, then the painting fades in. */
+function ChipArt({ src }: { src: string }) {
+  const [loaded, setLoaded] = useState(false);
+  return (
+    <span className={styles.artSlot} data-loaded={loaded || undefined}>
+      <Image src={src} alt="" width={40} height={40} className={`${styles.art} fade-in`} data-loaded={loaded || undefined}
+        ref={(img) => { if (img?.complete && img.naturalWidth) setLoaded(true); }} onLoad={() => setLoaded(true)} />
+    </span>
+  );
 }

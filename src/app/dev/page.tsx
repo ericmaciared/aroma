@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { DevSkeleton } from "@/components/dev";
 import Link from "next/link";
 import { version as nextVersion } from "next/package.json";
 import { requireDev } from "@/lib/dev";
@@ -108,5 +109,5 @@ async function OverviewContent() {
 }
 
 export default function Overview() {
-  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><OverviewContent /></Suspense>;
+  return <Suspense fallback={<DevSkeleton label="Loading the overview" />}><OverviewContent /></Suspense>;
 }
