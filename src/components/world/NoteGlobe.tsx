@@ -31,6 +31,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
   const engine = useRef<GlobeEngine | null>(null);
   const [month, setMonth] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [calendar, setCalendar] = useState(false);
   const [focus, setFocus] = useState<number | null>(null);
   const [selected, setSelected] = useState<number | null>(null);
   const [journey, setJourney] = useState<Journey | null>(null);
@@ -93,7 +94,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
     const id = requestAnimationFrame(() => {
       const q = new URLSearchParams(location.search);
       const m = Number(q.get("month"));
-      if (m >= 1 && m <= 12) setMonth(m);
+      if (m >= 1 && m <= 12) { setMonth(m); setCalendar(true); }
       const n = bySlug.get(q.get("note") ?? "");
       if (n !== undefined) {
         const i = markerOf(n, 0);
@@ -189,7 +190,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
         <header className={styles.head}>
           <p className="label mute"><Link href="/notes">Notes</Link> · World</p>
           <h1 className={styles.title}>Where perfume <em>grows.</em></h1>
-          <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, tap a painting, or trace a perfume back to its fields.</p>
+          <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or trace a perfume back to its fields.</p>
         </header>
 
         <Trace onPick={trace} busy={tracing !== null} error={traceError} />
@@ -199,23 +200,32 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
           <button type="button" aria-label="Zoom out" onClick={() => engine.current?.zoomBy(1 / 1.5)}>−</button>
         </div>
 
-        <div className={styles.harvest}>
-          <p className={styles.harvestNow} aria-live="polite">
-            {month
-              ? <><strong>{MONTHS[month - 1]}</strong> <span className="mute">· {harvesting.length} {harvesting.length === 1 ? "harvest" : "harvests"}{harvesting.length > 0 && `: ${sample(harvesting)}`}</span></>
-              : <span className="mute">Pick a month to see what is being harvested</span>}
-          </p>
-          <div className={styles.months} role="group" aria-label="Harvest month">
-            <button type="button" className={styles.play} aria-label={playing ? "Pause the year" : "Play through the year"} aria-pressed={playing}
-              onClick={() => { setJourney(null); setFocus(null); setSelected(null); if (!month) setMonth(1); setPlaying(!playing); }}>
-              {playing ? <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor" /><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor" /></svg>
-                : <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>}
+        <div className={styles.harvest} data-expanded={calendar || undefined}>
+          {calendar ? (
+            <>
+              {month > 0 && (
+                <p className={styles.harvestNow} aria-live="polite">
+                  <strong>{MONTHS[month - 1]}</strong> <span className="mute">· {harvesting.length} {harvesting.length === 1 ? "harvest" : "harvests"}{harvesting.length > 0 && `: ${sample(harvesting)}`}</span>
+                </p>
+              )}
+              <div className={styles.months} role="group" aria-label="Harvest month">
+                <button type="button" className={styles.play} aria-label={playing ? "Pause the year" : "Play through the year"} aria-pressed={playing}
+                  onClick={() => { setJourney(null); setFocus(null); setSelected(null); if (!month) setMonth(1); setPlaying(!playing); }}>
+                  {playing ? <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><rect x="2" y="1" width="3" height="10" rx="1" fill="currentColor" /><rect x="7" y="1" width="3" height="10" rx="1" fill="currentColor" /></svg>
+                    : <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden><path d="M3 1.5v9l7.5-4.5z" fill="currentColor" /></svg>}
+                </button>
+                {MONTHS.map((name, i) => (
+                  <button key={name} type="button" aria-pressed={month === i + 1} aria-label={name} onClick={() => pickMonth(i + 1)}>{name.charAt(0)}</button>
+                ))}
+                <button type="button" aria-label="Close the harvest calendar" onClick={() => { setCalendar(false); pickMonth(0); }}>×</button>
+              </div>
+            </>
+          ) : (
+            <button type="button" className={styles.calendarButton} onClick={() => setCalendar(true)}>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>
+              Harvest calendar
             </button>
-            <button type="button" aria-pressed={month === 0} onClick={() => pickMonth(0)}>All</button>
-            {MONTHS.map((name, i) => (
-              <button key={name} type="button" aria-pressed={month === i + 1} aria-label={name} onClick={() => pickMonth(i + 1)}>{name.charAt(0)}</button>
-            ))}
-          </div>
+          )}
         </div>
 
         {open && (

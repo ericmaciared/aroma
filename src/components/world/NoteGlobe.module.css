@@ -45,6 +45,13 @@
 .months { display: flex; gap: 3px; padding: 4px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); overflow-x: auto; max-width: 100%; }
 .months button { min-width: 32px; height: 32px; border-radius: var(--radius-pill); border-color: transparent; font-size: 13px; font-weight: 600; padding: 0 8px; flex-shrink: 0; }
 .months button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }
+.calendarButton {
+  display: inline-flex; align-items: center; gap: 8px; font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; color: var(--color-mute);
+  background: color-mix(in srgb, var(--color-paper) 80%, transparent); border: 1px solid var(--color-line); border-radius: var(--radius-pill); padding: 6px 14px;
+  transition: color var(--dur-snap) var(--ease-snap);
+}
+.calendarButton:hover { color: var(--color-ink); }
+@media (prefers-reduced-motion: no-preference) { .harvest[data-expanded] .months { animation: card-in var(--dur-move) var(--ease-liquid); } }
 .months .play { display: grid; place-items: center; background: var(--color-pollen); color: var(--color-on-field); }
 
 /* The card for a note or a journey: a side panel, or a sheet on phones */

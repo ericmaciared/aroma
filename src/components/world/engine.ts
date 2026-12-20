@@ -231,12 +231,12 @@ export class GlobeEngine {
   };
 
   private wheel = (e: WheelEvent) => {
-    // A plain wheel scrolls the page; pinching a trackpad (or holding Ctrl or Cmd) zooms the globe.
-    if (!e.ctrlKey && !e.metaKey) return;
+    // Scrolling zooms. Once fully zoomed out, scrolling on down moves the page to the list below.
+    if (e.deltaY > 0 && this.zoom <= MIN_ZOOM + 0.001 && !this.fly) return;
     e.preventDefault();
     this.touch();
     this.fly = null;
-    this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * 0.01), MIN_ZOOM, MAX_ZOOM);
+    this.zoom = clamp(this.zoom * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0025)), MIN_ZOOM, MAX_ZOOM);
   };
 
   private dbl = (e: MouseEvent) => {
@@ -245,13 +245,20 @@ export class GlobeEngine {
     if (at && Number.isFinite(at[0])) this.flyTo(at as [number, number], this.zoom * 1.8);
   };
 
+  /** The marker under the pointer: a painting it is over, or else the nearest point within reach of a finger. */
   private hit(x: number, y: number) {
     for (let k = this.drawn.length - 1; k >= 0; k--) {
       const d = this.drawn[k];
-      if ((d.x - x) ** 2 + (d.y - y) ** 2 <= (Math.max(d.r, 10) + 2) ** 2) return d.i;
+      if (d.r > 8 && (d.x - x) ** 2 + (d.y - y) ** 2 <= (d.r + 2) ** 2) return d.i;
     }
-    return -1;
+    let best = -1, bestD = 14 ** 2;
+    for (const d of this.drawn) {
+      const dd = (d.x - x) ** 2 + (d.y - y) ** 2;
+      if (dd < bestD) { bestD = dd; best = d.i; }
+    }
+    return best;
   }
+
 
   // ---------- frames ----------
 
@@ -352,25 +359,39 @@ export class GlobeEngine {
   }
   private journeyMarkers = new Set<number>();
 
+  /** Whether a marker shows its painting: hovered, selected, or one of the focused note's or the journey's places. */
+  private iconic(i: number) {
+    if (i === this.hover || i === this.selected) return true;
+    if (this.journey) return this.journeyMarkers.has(i);
+    return this.focus !== null && this.markers[i].note === this.focus;
+  }
+  /** How far each marker has opened from a point into its painting, 0 to 1, eased per frame. */
+  private open = new Float32Array(0);
+
   private drawMarkers(now: number, R: number, cx: number, cy: number) {
     const { ctx, colors: C } = this;
-    // Sized to the globe, so phones get small paintings and zooming in grows them.
-    const base = clamp(R * 0.034, 7.5, 32);
-    type P = { i: number; ax: number; ay: number; x: number; y: number; r: number; z: number; lit: boolean; grow: number };
+    if (this.open.length !== this.markers.length) this.open = new Float32Array(this.markers.length);
+    const dt = Math.min(64, now - (this.lastMarkers || now));
+    this.lastMarkers = now;
+    // Sized to the globe, so phones get small ones and zooming in grows them.
+    const icon = clamp(R * 0.034, 9, 32), dot = clamp(R * 0.011, 3.5, 7);
+    type P = { i: number; ax: number; ay: number; x: number; y: number; r: number; z: number; lit: boolean; open: number; grow: number };
     const list: P[] = [];
     for (let i = 0; i < this.markers.length; i++) {
+      const target = this.iconic(i) ? 1 : 0;
+      this.open[i] = this.reduced ? target : this.open[i] + (target - this.open[i]) * Math.min(1, dt / 90);
       const [x, y, z] = this.toView(this.markers[i].at);
       if (z < 0.04) continue;
-      const age = this.reduced ? 1 : clamp((now - this.born - 500 - this.order[i] * 14) / 650, 0, 1);
+      const age = this.reduced ? 1 : clamp((now - this.born - 400 - this.order[i] * 8) / 500, 0, 1);
       if (age <= 0) continue;
-      const lit = this.lit(i);
-      const depth = 0.55 + 0.45 * z;
-      const sel = i === this.selected ? 1.4 : i === this.hover ? 1.22 : 1;
-      const r = (lit ? base * depth * sel : 3.2) * easeOutBack(age);
-      list.push({ i, ax: cx + x * R, ay: cy + y * R, x: cx + x * R, y: cy + y * R, r, z, lit, grow: age });
+      const lit = this.lit(i) || target === 1;
+      const depth = 0.6 + 0.4 * z, o = this.open[i];
+      const point = lit ? dot * depth : 1.8;
+      const r = (point + (icon * depth * (i === this.selected ? 1.3 : 1) - point) * o) * easeOutBack(age);
+      list.push({ i, ax: cx + x * R, ay: cy + y * R, x: cx + x * R, y: cy + y * R, r, z, lit, open: o, grow: age });
     }
-    // Spread overlapping markers into a little bouquet around their places.
-    const big = list.filter((p) => p.lit);
+    // Spread overlapping paintings into a little bouquet around their places.
+    const big = list.filter((p) => p.open > 0.3);
     for (let it = 0; it < 4; it++) {
       for (let a = 0; a < big.length; a++) for (let b = a + 1; b < big.length; b++) {
         const A = big[a], B = big[b];
@@ -384,31 +405,41 @@ export class GlobeEngine {
         B.x += (dx / d) * push; B.y += (dy / d) * push;
       }
     }
-    // Dim ones first, then the lit ones back to front, the selected one last.
-    list.sort((a, b) => Number(a.lit) - Number(b.lit) || Number(a.i === this.selected) - Number(b.i === this.selected) || a.z - b.z);
+    // Dim points first, then lit points, then paintings back to front, the hovered and selected last.
+    const rank = (p: P) => (p.lit ? 1 : 0) + p.open * 2 + (p.i === this.hover || p.i === this.selected ? 4 : 0);
+    list.sort((a, b) => rank(a) - rank(b) || a.z - b.z);
     this.drawn = [];
     const pulse = 0.5 + 0.5 * Math.sin(now / 420);
+    const season = this.month && !this.journey && this.focus === null;
     for (const p of list) {
       const m = this.markers[p.i];
       if (!p.lit) {
         ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = withAlpha(C.ink, 0.28 * p.z); ctx.fill();
+        ctx.fillStyle = withAlpha(C.ink, 0.22 * p.z); ctx.fill();
+        this.drawn.push({ i: p.i, x: p.x, y: p.y, r: p.r });
+        continue;
+      }
+      if (p.open < 0.05) {
+        if (season) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (2 + 0.8 * pulse), 0, Math.PI * 2);
+          ctx.fillStyle = withAlpha(m.color, 0.3 + 0.2 * (1 - pulse)); ctx.fill();
+        }
+        ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = mix(m.color, C.ink, 0.12); ctx.fill();
+        ctx.strokeStyle = withAlpha(C.paper, 0.9); ctx.lineWidth = 1.2; ctx.stroke();
+        this.drawn.push({ i: p.i, x: p.x, y: p.y, r: p.r });
         continue;
       }
       // Stem back to the true place when the bouquet moved it.
       if (Math.hypot(p.x - p.ax, p.y - p.ay) > 3) {
         ctx.beginPath(); ctx.moveTo(p.ax, p.ay); ctx.lineTo(p.x, p.y);
-        ctx.strokeStyle = withAlpha(C.ink, 0.35); ctx.lineWidth = 1; ctx.stroke();
+        ctx.strokeStyle = withAlpha(C.ink, 0.35 * p.open); ctx.lineWidth = 1; ctx.stroke();
         ctx.beginPath(); ctx.arc(p.ax, p.ay, 1.8, 0, Math.PI * 2); ctx.fillStyle = C.ink; ctx.fill();
       }
-      if (this.month && !this.journey && this.focus === null) {
-        ctx.beginPath(); ctx.arc(p.x, p.y, p.r * (1.35 + 0.25 * pulse), 0, Math.PI * 2);
-        ctx.fillStyle = withAlpha(m.color, 0.35 + 0.2 * (1 - pulse)); ctx.fill();
-      }
+      ctx.globalAlpha = clamp(p.open * 1.3, 0, 1);
       ctx.beginPath(); ctx.arc(p.x, p.y + p.r * 0.18, p.r * 1.02, 0, Math.PI * 2);
       ctx.fillStyle = withAlpha("#000000", 0.16); ctx.fill();
       const s = this.sprites[m.note];
-      ctx.globalAlpha = clamp(p.grow * 1.4, 0, 1) * (0.55 + 0.45 * clamp(p.z * 3, 0, 1));
       if (s) ctx.drawImage(s, p.x - p.r, p.y - p.r, p.r * 2, p.r * 2);
       else { ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fillStyle = m.color; ctx.fill(); }
       ctx.globalAlpha = 1;
@@ -419,6 +450,7 @@ export class GlobeEngine {
       this.drawn.push({ i: p.i, x: p.x, y: p.y, r: p.r });
     }
   }
+  private lastMarkers = 0;
 
   private drawJourney(now: number, R: number, cx: number, cy: number) {
     const { ctx, colors: C } = this;
