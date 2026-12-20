@@ -5,7 +5,7 @@ import { fieldAccent, mix, scentField } from "@/design/field";
 import { BottleImage, SearchField } from "@/components/ui";
 import { PerfumeGrid } from "@/components/catalog";
 import { HeroStage, type HeroSlide } from "@/components/home";
-import { getHome, searchHref, searchPerfumes } from "@/lib/catalog";
+import { entityHref, getHome, searchHref, searchPerfumes } from "@/lib/catalog";
 import { PageTransition, Words } from "@/components/motion";
 import { ACCORD_COPY } from "@/lib/catalog/accord-copy";
 import styles from "./home.module.css";
@@ -81,11 +81,12 @@ export default async function Home() {
               <p className="label mute">Who makes them</p>
               <h2>The <em>houses</em></h2>
             </div>
+            <Link href="/notes" className={styles.more}>Browse every note</Link>
           </header>
           <ul className={styles.houses}>
             {houses.map((h) => (
               <li key={h.slug} className="rise">
-                <Link href={searchHref({ house: h.slug })}><span>{h.name}</span><span className="label mute">{h.count}</span></Link>
+                <Link href={entityHref("house", h.slug)}><span>{h.name}</span><span className="label mute">{h.count}</span></Link>
               </li>
             ))}
           </ul>

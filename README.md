@@ -11,6 +11,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 - **Home** (`/`): search, the most-rated perfumes, accords and houses.
 - **Search** (`/search?q=&accord=&house=&concentration=&sort=&page=`): server-rendered from the URL, so every result page is a shareable link and works without JavaScript.
 - **Perfume pages** (`/perfume/<slug>`): colour field and bottle, accords, ratings, notes pyramid, perfumers and more from the house. Cards morph into the page.
+- **House, note and perfumer pages** (`/house/<slug>`, `/note/<slug>`, `/perfumer/<slug>`): a portrait drawn from their perfumes (average accords, signature notes or the notes a note is paired with, where a note sits in the pyramid, the houses and perfumers around it), then every perfume, paged, sorted by most rated, newest or A to Z. Indexes at `/houses`, `/notes` and `/perfumers`. Perfume pages link to them, and they are in the sitemap.
 - Sign up and sign in with email and password, or with Google.
 - Account page with profile editing (username, display name, bio) and counts for followers, following, collection and reviews.
 - Database schema for the catalogue (houses, perfumers, perfumes, notes pyramid, accords, shops and prices) and the social layer (profiles, follows, likes, collection, reviews), with row level security.
@@ -106,6 +107,6 @@ design/prototype.html       early visual prototype
 ## Next steps
 
 1. Scrape a first set of brands and perfumes, then enrich them with AI.
-2. Perfume, house, note and perfumer pages using the visual language from the prototype.
+2. ~~Perfume, house, note and perfumer pages~~ (done).
 3. Likes, collection, follows and reviews in the UI.
 4. Shop prices by country, then referral links.

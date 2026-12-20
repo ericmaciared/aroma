@@ -15,6 +15,9 @@ export function Footer({ account }: { account?: ReactNode }) {
         <nav className={styles.links} aria-label="Footer">
           <Link href="/search">Search</Link>
           <Link href="/search?sort=newest">Newest</Link>
+          <Link href="/houses">Houses</Link>
+          <Link href="/notes">Notes</Link>
+          <Link href="/perfumers">Perfumers</Link>
           {account}
         </nav>
       </div>

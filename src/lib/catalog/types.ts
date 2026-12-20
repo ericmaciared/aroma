@@ -55,3 +55,35 @@ export const FEATURED = 9;
 
 export const PAGE_SIZE = 24;
 export const CONCENTRATIONS = ["Extrait de Parfum", "Parfum", "Eau de Parfum", "Eau de Toilette", "Eau de Cologne"];
+
+/** A house, note or perfumer: each has a page listing its perfumes. */
+export type EntityKind = "house" | "note" | "perfumer";
+export type Counted<T> = T & { count: number };
+
+/** An entity page's header: who or what it is, and a portrait drawn from its most rated perfumes. */
+export type Entity = {
+  kind: EntityKind;
+  slug: string;
+  name: string;
+  /** How many perfumes it has in the catalogue. */
+  total: number;
+  /** The average accord profile, strongest first, scaled so the strongest is 100. */
+  accords: Accord[];
+  /** First and latest launch year, or null when no perfume has one. */
+  years: [number, number] | null;
+  /** Up to three of its most rated perfumes with a bottle, for the header. */
+  showcase: PerfumeCard[];
+  /** The notes it uses most (for a note: the notes it is most often paired with). */
+  notes: Counted<NoteRef>[];
+  /** The houses it appears in, most perfumes first (for a house: empty). */
+  houses: Counted<HouseRef>[];
+  /** The perfumers behind it, most perfumes first (for a perfumer: the ones they worked with). */
+  perfumers: Counted<HouseRef>[];
+  /** Notes only: its family, painting (512 px) and how often it sits in each tier. */
+  family: AccordKey | null;
+  art: string | null;
+  tiers: { top: number; heart: number; base: number; general: number } | null;
+};
+
+/** One entry on /houses, /notes or /perfumers. */
+export type EntitySummary = { slug: string; name: string; count: number; family: AccordKey | null };

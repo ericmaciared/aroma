@@ -1,8 +1,8 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureAll, fixtureHome, fixturePerfume, fixtureRelated, fixtureSearch, fixtureSlugs } from "./fixture";
-import { supabaseAll, supabaseHasCatalogue, supabaseHome, supabasePerfume, supabaseRelated, supabaseSearch, supabaseSlugs } from "./supabase";
-import type { PerfumeCard, SearchQuery, Sort } from "./types";
+import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureSearch, fixtureSlugs } from "./fixture";
+import { supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseSlugs } from "./supabase";
+import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
 export { noteArt } from "./note-art";
@@ -69,6 +69,30 @@ export async function listPerfumeSlugs() {
   cached();
   return (await fromSupabase()) ? supabaseSlugs() : fixtureSlugs();
 }
+
+/** A house, note or perfumer page's header, or null when there is no such one. */
+export async function getEntity(kind: EntityKind, slug: string) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseEntity(kind, slug) : fixtureEntity(kind, slug);
+}
+
+/** One page of a house's, note's or perfumer's perfumes. */
+export async function getEntityPerfumes(kind: EntityKind, slug: string, sort: Sort, page: number) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseEntityPerfumes(kind, slug, sort, page) : fixtureEntityPerfumes(kind, slug, sort, page);
+}
+
+/** Every house, note or perfumer with at least one perfume, A to Z: for /houses, /notes, /perfumers and the sitemap. */
+export async function getIndex(kind: EntityKind) {
+  "use cache";
+  cached();
+  return (await fromSupabase()) ? supabaseIndex(kind) : fixtureIndex(kind);
+}
+
+/** The page of a house, note or perfumer. */
+export const entityHref = (kind: EntityKind, slug: string) => `/${kind}/${slug}`;
 
 /** Reads /search's URL parameters into a query, dropping anything unknown. */
 export function parseSearch(params: Record<string, string | string[] | undefined>): SearchQuery {

@@ -1,7 +1,8 @@
 import { ACCORDS } from "@/design/tokens";
 import data from "./fixture.json";
 import { noteArt } from "./note-art";
-import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult } from "./types";
+import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
+import { summarise, type EntityRow } from "./entity";
 
 /**
  * The catalogue read from src/lib/catalog/fixture.json: the same table rows Supabase holds,
@@ -75,3 +76,41 @@ export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {
 }
 
 export const fixtureAll = (): PerfumeCard[] => cards.filter((c) => c.image);
+
+// ---------- houses, notes and perfumers ----------
+
+const noteRef = (id: number) => {
+  const n = notes.get(id)!;
+  return { slug: n.slug, name: n.name, family: n.family ? familyToKey(n.family as DbFamily) : null, art: noteArt(n.slug) };
+};
+const rows: EntityRow[] = data.perfumes.map((p, i) => ({
+  card: cards[i],
+  notes: data.perfume_notes.filter((n) => n.perfume_id === p.id).sort((a, b) => a.sort - b.sort).map((n) => ({ ...noteRef(n.note_id), position: n.position })),
+  perfumers: data.perfume_perfumers.filter((x) => x.perfume_id === p.id).map((x) => perfumers.get(x.perfumer_id)!).map(({ slug, name }) => ({ slug, name })),
+}));
+
+const TABLES = { house: data.houses, note: data.notes, perfumer: data.perfumers };
+const matches = (kind: EntityKind, slug: string) => (r: EntityRow) =>
+  kind === "house" ? r.card.house.slug === slug
+  : kind === "note" ? r.notes.some((n) => n.slug === slug)
+  : r.perfumers.some((p) => p.slug === slug);
+
+export function fixtureEntity(kind: EntityKind, slug: string): Entity | null {
+  const self = (TABLES[kind] as { slug: string; name: string; family?: string | null }[]).find((x) => x.slug === slug);
+  if (!self) return null;
+  const mine = rows.filter(matches(kind, slug)).sort((a, b) => byPopular(a.card, b.card));
+  return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family as DbFamily) : null }, mine, mine.length);
+}
+
+export function fixtureEntityPerfumes(kind: EntityKind, slug: string, sort: Sort, page: number): SearchResult {
+  const items = rows.filter(matches(kind, slug)).map((r) => r.card)
+    .sort(sort === "name" ? (a, b) => a.name.localeCompare(b.name) : sort === "newest" ? (a, b) => (b.year ?? 0) - (a.year ?? 0) : byPopular);
+  return { items: items.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: items.length, page, pageSize: PAGE_SIZE };
+}
+
+export function fixtureIndex(kind: EntityKind): EntitySummary[] {
+  return (TABLES[kind] as { slug: string; name: string; family?: string | null }[])
+    .map((x) => ({ slug: x.slug, name: x.name, count: rows.filter(matches(kind, x.slug)).length, family: x.family ? familyToKey(x.family as DbFamily) : null }))
+    .filter((x) => x.count > 0)
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
