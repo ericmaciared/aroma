@@ -11,7 +11,7 @@ export function Nav({ account }: { account?: ReactNode }) {
       <Link href="/" className={styles.home} aria-label="Aroma home"><Wordmark /></Link>
       <div className={styles.links}>
         <Link href="/map">Scent map</Link>
-        <Link href="/notes/world">World</Link>
+        <Link href="/notes">Notes</Link>
         <Link href="/search">Search</Link>
         {/* Fixed width, so the links don't shift when "Sign in" or "Account" arrives. */}
         <span className={styles.account}>{account}</span>

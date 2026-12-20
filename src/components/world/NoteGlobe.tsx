@@ -5,6 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties }
 import { accordColor, accordLabel } from "@/design/tokens";
 import type { GlobeNote, Journey } from "@/lib/catalog";
 import { GlobeEngine, type Colors, type Marker } from "./engine";
+import { NotesTabs } from "@/components/catalog/NotesTabs";
 import styles from "./NoteGlobe.module.css";
 
 /*
@@ -188,7 +189,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
         />
 
         <header className={styles.head}>
-          <p className="label mute"><Link href="/notes">Notes</Link> · World</p>
+          <NotesTabs active="world" />
           <h1 className={styles.title}>Where perfume <em>grows.</em></h1>
           <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or find a note.</p>
         </header>

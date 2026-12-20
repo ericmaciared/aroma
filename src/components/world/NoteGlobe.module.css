@@ -8,9 +8,9 @@
 .canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; }
 .canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--color-ink); }
 
-.head { position: absolute; top: clamp(16px, 3vw, 40px); left: var(--layout-gutter); max-width: 22rem; pointer-events: none; }
-.head a, .head p { pointer-events: auto; }
-.title { font-family: var(--type-display-family); font-size: clamp(40px, 3.2vw + 18px, 72px); font-weight: 400; line-height: 0.98; letter-spacing: -0.03em; margin-block: 6px 10px; }
+.head { position: absolute; top: clamp(16px, 3vw, 40px); left: var(--layout-gutter); max-width: 22rem; pointer-events: none; display: grid; }
+.head a, .head p, .head nav { pointer-events: auto; }
+.title { font-family: var(--type-display-family); font-size: clamp(40px, 3.2vw + 18px, 72px); font-weight: 400; line-height: 0.98; letter-spacing: -0.03em; margin-block: 14px 10px; }
 .lead { font-size: var(--type-small-size); max-width: 20rem; }
 
 /* Trace a perfume */

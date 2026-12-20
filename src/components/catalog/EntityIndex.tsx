@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { PageTransition, Words } from "@/components/motion";
 import { entityHref, getIndex, noteArt, type EntityKind, type EntitySummary } from "@/lib/catalog";
+import { NotesTabs } from "./NotesTabs";
 import styles from "./EntityIndex.module.css";
 
 const COPY: Record<EntityKind, { label: string; title: string; emphasis: string; lead: (n: number) => string }> = {
@@ -19,10 +20,9 @@ export async function EntityIndex({ kind }: { kind: EntityKind }) {
       <main className="band">
         <div className="wrap">
           <header className={styles.head}>
-            <p className="label mute">{copy.label}</p>
+            {kind === "note" ? <NotesTabs active="list" /> : <p className="label mute">{copy.label}</p>}
             <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
-            {kind === "note" && <p><Link href="/notes/world" className={styles.world}>See where they grow, on the globe →</Link></p>}
           </header>
           {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} /> : <Letters kind={kind} list={all} />}
         </div>
