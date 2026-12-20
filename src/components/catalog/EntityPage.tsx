@@ -9,6 +9,7 @@ import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { entityHref, getEntity, getEntityPerfumes, parseSearch, type Entity, type EntityKind, type Sort } from "@/lib/catalog";
 import { PerfumeGrid, PerfumeGridSkeleton } from "./PerfumeGrid";
 import { NoteMap } from "./NoteMap";
+import { originOf } from "@/lib/catalog/world";
 import styles from "./Entity.module.css";
 
 /*
@@ -137,7 +138,7 @@ function NoteHead({ entity: e }: { entity: Entity }) {
                 </section>
               ))}
             </div>
-            {e.places.length > 0 && <NoteMap places={e.places} name={e.name} color={accordColor(e.family ?? e.accords[0]?.key ?? "woody")} />}
+            {e.places.length > 0 && <NoteMap places={e.places} name={e.name} slug={worldSlug(e)} color={accordColor(e.family ?? e.accords[0]?.key ?? "woody")} />}
           </div>
         )}
       </section>
@@ -282,4 +283,9 @@ function HeadSkeleton({ kind }: { kind: EntityKind }) {
       </div>
     </main>
   );
+}
+
+/** The note the globe shows for this one: itself, or the note a regional one ("calabrian-bergamot") comes from. */
+function worldSlug(e: Entity) {
+  return originOf(e.slug)?.note;
 }

@@ -92,8 +92,11 @@ export type Entity = {
   extraction: string | null;
 };
 
-/** Where a note comes from: a place name, its country, the country's ISO 3166 numeric code (for the map) and [longitude, latitude]. */
-export type Place = { name: string; country: string; id?: string; at: [number, number] };
+/**
+ * Where a note comes from: a place name, its country, the country's ISO 3166 numeric code (for the map),
+ * [longitude, latitude], and the months (1 to 12) its crop is picked or its material gathered.
+ */
+export type Place = { name: string; country: string; id?: string; at: [number, number]; harvest?: number[] };
 
 /** One entry on /houses, /notes or /perfumers. */
 export type EntitySummary = { slug: string; name: string; count: number; family: AccordKey | null };

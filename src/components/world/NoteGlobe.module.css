@@ -1,0 +1,117 @@
+.page { display: block; }
+
+/* The globe fills the first screen; the controls float over it. */
+.stage {
+  position: relative; height: calc(100svh - var(--layout-nav)); min-height: 560px; overflow: hidden;
+  background: radial-gradient(120% 90% at 50% 45%, var(--color-stone) 55%, color-mix(in srgb, var(--color-ink) 6%, var(--color-stone)));
+}
+.canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: none; outline: none; }
+.canvas:focus-visible { box-shadow: inset 0 0 0 2px var(--color-ink); }
+
+.head { position: absolute; top: clamp(16px, 3vw, 40px); left: var(--layout-gutter); max-width: 22rem; pointer-events: none; }
+.head a, .head p { pointer-events: auto; }
+.title { font-family: var(--type-display-family); font-size: clamp(40px, 3.2vw + 18px, 72px); font-weight: 400; line-height: 0.98; letter-spacing: -0.03em; margin-block: 6px 10px; }
+.lead { font-size: var(--type-small-size); max-width: 20rem; }
+
+/* Trace a perfume */
+.trace { position: absolute; top: clamp(16px, 3vw, 40px); right: var(--layout-gutter); width: min(320px, 44vw); z-index: 3; }
+.traceField {
+  display: flex; align-items: center; gap: var(--space-2); padding-inline: 14px; min-height: var(--layout-tap);
+  background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-pill); box-shadow: var(--shadow-float);
+}
+.traceField input { border: 0; background: none; padding: 0; min-height: 0; flex: 1; outline: none; }
+.traceField:focus-within { border-color: var(--color-ink); }
+.traceError { margin-top: var(--space-2); font-size: var(--type-small-size); color: var(--color-danger); }
+.results {
+  list-style: none; margin: 6px 0 0; padding: 6px; background: var(--color-paper); border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+}
+.results li { display: flex; align-items: center; gap: var(--space-3); padding: 6px 8px; border-radius: var(--radius-md); cursor: pointer; font-size: var(--type-small-size); line-height: 1.3; }
+.results li[aria-selected="true"] { background: var(--color-stone); }
+.results img { object-fit: contain; width: 28px; height: 36px; }
+.noBottle { width: 28px; height: 36px; border-radius: var(--radius-sm); background: var(--color-stone); flex-shrink: 0; }
+
+.zoom { position: absolute; left: var(--layout-gutter); bottom: 28px; display: grid; gap: 6px; z-index: 2; }
+.zoom button, .months button, .close, .share {
+  font: inherit; cursor: pointer; color: var(--color-ink); background: var(--color-paper); border: 1px solid var(--color-line);
+  transition: transform var(--dur-snap) var(--ease-snap), background var(--dur-snap) var(--ease-snap);
+}
+.zoom button { width: 40px; height: 40px; border-radius: 50%; font-size: 20px; line-height: 1; box-shadow: var(--shadow-float); }
+.zoom button:active, .months button:active { transform: scale(0.94); }
+
+/* The year, along the bottom */
+.harvest { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: grid; justify-items: center; gap: var(--space-2); z-index: 2; width: max-content; max-width: calc(100% - 2 * var(--layout-gutter) - 56px); }
+.harvestNow { font-size: var(--type-small-size); text-align: center; background: color-mix(in srgb, var(--color-stone) 80%, transparent); padding: 2px 12px; border-radius: var(--radius-pill); max-width: 100%; }
+.months { display: flex; gap: 3px; padding: 4px; background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-pill); box-shadow: var(--shadow-float); overflow-x: auto; max-width: 100%; }
+.months button { min-width: 32px; height: 32px; border-radius: var(--radius-pill); border-color: transparent; font-size: 13px; font-weight: 600; padding: 0 8px; flex-shrink: 0; }
+.months button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }
+.months .play { display: grid; place-items: center; background: var(--color-pollen); color: var(--color-on-field); }
+
+/* The card for a note or a journey: a side panel, or a sheet on phones */
+.card {
+  position: absolute; z-index: 4; top: calc(clamp(16px, 3vw, 40px) + 56px); right: var(--layout-gutter); bottom: 24px; width: min(380px, 40vw);
+  background: var(--color-paper); border: 1px solid var(--color-line); border-radius: var(--radius-lg); box-shadow: var(--shadow-lift);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+@media (prefers-reduced-motion: no-preference) { .card { animation: card-in var(--dur-liquid) var(--ease-liquid); } }
+@keyframes card-in { from { opacity: 0; transform: translateY(12px) scale(0.98); } }
+.close { position: absolute; top: 10px; right: 10px; width: 32px; height: 32px; border-radius: 50%; font-size: 20px; line-height: 1; }
+.cardBody { padding: var(--space-5); display: grid; gap: var(--space-4); }
+.cardHead { display: flex; align-items: center; gap: var(--space-4); padding-right: 32px; }
+.cardArt { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; background: var(--tint); flex-shrink: 0; }
+.bottle { width: 60px; height: 80px; object-fit: contain; flex-shrink: 0; }
+.cardTitle { font-family: var(--type-title-family); font-size: 34px; line-height: 1.02; letter-spacing: -0.02em; font-weight: 400; }
+.cardText { font-size: var(--type-small-size); }
+.more { font-weight: 500; font-size: var(--type-small-size); }
+.cardActions { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); }
+.share { border-radius: var(--radius-pill); padding: 6px 14px; font-size: 14px; font-weight: 500; }
+
+.places, .legs { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.places button, .legs button {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); text-align: left;
+  font: inherit; font-size: var(--type-small-size); color: inherit; background: none; border: 0; border-radius: var(--radius-md); padding: 8px 10px; cursor: pointer;
+}
+.places button:hover, .legs button:hover { background: var(--color-stone); }
+.places button[aria-current] { background: color-mix(in srgb, var(--tint) 30%, var(--color-paper)); }
+.legs button { justify-content: flex-start; }
+.legs img, .legs .dot { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; flex-shrink: 0; background: var(--tint); }
+.legName { flex: 1; line-height: 1.3; }
+.stat { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--type-small-size); }
+.stat strong { font-size: 26px; font-weight: 500; letter-spacing: -0.03em; margin-right: 4px; }
+
+.months12 { display: inline-grid; grid-template-columns: repeat(12, 12px); gap: 1px; flex-shrink: 0; }
+.months12 span { height: 18px; border-radius: 3px; display: grid; place-items: center; font-size: 9px; font-weight: 600; color: var(--color-mute); background: color-mix(in srgb, var(--color-ink) 6%, transparent); }
+.months12 span[data-on] { background: color-mix(in srgb, var(--tint) 85%, var(--color-ink) 10%); color: var(--color-on-field); }
+.months12.small { grid-template-columns: repeat(12, 8px); }
+.months12.small span { height: 10px; border-radius: 2px; }
+
+.dot { display: grid; place-items: center; border-radius: 50%; background: var(--tint); color: var(--color-on-field); font-weight: 500; }
+
+/* Every place, below the globe */
+.index h2 { margin-bottom: var(--space-2); }
+.list { list-style: none; margin: var(--space-6) 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-5) var(--space-6); }
+.list > li { display: grid; gap: var(--space-2); align-content: start; }
+.listNote { display: inline-flex; align-items: center; gap: var(--space-3); font-weight: 500; text-decoration: none; }
+.listNote:hover span:last-child { text-decoration: underline; }
+.listNote img, .listNote .dot { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; background: var(--tint); }
+.list ul { list-style: none; margin: 0; padding: 0 0 0 52px; display: grid; gap: 4px; font-size: var(--type-small-size); }
+.list ul li { display: flex; justify-content: space-between; align-items: center; gap: var(--space-3); }
+
+@media (max-width: 1400px) {
+  .stage[data-open] .harvest { visibility: hidden; }
+}
+@media (max-width: 720px) {
+  .stage { min-height: 600px; }
+  .head { right: var(--layout-gutter); max-width: none; }
+  .title { font-size: 40px; }
+  .lead { display: none; }
+  .trace { top: auto; bottom: 118px; left: var(--layout-gutter); right: var(--layout-gutter); width: auto; }
+  .stage[data-open] .trace, .stage[data-open] .harvest, .stage[data-open] .zoom { visibility: hidden; }
+  .zoom { display: none; }
+  .harvest { bottom: 16px; max-width: calc(100% - 2 * var(--layout-gutter)); }
+  .harvestNow { font-size: 13px; }
+  .months { gap: 1px; }
+  .months button { min-width: 24px; height: 30px; padding: 0 5px; }
+  .card { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
+  .results { position: absolute; bottom: calc(100% + 6px); left: 0; right: 0; margin: 0; }
+}

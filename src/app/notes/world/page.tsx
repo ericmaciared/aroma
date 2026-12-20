@@ -1,0 +1,20 @@
+import type { Metadata } from "next";
+import { NoteGlobe } from "@/components/world";
+import { PageTransition } from "@/components/motion";
+import { globeNotes } from "@/lib/catalog";
+
+export const metadata: Metadata = {
+  title: "Where perfume grows",
+  description: "A globe of where perfume notes come from: the fields, forests and coasts behind bergamot, rose, vanilla and vetiver, the months they're picked, and the journey of any perfume back to its sources.",
+  alternates: { canonical: "/notes/world" },
+};
+
+export default function Page() {
+  return (
+    <PageTransition>
+      <main>
+        <NoteGlobe notes={globeNotes()} />
+      </main>
+    </PageTransition>
+  );
+}

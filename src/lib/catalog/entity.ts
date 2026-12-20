@@ -1,6 +1,7 @@
 import type { Accord, Counted, Entity, EntityKind, HouseRef, NoteRef, PerfumeCard } from "./types";
 import { noteArt } from "./note-art";
 import { entityCopy } from "./copy";
+import { originOf } from "./world";
 
 /** One perfume as the entity summary sees it: its card, its notes (with the tier they sit in) and its perfumers. */
 export type EntityRow = { card: PerfumeCard; notes: (NoteRef & { position: string })[]; perfumers: HouseRef[] };
@@ -66,7 +67,8 @@ export function summarise(
     sample: rows.length,
     tiers: note ? tiers : null,
     origin: copy.origin ?? null,
-    places: copy.places ?? [],
+    // A regional note ("calabrian-bergamot") shows the places of the note it comes from.
+    places: copy.places ?? (note ? originOf(self.slug)?.places : null) ?? [],
     extraction: copy.extraction ?? null,
   };
 }

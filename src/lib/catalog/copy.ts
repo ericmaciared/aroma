@@ -9,9 +9,11 @@ import type { EntityKind, Place } from "./types";
  */
 export type EntityCopy = {
   description?: string;
-  /** Houses */
+  /** Houses: and the city it is based in, with its [longitude, latitude], where a perfume's journey ends. */
   founded?: number;
   country?: string;
+  city?: string;
+  at?: [number, number];
   /** Notes: where it comes from, and how it is made into a perfume material. */
   origin?: string;
   extraction?: string;

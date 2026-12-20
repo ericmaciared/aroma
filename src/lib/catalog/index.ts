@@ -8,6 +8,8 @@ export * from "./types";
 export { noteArt } from "./note-art";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
+export { globeNotes, type GlobeNote, type Journey, type Leg } from "./world";
+import { journeyOf } from "./world";
 
 /**
  * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
@@ -61,6 +63,14 @@ export async function getMapPoints() {
   "use cache";
   cached();
   return placePerfumes((await fromSupabase()) ? await supabaseAll() : fixtureAll());
+}
+
+/** A perfume's notes on their way from where they grow to its house, for the notes globe; null when there is no such perfume. */
+export async function getJourney(slug: string) {
+  "use cache";
+  cached();
+  const p = (await fromSupabase()) ? await supabasePerfume(slug) : fixturePerfume(slug);
+  return p ? journeyOf(p) : null;
 }
 
 /** Every perfume slug, most rated first: for the sitemap. */

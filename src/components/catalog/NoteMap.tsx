@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Place } from "@/lib/catalog";
 import { countryPath, MAP_H, MAP_W, projection } from "@/lib/geo/world";
 import styles from "./NoteMap.module.css";
@@ -7,7 +8,7 @@ import styles from "./NoteMap.module.css";
  * the browser); this draws only the countries it is grown in and a numbered dot per place, matching
  * the list below. No map tiles and no client script.
  */
-export function NoteMap({ places, color, name }: { places: Place[]; color: string; name: string }) {
+export function NoteMap({ places, color, name, slug }: { places: Place[]; color: string; name: string; slug?: string }) {
   if (!places.length) return null;
   const tinted = [...new Set(places.map((p) => p.id).filter((id): id is string => !!id))]
     .map((id) => ({ id, d: countryPath(id) })).filter((c) => c.d);
@@ -34,6 +35,7 @@ export function NoteMap({ places, color, name }: { places: Place[]; color: strin
           </li>
         ))}
       </ol>
+      {slug && <Link href={`/notes/world?note=${slug}`} className={styles.globe}>See it on the globe →</Link>}
     </figure>
   );
 }

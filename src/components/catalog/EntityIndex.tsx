@@ -22,6 +22,7 @@ export async function EntityIndex({ kind }: { kind: EntityKind }) {
             <p className="label mute">{copy.label}</p>
             <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
+            {kind === "note" && <p><Link href="/notes/world" className={styles.world}>See where they grow, on the globe →</Link></p>}
           </header>
           {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} /> : <Letters kind={kind} list={all} />}
         </div>

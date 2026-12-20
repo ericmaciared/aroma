@@ -17,3 +17,4 @@
 .big { font-family: var(--type-title-family); font-style: italic; font-size: 40px; line-height: 1; margin-bottom: var(--space-2); }
 .letter ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .letter a { text-decoration-color: var(--color-line); text-underline-offset: 3px; }
+.world { font-weight: 500; }
