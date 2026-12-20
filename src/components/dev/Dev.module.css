@@ -52,3 +52,11 @@
 .report select, .report input { font: inherit; font-size: var(--type-label-size); width: 100%; min-width: 0; min-height: 32px; padding: var(--space-1) var(--space-2); border: 1px solid var(--color-line); border-radius: var(--radius-sm); background: var(--color-stone); color: inherit; }
 .reportActions { display: flex; gap: var(--space-3); }
 .error { margin: 0; overflow-wrap: anywhere; color: var(--color-danger); font-size: var(--type-label-size); }
+
+/* Dashboard loading placeholders. */
+.skel { display: grid; gap: var(--space-4); margin-top: var(--space-6); }
+.skelHead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--space-4); }
+.skelRows { display: grid; gap: var(--space-2); }
+.skelRow { display: block; height: 56px; border-radius: var(--radius-md); }
+.skelTiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: var(--space-3); }
+.skelTile { display: block; aspect-ratio: 4 / 5; border-radius: var(--radius-md); }

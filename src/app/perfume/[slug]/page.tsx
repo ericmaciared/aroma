@@ -3,7 +3,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
-import { AccordBars, BottleImage, BottleSilhouette, Chip, ScentField } from "@/components/ui";
+import { AccordBars, BottleImage, Chip, ScentField } from "@/components/ui";
+import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
 import { getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
@@ -177,7 +178,7 @@ function PerfumeSkeleton() {
   const line = (width: string, height = 14) => <i className={`${styles.ghostLine} pulse`} style={{ width, height }} />;
   return (
     <main className={styles.page} role="status" aria-label="Loading perfume">
-      <div className={`${styles.field} ${styles.ghostField}`}><BottleSilhouette variant="ghost" onLine /></div>
+      <Suspense fallback={<GhostField />}><SkeletonField /></Suspense>
       <div className={styles.info}>
         {line("40%", 12)}
         {line("75%", 56)}

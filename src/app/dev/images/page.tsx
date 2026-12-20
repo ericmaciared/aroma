@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { DevSkeleton } from "@/components/dev";
 import { requireDev } from "@/lib/dev";
 import { catalogHealth } from "@/lib/catalog/health";
 import { openReportCounts } from "@/lib/reports";
@@ -22,5 +23,5 @@ async function ImagesContent({ searchParams }: PageProps<"/dev/images">) {
 }
 
 export default function Images(props: PageProps<"/dev/images">) {
-  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><ImagesContent {...props} /></Suspense>;
+  return <Suspense fallback={<DevSkeleton variant="tiles" label="Loading bottle images" />}><ImagesContent {...props} /></Suspense>;
 }

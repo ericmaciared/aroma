@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { DevSkeleton } from "@/components/dev";
 import Link from "next/link";
 import { requireDev } from "@/lib/dev";
 import { listReports, PROBLEMS, type ReportStatus } from "@/lib/reports";
@@ -60,5 +61,5 @@ async function ReportsContent({ searchParams }: PageProps<"/dev/reports">) {
 }
 
 export default function Reports(props: PageProps<"/dev/reports">) {
-  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><ReportsContent {...props} /></Suspense>;
+  return <Suspense fallback={<DevSkeleton label="Loading reports" />}><ReportsContent {...props} /></Suspense>;
 }

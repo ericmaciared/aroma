@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import { PageTransition } from "@/components/motion";
+import { SubmitButton } from "@/components/ui";
 import { signIn, signInWithGoogle, signUp } from "./actions";
 
 export const metadata = { title: "Sign in" };
@@ -29,7 +30,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <Suspense fallback={null}><Notices searchParams={searchParams} /></Suspense>
 
         <form action={signInWithGoogle}>
-          <button className="button wide">Continue with Google</button>
+          <SubmitButton className="button wide" pending="Opening Google…">Continue with Google</SubmitButton>
         </form>
 
         <div className="divider"><span>or with email</span></div>
@@ -41,8 +42,8 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
           <label htmlFor="password">Password</label>
           <input id="password" name="password" type="password" autoComplete="current-password" minLength={8} required />
           <div className="row">
-            <button className="button" formAction={signIn}>Sign in</button>
-            <button className="button ghost" formAction={signUp}>Create account</button>
+            <SubmitButton formAction={signIn} pending="Signing in…">Sign in</SubmitButton>
+            <SubmitButton className="button ghost" formAction={signUp} pending="Creating account…">Create account</SubmitButton>
           </div>
         </form>
 

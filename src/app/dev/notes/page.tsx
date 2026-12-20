@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { DevSkeleton } from "@/components/dev";
 import { requireDev } from "@/lib/dev";
 import { catalogHealth } from "@/lib/catalog/health";
 import { openReportCounts } from "@/lib/reports";
@@ -30,5 +31,5 @@ async function NotesContent() {
 }
 
 export default function Notes() {
-  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><NotesContent /></Suspense>;
+  return <Suspense fallback={<DevSkeleton variant="tiles" label="Loading note paintings" />}><NotesContent /></Suspense>;
 }

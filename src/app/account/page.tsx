@@ -6,6 +6,7 @@ import { updateProfile } from "./actions";
 import Link from "next/link";
 import { devAccess } from "@/lib/dev";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { SubmitButton } from "@/components/ui";
 
 export const metadata = { title: "Your account" };
 
@@ -87,11 +88,11 @@ async function Content({ searchParams }: PageProps<"/account">) {
         <input id="display_name" name="display_name" defaultValue={profile?.display_name ?? ""} maxLength={60} />
         <label htmlFor="bio">Bio</label>
         <textarea id="bio" name="bio" rows={3} defaultValue={profile?.bio ?? ""} maxLength={280} />
-        <div className="row"><button className="button">Save profile</button></div>
+        <div className="row"><SubmitButton pending="Saving…">Save profile</SubmitButton></div>
       </form>
 
       <div className="row">
-        <form action={signOut}><button className="button ghost">Sign out</button></form>
+        <form action={signOut}><SubmitButton className="button ghost" pending="Signing out…">Sign out</SubmitButton></form>
         {(await devAccess()).allowed && <Link href="/dev" className="button ghost">Dev mode</Link>}
       </div>
     </main>

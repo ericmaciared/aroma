@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { DevSkeleton } from "@/components/dev";
 import Link from "next/link";
 import { requireDev } from "@/lib/dev";
 import { catalogHealth, GAPS, type Gap } from "@/lib/catalog/health";
@@ -46,5 +47,5 @@ async function PerfumesContent({ searchParams }: PageProps<"/dev/perfumes">) {
 }
 
 export default function Perfumes(props: PageProps<"/dev/perfumes">) {
-  return <Suspense fallback={<p className="mute" role="status">Loading…</p>}><PerfumesContent {...props} /></Suspense>;
+  return <Suspense fallback={<DevSkeleton label="Loading perfumes" />}><PerfumesContent {...props} /></Suspense>;
 }

@@ -8,6 +8,7 @@ import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AutoSubmit } from "./AutoSubmit";
+import { SearchBusy } from "./SearchBusy";
 import { SearchHead, SearchHeadGhost } from "./SearchHead";
 import styles from "./search.module.css";
 
@@ -39,7 +40,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
   const with_ = (change: Partial<SearchQuery>) => searchHref({ ...query, page: 1, ...change });
 
   return (
-    <>
+    <SearchBusy>
       <h1 className={styles.title}>{house && !query.q && !query.accord ? house.name : query.q ? `“${query.q}”` : "Search"}</h1>
 
       <Form key={`form:${searchHref(query)}`} action="/search" className={styles.form} role="search">
@@ -80,7 +81,7 @@ async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParam
       <Suspense key={`grid:${searchHref(query)}`} fallback={<SkeletonOut><div><div className={styles.summary}><p className="small mute">Searching…</p></div><PerfumeGridSkeleton /></div></SkeletonOut>}>
         <ContentIn><div><Grid query={query} filtered={filtered} /></div></ContentIn>
       </Suspense>
-    </>
+    </SearchBusy>
   );
 }
 
@@ -90,14 +91,17 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
   return (
     <>
       <div className={styles.summary}>
-        <p className="small mute" aria-live="polite">{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</p>
+        <p className="small mute" aria-live="polite">
+          <span className={styles.count}>{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</span>
+          <span className={styles.searching}>Searching…</span>
+        </p>
         {filtered && <Link href="/search" className="small">Clear all</Link>}
       </div>
 
       {result.items.length ? (
-        <PerfumeGrid perfumes={result.items} priority={4} />
+        <div className={styles.results}><PerfumeGrid perfumes={result.items} priority={4} /></div>
       ) : (
-        <div className={styles.empty}>
+        <div className={`${styles.empty} ${styles.results}`}>
           <h2>Nothing matches yet.</h2>
           <p className="mute">Try fewer filters, or another spelling.</p>
           <div className="row"><Button href="/search" variant="ghost">Clear search</Button></div>

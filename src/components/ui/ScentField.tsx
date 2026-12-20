@@ -9,7 +9,7 @@ export function ScentField({ drift, className, style, children, ...input }: Prop
   const bg = scentField(input);
   return (
     <div className={[styles.field, className].filter(Boolean).join(" ")} style={style}>
-      <div className={`${styles.layer} ${drift ? "drift" : ""}`} style={{ background: bg }} aria-hidden />
+      <div className={`${styles.layer} ${drift ? "drift" : ""}`} style={{ background: bg }} data-field-layer aria-hidden />
       {children}
     </div>
   );

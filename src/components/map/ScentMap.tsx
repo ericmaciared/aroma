@@ -60,7 +60,8 @@ function writePick(p: Pick | null) {
  * (or use the arrow keys, or pick an accord) and the closest bottles drift in.
  * Before anyone touches it, the point wanders slowly so the map shows what it does.
  */
-export function ScentMap({ points }: { points: MapPoint[] }) {
+/** `initialSearch` is the page URL's query as the server saw it, so a shared link renders its blend from the first paint. */
+export function ScentMap({ points, initialSearch = "" }: { points: MapPoint[]; initialSearch?: string }) {
   const stage = useRef<HTMLDivElement>(null);
   const target = useRef<Pt>(START);
   const touched = useRef(false);
@@ -69,8 +70,8 @@ export function ScentMap({ points }: { points: MapPoint[] }) {
   // Snapped to a 0.02 grid: React re-renders only when this changes, the point itself moves every frame.
   const [q, setQ] = useState<Pt>(START);
   const [dragging, setDragging] = useState(false);
-  // A shared link opens on its blend (read from the URL after hydration); once someone picks, their choice wins.
-  const search = useSyncExternalStore(noop, () => location.search, () => "");
+  // A shared link opens on its blend (the server reads it too, so it doesn't flash the default first); once someone picks, their choice wins.
+  const search = useSyncExternalStore(noop, () => location.search, () => initialSearch);
   const [chosen, setChosen] = useState<Pick | null | undefined>(undefined);
   const fromUrl = useMemo(() => readPick(search), [search]);
   const pick = chosen === undefined ? fromUrl : chosen;
