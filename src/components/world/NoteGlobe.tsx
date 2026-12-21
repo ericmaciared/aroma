@@ -145,8 +145,9 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
   useEffect(() => {
     const g = engine.current;
     if (!g) return;
-    // Nothing pointed at: back to the card's state, dimmed for a note we have no origin for.
-    if (!peek) { g.setHighlight(null, !!orphan); return; }
+    // Nothing pointed at, or a card open (the globe holds still on it rather than chasing the pointer):
+    // back to the card's state, dimmed for a note we have no origin for.
+    if (!peek || focus !== null || orphan || journey) { g.setHighlight(null, !!orphan); return; }
     const n = bySlug.get(peek.note);
     if (n === undefined) { g.setHighlight(null, true); return; }
     const idx = notes[n].places.map((p, pi) => (!peek.places.length || peek.places.includes(p.name) ? markerOf(n, pi) : -1)).filter((i) => i >= 0);
@@ -155,7 +156,7 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
     const far = Math.max(...at.map((p) => Math.hypot(p[0] - lon, p[1] - lat)));
     g.setHighlight(idx);
     g.flyTo([lon, lat], far > 60 ? 0.9 : far > 25 ? 1.2 : 1.6);
-  }, [peek, bySlug, markerOf, markers, notes, orphan]);
+  }, [peek, bySlug, markerOf, markers, notes, orphan, focus, journey]);
 
   // ---------- actions ----------
   async function trace(slug: string) {
@@ -285,8 +286,9 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
         </div>
 
         {open && (
-          <aside key={journey?.perfume.slug ?? orphan?.slug ?? note?.slug} className={styles.card} aria-label={journey ? `Journey of ${journey.perfume.name}` : orphan ? orphan.name : note!.name}>
+          <aside className={styles.card} aria-label={journey ? `Journey of ${journey.perfume.name}` : orphan ? orphan.name : note!.name}>
             <button type="button" className={styles.close} aria-label="Close" onClick={close}>×</button>
+            <div key={journey?.perfume.slug ?? orphan?.slug ?? note?.slug} className={styles.cardSwap}>
             {journey ? <JourneyCard journey={journey} onNote={(slug, placeName) => {
               const n = bySlug.get(slug);
               if (n === undefined) return;
@@ -302,6 +304,7 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
                 <Link href={`/note/${orphan.slug}`} className={styles.more}>Perfumes with {orphan.name.toLowerCase()} →</Link>
               </div>
             ) : <NoteCard note={note!} place={place} onPlace={(pi) => showNote(focus!, pi)} />}
+            </div>
           </aside>
         )}
       </div>
