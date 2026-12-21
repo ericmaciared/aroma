@@ -48,7 +48,12 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
           <button type="button" aria-pressed={by === "accord"} onClick={() => setBy("accord")}>By accord</button>
         </div>
         <nav aria-label={by === "letter" ? "Jump to letter" : "Jump to accord"} className={styles.jumpLinks}>
-          {groups.map((g) => <a key={g.id} href={`#${by}-${g.id}`}>{g.label}</a>)}
+          {groups.map((g) => (
+            <a key={g.id} href={`#${by}-${g.id}`} title={g.label}>
+              {g.color && <span data-dot style={{ background: g.color }} aria-hidden />}
+              <span data-label>{g.label}</span>
+            </a>
+          ))}
         </nav>
       </div>
       {groups.length === 0 && <p className="mute">No note matches “{q}”.</p>}

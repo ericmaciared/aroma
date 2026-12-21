@@ -51,3 +51,5 @@
 .find { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 38px; border-radius: var(--radius-pill); border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-mute); }
 .find:focus-within { border-color: var(--color-ink); }
 .find input { border: 0; background: none; padding: 0; min-height: 0; width: 12rem; outline: none; font: inherit; color: var(--color-ink); }
+.jumpLinks a { display: inline-flex; align-items: center; gap: 6px; }
+.jumpLinks [data-dot] { width: 8px; height: 8px; border-radius: 50%; flex: none; }

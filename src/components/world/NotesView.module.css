@@ -6,7 +6,7 @@
 }
 .root[data-map] .panel { transform: none; visibility: visible; }
 
-/* The list folds into the 30% left of the globe: one column, search on top, letters on one scrolling line.
+/* The list folds into the 30% left of the globe: one column, search on top, an index rail beside it.
    On phones the globe covers the screen, so the list stays as it is. */
 @media (min-width: 721px) {
   .root[data-map] :global(main > .wrap) { margin-inline: 0; max-width: calc(30vw - 2 * var(--layout-gutter)); }
@@ -18,11 +18,29 @@
   .root[data-map] [data-jump] > * { align-self: start; }
   .root[data-map] [data-jump] label { align-self: stretch; box-sizing: border-box; min-width: 0; }
   .root[data-map] [data-jump] label input { width: 0; flex: 1; min-width: 0; }
+  /* The letters or accords become a vertical index in the gap between the list and the globe. */
   .root[data-map] [data-jump] nav {
-    align-self: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
-    mask-image: linear-gradient(to right, #000 85%, transparent);
+    position: fixed; z-index: 11; left: calc(30vw - var(--layout-gutter) + 8px); width: calc(var(--layout-gutter) - 16px);
+    top: calc(var(--layout-nav) + 16px); bottom: 16px;
+    display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0;
   }
-  .root[data-map] [data-jump] nav a { white-space: nowrap; flex: none; }
+  .root[data-map] [data-jump] nav a {
+    position: relative; flex: 0 1 26px; min-height: 14px; max-height: 26px; width: 100%; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--color-mute); text-decoration: none;
+    transition: color var(--dur-snap) var(--ease-snap), transform var(--dur-move) var(--ease-liquid);
+  }
+  .root[data-map] [data-jump] nav a:hover { color: var(--color-ink); transform: scale(1.35); }
+  /* Accords show as their colour dots; the name appears beside the dot on hover. */
+  .root[data-map] [data-jump] nav [data-dot] { width: 10px; height: 10px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 12%, transparent); }
+  .root[data-map] [data-jump] nav a:has([data-dot]) [data-label] {
+    position: absolute; right: calc(100% + 4px); white-space: nowrap; pointer-events: none;
+    padding: 3px 8px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-stone); font-size: 11px;
+    opacity: 0; transform: translateX(4px) scale(0.92); transition: opacity var(--dur-snap) var(--ease-snap), transform var(--dur-snap) var(--ease-snap);
+  }
+  .root[data-map] [data-jump] nav a:has([data-dot]):hover { transform: none; }
+  .root[data-map] [data-jump] nav a:has([data-dot]):hover [data-dot] { transform: scale(1.4); }
+  .root[data-map] [data-jump] nav a:has([data-dot]):hover [data-label] { opacity: 1; transform: none; }
+  .root[data-map] [data-jump] nav [data-dot] { transition: transform var(--dur-move) var(--ease-liquid); }
 }
 
 @media (max-width: 720px) {
