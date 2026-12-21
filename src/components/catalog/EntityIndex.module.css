@@ -43,7 +43,7 @@
 
 /* /notes: A to Z or by accord. */
 .switch { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); border: 1px solid var(--color-line); background: var(--color-paper); }
-.switch button { border: 0; background: none; padding: 6px 14px; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-small-size); font-weight: 500; color: var(--color-mute); cursor: pointer; }
+.switch button { white-space: nowrap; border: 0; background: none; padding: 6px 14px; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-small-size); font-weight: 500; color: var(--color-mute); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }
 .accords { columns: 3 260px; column-gap: var(--space-6); }
 /* An accord heading is the accord's chip, the same one Search filters with, and its count. */
@@ -55,6 +55,8 @@
 .find input { border: 0; background: none; padding: 0; min-height: 0; width: 12rem; outline: none; font: inherit; color: var(--color-ink); }
 .jumpLinks a { display: inline-flex; align-items: center; gap: 6px; }
 .jumpLinks:has([data-accord]) { gap: var(--space-2); }
+/* A touch shorter than Search's filters, so a wrapped row of them doesn't make the sticky bar tall. */
+.jumpLinks a[data-accord] { min-height: 36px; }
 @media (hover: hover) { .jumpLinks a[data-accord]:hover { transform: translateY(-2px); } }
 /* The section a jump lands on settles in, so the eye finds it. */
 @media (prefers-reduced-motion: no-preference) {

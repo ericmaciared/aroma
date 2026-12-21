@@ -218,11 +218,11 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
     const g = engine.current, c = canvas.current;
     if (!g || !c) return;
     // Beside the card on wide screens, above the sheet on phones.
-    const fit = () => !open ? g.setShift(0, 0) : c.clientWidth > 720 ? g.setShift(-Math.min(220, c.clientWidth * 0.14), 0) : g.setShift(0, -c.clientHeight * 0.27);
+    const fit = () => !open ? g.setShift(0, 0) : c.clientWidth > 720 ? g.setShift(-Math.min(220, c.clientWidth * 0.14), 0) : g.setShift(0, -c.clientHeight * (panel && innerWidth > 720 ? 0.2 : 0.27));
     fit();
     addEventListener("resize", fit);
     return () => removeEventListener("resize", fit);
-  }, [open]);
+  }, [open, panel]);
 
   return (
     <div className={styles.page} data-panel={panel || undefined}>

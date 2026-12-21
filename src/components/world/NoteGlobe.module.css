@@ -116,14 +116,26 @@
   .harvestNow { font-size: 13px; }
   .months { gap: 1px; }
   .months button { min-width: 24px; height: 30px; padding: 0 5px; }
-  .card { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
   .trace .results { top: auto; bottom: calc(100% + 6px); margin: 0; }
 }
 
-/* Leave the bottom right corner to the Map / List button. */
-/* On wide screens the card sits centred on the right, as tall as it needs and no taller. */
-@media (min-width: 721px) {
+/* The card follows the globe's own width, not the screen's, so it agrees with where the globe moves to make room.
+   Wide: centred on the right, as tall as it needs and no taller. Narrow: a sheet along the bottom. */
+.stage { container-type: inline-size; }
+@container (min-width: 721px) {
   .card { top: 0; bottom: 0; margin-block: auto; height: fit-content; max-height: calc(100% - 2 * 92px); }
+}
+@container (max-width: 720px) {
+  .card { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
+  .stage[data-open] .zoom, .stage[data-open] .harvest { visibility: hidden; }
+}
+/* On phones the sheet's last line clears the List button. */
+@media (max-width: 720px) { .page[data-panel] .cardBody { padding-bottom: 88px; } }
+/* Beside the list the sheet floats clear of the List button, which keeps its corner. */
+@media (min-width: 721px) {
+  @container (max-width: 720px) {
+    .page[data-panel] .card { left: 16px; right: 16px; bottom: 92px; max-height: calc(100% - 92px - 16px); border-radius: var(--radius-lg); border-bottom: 1px solid var(--color-line); }
+  }
 }
 
 /* Inside the notes list's map panel: fill it. */

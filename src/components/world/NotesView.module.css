@@ -1,6 +1,9 @@
+/* The list keeps 30% of the screen, but never less than it needs to read: below 1000px the globe gives way. */
+.root { --list-w: max(30vw, 300px); }
+
 /* The globe, off to the right until the Map button brings it in. Its slide is a view transition (below). */
 .panel {
-  position: fixed; top: var(--layout-nav); right: 0; bottom: 0; width: 70vw; z-index: 10;
+  position: fixed; top: var(--layout-nav); right: 0; bottom: 0; width: calc(100vw - var(--list-w)); z-index: 10;
   background: var(--color-stone); border-left: 1px solid var(--color-line); box-shadow: -24px 0 48px rgb(0 0 0 / 0.06);
   transform: translateX(100%); visibility: hidden;
 }
@@ -9,18 +12,18 @@
 /* The list folds into the 30% left of the globe: one column, search on top, an index rail beside it.
    On phones the globe covers the screen, so the list stays as it is. */
 @media (min-width: 721px) {
-  .root[data-map] :global(main > .wrap) { margin-inline: 0; max-width: calc(30vw - 2 * var(--layout-gutter)); }
+  .root[data-map] :global(main > .wrap) { margin-inline: 0; max-width: calc(var(--list-w) - 2 * var(--layout-gutter)); }
   .root[data-map] [data-cols] { columns: 1; }
   .root[data-map] [data-most-used] { display: none; }
   .root[data-map] header p:last-child { display: none; }
   .root[data-map] h1 { font-size: 48px; }
   .root[data-map] [data-jump] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-2); }
-  .root[data-map] [data-jump] > * { align-self: start; }
+  .root[data-map] [data-jump] > * { align-self: start; flex: none; }
   .root[data-map] [data-jump] label { align-self: stretch; box-sizing: border-box; min-width: 0; }
   .root[data-map] [data-jump] label input { width: 0; flex: 1; min-width: 0; }
   /* The letters or accords become a vertical index in the gap between the list and the globe. */
   .root[data-map] [data-jump] nav {
-    position: fixed; z-index: 11; left: calc(30vw - var(--layout-gutter) + 8px); width: calc(var(--layout-gutter) - 16px);
+    position: fixed; z-index: 11; left: calc(var(--list-w) - var(--layout-gutter) + 8px); width: calc(var(--layout-gutter) - 16px);
     top: calc(var(--layout-nav) + 16px); bottom: 16px;
     display: flex; flex-direction: column; flex-wrap: nowrap; align-items: center; justify-content: center; gap: 0;
   }
