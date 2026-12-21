@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { PageTransition, Words } from "@/components/motion";
 import { entityHref, getIndex, noteArt, type EntityKind, type EntitySummary } from "@/lib/catalog";
+import { NoteList } from "./NoteList";
 import styles from "./EntityIndex.module.css";
 
 const COPY: Record<EntityKind, { label: string; title: string; emphasis: string; lead: (n: number) => string }> = {
@@ -42,18 +43,18 @@ function Houses({ list }: { list: EntitySummary[] }) {
   );
 }
 
-/** The most used notes as chips with their paintings, then every note A to Z. */
+/** The most used notes as chips with their paintings, then every note, A to Z or by accord. */
 function Notes({ list }: { list: EntitySummary[] }) {
   const top = [...list].sort((a, b) => b.count - a.count).slice(0, 30);
   return (
     <>
-      <section className={styles.top}>
+      <section className={styles.top} data-most-used>
         <h2 className={styles.h}>Most used</h2>
         <div className={styles.chips}>
           {top.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={noteArt(n.slug)} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
         </div>
       </section>
-      <Letters kind="note" list={list} />
+      <div data-notes-list><NoteList list={list} /></div>
     </>
   );
 }
@@ -69,7 +70,7 @@ function Letters({ kind, list }: { kind: EntityKind; list: EntitySummary[] }) {
   const letters = [...groups.keys()].sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)));
   return (
     <>
-      <nav className={styles.jump} aria-label="Jump to letter">
+      <nav className={`${styles.jump} ${styles.jumpLinks}`} aria-label="Jump to letter">
         {letters.map((l) => <a key={l} href={`#letter-${l}`}>{l}</a>)}
       </nav>
       <div className={styles.letters}>

@@ -7,11 +7,9 @@
       {
         "name": "Calabria",
         "country": "Italy",
-        "at": [
-          16.3,
-          38.9
-        ],
-        "id": "380"
+        "at": [16.3, 38.9],
+        "id": "380",
+        "harvest": [1, 2, 3, 11, 12]
       }
     ]
   },
@@ -23,45 +21,42 @@
       {
         "name": "SAVA region",
         "country": "Madagascar",
-        "at": [
-          50.0,
-          -14.3
-        ],
-        "id": "450"
+        "at": [50.0, -14.3],
+        "id": "450",
+        "harvest": [6, 7, 8]
       },
       {
         "name": "Réunion",
         "country": "France",
-        "at": [
-          55.5,
-          -21.1
-        ]
+        "at": [55.5, -21.1],
+        "harvest": [5, 6, 7, 8]
       },
       {
         "name": "Tahiti",
         "country": "French Polynesia",
-        "at": [
-          -149.4,
-          -17.6
-        ]
+        "at": [-149.4, -17.6],
+        "harvest": [4, 5, 6, 7]
       },
       {
         "name": "Java",
         "country": "Indonesia",
-        "at": [
-          110.4,
-          -7.4
-        ],
-        "id": "360"
+        "at": [110.4, -7.4],
+        "id": "360",
+        "harvest": [5, 6, 7, 8]
       },
       {
         "name": "Papantla, Veracruz",
         "country": "Mexico",
-        "at": [
-          -97.3,
-          20.4
-        ],
-        "id": "484"
+        "at": [-97.3, 20.4],
+        "id": "484",
+        "harvest": [1, 11, 12]
+      },
+      {
+        "name": "East Sepik",
+        "country": "Papua New Guinea",
+        "at": [143.6, -4.3],
+        "id": "598",
+        "harvest": [5, 6, 7, 8]
       }
     ]
   },
@@ -73,29 +68,23 @@
       {
         "name": "Grasse",
         "country": "France",
-        "at": [
-          6.92,
-          43.66
-        ],
-        "id": "250"
+        "at": [6.92, 43.66],
+        "id": "250",
+        "harvest": [8, 9, 10]
       },
       {
         "name": "Nile Delta",
         "country": "Egypt",
-        "at": [
-          31.0,
-          30.6
-        ],
-        "id": "818"
+        "at": [31.0, 30.6],
+        "id": "818",
+        "harvest": [6, 7, 8, 9, 10, 11]
       },
       {
         "name": "Tamil Nadu",
         "country": "India",
-        "at": [
-          78.6,
-          11.0
-        ],
-        "id": "356"
+        "at": [78.6, 11.0],
+        "id": "356",
+        "harvest": [3, 4, 5, 6, 7, 8, 9, 10]
       }
     ]
   },
@@ -107,38 +96,30 @@
       {
         "name": "Rose Valley, Kazanlak",
         "country": "Bulgaria",
-        "at": [
-          25.4,
-          42.6
-        ],
-        "id": "100"
+        "at": [25.4, 42.6],
+        "id": "100",
+        "harvest": [5, 6]
       },
       {
         "name": "Isparta",
         "country": "Turkey",
-        "at": [
-          30.55,
-          37.76
-        ],
-        "id": "792"
+        "at": [30.55, 37.76],
+        "id": "792",
+        "harvest": [5, 6]
       },
       {
         "name": "Grasse",
         "country": "France",
-        "at": [
-          6.92,
-          43.66
-        ],
-        "id": "250"
+        "at": [6.92, 43.66],
+        "id": "250",
+        "harvest": [5]
       },
       {
         "name": "Kelaat M'Gouna",
         "country": "Morocco",
-        "at": [
-          -6.1,
-          31.2
-        ],
-        "id": "504"
+        "at": [-6.1, 31.2],
+        "id": "504",
+        "harvest": [4, 5]
       }
     ]
   },
@@ -155,20 +136,16 @@
       {
         "name": "Sulawesi",
         "country": "Indonesia",
-        "at": [
-          120.5,
-          -2.5
-        ],
-        "id": "360"
+        "at": [120.5, -2.5],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Sumatra",
         "country": "Indonesia",
-        "at": [
-          99.0,
-          2.0
-        ],
-        "id": "360"
+        "at": [99.0, 2.0],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -180,29 +157,23 @@
       {
         "name": "Mysore, Karnataka",
         "country": "India",
-        "at": [
-          76.6,
-          12.3
-        ],
-        "id": "356"
+        "at": [76.6, 12.3],
+        "id": "356",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Western Australia",
         "country": "Australia",
-        "at": [
-          116.0,
-          -28.0
-        ],
-        "id": "036"
+        "at": [116.0, -28.0],
+        "id": "036",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "New Caledonia",
         "country": "New Caledonia",
-        "at": [
-          165.6,
-          -21.3
-        ],
-        "id": "540"
+        "at": [165.6, -21.3],
+        "id": "540",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -214,28 +185,22 @@
       {
         "name": "Haiti",
         "country": "Haiti",
-        "at": [
-          -73.7,
-          18.5
-        ],
-        "id": "332"
+        "at": [-73.7, 18.5],
+        "id": "332",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Java",
         "country": "Indonesia",
-        "at": [
-          110.0,
-          -7.5
-        ],
-        "id": "360"
+        "at": [110.0, -7.5],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Réunion",
         "country": "France",
-        "at": [
-          55.5,
-          -21.1
-        ]
+        "at": [55.5, -21.1],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -252,20 +217,16 @@
       {
         "name": "Tuscany",
         "country": "Italy",
-        "at": [
-          11.25,
-          43.5
-        ],
-        "id": "380"
+        "at": [11.25, 43.5],
+        "id": "380",
+        "harvest": [7, 8]
       },
       {
         "name": "Morocco",
         "country": "Morocco",
-        "at": [
-          -5.0,
-          33.0
-        ],
-        "id": "504"
+        "at": [-5.0, 33.0],
+        "id": "504",
+        "harvest": [7, 8]
       }
     ]
   },
@@ -277,20 +238,16 @@
       {
         "name": "Venezuela",
         "country": "Venezuela",
-        "at": [
-          -66.0,
-          6.0
-        ],
-        "id": "862"
+        "at": [-66.0, 6.0],
+        "id": "862",
+        "harvest": [2, 3, 4]
       },
       {
         "name": "Brazil",
         "country": "Brazil",
-        "at": [
-          -55.0,
-          -5.0
-        ],
-        "id": "076"
+        "at": [-55.0, -5.0],
+        "id": "076",
+        "harvest": [2, 3, 4]
       }
     ]
   },
@@ -302,29 +259,23 @@
       {
         "name": "Sicily",
         "country": "Italy",
-        "at": [
-          14.2,
-          37.5
-        ],
-        "id": "380"
+        "at": [14.2, 37.5],
+        "id": "380",
+        "harvest": [1, 2, 11, 12]
       },
       {
         "name": "Valencia",
         "country": "Spain",
-        "at": [
-          -0.4,
-          39.5
-        ],
-        "id": "724"
+        "at": [-0.4, 39.5],
+        "id": "724",
+        "harvest": [1, 2, 11, 12]
       },
       {
         "name": "São Paulo",
         "country": "Brazil",
-        "at": [
-          -47.5,
-          -22.0
-        ],
-        "id": "076"
+        "at": [-47.5, -22.0],
+        "id": "076",
+        "harvest": [4, 5, 6, 7, 8]
       }
     ]
   },
@@ -336,29 +287,23 @@
       {
         "name": "Cap Bon, Nabeul",
         "country": "Tunisia",
-        "at": [
-          10.7,
-          36.5
-        ],
-        "id": "788"
+        "at": [10.7, 36.5],
+        "id": "788",
+        "harvest": [4, 5]
       },
       {
         "name": "Morocco",
         "country": "Morocco",
-        "at": [
-          -6.8,
-          34.0
-        ],
-        "id": "504"
+        "at": [-6.8, 34.0],
+        "id": "504",
+        "harvest": [4, 5]
       },
       {
         "name": "Nile Delta",
         "country": "Egypt",
-        "at": [
-          31.0,
-          30.6
-        ],
-        "id": "818"
+        "at": [31.0, 30.6],
+        "id": "818",
+        "harvest": [4, 5]
       }
     ]
   },
@@ -370,27 +315,21 @@
       {
         "name": "Comoros",
         "country": "Comoros",
-        "at": [
-          43.9,
-          -11.9
-        ]
+        "at": [43.9, -11.9],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Nosy Be",
         "country": "Madagascar",
-        "at": [
-          48.3,
-          -13.3
-        ],
-        "id": "450"
+        "at": [48.3, -13.3],
+        "id": "450",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Mayotte",
         "country": "France",
-        "at": [
-          45.15,
-          -12.8
-        ]
+        "at": [45.15, -12.8],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -402,29 +341,23 @@
       {
         "name": "Sicily",
         "country": "Italy",
-        "at": [
-          14.2,
-          37.5
-        ],
-        "id": "380"
+        "at": [14.2, 37.5],
+        "id": "380",
+        "harvest": [1, 2, 3, 10, 11, 12]
       },
       {
         "name": "Tucumán",
         "country": "Argentina",
-        "at": [
-          -65.2,
-          -26.8
-        ],
-        "id": "032"
+        "at": [-65.2, -26.8],
+        "id": "032",
+        "harvest": [5, 6, 7, 8, 9]
       },
       {
         "name": "California",
         "country": "United States",
-        "at": [
-          -118.5,
-          34.5
-        ],
-        "id": "840"
+        "at": [-118.5, 34.5],
+        "id": "840",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -436,29 +369,23 @@
       {
         "name": "Atlas Mountains",
         "country": "Morocco",
-        "at": [
-          -5.0,
-          33.0
-        ],
-        "id": "504"
+        "at": [-5.0, 33.0],
+        "id": "504",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Virginia",
         "country": "United States",
-        "at": [
-          -78.0,
-          37.5
-        ],
-        "id": "840"
+        "at": [-78.0, 37.5],
+        "id": "840",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Texas",
         "country": "United States",
-        "at": [
-          -99.0,
-          31.0
-        ],
-        "id": "840"
+        "at": [-99.0, 31.0],
+        "id": "840",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -475,20 +402,16 @@
       {
         "name": "Peru",
         "country": "Peru",
-        "at": [
-          -75.0,
-          -10.0
-        ],
-        "id": "604"
+        "at": [-75.0, -10.0],
+        "id": "604",
+        "harvest": [5, 6, 7]
       },
       {
         "name": "Brazil",
         "country": "Brazil",
-        "at": [
-          -40.0,
-          -15.0
-        ],
-        "id": "076"
+        "at": [-40.0, -15.0],
+        "id": "076",
+        "harvest": [4, 5, 6, 7]
       }
     ]
   },
@@ -500,20 +423,16 @@
       {
         "name": "Cap Bon, Nabeul",
         "country": "Tunisia",
-        "at": [
-          10.7,
-          36.5
-        ],
-        "id": "788"
+        "at": [10.7, 36.5],
+        "id": "788",
+        "harvest": [4, 5]
       },
       {
         "name": "Morocco",
         "country": "Morocco",
-        "at": [
-          -6.8,
-          34.0
-        ],
-        "id": "504"
+        "at": [-6.8, 34.0],
+        "id": "504",
+        "harvest": [4, 5]
       }
     ]
   },
@@ -525,29 +444,23 @@
       {
         "name": "Dhofar",
         "country": "Oman",
-        "at": [
-          54.0,
-          17.2
-        ],
-        "id": "512"
+        "at": [54.0, 17.2],
+        "id": "512",
+        "harvest": [4, 5, 6, 7, 8, 9]
       },
       {
         "name": "Somalia",
         "country": "Somalia",
-        "at": [
-          48.0,
-          10.0
-        ],
-        "id": "706"
+        "at": [48.0, 10.0],
+        "id": "706",
+        "harvest": [3, 4, 5, 6, 7, 8, 9]
       },
       {
         "name": "Ethiopia",
         "country": "Ethiopia",
-        "at": [
-          38.7,
-          9.0
-        ],
-        "id": "231"
+        "at": [38.7, 9.0],
+        "id": "231",
+        "harvest": [1, 2, 3, 4, 5, 10, 11, 12]
       }
     ]
   },
@@ -574,29 +487,23 @@
       {
         "name": "Laos",
         "country": "Laos",
-        "at": [
-          102.6,
-          19.9
-        ],
-        "id": "418"
+        "at": [102.6, 19.9],
+        "id": "418",
+        "harvest": [1, 9, 10, 11, 12]
       },
       {
         "name": "Thailand",
         "country": "Thailand",
-        "at": [
-          100.0,
-          15.0
-        ],
-        "id": "764"
+        "at": [100.0, 15.0],
+        "id": "764",
+        "harvest": [1, 9, 10, 11, 12]
       },
       {
         "name": "Sumatra",
         "country": "Indonesia",
-        "at": [
-          99.0,
-          2.0
-        ],
-        "id": "360"
+        "at": [99.0, 2.0],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -608,20 +515,16 @@
       {
         "name": "Provence",
         "country": "France",
-        "at": [
-          5.9,
-          44.0
-        ],
-        "id": "250"
+        "at": [5.9, 44.0],
+        "id": "250",
+        "harvest": [7, 8]
       },
       {
         "name": "Bulgaria",
         "country": "Bulgaria",
-        "at": [
-          25.5,
-          42.7
-        ],
-        "id": "100"
+        "at": [25.5, 42.7],
+        "id": "100",
+        "harvest": [6, 7]
       }
     ]
   },
@@ -633,11 +536,9 @@
       {
         "name": "The Balkans",
         "country": "Bosnia and Herzegovina",
-        "at": [
-          17.8,
-          44.0
-        ],
-        "id": "070"
+        "at": [17.8, 44.0],
+        "id": "070",
+        "harvest": [1, 2, 3, 10, 11, 12]
       }
     ]
   },
@@ -649,29 +550,23 @@
       {
         "name": "Guatemala",
         "country": "Guatemala",
-        "at": [
-          -90.3,
-          15.5
-        ],
-        "id": "320"
+        "at": [-90.3, 15.5],
+        "id": "320",
+        "harvest": [1, 2, 9, 10, 11, 12]
       },
       {
         "name": "Kerala",
         "country": "India",
-        "at": [
-          76.5,
-          10.0
-        ],
-        "id": "356"
+        "at": [76.5, 10.0],
+        "id": "356",
+        "harvest": [1, 2, 9, 10, 11, 12]
       },
       {
         "name": "Sri Lanka",
         "country": "Sri Lanka",
-        "at": [
-          80.7,
-          7.5
-        ],
-        "id": "144"
+        "at": [80.7, 7.5],
+        "id": "144",
+        "harvest": [1, 2, 9, 10, 11, 12]
       }
     ]
   },
@@ -688,20 +583,16 @@
       {
         "name": "São Paulo",
         "country": "Brazil",
-        "at": [
-          -48.0,
-          -21.0
-        ],
-        "id": "076"
+        "at": [-48.0, -21.0],
+        "id": "076",
+        "harvest": [6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Florida",
         "country": "United States",
-        "at": [
-          -81.5,
-          28.0
-        ],
-        "id": "840"
+        "at": [-81.5, 28.0],
+        "id": "840",
+        "harvest": [1, 2, 3, 4, 5, 6, 11, 12]
       }
     ]
   },
@@ -713,29 +604,23 @@
       {
         "name": "Florida",
         "country": "United States",
-        "at": [
-          -81.5,
-          28.0
-        ],
-        "id": "840"
+        "at": [-81.5, 28.0],
+        "id": "840",
+        "harvest": [1, 2, 3, 4, 5, 6, 11, 12]
       },
       {
         "name": "Israel",
         "country": "Israel",
-        "at": [
-          34.8,
-          31.5
-        ],
-        "id": "376"
+        "at": [34.8, 31.5],
+        "id": "376",
+        "harvest": [1, 2, 3, 4, 5, 10, 11, 12]
       },
       {
         "name": "South Africa",
         "country": "South Africa",
-        "at": [
-          30.0,
-          -25.0
-        ],
-        "id": "710"
+        "at": [30.0, -25.0],
+        "id": "710",
+        "harvest": [4, 5, 6, 7, 8, 9]
       }
     ]
   },
@@ -747,29 +632,23 @@
       {
         "name": "Sri Lanka",
         "country": "Sri Lanka",
-        "at": [
-          80.7,
-          7.5
-        ],
-        "id": "144"
+        "at": [80.7, 7.5],
+        "id": "144",
+        "harvest": [5, 6, 7, 8, 9, 10, 11, 12]
       },
       {
         "name": "Guangxi",
         "country": "China",
-        "at": [
-          108.3,
-          23.0
-        ],
-        "id": "156"
+        "at": [108.3, 23.0],
+        "id": "156",
+        "harvest": [3, 4, 8, 9]
       },
       {
         "name": "Northern Vietnam",
         "country": "Vietnam",
-        "at": [
-          105.0,
-          21.5
-        ],
-        "id": "704"
+        "at": [105.0, 21.5],
+        "id": "704",
+        "harvest": [3, 4, 8, 9]
       }
     ]
   },
@@ -781,29 +660,23 @@
       {
         "name": "China",
         "country": "China",
-        "at": [
-          105.0,
-          30.0
-        ],
-        "id": "156"
+        "at": [105.0, 30.0],
+        "id": "156",
+        "harvest": [1, 2, 11, 12]
       },
       {
         "name": "Kerala",
         "country": "India",
-        "at": [
-          76.5,
-          10.0
-        ],
-        "id": "356"
+        "at": [76.5, 10.0],
+        "id": "356",
+        "harvest": [1, 2, 11, 12]
       },
       {
         "name": "Nigeria",
         "country": "Nigeria",
-        "at": [
-          8.0,
-          10.0
-        ],
-        "id": "566"
+        "at": [8.0, 10.0],
+        "id": "566",
+        "harvest": [1, 2, 11, 12]
       }
     ]
   },
@@ -815,20 +688,16 @@
       {
         "name": "Tamil Nadu",
         "country": "India",
-        "at": [
-          78.6,
-          11.0
-        ],
-        "id": "356"
+        "at": [78.6, 11.0],
+        "id": "356",
+        "harvest": [7, 8, 9, 10]
       },
       {
         "name": "Mexico",
         "country": "Mexico",
-        "at": [
-          -102.0,
-          21.0
-        ],
-        "id": "484"
+        "at": [-102.0, 21.0],
+        "id": "484",
+        "harvest": [7, 8, 9, 10]
       }
     ]
   },
@@ -840,29 +709,23 @@
       {
         "name": "Khorasan",
         "country": "Iran",
-        "at": [
-          59.0,
-          34.0
-        ],
-        "id": "364"
+        "at": [59.0, 34.0],
+        "id": "364",
+        "harvest": [10, 11]
       },
       {
         "name": "Kashmir",
         "country": "India",
-        "at": [
-          74.9,
-          34.0
-        ],
-        "id": "356"
+        "at": [74.9, 34.0],
+        "id": "356",
+        "harvest": [10, 11]
       },
       {
         "name": "La Mancha",
         "country": "Spain",
-        "at": [
-          -3.0,
-          39.4
-        ],
-        "id": "724"
+        "at": [-3.0, 39.4],
+        "id": "724",
+        "harvest": [10, 11]
       }
     ]
   },
@@ -874,20 +737,16 @@
       {
         "name": "Egypt",
         "country": "Egypt",
-        "at": [
-          31.0,
-          30.0
-        ],
-        "id": "818"
+        "at": [31.0, 30.0],
+        "id": "818",
+        "harvest": [4, 5, 6]
       },
       {
         "name": "Netherlands",
         "country": "Netherlands",
-        "at": [
-          5.3,
-          52.1
-        ],
-        "id": "528"
+        "at": [5.3, 52.1],
+        "id": "528",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -899,28 +758,22 @@
       {
         "name": "Egypt",
         "country": "Egypt",
-        "at": [
-          31.0,
-          29.5
-        ],
-        "id": "818"
+        "at": [31.0, 29.5],
+        "id": "818",
+        "harvest": [6, 7, 10, 11]
       },
       {
         "name": "China",
         "country": "China",
-        "at": [
-          110.0,
-          28.0
-        ],
-        "id": "156"
+        "at": [110.0, 28.0],
+        "id": "156",
+        "harvest": [6, 7, 8, 9, 10]
       },
       {
         "name": "Réunion",
         "country": "France",
-        "at": [
-          55.5,
-          -21.1
-        ]
+        "at": [55.5, -21.1],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
       }
     ]
   },
@@ -942,29 +795,23 @@
       {
         "name": "Kerala",
         "country": "India",
-        "at": [
-          76.5,
-          10.0
-        ],
-        "id": "356"
+        "at": [76.5, 10.0],
+        "id": "356",
+        "harvest": [1, 2, 3, 12]
       },
       {
         "name": "Madagascar",
         "country": "Madagascar",
-        "at": [
-          47.0,
-          -19.0
-        ],
-        "id": "450"
+        "at": [47.0, -19.0],
+        "id": "450",
+        "harvest": [6, 7, 8, 9]
       },
       {
         "name": "Vietnam",
         "country": "Vietnam",
-        "at": [
-          107.0,
-          12.5
-        ],
-        "id": "704"
+        "at": [107.0, 12.5],
+        "id": "704",
+        "harvest": [2, 3, 4]
       }
     ]
   },
@@ -976,11 +823,895 @@
       {
         "name": "Andalusia",
         "country": "Spain",
-        "at": [
-          -5.5,
-          38.0
-        ],
-        "id": "724"
+        "at": [-5.5, 38.0],
+        "id": "724",
+        "harvest": [6, 7, 8, 9]
+      }
+    ]
+  },
+  "oud": {
+    "places": [
+      {
+        "name": "Assam",
+        "country": "India",
+        "at": [93.0, 26.4],
+        "id": "356",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Laos",
+        "country": "Laos",
+        "at": [104.5, 17.5],
+        "id": "418",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Cambodia",
+        "country": "Cambodia",
+        "at": [104.9, 12.6],
+        "id": "116",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Borneo",
+        "country": "Indonesia",
+        "at": [113.9, -0.5],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "petitgrain": {
+    "places": [
+      {
+        "name": "Paraguay",
+        "country": "Paraguay",
+        "at": [-56.5, -25.6],
+        "id": "600",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "bitter-orange": {
+    "places": [
+      {
+        "name": "Seville",
+        "country": "Spain",
+        "at": [-5.98, 37.39],
+        "id": "724",
+        "harvest": [1, 2, 12]
+      },
+      {
+        "name": "Calabria",
+        "country": "Italy",
+        "at": [16.2, 39.3],
+        "id": "380",
+        "harvest": [1, 2, 12]
+      }
+    ]
+  },
+  "galbanum": {
+    "places": [
+      {
+        "name": "Zagros Mountains",
+        "country": "Iran",
+        "at": [50.0, 33.5],
+        "id": "364",
+        "harvest": [6, 7]
+      }
+    ]
+  },
+  "gaiac-wood": {
+    "places": [
+      {
+        "name": "Gran Chaco",
+        "country": "Paraguay",
+        "at": [-60.5, -22.5],
+        "id": "600",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "basil": {
+    "places": [
+      {
+        "name": "Beni Suef",
+        "country": "Egypt",
+        "at": [31.1, 29.1],
+        "id": "818",
+        "harvest": [6, 7, 8, 9, 10]
+      },
+      {
+        "name": "Uttar Pradesh",
+        "country": "India",
+        "at": [80.9, 26.8],
+        "id": "356",
+        "harvest": [5, 6, 7, 8, 9]
+      }
+    ]
+  },
+  "coriander": {
+    "places": [
+      {
+        "name": "Dobruja",
+        "country": "Bulgaria",
+        "at": [27.8, 43.6],
+        "id": "100",
+        "harvest": [7, 8]
+      },
+      {
+        "name": "Ukraine",
+        "country": "Ukraine",
+        "at": [32.0, 49.0],
+        "id": "804",
+        "harvest": [7, 8]
+      }
+    ]
+  },
+  "ambergris": {
+    "places": [
+      {
+        "name": "Washed ashore",
+        "country": "New Zealand",
+        "at": [173.5, -41.3],
+        "id": "554",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "mimosa": {
+    "places": [
+      {
+        "name": "Tanneron Massif",
+        "country": "France",
+        "at": [6.87, 43.58],
+        "id": "250",
+        "harvest": [1, 2, 3]
+      },
+      {
+        "name": "Nilgiri Hills",
+        "country": "India",
+        "at": [76.7, 11.4],
+        "id": "356",
+        "harvest": [1, 2, 3]
+      }
+    ]
+  },
+  "narcissus": {
+    "places": [
+      {
+        "name": "Aubrac Plateau",
+        "country": "France",
+        "at": [3.0, 44.6],
+        "id": "250",
+        "harvest": [5]
+      }
+    ]
+  },
+  "myrrh": {
+    "places": [
+      {
+        "name": "Somalia",
+        "country": "Somalia",
+        "at": [45.5, 8.0],
+        "id": "706",
+        "harvest": [1, 2, 3, 10, 11, 12]
+      },
+      {
+        "name": "Ogaden",
+        "country": "Ethiopia",
+        "at": [43.0, 7.0],
+        "id": "231",
+        "harvest": [1, 2, 3, 10, 11, 12]
+      }
+    ]
+  },
+  "opoponax": {
+    "places": [
+      {
+        "name": "Northern Somalia",
+        "country": "Somalia",
+        "at": [47.5, 10.0],
+        "id": "706",
+        "harvest": [1, 2, 3, 10, 11, 12]
+      }
+    ]
+  },
+  "nutmeg": {
+    "places": [
+      {
+        "name": "Grenada",
+        "country": "Grenada",
+        "at": [-61.7, 12.1],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Banda Islands",
+        "country": "Indonesia",
+        "at": [129.9, -4.5],
+        "id": "360",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "clove": {
+    "places": [
+      {
+        "name": "Zanzibar",
+        "country": "Tanzania",
+        "at": [39.3, -6.1],
+        "id": "834",
+        "harvest": [7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Analanjirofo",
+        "country": "Madagascar",
+        "at": [49.4, -17.0],
+        "id": "450",
+        "harvest": [1, 10, 11, 12]
+      },
+      {
+        "name": "Maluku Islands",
+        "country": "Indonesia",
+        "at": [127.4, 0.8],
+        "id": "360",
+        "harvest": [6, 7, 8, 9]
+      }
+    ]
+  },
+  "mint": {
+    "places": [
+      {
+        "name": "Pacific Northwest",
+        "country": "United States",
+        "at": [-120.5, 46.5],
+        "id": "840",
+        "harvest": [7, 8]
+      },
+      {
+        "name": "Uttar Pradesh",
+        "country": "India",
+        "at": [80.9, 27.0],
+        "id": "356",
+        "harvest": [5, 6]
+      }
+    ]
+  },
+  "rosemary": {
+    "places": [
+      {
+        "name": "Tunisia",
+        "country": "Tunisia",
+        "at": [9.5, 35.5],
+        "id": "788",
+        "harvest": [3, 4, 5]
+      },
+      {
+        "name": "Eastern Morocco",
+        "country": "Morocco",
+        "at": [-2.0, 34.0],
+        "id": "504",
+        "harvest": [4, 5, 6]
+      }
+    ]
+  },
+  "clary-sage": {
+    "places": [
+      {
+        "name": "Valensole, Provence",
+        "country": "France",
+        "at": [5.98, 43.84],
+        "id": "250",
+        "harvest": [6, 7]
+      },
+      {
+        "name": "Dobrich",
+        "country": "Bulgaria",
+        "at": [27.8, 43.6],
+        "id": "100",
+        "harvest": [7]
+      }
+    ]
+  },
+  "cypress": {
+    "places": [
+      {
+        "name": "Provence",
+        "country": "France",
+        "at": [5.4, 43.5],
+        "id": "250",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "rosewood": {
+    "places": [
+      {
+        "name": "Amazonas",
+        "country": "Brazil",
+        "at": [-60.0, -3.1],
+        "id": "076",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "styrax": {
+    "places": [
+      {
+        "name": "Honduras",
+        "country": "Honduras",
+        "at": [-87.2, 15.0],
+        "id": "340",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Muğla",
+        "country": "Turkey",
+        "at": [28.4, 37.2],
+        "id": "792",
+        "harvest": [7, 8, 9, 10]
+      }
+    ]
+  },
+  "elemi-resin": {
+    "places": [
+      {
+        "name": "Luzon",
+        "country": "Philippines",
+        "at": [121.0, 14.0],
+        "id": "608",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "cumin": {
+    "places": [
+      {
+        "name": "Rajasthan",
+        "country": "India",
+        "at": [72.5, 25.5],
+        "id": "356",
+        "harvest": [2, 3]
+      }
+    ]
+  },
+  "osmanthus": {
+    "places": [
+      {
+        "name": "Guilin",
+        "country": "China",
+        "at": [110.3, 25.3],
+        "id": "156",
+        "harvest": [9, 10]
+      }
+    ]
+  },
+  "tolu-balm": {
+    "places": [
+      {
+        "name": "Colombia",
+        "country": "Colombia",
+        "at": [-75.0, 8.5],
+        "id": "170",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "peru-balsam": {
+    "places": [
+      {
+        "name": "Balsam Coast",
+        "country": "El Salvador",
+        "at": [-89.3, 13.55],
+        "id": "222",
+        "harvest": [1, 2, 3, 4, 11, 12]
+      }
+    ]
+  },
+  "davana": {
+    "places": [
+      {
+        "name": "Karnataka",
+        "country": "India",
+        "at": [76.0, 14.0],
+        "id": "356",
+        "harvest": [2, 3]
+      }
+    ]
+  },
+  "star-anise": {
+    "places": [
+      {
+        "name": "Lạng Sơn",
+        "country": "Vietnam",
+        "at": [106.7, 21.85],
+        "id": "704",
+        "harvest": [3, 4, 9, 10]
+      },
+      {
+        "name": "Guangxi",
+        "country": "China",
+        "at": [107.5, 22.5],
+        "id": "156",
+        "harvest": [3, 4, 9, 10]
+      }
+    ]
+  },
+  "juniper": {
+    "places": [
+      {
+        "name": "North Macedonia",
+        "country": "North Macedonia",
+        "at": [21.7, 41.6],
+        "id": "807",
+        "harvest": [9, 10, 11]
+      },
+      {
+        "name": "Bosnia",
+        "country": "Bosnia and Herzegovina",
+        "at": [17.8, 44.2],
+        "id": "070",
+        "harvest": [9, 10, 11]
+      }
+    ]
+  },
+  "tobacco": {
+    "places": [
+      {
+        "name": "Plovdiv",
+        "country": "Bulgaria",
+        "at": [24.7, 42.1],
+        "id": "100",
+        "harvest": [8, 9]
+      },
+      {
+        "name": "Aegean coast",
+        "country": "Turkey",
+        "at": [27.6, 38.6],
+        "id": "792",
+        "harvest": [7, 8, 9]
+      }
+    ]
+  },
+  "coffee": {
+    "places": [
+      {
+        "name": "Yirgacheffe",
+        "country": "Ethiopia",
+        "at": [38.2, 6.2],
+        "id": "231",
+        "harvest": [1, 10, 11, 12]
+      },
+      {
+        "name": "Minas Gerais",
+        "country": "Brazil",
+        "at": [-45.0, -19.0],
+        "id": "076",
+        "harvest": [5, 6, 7, 8, 9]
+      }
+    ]
+  },
+  "tea": {
+    "places": [
+      {
+        "name": "Assam",
+        "country": "India",
+        "at": [94.2, 27.1],
+        "id": "356",
+        "harvest": [3, 4, 5, 6, 7, 8, 9, 10, 11]
+      },
+      {
+        "name": "Shizuoka",
+        "country": "Japan",
+        "at": [138.4, 35.0],
+        "id": "392",
+        "harvest": [4, 5]
+      },
+      {
+        "name": "Wuyi Mountains",
+        "country": "China",
+        "at": [118.0, 27.7],
+        "id": "156",
+        "harvest": [4, 5, 6]
+      }
+    ]
+  },
+  "coconut": {
+    "places": [
+      {
+        "name": "Visayas",
+        "country": "Philippines",
+        "at": [123.5, 10.8],
+        "id": "608",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "ambrette": {
+    "places": [
+      {
+        "name": "Ecuador",
+        "country": "Ecuador",
+        "at": [-79.5, -1.5],
+        "id": "218",
+        "harvest": [8, 9, 10, 11]
+      },
+      {
+        "name": "Karnataka",
+        "country": "India",
+        "at": [75.5, 13.3],
+        "id": "356",
+        "harvest": [1, 10, 11, 12]
+      }
+    ]
+  },
+  "citron": {
+    "places": [
+      {
+        "name": "Riviera dei Cedri",
+        "country": "Italy",
+        "at": [15.85, 39.75],
+        "id": "380",
+        "harvest": [9, 10, 11, 12]
+      }
+    ]
+  },
+  "lime": {
+    "places": [
+      {
+        "name": "Veracruz",
+        "country": "Mexico",
+        "at": [-96.5, 19.0],
+        "id": "484",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Peru",
+        "country": "Peru",
+        "at": [-79.5, -5.5],
+        "id": "604",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "blackcurrant": {
+    "places": [
+      {
+        "name": "Burgundy",
+        "country": "France",
+        "at": [4.8, 47.2],
+        "id": "250",
+        "harvest": [1, 2, 3, 12]
+      }
+    ]
+  },
+  "angelica": {
+    "places": [
+      {
+        "name": "Auvergne",
+        "country": "France",
+        "at": [3.0, 45.5],
+        "id": "250",
+        "harvest": [9, 10]
+      },
+      {
+        "name": "Flanders",
+        "country": "Belgium",
+        "at": [3.7, 51.0],
+        "id": "056",
+        "harvest": [9, 10]
+      }
+    ]
+  },
+  "thyme": {
+    "places": [
+      {
+        "name": "Murcia",
+        "country": "Spain",
+        "at": [-1.5, 38.0],
+        "id": "724",
+        "harvest": [5, 6, 7]
+      }
+    ]
+  },
+  "cypriol": {
+    "places": [
+      {
+        "name": "Madhya Pradesh",
+        "country": "India",
+        "at": [78.6, 23.3],
+        "id": "356",
+        "harvest": [1, 2, 10, 11, 12]
+      }
+    ]
+  },
+  "pimento": {
+    "places": [
+      {
+        "name": "Jamaica",
+        "country": "Jamaica",
+        "at": [-77.3, 18.1],
+        "id": "388",
+        "harvest": [7, 8, 9]
+      }
+    ]
+  },
+  "cocoa": {
+    "places": [
+      {
+        "name": "Ashanti",
+        "country": "Ghana",
+        "at": [-1.6, 6.7],
+        "id": "288",
+        "harvest": [1, 2, 3, 10, 11, 12]
+      },
+      {
+        "name": "Sambirano Valley",
+        "country": "Madagascar",
+        "at": [48.6, -13.7],
+        "id": "450",
+        "harvest": [10, 11, 12]
+      }
+    ]
+  },
+  "sichuan-pepper": {
+    "places": [
+      {
+        "name": "Sichuan",
+        "country": "China",
+        "at": [103.5, 30.0],
+        "id": "156",
+        "harvest": [7, 8]
+      },
+      {
+        "name": "Himalayan foothills",
+        "country": "Nepal",
+        "at": [84.1, 28.4],
+        "id": "524",
+        "harvest": [9, 10]
+      }
+    ]
+  },
+  "tiare": {
+    "places": [
+      {
+        "name": "Tahiti",
+        "country": "French Polynesia",
+        "at": [-149.5, -17.7],
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "magnolia": {
+    "places": [
+      {
+        "name": "Guangdong",
+        "country": "China",
+        "at": [113.3, 23.1],
+        "id": "156",
+        "harvest": [5, 6, 7, 8, 9]
+      }
+    ]
+  },
+  "spikenard": {
+    "places": [
+      {
+        "name": "Himalaya",
+        "country": "Nepal",
+        "at": [85.3, 27.9],
+        "id": "524",
+        "harvest": [9, 10, 11]
+      }
+    ]
+  },
+  "immortelle": {
+    "places": [
+      {
+        "name": "Corsica",
+        "country": "France",
+        "at": [9.0, 42.1],
+        "id": "250",
+        "harvest": [6, 7]
+      },
+      {
+        "name": "Dalmatia",
+        "country": "Croatia",
+        "at": [16.4, 43.5],
+        "id": "191",
+        "harvest": [6, 7]
+      }
+    ]
+  },
+  "mastic": {
+    "places": [
+      {
+        "name": "Chios",
+        "country": "Greece",
+        "at": [26.0, 38.3],
+        "id": "300",
+        "harvest": [7, 8, 9]
+      }
+    ]
+  },
+  "mate": {
+    "places": [
+      {
+        "name": "Misiones",
+        "country": "Argentina",
+        "at": [-54.6, -27.0],
+        "id": "032",
+        "harvest": [4, 5, 6, 7, 8, 9]
+      }
+    ]
+  },
+  "birch": {
+    "places": [
+      {
+        "name": "Karelia",
+        "country": "Russia",
+        "at": [33.0, 62.0],
+        "id": "643",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "yuzu": {
+    "places": [
+      {
+        "name": "Kōchi",
+        "country": "Japan",
+        "at": [133.5, 33.6],
+        "id": "392",
+        "harvest": [10, 11, 12]
+      }
+    ]
+  },
+  "chamomile": {
+    "places": [
+      {
+        "name": "Beni Suef",
+        "country": "Egypt",
+        "at": [31.0, 29.0],
+        "id": "818",
+        "harvest": [2, 3, 4]
+      },
+      {
+        "name": "Morocco",
+        "country": "Morocco",
+        "at": [-6.5, 33.5],
+        "id": "504",
+        "harvest": [4, 5, 6]
+      }
+    ]
+  },
+  "myrtle": {
+    "places": [
+      {
+        "name": "Northern Tunisia",
+        "country": "Tunisia",
+        "at": [8.8, 36.9],
+        "id": "788",
+        "harvest": [6, 7, 8, 9]
+      }
+    ]
+  },
+  "laurel": {
+    "places": [
+      {
+        "name": "Mediterranean coast",
+        "country": "Turkey",
+        "at": [30.7, 36.9],
+        "id": "792",
+        "harvest": [8, 9, 10]
+      }
+    ]
+  },
+  "turmeric": {
+    "places": [
+      {
+        "name": "Erode, Tamil Nadu",
+        "country": "India",
+        "at": [77.7, 11.3],
+        "id": "356",
+        "harvest": [1, 2, 3]
+      }
+    ]
+  },
+  "eucalyptus": {
+    "places": [
+      {
+        "name": "Victoria",
+        "country": "Australia",
+        "at": [145.0, -37.0],
+        "id": "036",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Yunnan",
+        "country": "China",
+        "at": [101.0, 25.0],
+        "id": "156",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "amyris": {
+    "places": [
+      {
+        "name": "Haiti",
+        "country": "Haiti",
+        "at": [-72.5, 19.0],
+        "id": "332",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "copaiba-balsam": {
+    "places": [
+      {
+        "name": "Amazon",
+        "country": "Brazil",
+        "at": [-62.0, -4.0],
+        "id": "076",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "palo-santo": {
+    "places": [
+      {
+        "name": "Manabí",
+        "country": "Ecuador",
+        "at": [-80.3, -1.2],
+        "id": "218",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "violet-leaf": {
+    "places": [
+      {
+        "name": "Tourrettes-sur-Loup",
+        "country": "France",
+        "at": [7.06, 43.72],
+        "id": "250",
+        "harvest": [3, 4, 5]
+      },
+      {
+        "name": "Fayoum",
+        "country": "Egypt",
+        "at": [30.8, 29.3],
+        "id": "818",
+        "harvest": [4, 5, 6]
+      }
+    ]
+  },
+  "fir": {
+    "places": [
+      {
+        "name": "Quebec",
+        "country": "Canada",
+        "at": [-71.0, 47.5],
+        "id": "124",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      },
+      {
+        "name": "Siberia",
+        "country": "Russia",
+        "at": [85.0, 56.0],
+        "id": "643",
+        "harvest": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+      }
+    ]
+  },
+  "honey": {
+    "places": [
+      {
+        "name": "Andalusia",
+        "country": "Spain",
+        "at": [-4.5, 37.5],
+        "id": "724",
+        "harvest": [4, 5, 6, 7, 8, 9]
       }
     ]
   }

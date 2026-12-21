@@ -10,3 +10,4 @@
 .places { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); font-size: var(--type-small-size); }
 .places li { display: inline-flex; align-items: center; gap: var(--space-2); }
 .num { display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--color-ink); color: var(--color-stone); font-size: 11px; font-weight: 600; flex-shrink: 0; }
+.globe { font-size: var(--type-small-size); font-weight: 500; justify-self: start; }

@@ -45,6 +45,26 @@
 ::view-transition-group(site-nav) { animation: none; z-index: 100; }
 ::view-transition-old(site-nav) { display: none; }
 ::view-transition-new(site-nav) { animation: none; }
+/* /notes: the globe slides in from the right and back; the list crossfades between its layouts without
+   stretching (its snapshots keep their own size). Names live here, not in CSS modules, which would rename them. */
+[data-notes-fab] { view-transition-name: notes-fab; }
+[data-notes-view] main > .wrap { view-transition-name: notes-list; }
+[data-notes-view][data-map] [data-notes-panel] { view-transition-name: notes-globe; }
+/* With the globe open beside the list, the footer would sit half under it. */
+@media (min-width: 721px) { body:has([data-notes-view][data-map]) > footer { display: none; } }
+::view-transition-group(notes-fab) { animation: none; z-index: 100; }
+::view-transition-old(notes-fab) { display: none; }
+::view-transition-new(notes-fab) { animation: none; }
+::view-transition-group(notes-list) { animation: none; }
+::view-transition-old(notes-list), ::view-transition-new(notes-list) { inline-size: auto; block-size: auto; }
+::view-transition-old(notes-list) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
+::view-transition-new(notes-list) { animation: var(--dur-liquid) var(--ease-liquid) calc(var(--dur-snap) * 0.5) both notes-list-in; }
+@keyframes notes-list-in { from { opacity: 0; transform: translateY(10px); } }
+::view-transition-group(notes-globe) { z-index: 50; }
+::view-transition-new(notes-globe):only-child { animation: var(--dur-liquid) var(--ease-liquid) both notes-globe-in; }
+::view-transition-old(notes-globe):only-child { animation: var(--dur-move) var(--ease-snap) both notes-globe-out; }
+@keyframes notes-globe-in { from { transform: translateX(100%); } }
+@keyframes notes-globe-out { to { transform: translateX(100%); } }
 /* Clicks pass through to the live page while a transition runs. */
 ::view-transition { pointer-events: none; }
 
@@ -55,6 +75,7 @@
 ::view-transition-old(.skeleton-out) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
 ::view-transition-new(.content-in) { animation: var(--dur-liquid) var(--ease-liquid) both aroma-page-in; }
 @keyframes aroma-fade-out { to { opacity: 0; } }
+@keyframes aroma-fade-in { from { opacity: 0; } }
 @keyframes aroma-page-in { from { opacity: 0; transform: translateY(18px); } }
 
 @media (prefers-reduced-motion: reduce) {
