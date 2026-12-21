@@ -1,24 +1,29 @@
-/* The globe, off to the right until the Map button brings it in. */
+/* The globe, off to the right until the Map button brings it in. Its slide is a view transition (below). */
 .panel {
   position: fixed; top: var(--layout-nav); right: 0; bottom: 0; width: 70vw; z-index: 10;
   background: var(--color-stone); border-left: 1px solid var(--color-line); box-shadow: -24px 0 48px rgb(0 0 0 / 0.06);
   transform: translateX(100%); visibility: hidden;
-  transition: transform var(--dur-liquid) var(--ease-liquid), visibility 0s linear var(--dur-liquid);
 }
-.root[data-map] .panel { transform: none; visibility: visible; transition: transform var(--dur-liquid) var(--ease-liquid), visibility 0s; }
+.root[data-map] .panel { transform: none; visibility: visible; }
 
-/* The list folds into the 30% left of it. */
-.root :global(main > .wrap) { transition: margin var(--dur-liquid) var(--ease-liquid), max-width var(--dur-liquid) var(--ease-liquid); }
-.root[data-map] :global(main > .wrap) { margin-inline: var(--layout-gutter) 0; max-width: calc(30vw - var(--layout-gutter) - var(--space-5)); }
-.root[data-map] [data-cols] { columns: 1; }
-.root[data-map] [data-most-used] { display: none; }
-.root[data-map] h1 { font-size: 48px; }
-@media (prefers-reduced-motion: no-preference) {
-  .root[data-map] [data-notes-list] { animation: list-fold var(--dur-liquid) var(--ease-liquid); }
-  .root[data-was-map]:not([data-map]) [data-notes-list] { animation: list-unfold var(--dur-liquid) var(--ease-liquid); }
+/* The list folds into the 30% left of the globe: one column, search on top, letters on one scrolling line.
+   On phones the globe covers the screen, so the list stays as it is. */
+@media (min-width: 721px) {
+  .root[data-map] :global(main > .wrap) { margin-inline: 0; max-width: calc(30vw - 2 * var(--layout-gutter)); }
+  .root[data-map] [data-cols] { columns: 1; }
+  .root[data-map] [data-most-used] { display: none; }
+  .root[data-map] header p:last-child { display: none; }
+  .root[data-map] h1 { font-size: 48px; }
+  .root[data-map] [data-jump] { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: var(--space-2); }
+  .root[data-map] [data-jump] > * { align-self: start; }
+  .root[data-map] [data-jump] label { align-self: stretch; box-sizing: border-box; min-width: 0; }
+  .root[data-map] [data-jump] label input { width: 0; flex: 1; min-width: 0; }
+  .root[data-map] [data-jump] nav {
+    align-self: stretch; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+    mask-image: linear-gradient(to right, #000 85%, transparent);
+  }
+  .root[data-map] [data-jump] nav a { white-space: nowrap; flex: none; }
 }
-@keyframes list-fold { from { opacity: 0.2; transform: translateX(-12px); } }
-@keyframes list-unfold { from { opacity: 0.2; transform: translateX(12px); } }
 
 @media (max-width: 720px) {
   .panel { width: 100vw; border-left: 0; }

@@ -4,8 +4,6 @@
   display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border: 0; border-radius: var(--radius-pill);
   background: var(--color-ink); color: var(--color-stone); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
   box-shadow: 0 6px 24px rgb(0 0 0 / 0.18);
-  /* Its own layer in page transitions, so the page never paints over it and it stays put between /notes and the globe. */
-  view-transition-name: notes-fab;
   transition: transform var(--dur-snap) var(--ease-snap);
 }
 .fab:active { transform: scale(0.95); }

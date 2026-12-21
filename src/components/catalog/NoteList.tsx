@@ -37,7 +37,7 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
   const groups = by === "letter" ? byLetter(shown) : byAccord(shown);
   return (
     <>
-      <div className={styles.jump}>
+      <div className={styles.jump} data-jump>
         <label className={styles.find}>
           <span className="sr-only">Find a note</span>
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>

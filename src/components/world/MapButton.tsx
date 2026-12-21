@@ -11,7 +11,7 @@ export const fabClass = styles.fab;
 
 /** The switch as a link: on /notes/world, back to the list. */
 export function MapButton({ to }: { to: "map" | "list" }) {
-  return <Link href={to === "map" ? "/notes?view=map" : "/notes"} className={styles.fab}><FabFace to={to} /></Link>;
+  return <Link href={to === "map" ? "/notes?view=map" : "/notes"} className={styles.fab} data-notes-fab><FabFace to={to} /></Link>;
 }
 
 const Globe = () => (
