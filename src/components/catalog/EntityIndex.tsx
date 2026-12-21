@@ -12,8 +12,8 @@ const COPY: Record<EntityKind, { label: string; title: string; emphasis: string;
 };
 
 /** /houses, /notes and /perfumers: everything of one kind, A to Z, each linking to its page. */
-/** `feature`, when given, sits between the most used notes and the A to Z: the atlas band on /notes. */
-export async function EntityIndex({ kind, feature }: { kind: EntityKind; feature?: ReactNode }) {
+/** `aside`, when given, stays beside the list as it scrolls: the globe on /notes. */
+export async function EntityIndex({ kind, aside }: { kind: EntityKind; aside?: ReactNode }) {
   const all = await getIndex(kind);
   const copy = COPY[kind];
   return (
@@ -25,7 +25,7 @@ export async function EntityIndex({ kind, feature }: { kind: EntityKind; feature
             <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
           </header>
-          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} feature={feature} /> : <Letters kind={kind} list={all} />}
+          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} aside={aside} /> : <Letters kind={kind} list={all} />}
         </div>
       </main>
     </PageTransition>
@@ -45,20 +45,20 @@ function Houses({ list }: { list: EntitySummary[] }) {
 }
 
 /** The most used notes as chips with their paintings, then every note A to Z. */
-function Notes({ list, feature }: { list: EntitySummary[]; feature?: ReactNode }) {
+function Notes({ list, aside }: { list: EntitySummary[]; aside?: ReactNode }) {
   const top = [...list].sort((a, b) => b.count - a.count).slice(0, 30);
-  return (
-    <>
+  const body = (
+    <div data-notes-list>
       <section className={styles.top}>
         <h2 className={styles.h}>Most used</h2>
         <div className={styles.chips}>
           {top.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={noteArt(n.slug)} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
         </div>
       </section>
-      {feature}
       <Letters kind="note" list={list} />
-    </>
+    </div>
   );
+  return aside ? <div className={styles.split}>{body}{aside}</div> : body;
 }
 
 /** Names grouped under their first letter, in columns. */

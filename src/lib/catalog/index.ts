@@ -8,8 +8,7 @@ export * from "./types";
 export { noteArt } from "./note-art";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
-export { atlasChapters, type AtlasChapter, type AtlasNote } from "./atlas";
-export { globeNotes, type GlobeNote, type Journey, type Leg } from "./world";
+export { globeNotes, originOf, type GlobeNote, type Journey, type Leg } from "./world";
 import { journeyOf } from "./world";
 
 /**

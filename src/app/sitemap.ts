@@ -11,7 +11,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: at("/"), changeFrequency: "daily", priority: 1 },
     { url: at("/search"), changeFrequency: "daily", priority: 0.8 },
     { url: at("/map"), changeFrequency: "weekly", priority: 0.7 },
-    { url: at("/notes/atlas"), changeFrequency: "monthly", priority: 0.7 },
     { url: at("/notes/world"), changeFrequency: "monthly", priority: 0.6 },
     ...KINDS.map(([, path]) => ({ url: at(path), changeFrequency: "weekly" as const, priority: 0.6 })),
     ...KINDS.flatMap(([kind], i) => indexes[i].map((e) => ({ url: at(entityHref(kind, e.slug)), changeFrequency: "weekly" as const, priority: kind === "house" ? 0.7 : 0.5 }))),
