@@ -1,8 +1,9 @@
 "use client";
 import Link from "next/link";
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import { ACCORDS, accordColor, accordLabel } from "@/design/tokens";
 import type { EntitySummary } from "@/lib/catalog";
+import chip from "@/components/ui/Chip.module.css";
 import styles from "./EntityIndex.module.css";
 
 type Group = { id: string; label: string; color?: string; items: EntitySummary[] };
@@ -28,6 +29,43 @@ function byAccord(list: EntitySummary[]): Group[] {
   return groups.filter((g) => g.items.length > 0);
 }
 
+/**
+ * Glides to a section instead of jumping: an eased scroll whose length grows with the distance, stopped by any wheel, touch or key.
+ * The section then settles in with a short rise, so the eye knows where it landed.
+ */
+function glide(e: MouseEvent<HTMLElement>) {
+  const a = (e.target as HTMLElement).closest<HTMLAnchorElement>("a[href^='#']");
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const target = document.getElementById(a.hash.slice(1));
+  const bar = a.closest<HTMLElement>("[data-jump]");
+  if (!target || !bar) return;
+  e.preventDefault();
+  const stuck = parseFloat(getComputedStyle(bar).top) || 0;
+  const to = Math.max(0, target.getBoundingClientRect().top + scrollY - stuck - bar.offsetHeight - 16);
+  const from = scrollY, dist = to - from;
+  history.replaceState(history.state, "", a.hash);
+  const land = () => {
+    target.removeAttribute("data-arrive");
+    void target.offsetWidth;
+    target.setAttribute("data-arrive", "");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches || Math.abs(dist) < 2) { scrollTo(0, to); land(); return; }
+  const dur = Math.min(900, 320 + Math.sqrt(Math.abs(dist)) * 9);
+  const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+  const start = performance.now();
+  let raf = 0;
+  const stop = () => { cancelAnimationFrame(raf); off(); };
+  const off = () => ["wheel", "touchstart", "keydown"].forEach((k) => removeEventListener(k, stop));
+  ["wheel", "touchstart", "keydown"].forEach((k) => addEventListener(k, stop, { passive: true }));
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / dur);
+    scrollTo(0, from + dist * ease(t));
+    if (t < 1) raf = requestAnimationFrame(step);
+    else { off(); land(); }
+  };
+  raf = requestAnimationFrame(step);
+}
+
 /** Every note, A to Z or grouped by accord, with a switch between the two. */
 export function NoteList({ list }: { list: EntitySummary[] }) {
   const [by, setBy] = useState<By>("letter");
@@ -47,13 +85,19 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
           <button type="button" aria-pressed={by === "letter"} onClick={() => setBy("letter")}>A–Z</button>
           <button type="button" aria-pressed={by === "accord"} onClick={() => setBy("accord")}>By accord</button>
         </div>
-        <nav aria-label={by === "letter" ? "Jump to letter" : "Jump to accord"} className={styles.jumpLinks}>
-          {groups.map((g) => (
-            <a key={g.id} href={`#${by}-${g.id}`} title={g.label}>
-              {g.color && <span data-dot style={{ background: g.color }} aria-hidden />}
-              <span data-label>{g.label}</span>
-            </a>
-          ))}
+        <nav aria-label={by === "letter" ? "Jump to letter" : "Jump to accord"} className={styles.jumpLinks} onClick={glide}>
+          {groups.map((g) =>
+            by === "letter" ? (
+              <a key={g.id} href={`#${by}-${g.id}`}>{g.label}</a>
+            ) : (
+              // Accords wear the same tinted chip as the accord filters on Search.
+              <a key={g.id} href={`#${by}-${g.id}`} title={g.label} data-accord
+                className={`${chip.chip} ${chip.toggle} ${chip.link} ${g.color ? "" : chip.plain}`}
+                style={g.color ? ({ "--tint": g.color, background: g.color } as CSSProperties) : undefined}>
+                <span data-label>{g.label}</span>
+              </a>
+            ),
+          )}
         </nav>
       </div>
       {groups.length === 0 && <p className="mute">No note matches “{q}”.</p>}
@@ -62,7 +106,7 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
           <section key={g.id} id={`${by}-${g.id}`} className={styles.letter} data-rise style={{ "--i": i } as CSSProperties}>
             {by === "letter"
               ? <h2 className={styles.big}>{g.label}</h2>
-              : <h2 className={styles.accordHead}><span style={{ background: g.color ?? "var(--color-line)" }} aria-hidden />{g.label} <span className="small mute">{g.items.length}</span></h2>}
+              : <h2 className={styles.accordHead}><span className={`${chip.chip} ${g.color ? "" : chip.plain}`} style={g.color ? { background: g.color } : undefined}>{g.label}</span> <span className="small mute">{g.items.length}</span></h2>}
             <ul>
               {g.items.map((x) => (
                 <li key={x.slug}><Link href={`/note/${x.slug}`}>{x.name}</Link> <span className="small mute">{x.count}</span></li>

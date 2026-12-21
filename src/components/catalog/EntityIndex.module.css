@@ -46,11 +46,18 @@
 .switch button { border: 0; background: none; padding: 6px 14px; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-small-size); font-weight: 500; color: var(--color-mute); cursor: pointer; }
 .switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }
 .accords { columns: 3 260px; column-gap: var(--space-6); }
-.accordHead { display: flex; align-items: center; gap: 10px; font-family: var(--type-title-family); font-size: 28px; font-weight: 400; line-height: 1.1; margin-bottom: var(--space-3); }
-.accordHead > span:first-child { width: 14px; height: 14px; border-radius: 50%; flex: none; }
-.accordHead .small { font-family: var(--font-sans); font-size: var(--type-small-size); }
+/* An accord heading is the accord's chip, the same one Search filters with, and its count. */
+.accordHead { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 400; line-height: 1.1; margin-bottom: var(--space-3); }
+.accordHead > span { font-family: var(--font-sans); }
+.accordHead .small { font-size: var(--type-small-size); }
 .find { display: inline-flex; align-items: center; gap: 8px; padding: 0 14px; min-height: 38px; border-radius: var(--radius-pill); border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-mute); }
 .find:focus-within { border-color: var(--color-ink); }
 .find input { border: 0; background: none; padding: 0; min-height: 0; width: 12rem; outline: none; font: inherit; color: var(--color-ink); }
 .jumpLinks a { display: inline-flex; align-items: center; gap: 6px; }
-.jumpLinks [data-dot] { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.jumpLinks:has([data-accord]) { gap: var(--space-2); }
+@media (hover: hover) { .jumpLinks a[data-accord]:hover { transform: translateY(-2px); } }
+/* The section a jump lands on settles in, so the eye finds it. */
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-arrive] > h2 { animation: arrive var(--dur-liquid) var(--ease-liquid); }
+}
+@keyframes arrive { from { opacity: 0.2; transform: translateY(10px); } }

@@ -30,17 +30,23 @@
     transition: color var(--dur-snap) var(--ease-snap), transform var(--dur-move) var(--ease-liquid);
   }
   .root[data-map] [data-jump] nav a:hover { color: var(--color-ink); transform: scale(1.35); }
-  /* Accords show as their colour dots; the name appears beside the dot on hover. */
-  .root[data-map] [data-jump] nav [data-dot] { width: 10px; height: 10px; box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 12%, transparent); }
-  .root[data-map] [data-jump] nav a:has([data-dot]) [data-label] {
-    position: absolute; right: calc(100% + 4px); white-space: nowrap; pointer-events: none;
-    padding: 3px 8px; border-radius: var(--radius-pill); background: var(--color-ink); color: var(--color-stone); font-size: 11px;
+  /* Accords fold to a dot of their chip's tint; the chip itself appears beside the dot on hover. */
+  .root[data-map] [data-jump] nav a[data-accord] {
+    min-height: 14px; padding: 0; border: 0; border-radius: 0; box-shadow: none; opacity: 1; background: none !important; display: flex; align-items: center;
+  }
+  .root[data-map] [data-jump] nav a[data-accord]::before {
+    content: ""; width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--tint, var(--color-paper));
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-ink) 12%, transparent); transition: transform var(--dur-move) var(--ease-liquid);
+  }
+  .root[data-map] [data-jump] nav a[data-accord] [data-label] {
+    position: absolute; right: calc(50% + 12px); white-space: nowrap; pointer-events: none;
+    padding: 5px 12px; border-radius: var(--radius-pill); background: var(--tint, var(--color-paper)); color: var(--color-on-field); font-size: 13px;
+    box-shadow: 0 2px 8px rgb(0 0 0 / 0.08);
     opacity: 0; transform: translateX(4px) scale(0.92); transition: opacity var(--dur-snap) var(--ease-snap), transform var(--dur-snap) var(--ease-snap);
   }
-  .root[data-map] [data-jump] nav a:has([data-dot]):hover { transform: none; }
-  .root[data-map] [data-jump] nav a:has([data-dot]):hover [data-dot] { transform: scale(1.4); }
-  .root[data-map] [data-jump] nav a:has([data-dot]):hover [data-label] { opacity: 1; transform: none; }
-  .root[data-map] [data-jump] nav [data-dot] { transition: transform var(--dur-move) var(--ease-liquid); }
+  .root[data-map] [data-jump] nav a[data-accord]:hover { transform: none; }
+  .root[data-map] [data-jump] nav a[data-accord]:hover::before { transform: scale(1.4); }
+  .root[data-map] [data-jump] nav a[data-accord]:hover [data-label] { opacity: 1; transform: none; }
 }
 
 @media (max-width: 720px) {
