@@ -48,13 +48,13 @@ function Notes({ list }: { list: EntitySummary[] }) {
   const top = [...list].sort((a, b) => b.count - a.count).slice(0, 30);
   return (
     <>
-      <section className={styles.top}>
+      <section className={styles.top} data-most-used>
         <h2 className={styles.h}>Most used</h2>
         <div className={styles.chips}>
           {top.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={noteArt(n.slug)} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
         </div>
       </section>
-      <NoteList list={list} />
+      <div data-notes-list><NoteList list={list} /></div>
     </>
   );
 }

@@ -1,11 +1,17 @@
 import Link from "next/link";
 import styles from "./MapButton.module.css";
 
-/** The floating switch between the notes list and the globe: "Map" on /notes, "List" on /notes/world. */
-export function MapButton({ to }: { to: "map" | "list" }) {
+/** The face of the Map / List switch; keyed so it swaps in with a small turn. */
+export function FabFace({ to }: { to: "map" | "list" }) {
   return to === "map"
-    ? <Link href="/notes/world" className={styles.fab}><Globe />Map</Link>
-    : <Link href="/notes" className={`${styles.fab} ${styles.corner}`}><Lines />List</Link>;
+    ? <span key="map" className={styles.face}><Globe />Map</span>
+    : <span key="list" className={styles.face}><Lines />List</span>;
+}
+export const fabClass = styles.fab;
+
+/** The switch as a link: on /notes/world, back to the list. */
+export function MapButton({ to }: { to: "map" | "list" }) {
+  return <Link href={to === "map" ? "/notes?view=map" : "/notes"} className={styles.fab}><FabFace to={to} /></Link>;
 }
 
 const Globe = () => (

@@ -116,3 +116,11 @@
   .card { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 62%; border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-bottom: 0; }
   .trace .results { top: auto; bottom: calc(100% + 6px); margin: 0; }
 }
+
+/* Leave the bottom right corner to the Map / List button. */
+@media (min-width: 721px) { .card { bottom: 92px; } }
+
+/* Inside the notes list's map panel: fill it. */
+.page[data-panel], .page[data-panel] .stage { height: 100%; min-height: 0; }
+/* Beside the list, the list's own search does the finding. */
+@media (min-width: 721px) { .page[data-panel] .trace { display: none; } }

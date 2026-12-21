@@ -31,10 +31,18 @@ function byAccord(list: EntitySummary[]): Group[] {
 /** Every note, A to Z or grouped by accord, with a switch between the two. */
 export function NoteList({ list }: { list: EntitySummary[] }) {
   const [by, setBy] = useState<By>("letter");
-  const groups = by === "letter" ? byLetter(list) : byAccord(list);
+  const [q, setQ] = useState("");
+  const fold = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const shown = q.trim() ? list.filter((x) => fold(x.name).includes(fold(q.trim()))) : list;
+  const groups = by === "letter" ? byLetter(shown) : byAccord(shown);
   return (
     <>
       <div className={styles.jump}>
+        <label className={styles.find}>
+          <span className="sr-only">Find a note</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" /></svg>
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Find a note" />
+        </label>
         <div className={styles.switch} role="group" aria-label="Order notes">
           <button type="button" aria-pressed={by === "letter"} onClick={() => setBy("letter")}>A–Z</button>
           <button type="button" aria-pressed={by === "accord"} onClick={() => setBy("accord")}>By accord</button>
@@ -43,7 +51,8 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
           {groups.map((g) => <a key={g.id} href={`#${by}-${g.id}`}>{g.label}</a>)}
         </nav>
       </div>
-      <div className={by === "letter" ? styles.letters : styles.accords}>
+      {groups.length === 0 && <p className="mute">No note matches “{q}”.</p>}
+      <div className={by === "letter" ? styles.letters : styles.accords} data-cols>
         {groups.map((g) => (
           <section key={g.id} id={`${by}-${g.id}`} className={styles.letter}>
             {by === "letter"

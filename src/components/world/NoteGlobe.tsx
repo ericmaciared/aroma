@@ -17,7 +17,14 @@ import styles from "./NoteGlobe.module.css";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
+/** A note to light up from outside: the mapped note and the places it's pinned to (all of them when empty). */
+export type Peek = { note: string; places: string[] } | null;
+
+/**
+ * `panel`: inside the notes list's map panel rather than its own page, so it fills its box, drops its
+ * title and leaves the URL alone. `peek` lights a note's places, from the list beside it.
+ */
+export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeNote[]; panel?: boolean; peek?: Peek }) {
   const markers = useMemo<Marker[]>(() => notes.flatMap((n, ni) => n.places.map((p, pi) => ({
     note: ni, place: pi, at: p.at, label: n.name, sublabel: p.name === p.country ? p.country : `${p.name}, ${p.country}`,
     color: accordColor(n.accord), art: n.art, initial: n.name.charAt(0),
@@ -91,6 +98,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
   // ---------- the URL ----------
   const loaded = useRef(false);
   useEffect(() => {
+    if (panel) return;
     // Read once, on arrival, a frame in, once the canvas has a size.
     const id = requestAnimationFrame(() => {
       const q = new URLSearchParams(location.search);
@@ -111,14 +119,29 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => {
-    if (!loaded.current) return;
+    if (!loaded.current || panel) return;
     const q = new URLSearchParams();
     if (journey) q.set("perfume", journey.perfume.slug);
     else if (focus !== null) q.set("note", notes[focus].slug);
     if (month && !journey) q.set("month", String(month));
     const s = q.toString();
     history.replaceState(history.state, "", s ? `?${s}` : location.pathname);
-  }, [journey, focus, month, notes]);
+  }, [journey, focus, month, notes, panel]);
+
+  // ---------- from the list ----------
+  useEffect(() => {
+    const g = engine.current;
+    if (!g) return;
+    if (!peek) { g.setHighlight(null); return; }
+    const n = bySlug.get(peek.note);
+    if (n === undefined) { g.setHighlight(null, true); return; }
+    const idx = notes[n].places.map((p, pi) => (!peek.places.length || peek.places.includes(p.name) ? markerOf(n, pi) : -1)).filter((i) => i >= 0);
+    const at = idx.map((i) => markers[i].at);
+    const lon = at.reduce((s, p) => s + p[0], 0) / at.length, lat = at.reduce((s, p) => s + p[1], 0) / at.length;
+    const far = Math.max(...at.map((p) => Math.hypot(p[0] - lon, p[1] - lat)));
+    g.setHighlight(idx);
+    g.flyTo([lon, lat], far > 60 ? 0.9 : far > 25 ? 1.2 : 1.6);
+  }, [peek, bySlug, markerOf, markers, notes]);
 
   // ---------- actions ----------
   async function trace(slug: string) {
@@ -169,7 +192,7 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
   }, [open]);
 
   return (
-    <div className={styles.page}>
+    <div className={styles.page} data-panel={panel || undefined}>
       <div ref={stage} className={styles.stage} data-open={open || undefined}>
         <canvas
           ref={canvas}
@@ -188,11 +211,11 @@ export function NoteGlobe({ notes }: { notes: GlobeNote[] }) {
           }}
         />
 
-        <header className={styles.head}>
+        {!panel && <header className={styles.head}>
           <p className="label mute"><Link href="/notes">Notes</Link> · Globe</p>
           <h1 className={styles.title}>Where perfume <em>grows.</em></h1>
           <p className={`${styles.lead} mute`}>{notes.length} notes from {markers.length} places. Spin the globe, hover a place, or find a note.</p>
-        </header>
+        </header>}
 
         <Finder notes={notes} onNote={(i) => showNote(i)} onPerfume={trace} busy={tracing !== null} error={traceError} />
 

@@ -45,6 +45,10 @@
 ::view-transition-group(site-nav) { animation: none; z-index: 100; }
 ::view-transition-old(site-nav) { display: none; }
 ::view-transition-new(site-nav) { animation: none; }
+/* So does the Map / List button on /notes and the globe. */
+::view-transition-group(notes-fab) { animation: none; z-index: 100; }
+::view-transition-old(notes-fab) { display: none; }
+::view-transition-new(notes-fab) { animation: none; }
 /* Clicks pass through to the live page while a transition runs. */
 ::view-transition { pointer-events: none; }
 
