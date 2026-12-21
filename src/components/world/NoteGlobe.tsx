@@ -321,7 +321,7 @@ function JourneyCard({ journey: j, onNote }: { journey: Journey; onNote: (slug: 
           </li>
         ))}
       </ol>
-      {j.lab.length > 0 && <p className="mute small">Also made in the lab: {j.lab.join(", ").toLowerCase()}.</p>}
+      {j.lab.length > 0 && <p className="mute small">No origin info: {j.lab.join(", ").toLowerCase()}.</p>}
       <div className={styles.cardActions}>
         <Link href={`/perfume/${j.perfume.slug}`} className={styles.more}>About this perfume →</Link>
         <Share />

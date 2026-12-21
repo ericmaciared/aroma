@@ -1,6 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCORDS } from "@/design/tokens";
-import { familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
+import { familyFromName, familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { noteArt } from "./note-art";
 import { summarise, type EntityRow } from "./entity";
 
@@ -196,6 +196,6 @@ export async function supabaseIndex(kind: EntityKind): Promise<EntitySummary[]> 
     ({ slug: string; name: string; family?: DbFamily | null } & Record<string, { count: number }[]>)[];
   const key = join.split("(")[0];
   return rows
-    .map((r) => ({ slug: r.slug, name: r.name, count: r[key][0]?.count ?? 0, family: r.family ? familyToKey(r.family) : null }))
+    .map((r) => ({ slug: r.slug, name: r.name, count: r[key][0]?.count ?? 0, family: r.family ? familyToKey(r.family) : kind === "note" ? familyFromName(r.name) : null }))
     .filter((r) => r.count > 0);
 }

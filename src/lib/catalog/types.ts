@@ -1,3 +1,4 @@
+import accordMap from "./accord-map.json";
 import type { AccordKey } from "@/design/tokens";
 
 /** Values of the accord_family enum in Postgres. */
@@ -8,6 +9,13 @@ export type DbFamily =
 const toKey: Partial<Record<DbFamily, AccordKey>> = { white_floral: "white", smoky_leather: "smoky" };
 const toDb: Partial<Record<AccordKey, DbFamily>> = { white: "white_floral", smoky: "smoky_leather" };
 export const familyToKey = (f: DbFamily) => (toKey[f] ?? f) as AccordKey;
+
+/** A note's family from its name, by the first keyword of accord-map.json it contains: for notes the database has no family for. */
+export function familyFromName(name: string): AccordKey | null {
+  const n = name.toLowerCase();
+  const hit = (accordMap.notes as [string, DbFamily][]).find(([k]) => n.includes(k));
+  return hit ? familyToKey(hit[1]) : null;
+}
 export const keyToFamily = (k: AccordKey) => (toDb[k] ?? k) as DbFamily;
 
 export type Accord = { key: AccordKey; strength: number };

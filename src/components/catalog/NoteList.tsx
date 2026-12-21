@@ -1,0 +1,62 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+import { ACCORDS, accordColor, accordLabel } from "@/design/tokens";
+import type { EntitySummary } from "@/lib/catalog";
+import styles from "./EntityIndex.module.css";
+
+type Group = { id: string; label: string; color?: string; items: EntitySummary[] };
+type By = "letter" | "accord";
+
+const firstLetter = (name: string) => {
+  const c = name.normalize("NFD").charAt(0).toUpperCase();
+  return /[A-Z]/.test(c) ? c : "#";
+};
+
+function byLetter(list: EntitySummary[]): Group[] {
+  const groups = new Map<string, EntitySummary[]>();
+  for (const x of list) groups.set(firstLetter(x.name), [...(groups.get(firstLetter(x.name)) ?? []), x]);
+  return [...groups.keys()]
+    .sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)))
+    .map((l) => ({ id: l, label: l, items: groups.get(l)! }));
+}
+
+/** Accords in the design system's order, each with its notes A to Z; notes with no family last. */
+function byAccord(list: EntitySummary[]): Group[] {
+  const groups: Group[] = ACCORDS.map((k) => ({ id: k, label: accordLabel(k), color: accordColor(k), items: list.filter((x) => x.family === k) }));
+  groups.push({ id: "other", label: "Other", items: list.filter((x) => !x.family) });
+  return groups.filter((g) => g.items.length > 0);
+}
+
+/** Every note, A to Z or grouped by accord, with a switch between the two. */
+export function NoteList({ list }: { list: EntitySummary[] }) {
+  const [by, setBy] = useState<By>("letter");
+  const groups = by === "letter" ? byLetter(list) : byAccord(list);
+  return (
+    <>
+      <div className={styles.jump}>
+        <div className={styles.switch} role="group" aria-label="Order notes">
+          <button type="button" aria-pressed={by === "letter"} onClick={() => setBy("letter")}>A–Z</button>
+          <button type="button" aria-pressed={by === "accord"} onClick={() => setBy("accord")}>By accord</button>
+        </div>
+        <nav aria-label={by === "letter" ? "Jump to letter" : "Jump to accord"} className={styles.jumpLinks}>
+          {groups.map((g) => <a key={g.id} href={`#${by}-${g.id}`}>{g.label}</a>)}
+        </nav>
+      </div>
+      <div className={by === "letter" ? styles.letters : styles.accords}>
+        {groups.map((g) => (
+          <section key={g.id} id={`${by}-${g.id}`} className={styles.letter}>
+            {by === "letter"
+              ? <h2 className={styles.big}>{g.label}</h2>
+              : <h2 className={styles.accordHead}><span style={{ background: g.color ?? "var(--color-line)" }} aria-hidden />{g.label} <span className="small mute">{g.items.length}</span></h2>}
+            <ul>
+              {g.items.map((x) => (
+                <li key={x.slug}><Link href={`/note/${x.slug}`}>{x.name}</Link> <span className="small mute">{x.count}</span></li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

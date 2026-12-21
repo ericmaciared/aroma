@@ -5,7 +5,7 @@ const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
-  // The atlas chapters became the globe beside the list on /notes.
+  // The atlas chapters were folded into /notes and its globe.
   async redirects() {
     return [{ source: "/notes/atlas", destination: "/notes", permanent: true }];
   },

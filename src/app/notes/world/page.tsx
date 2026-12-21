@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NoteGlobe } from "@/components/world";
+import { MapButton, NoteGlobe } from "@/components/world";
 import { PageTransition } from "@/components/motion";
 import { globeNotes } from "@/lib/catalog";
 
@@ -14,6 +14,7 @@ export default function Page() {
     <PageTransition>
       <main>
         <NoteGlobe notes={globeNotes()} />
+        <MapButton to="list" />
       </main>
     </PageTransition>
   );

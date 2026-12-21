@@ -1,8 +1,8 @@
-import type { ReactNode } from "react";
 import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { PageTransition, Words } from "@/components/motion";
 import { entityHref, getIndex, noteArt, type EntityKind, type EntitySummary } from "@/lib/catalog";
+import { NoteList } from "./NoteList";
 import styles from "./EntityIndex.module.css";
 
 const COPY: Record<EntityKind, { label: string; title: string; emphasis: string; lead: (n: number) => string }> = {
@@ -12,8 +12,7 @@ const COPY: Record<EntityKind, { label: string; title: string; emphasis: string;
 };
 
 /** /houses, /notes and /perfumers: everything of one kind, A to Z, each linking to its page. */
-/** `aside`, when given, stays beside the list as it scrolls: the globe on /notes. */
-export async function EntityIndex({ kind, aside }: { kind: EntityKind; aside?: ReactNode }) {
+export async function EntityIndex({ kind }: { kind: EntityKind }) {
   const all = await getIndex(kind);
   const copy = COPY[kind];
   return (
@@ -25,7 +24,7 @@ export async function EntityIndex({ kind, aside }: { kind: EntityKind; aside?: R
             <Words as="h1" text={copy.title} emphasis={copy.emphasis} />
             <p className="mute">{copy.lead(all.length)}</p>
           </header>
-          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} aside={aside} /> : <Letters kind={kind} list={all} />}
+          {kind === "house" ? <Houses list={all} /> : kind === "note" ? <Notes list={all} /> : <Letters kind={kind} list={all} />}
         </div>
       </main>
     </PageTransition>
@@ -44,21 +43,20 @@ function Houses({ list }: { list: EntitySummary[] }) {
   );
 }
 
-/** The most used notes as chips with their paintings, then every note A to Z. */
-function Notes({ list, aside }: { list: EntitySummary[]; aside?: ReactNode }) {
+/** The most used notes as chips with their paintings, then every note, A to Z or by accord. */
+function Notes({ list }: { list: EntitySummary[] }) {
   const top = [...list].sort((a, b) => b.count - a.count).slice(0, 30);
-  const body = (
-    <div data-notes-list>
+  return (
+    <>
       <section className={styles.top}>
         <h2 className={styles.h}>Most used</h2>
         <div className={styles.chips}>
           {top.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={noteArt(n.slug)} href={entityHref("note", n.slug)}>{n.name}</Chip>)}
         </div>
       </section>
-      <Letters kind="note" list={list} />
-    </div>
+      <NoteList list={list} />
+    </>
   );
-  return aside ? <div className={styles.split}>{body}{aside}</div> : body;
 }
 
 /** Names grouped under their first letter, in columns. */
@@ -72,7 +70,7 @@ function Letters({ kind, list }: { kind: EntityKind; list: EntitySummary[] }) {
   const letters = [...groups.keys()].sort((a, b) => (a === "#" ? 1 : b === "#" ? -1 : a.localeCompare(b)));
   return (
     <>
-      <nav className={styles.jump} aria-label="Jump to letter">
+      <nav className={`${styles.jump} ${styles.jumpLinks}`} aria-label="Jump to letter">
         {letters.map((l) => <a key={l} href={`#letter-${l}`}>{l}</a>)}
       </nav>
       <div className={styles.letters}>

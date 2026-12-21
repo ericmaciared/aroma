@@ -10,7 +10,7 @@
 .houses a { display: flex; justify-content: space-between; align-items: baseline; gap: var(--space-4); padding: var(--space-4) 2px; text-decoration: none; font-family: var(--type-title-family); font-size: var(--type-title-size); line-height: 1.1; transition: transform var(--dur-move) var(--ease-liquid); }
 @media (hover: hover) { .houses a:hover { transform: translateX(8px); } }
 
-.jump { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); margin-bottom: var(--space-6); position: sticky; top: var(--layout-nav); padding-block: var(--space-2); background: var(--color-stone); z-index: 1; }
+.jump { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-5); margin-bottom: var(--space-6); position: sticky; top: var(--layout-nav); padding-block: var(--space-2); background: var(--color-stone); z-index: 1; }
 .jump a { text-decoration: none; font-weight: 500; }
 .letters { columns: 4 220px; column-gap: var(--space-6); }
 .letter { break-inside: avoid; margin-bottom: var(--space-6); scroll-margin-top: calc(var(--layout-nav) + 56px); }
@@ -18,7 +18,13 @@
 .letter ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .letter a { text-decoration-color: var(--color-line); text-underline-offset: 3px; }
 
-/* /notes: the list, with the globe kept beside it. */
-.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(340px, 40%); gap: var(--space-6); align-items: start; }
-.split .letters { columns: 3 180px; }
-@media (max-width: 900px) { .split { grid-template-columns: 1fr; } }
+.jumpLinks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+
+/* /notes: A to Z or by accord. */
+.switch { display: inline-flex; padding: 3px; border-radius: var(--radius-pill); border: 1px solid var(--color-line); background: var(--color-paper); }
+.switch button { border: 0; background: none; padding: 6px 14px; border-radius: var(--radius-pill); font: inherit; font-size: var(--type-small-size); font-weight: 500; color: var(--color-mute); cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }
+.accords { columns: 3 260px; column-gap: var(--space-6); }
+.accordHead { display: flex; align-items: center; gap: 10px; font-family: var(--type-title-family); font-size: 28px; font-weight: 400; line-height: 1.1; margin-bottom: var(--space-3); }
+.accordHead > span:first-child { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+.accordHead .small { font-family: var(--font-sans); font-size: var(--type-small-size); }

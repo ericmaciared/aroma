@@ -101,7 +101,8 @@ function ProfileHead({ entity: e }: { entity: Entity }) {
 
 /** A note: its painting on its colour field, what it is, where it sits, what it's paired with, and how it's made. */
 function NoteHead({ entity: e }: { entity: Entity }) {
-  const about = ([["Origin", e.origin], ["How it's made", e.extraction]] as const).filter(([, t]) => t);
+  const origin = e.origin ?? (e.places.length ? null : "No info.");
+  const about = ([["Origin", origin], ["How it's made", e.extraction]] as const).filter(([, t]) => t);
   return (
     <>
       <ScentField accords={e.accords} seed={e.slug} drift className={styles.noteHero}>
