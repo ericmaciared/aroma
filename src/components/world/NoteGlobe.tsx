@@ -24,7 +24,18 @@ export type Peek = { note: string; places: string[] } | null;
  * `panel`: inside the notes list's map panel rather than its own page, so it fills its box, drops its
  * title and leaves the URL alone. `peek` lights a note's places, from the list beside it.
  */
-export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeNote[]; panel?: boolean; peek?: Peek }) {
+/** A catalogue note picked from outside: the mapped note and places it grows in, or null when we don't know. */
+export type Pick = { slug: string; name: string; note: string | null; places: string[] };
+/** What the list beside the globe can do to it. */
+export type GlobeControl = { pick: (p: Pick) => void };
+
+export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose }: {
+  notes: GlobeNote[]; panel?: boolean; peek?: Peek;
+  /** Hands over the controls once the globe is up. */
+  onReady?: (c: GlobeControl) => void;
+  /** The card was closed. */
+  onClose?: () => void;
+}) {
   const markers = useMemo<Marker[]>(() => notes.flatMap((n, ni) => n.places.map((p, pi) => ({
     note: ni, place: pi, at: p.at, label: n.name, sublabel: p.name === p.country ? p.country : `${p.name}, ${p.country}`,
     color: accordColor(n.accord), art: n.art, initial: n.name.charAt(0),
@@ -45,6 +56,8 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
   const [journey, setJourney] = useState<Journey | null>(null);
   const [tracing, setTracing] = useState<string | null>(null);
   const [traceError, setTraceError] = useState(false);
+  /** A note picked from the list that we have no origin for: its card says so. */
+  const [orphan, setOrphan] = useState<{ slug: string; name: string } | null>(null);
 
   // ---------- the engine ----------
   useEffect(() => {
@@ -132,7 +145,8 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
   useEffect(() => {
     const g = engine.current;
     if (!g) return;
-    if (!peek) { g.setHighlight(null); return; }
+    // Nothing pointed at: back to the card's state, dimmed for a note we have no origin for.
+    if (!peek) { g.setHighlight(null, !!orphan); return; }
     const n = bySlug.get(peek.note);
     if (n === undefined) { g.setHighlight(null, true); return; }
     const idx = notes[n].places.map((p, pi) => (!peek.places.length || peek.places.includes(p.name) ? markerOf(n, pi) : -1)).filter((i) => i >= 0);
@@ -141,7 +155,7 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
     const far = Math.max(...at.map((p) => Math.hypot(p[0] - lon, p[1] - lat)));
     g.setHighlight(idx);
     g.flyTo([lon, lat], far > 60 ? 0.9 : far > 25 ? 1.2 : 1.6);
-  }, [peek, bySlug, markerOf, markers, notes]);
+  }, [peek, bySlug, markerOf, markers, notes, orphan]);
 
   // ---------- actions ----------
   async function trace(slug: string) {
@@ -161,6 +175,7 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
   }
   const showNote = (n: number, place = 0) => {
     setJourney(null);
+    setOrphan(null);
     setFocus(n);
     setPlaying(false);
     const i = markerOf(n, place);
@@ -168,9 +183,26 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
     engine.current?.flyTo(markers[i].at, 2.1);
   };
   const close = () => {
-    setFocus(null); setSelected(null); setJourney(null);
+    setFocus(null); setSelected(null); setJourney(null); setOrphan(null);
     engine.current?.release();
+    if (orphan) engine.current?.setHighlight(null);
+    onClose?.();
   };
+  // From the list: open a note's card, at the place its name gives; or say we don't know where it grows.
+  const pick = (p: Pick) => {
+    const n = p.note === null ? undefined : bySlug.get(p.note);
+    if (n === undefined) {
+      setFocus(null); setSelected(null); setJourney(null); setPlaying(false);
+      setOrphan({ slug: p.slug, name: p.name });
+      engine.current?.release();
+      engine.current?.setHighlight(null, true);
+      return;
+    }
+    showNote(n, Math.max(0, notes[n].places.findIndex((pl) => p.places.includes(pl.name))));
+  };
+  const pickRef = useRef(pick);
+  useEffect(() => { pickRef.current = pick; });
+  useEffect(() => { onReady?.({ pick: (p) => pickRef.current(p) }); }, [onReady]);
   const pickMonth = (m: number) => {
     setPlaying(false); setMonth(m); setJourney(null); setFocus(null); setSelected(null);
   };
@@ -179,7 +211,7 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
   const harvesting = month ? markers.filter((m) => m.harvest.has(month)).sort((a, b) => a.harvest.size - b.harvest.size) : [];
   const note = focus !== null ? notes[focus] : null;
   const place = selected !== null && note ? markers[selected]?.place ?? 0 : 0;
-  const open = !!note || !!journey;
+  const open = !!note || !!journey || !!orphan;
   // Slide the globe left while the card covers the right, on screens wide enough to have room.
   useEffect(() => {
     const g = engine.current, c = canvas.current;
@@ -253,14 +285,23 @@ export function NoteGlobe({ notes, panel = false, peek = null }: { notes: GlobeN
         </div>
 
         {open && (
-          <aside className={styles.card} aria-label={journey ? `Journey of ${journey.perfume.name}` : note!.name}>
+          <aside key={journey?.perfume.slug ?? orphan?.slug ?? note?.slug} className={styles.card} aria-label={journey ? `Journey of ${journey.perfume.name}` : orphan ? orphan.name : note!.name}>
             <button type="button" className={styles.close} aria-label="Close" onClick={close}>×</button>
             {journey ? <JourneyCard journey={journey} onNote={(slug, placeName) => {
               const n = bySlug.get(slug);
               if (n === undefined) return;
               const i = markerOf(n, Math.max(0, notes[n].places.findIndex((p) => p.name === placeName)));
               engine.current?.flyTo(markers[i].at, 2.2);
-            }} /> : <NoteCard note={note!} place={place} onPlace={(pi) => showNote(focus!, pi)} />}
+            }} /> : orphan ? (
+              <div className={styles.cardBody} style={{ ["--tint" as string]: "var(--color-line)" } as CSSProperties}>
+                <div className={styles.cardHead}>
+                  <span className={`${styles.cardArt} ${styles.dot}`} aria-hidden>{orphan.name.charAt(0)}</span>
+                  <h2 className={styles.cardTitle}>{orphan.name}</h2>
+                </div>
+                <p className={styles.cardText}><strong>Origin</strong> <span className="mute">No info.</span></p>
+                <Link href={`/note/${orphan.slug}`} className={styles.more}>Perfumes with {orphan.name.toLowerCase()} →</Link>
+              </div>
+            ) : <NoteCard note={note!} place={place} onPlace={(pi) => showNote(focus!, pi)} />}
           </aside>
         )}
       </div>

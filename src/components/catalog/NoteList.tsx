@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ACCORDS, accordColor, accordLabel } from "@/design/tokens";
 import type { EntitySummary } from "@/lib/catalog";
 import styles from "./EntityIndex.module.css";
@@ -52,9 +52,9 @@ export function NoteList({ list }: { list: EntitySummary[] }) {
         </nav>
       </div>
       {groups.length === 0 && <p className="mute">No note matches “{q}”.</p>}
-      <div className={by === "letter" ? styles.letters : styles.accords} data-cols>
-        {groups.map((g) => (
-          <section key={g.id} id={`${by}-${g.id}`} className={styles.letter}>
+      <div key={by} className={by === "letter" ? styles.letters : styles.accords} data-cols>
+        {groups.map((g, i) => (
+          <section key={g.id} id={`${by}-${g.id}`} className={styles.letter} data-rise style={{ "--i": i } as CSSProperties}>
             {by === "letter"
               ? <h2 className={styles.big}>{g.label}</h2>
               : <h2 className={styles.accordHead}><span style={{ background: g.color ?? "var(--color-line)" }} aria-hidden />{g.label} <span className="small mute">{g.items.length}</span></h2>}

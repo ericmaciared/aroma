@@ -1,10 +1,10 @@
 "use client";
 import dynamic from "next/dynamic";
-import { useEffect, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import type { GlobeNote } from "@/lib/catalog";
 import { FabFace, fabClass } from "./MapButton";
-import type { Peek } from "./NoteGlobe";
+import type { GlobeControl, Peek } from "./NoteGlobe";
 import styles from "./NotesView.module.css";
 
 // The globe loads the first time the map opens, not with the list.
@@ -22,6 +22,14 @@ export function NotesView({ notes, origins, children }: { notes: GlobeNote[]; or
   const [map, setMap] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [peek, setPeek] = useState<Peek>(null);
+  const globe = useRef<GlobeControl | null>(null);
+  const onReady = useCallback((c: GlobeControl) => { globe.current = c; }, []);
+  /** Marks the note open on the globe in the list. */
+  const mark = useCallback((slug: string | null) => {
+    document.querySelectorAll("[data-notes-list] a[aria-current]").forEach((a) => a.removeAttribute("aria-current"));
+    if (slug) document.querySelectorAll(`[data-notes-list] a[href="/note/${CSS.escape(slug)}"]`).forEach((a) => a.setAttribute("aria-current", "true"));
+  }, []);
+  const onClose = useCallback(() => mark(null), [mark]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -73,16 +81,31 @@ export function NotesView({ notes, origins, children }: { notes: GlobeNote[]; or
         reset = window.setTimeout(() => { current = ""; setPeek(null); }, 600);
       }
     };
+    // A click opens the note on the globe instead of its page (a modified click still opens the page).
+    const click = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const a = (e.target as Element | null)?.closest?.("[data-notes-list] a[href^='/note/']");
+      if (!(a instanceof HTMLAnchorElement) || !globe.current) return;
+      e.preventDefault();
+      const slug = a.pathname.slice("/note/".length);
+      const o = origins[slug];
+      globe.current.pick({ slug, name: a.textContent ?? slug, note: o?.[0] ?? null, places: o?.[1] ?? [] });
+      mark(slug);
+    };
     document.addEventListener("pointerover", over);
     document.addEventListener("focusin", over);
-    return () => { document.removeEventListener("pointerover", over); document.removeEventListener("focusin", over); clearTimeout(reset); };
-  }, [map, origins]);
+    document.addEventListener("click", click, true);
+    return () => {
+      document.removeEventListener("pointerover", over); document.removeEventListener("focusin", over);
+      document.removeEventListener("click", click, true); clearTimeout(reset);
+    };
+  }, [map, origins, mark]);
 
   return (
     <div className={styles.root} data-notes-view data-map={map || undefined} data-was-map={mounted || undefined}>
       {children}
       <aside className={styles.panel} data-notes-panel aria-label="Where notes come from" aria-hidden={!map} inert={!map}>
-        {mounted && <NoteGlobe notes={notes} panel peek={peek} />}
+        {mounted && <NoteGlobe notes={notes} panel peek={peek} onReady={onReady} onClose={onClose} />}
       </aside>
       <button type="button" className={fabClass} data-notes-fab onClick={toggle} onPointerEnter={() => setMounted(true)} aria-pressed={map}>
         <FabFace to={map ? "list" : "map"} />

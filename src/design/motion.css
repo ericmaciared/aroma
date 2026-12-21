@@ -50,6 +50,8 @@
 [data-notes-fab] { view-transition-name: notes-fab; }
 [data-notes-view] main > .wrap { view-transition-name: notes-list; }
 [data-notes-view][data-map] [data-notes-panel] { view-transition-name: notes-globe; }
+/* With the globe open beside the list, the footer would sit half under it. */
+@media (min-width: 721px) { body:has([data-notes-view][data-map]) > footer { display: none; } }
 ::view-transition-group(notes-fab) { animation: none; z-index: 100; }
 ::view-transition-old(notes-fab) { display: none; }
 ::view-transition-new(notes-fab) { animation: none; }

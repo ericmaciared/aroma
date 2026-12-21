@@ -118,7 +118,10 @@
 }
 
 /* Leave the bottom right corner to the Map / List button. */
-@media (min-width: 721px) { .card { bottom: 92px; } }
+/* On wide screens the card sits centred on the right, as tall as it needs and no taller. */
+@media (min-width: 721px) {
+  .card { top: 0; bottom: 0; margin-block: auto; height: fit-content; max-height: calc(100% - 2 * 92px); }
+}
 
 /* Inside the notes list's map panel: fill it. */
 .page[data-panel], .page[data-panel] .stage { height: 100%; min-height: 0; }

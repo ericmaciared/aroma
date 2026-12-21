@@ -16,7 +16,27 @@
 .letter { break-inside: avoid; margin-bottom: var(--space-6); scroll-margin-top: calc(var(--layout-nav) + 56px); }
 .big { font-family: var(--type-title-family); font-style: italic; font-size: 40px; line-height: 1; margin-bottom: var(--space-2); }
 .letter ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.letter a { text-decoration-color: var(--color-line); text-underline-offset: 3px; }
+.letter li { display: flex; align-items: baseline; gap: 6px; }
+.letter li a {
+  display: inline-block; text-decoration-color: var(--color-line); text-underline-offset: 3px; border-radius: var(--radius-sm);
+  transition: transform var(--dur-move) var(--ease-liquid), text-decoration-color var(--dur-snap) var(--ease-snap), background var(--dur-snap) var(--ease-snap), padding var(--dur-move) var(--ease-liquid);
+}
+.letter li a + span { transition: color var(--dur-snap) var(--ease-snap), transform var(--dur-move) var(--ease-liquid); }
+@media (hover: hover) {
+  .letter li a:hover { transform: translateX(6px); text-decoration-color: currentColor; }
+  .letter li a:hover + span { color: var(--color-ink); transform: translateX(6px); }
+}
+.letter li a:active { transform: translateX(6px) scale(0.98); }
+.letter li a:focus-visible { outline: 2px solid var(--color-ink); outline-offset: 3px; }
+/* The note open on the globe. */
+.letter li a[aria-current] {
+  background: color-mix(in srgb, var(--color-ink) 8%, transparent); padding-inline: 8px; margin-inline-start: -8px;
+  text-decoration-color: transparent; font-weight: 500;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .letter[data-rise] { animation: group-rise var(--dur-liquid) var(--ease-liquid) both; animation-delay: calc(min(var(--i), 10) * 35ms); }
+}
+@keyframes group-rise { from { opacity: 0; transform: translateY(12px); } }
 
 .jumpLinks { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
 
