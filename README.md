@@ -47,7 +47,7 @@ Open http://localhost:3000.
 
 ## Catalogue
 
-The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached for an hour under the `catalog` tag. Call `revalidateTag("catalog")` after loading new data.
+The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached under the `catalog` tag and refreshed hourly in the background. The 500 most rated perfume pages are built with each deploy; the others are built and kept on their first visit. Call `revalidateTag("catalog")` after loading new data.
 
 - **Until Supabase has perfumes**, the pages use `src/lib/catalog/fixture.json`: 10 Chanel perfumes from the scrape, stored as the same table rows Supabase holds. Set `CATALOG_SOURCE=fixture` to force it. Rebuild it with `bun scripts/fixture.mjs <scrape.json> <webp-dir>`.
 - **Once Supabase has perfumes**, it switches over by itself. Search runs in Postgres through the `search_perfumes` function (trigram matching on names, houses and notes).

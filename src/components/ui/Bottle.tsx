@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState, type ComponentProps } from "react";
+import { rememberedBottle } from "./FieldMemory";
 import styles from "./Bottle.module.css";
 
 /*
@@ -38,25 +39,33 @@ export function BottleSilhouette({ variant, initial, onLine, done, className }: 
   );
 }
 
-type ImageProps = Omit<ComponentProps<typeof Image>, "src"> & { src: string | null; initial?: string };
+/** The small, already loaded bottle of a clicked card, shown while the perfume page's own image loads. */
+export function CardBottle({ src, className }: { src: string; className?: string }) {
+  // eslint-disable-next-line @next/next/no-img-element -- the browser already has this exact file
+  return <img src={src} alt="" aria-hidden className={className} />;
+}
+
+type ImageProps = Omit<ComponentProps<typeof Image>, "src"> & { src: string | null; initial?: string; cardOf?: string };
 
 /**
  * A bottle cut-out on its colour field. A breathing bottle shape holds the spot until the image
  * has loaded, then the image fades in over it. With no image, or one that fails, it shows the
- * empty bottle instead. Cached images (already complete on mount) show at once.
+ * empty bottle instead. Cached images (already complete on mount) show at once. With `cardOf`, a perfume's
+ * slug, the bottle from the card that was clicked holds the spot instead of the shape.
  */
-export function BottleImage({ src, initial, className, alt, ...props }: ImageProps) {
+export function BottleImage({ src, initial, cardOf, className, alt, ...props }: ImageProps) {
   const [state, setState] = useState<"loading" | "loaded" | "failed">(src ? "loading" : "failed");
+  const [card] = useState(() => (cardOf ? rememberedBottle(cardOf) : undefined));
   if (!src || state === "failed") return <BottleSilhouette variant="empty" initial={initial} />;
   return (
     <>
-      <BottleSilhouette variant="ghost" done={state === "loaded"} />
+      {card ? state === "loading" && <CardBottle src={card} className={className} /> : <BottleSilhouette variant="ghost" done={state === "loaded"} />}
       <Image
         {...props}
         src={src}
         alt={alt}
         ref={(img) => { if (img?.complete) setState(img.naturalWidth ? "loaded" : "failed"); }}
-        className={[className, "fade-in"].filter(Boolean).join(" ")}
+        className={[className, card ? styles.swap : "fade-in"].filter(Boolean).join(" ")}
         data-loaded={state === "loaded" || undefined}
         onLoad={() => setState("loaded")}
         onError={() => setState("failed")}

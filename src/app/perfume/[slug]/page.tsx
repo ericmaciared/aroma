@@ -7,14 +7,16 @@ import { AccordBars, BottleImage, Chip, ScentField } from "@/components/ui";
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
-import { entityHref, getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { entityHref, getPerfume, getRelated, listPerfumeSlugs, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
+/** The most rated perfumes are ready before anyone visits; the rest are built and kept on their first visit. */
+const PREBUILT = 500;
+
 export async function generateStaticParams() {
-  const { featured } = await getHome();
-  return featured.map((p) => ({ slug: p.slug }));
+  return (await listPerfumeSlugs()).slice(0, PREBUILT).map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/perfume/[slug]">): Promise<Metadata> {
@@ -63,7 +65,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
-            <BottleImage key={p.image ?? "none"} className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />
+            <BottleImage key={p.image ?? "none"} cardOf={p.slug} unoptimized className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority />
           </ScentField>
         </ViewTransition>
 
