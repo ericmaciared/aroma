@@ -29,12 +29,14 @@ export type Pick = { slug: string; name: string; note: string | null; places: st
 /** What the list beside the globe can do to it. */
 export type GlobeControl = { pick: (p: Pick) => void };
 
-export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose }: {
+export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose, onNote }: {
   notes: GlobeNote[]; panel?: boolean; peek?: Peek;
   /** Hands over the controls once the globe is up. */
   onReady?: (c: GlobeControl) => void;
   /** The card was closed. */
   onClose?: () => void;
+  /** A note was opened on the globe itself (a marker, or a leg of a journey): its slug. */
+  onNote?: (slug: string) => void;
 }) {
   const markers = useMemo<Marker[]>(() => notes.flatMap((n, ni) => n.places.map((p, pi) => ({
     note: ni, place: pi, at: p.at, label: n.name, sublabel: p.name === p.country ? p.country : `${p.name}, ${p.country}`,
@@ -64,10 +66,7 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
     const c = canvas.current!, s = stage.current!;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const g = new GlobeEngine(c, markers, {
-      select: (i) => {
-        setSelected(i);
-        if (i !== null) { setFocus(markers[i].note); setPlaying(false); }
-      },
+      select: (i) => selectRef.current(i),
       hover: () => {},
     }, reduced);
     engine.current = g;
@@ -201,6 +200,16 @@ export function NoteGlobe({ notes, panel = false, peek = null, onReady, onClose 
     }
     showNote(n, Math.max(0, notes[n].places.findIndex((pl) => p.places.includes(pl.name))));
   };
+  // A marker pressed on the globe opens its note, whatever card was open before: a note, a journey, or a note we had no place for.
+  const select = (i: number | null) => {
+    if (i === null) { setSelected(null); return; }
+    if (orphan) engine.current?.setHighlight(null);
+    setJourney(null); setOrphan(null); setPlaying(false);
+    setFocus(markers[i].note); setSelected(i);
+    onNote?.(notes[markers[i].note].slug);
+  };
+  const selectRef = useRef(select);
+  useEffect(() => { selectRef.current = select; });
   const pickRef = useRef(pick);
   useEffect(() => { pickRef.current = pick; });
   useEffect(() => { onReady?.({ pick: (p) => pickRef.current(p) }); }, [onReady]);

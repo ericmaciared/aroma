@@ -30,6 +30,19 @@ export function NotesView({ notes, origins, children }: { notes: GlobeNote[]; or
     if (slug) document.querySelectorAll(`[data-notes-list] a[href="/note/${CSS.escape(slug)}"]`).forEach((a) => a.setAttribute("aria-current", "true"));
   }, []);
   const onClose = useCallback(() => mark(null), [mark]);
+  // A marker pressed on the globe: mark its note in the list too, and bring it into view if it's off screen.
+  const onNote = useCallback((note: string) => {
+    const slug = origins[note]?.[0] === note ? note : Object.keys(origins).find((k) => origins[k][0] === note);
+    mark(slug ?? null);
+    const a = slug && document.querySelector<HTMLElement>(`[data-notes-list] a[href="/note/${CSS.escape(slug)}"]`);
+    if (!a) return;
+    const r = a.getBoundingClientRect();
+    const nav = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--layout-nav")) || 64;
+    if (r.top < nav + 140 || r.bottom > innerHeight - 24) {
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      scrollTo({ top: scrollY + r.top - innerHeight * 0.4, behavior: reduced ? "auto" : "smooth" });
+    }
+  }, [origins, mark]);
 
   useEffect(() => {
     const id = requestAnimationFrame(() => {
@@ -105,7 +118,7 @@ export function NotesView({ notes, origins, children }: { notes: GlobeNote[]; or
     <div className={styles.root} data-notes-view data-map={map || undefined} data-was-map={mounted || undefined}>
       {children}
       <aside className={styles.panel} data-notes-panel aria-label="Where notes come from" aria-hidden={!map} inert={!map}>
-        {mounted && <NoteGlobe notes={notes} panel peek={peek} onReady={onReady} onClose={onClose} />}
+        {mounted && <NoteGlobe notes={notes} panel peek={peek} onReady={onReady} onClose={onClose} onNote={onNote} />}
       </aside>
       <button type="button" className={fabClass} data-notes-fab onClick={toggle} onPointerEnter={() => setMounted(true)} aria-pressed={map}>
         <FabFace to={map ? "list" : "map"} />
