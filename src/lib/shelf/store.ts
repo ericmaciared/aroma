@@ -3,7 +3,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PerfumeCard } from "@/lib/catalog/types";
 import { createClient } from "@/lib/supabase/client";
-import { SHELF_BATCH, type ShelfPerfume } from "./types";
+import { SHELF_BATCH } from "./types";
 
 /*
  * A signed-in person's collection, shared by every component on the page.
@@ -161,8 +161,8 @@ export function useCollection(limit = Infinity) {
   useEffect(() => { if (slugs.length) void loadDetails(slugs); }, [slugs]);
   const loaded = ready && slugs.every((s) => s in details);
   const perfumes = useMemo(
-    () => (loaded ? slugs.flatMap((s): ShelfPerfume[] => (details[s] ? [{ ...details[s], at: items[s] }] : [])) : []),
-    [loaded, slugs, details, items],
+    () => (loaded ? slugs.flatMap((s) => details[s] ?? []) : []),
+    [loaded, slugs, details],
   );
-  return { user, perfumes, total: Object.keys(items).length, waiting: !error && user !== null && !loaded, error };
+  return { user, perfumes, /** How many there are, known before the bottles load. */ total: ready ? Object.keys(items).length : undefined, waiting: !error && user !== null && !loaded, error };
 }

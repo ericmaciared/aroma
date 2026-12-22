@@ -4,9 +4,12 @@ import { useCollection } from "@/lib/shelf/store";
 import { Standing } from "./Standing";
 import styles from "./ShelfPreview.module.css";
 
-/** The shelf on the account page: the newest bottles on one lit ledge. It opens the whole shelf. */
+/** How many bottles the card holds. */
+const FIT = 5;
+
+/** The shelf on the account page: the last few bottles added, on one lit ledge. It opens the whole shelf. */
 export function ShelfPreview() {
-  const { perfumes, total, waiting, error } = useCollection(5);
+  const { perfumes, total = 0, waiting, error } = useCollection(FIT);
   if (waiting) return <ShelfPreviewGhost />;
   if (error && !perfumes.length) return <p className="notice error" role="alert">{error}</p>;
   return (
@@ -20,5 +23,12 @@ export function ShelfPreview() {
   );
 }
 
-/** The card's shape while the collection loads. */
-export const ShelfPreviewGhost = () => <i className={`${styles.card} pulse`} aria-hidden />;
+/** The same card with bottle shapes in the bottles' places, while the collection loads. */
+export function ShelfPreviewGhost() {
+  return (
+    <div className={styles.card} aria-hidden>
+      <span className={styles.head}><span className={styles.title}>Your <em>shelf</em></span></span>
+      <span className={styles.ledge}>{Array.from({ length: FIT }, (_, i) => <span key={i} className={styles.slot}><Standing /></span>)}</span>
+    </div>
+  );
+}

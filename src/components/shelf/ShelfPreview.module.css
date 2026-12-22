@@ -2,6 +2,7 @@
 .head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-4); padding: var(--space-4) var(--space-5) 0; font-size: var(--type-small-size); white-space: nowrap; }
 .title { font-family: var(--type-title-family); font-size: var(--type-title-size); line-height: 1; letter-spacing: var(--type-title-tracking); }
 .title em { font-style: italic; }
-.ledge { --bottle: 118px; display: flex; justify-content: center; border-bottom: 7px solid rgb(255 255 255 / 0.6); }
+.ledge { --bottle: 118px; display: flex; justify-content: center; padding-inline: var(--space-3); border-bottom: 7px solid rgb(255 255 255 / 0.6); }
 .slot { position: relative; flex: 1; max-width: 120px; height: var(--bottle); }
 .empty { padding: var(--space-5); font-size: var(--type-small-size); }
+@media (max-width: 480px) { .ledge { --bottle: 96px; } .card { height: 208px; } }

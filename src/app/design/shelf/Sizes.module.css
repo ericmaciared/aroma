@@ -1,4 +1,4 @@
 .bar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-1); padding: 0 var(--layout-gutter) var(--space-2); font-size: var(--type-small-size); }
 .bar span { margin-right: var(--space-2); }
-.bar button { min-width: var(--layout-tap); min-height: var(--layout-tap); border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; cursor: pointer; }
+.bar button { min-width: var(--layout-tap); padding: 0 var(--space-2); min-height: var(--layout-tap); border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; cursor: pointer; }
 .bar button[aria-pressed="true"] { background: var(--color-ink); color: var(--color-stone); }

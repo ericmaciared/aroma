@@ -1,68 +1,43 @@
-/* ---------- The wall ---------- */
-.wall { position: relative; isolation: isolate; overflow: clip; background: var(--color-wall); color: var(--color-on-field); padding-bottom: clamp(40px, 6vh, 64px); }
-.glows { position: absolute; inset: 0; z-index: -2; }
-.glows i { position: absolute; left: 0; top: 0; transition: transform calc(var(--dur-liquid) * 1.6) var(--ease-liquid); }
-.mood { position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity var(--dur-liquid) var(--ease-liquid); }
-.mood[data-on] { opacity: 1; }
+.wall { position: relative; isolation: isolate; overflow: clip; padding-bottom: var(--space-6); background: var(--color-wall); color: var(--color-on-field); }
+.head { padding: clamp(24px, 4vh, 48px) var(--layout-gutter) var(--space-6); }
+.title { font-family: var(--type-hero-family); font-size: var(--type-hero-size); font-weight: var(--type-hero-weight); line-height: var(--type-hero-leading); letter-spacing: var(--type-hero-tracking); }
+.line { min-height: 1.25em; margin-top: var(--space-3); font-family: var(--type-title-family); font-size: clamp(18px, 1vw + 14px, 26px); font-style: italic; line-height: 1.25; }
+.ghostLine { width: 14em; max-width: 100%; height: 1em; }
+/* The wall is light in both themes, so its loading lines are too. */
+.line .ghostLine, .caption i { background: color-mix(in srgb, var(--color-on-field) 22%, transparent); }
 
-.head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: start; gap: var(--space-4) var(--space-6); padding: clamp(16px, 3vh, 32px) var(--layout-gutter) 0; }
-/* One height for the title and every perfume name: names shrink to fit one line, and only the longest take two. */
-.say { container-type: inline-size; display: flex; flex-direction: column; justify-content: end; height: calc(var(--type-hero-size) * 0.95 + 56px); }
-.big { overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.12em; font-family: var(--type-hero-family); font-size: clamp(27px, 100cqi / var(--chars, 1) * 2.2, var(--type-hero-size)); font-weight: var(--type-hero-weight); line-height: var(--type-hero-leading); letter-spacing: var(--type-hero-tracking); }
-.big em { font-style: italic; }
-.line { flex: none; margin-top: var(--space-3); overflow: hidden; font-family: var(--type-title-family); font-size: clamp(18px, 1vw + 14px, 26px); font-style: italic; line-height: 1.25; white-space: nowrap; text-overflow: ellipsis; }
-.arrange { display: flex; padding: var(--space-1); border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.35); }
-.arrange button { flex: 1 0 auto; min-height: var(--layout-tap); padding: 0 var(--space-4); border: 0; border-radius: var(--radius-pill); background: transparent; color: inherit; font: inherit; font-size: 14px; font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-snap) var(--ease-snap); }
-.arrange button[aria-pressed="true"] { background: #ffffff; }
-.tools { display: flex; gap: var(--space-2); }
-.tools input { width: 230px; min-height: calc(var(--layout-tap) + var(--space-2)); padding-inline: var(--space-4); border: 0; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.6); color: inherit; color-scheme: light; }
-.tools input::placeholder { color: inherit; opacity: 0.7; }
-@media (max-width: 900px) { .head { grid-template-columns: minmax(0, 1fr); } .head > .arrange { justify-self: start; } .tools { flex-wrap: wrap; } .tools input { flex: 1 1 230px; } }
-
-.rack { position: relative; margin: var(--space-5) var(--layout-gutter) 0; min-height: 190px; user-select: none; }
-.ledge { position: absolute; z-index: -1; left: calc(var(--layout-gutter) * -1); right: calc(var(--layout-gutter) * -1); height: 9px; margin: 0; border: 0; background: linear-gradient(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.4) 30%, rgb(255 255 255 / 0.25)); box-shadow: 0 14px 22px rgb(29 28 26 / 0.12); }
-.bottle { position: absolute; left: 0; top: 0; opacity: 0; touch-action: manipulation; -webkit-touch-callout: none; }
-.rack[data-settled] .bottle[data-shown] { opacity: 1; transition: opacity var(--dur-move) var(--ease-snap); }
-.rack[data-arrived] .bottle[data-shown] { transition: transform calc(var(--dur-liquid) * 1.6) var(--ease-liquid), opacity var(--dur-move) var(--ease-snap); }
-.rack[data-settled][data-dim] .bottle[data-shown]:not([data-hot]) { opacity: 0.38; }
-.bottle:focus-visible { outline-offset: 6px; }
-/* The bottle's shadow on the ledge. */
-.bottle::after { content: ""; position: absolute; z-index: -1; left: -4%; right: -4%; bottom: -5px; height: 12px; background: radial-gradient(closest-side, rgb(29 28 26 / 0.45), transparent); }
-/* The image is wider than the bottle, so only the bottle's own box takes the pointer. */
-.lift { position: absolute; inset: 0; pointer-events: none; transform-origin: 50% 100%; transition: transform var(--dur-move) var(--ease-liquid); }
-.bottle[data-hot] .lift { transform: translateY(-10px) scale(1.04); }
-.frame { position: absolute; }
-.frame img { width: 100%; height: 100%; max-width: none; object-fit: contain; pointer-events: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .rack[data-settled] .bottle[data-shown] .frame { animation: shelf-arrive calc(var(--dur-liquid) * 1.4) var(--ease-liquid) both; }
+/* Rows have one height, so the ledges can be drawn once behind them all, from wall to wall. */
+.ledges {
+  --bottle: 168px; --caption: 100px; --cell: 140px; --row: calc(var(--bottle) + var(--caption));
+  position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr)); grid-auto-rows: var(--row);
+  margin: 0 var(--layout-gutter); padding: 0; list-style: none;
 }
-@keyframes shelf-arrive { from { opacity: 0; transform: translateY(-36px); } }
+@media (max-width: 640px) { .ledges { --bottle: 118px; --caption: 104px; --cell: 100px; } }
+.ledges::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--layout-gutter) * -1); background: repeating-linear-gradient(transparent 0 var(--bottle), rgb(255 255 255 / 0.85) 0, rgb(255 255 255 / 0.35) calc(var(--bottle) + 7px), transparent 0 var(--row)); }
+/* Until the number of bottles is known, only the first ledge shows. */
+.ledges[data-one] { height: var(--row); overflow-y: clip; }
 
-.ghosts { position: absolute; inset: 0 0 auto; display: flex; justify-content: center; gap: clamp(8px, 3vw, 48px); height: 190px; overflow: hidden; }
-.ghosts span { position: relative; flex: none; width: 184px; height: 230px; margin-inline: -30px; }
-.empty { display: grid; justify-items: start; align-content: center; gap: var(--space-4); min-height: 190px; max-width: 30em; padding-bottom: var(--space-5); }
+.ledges li > a { display: block; height: 100%; color: inherit; text-decoration: none; }
+.bottle { position: relative; display: block; height: var(--bottle); transform-origin: 50% 100%; }
+.caption { display: grid; align-content: start; gap: 2px; padding: calc(var(--space-3) + 7px) var(--space-1) 0; font-size: 13px; line-height: 1.3; text-align: center; }
+.house { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0.75; }
+.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; text-wrap: balance; }
+.strength { font-weight: 400; }
+.caption i { justify-self: center; width: 45%; height: 11px; margin-block: 3px; }
+.caption i + i { width: 70%; }
+
+/* Pointing at a bottle picks it out where it stands: it rises, its scent lights up around it, and the rest step back. */
+.bottle, .caption { transition: transform var(--dur-move) var(--ease-liquid), opacity var(--dur-move) var(--ease-move); }
+.bottle [data-glow] { transition: opacity var(--dur-move) var(--ease-move), scale var(--dur-liquid) var(--ease-liquid); }
+@media (hover: hover) {
+  .ledges:has(a:hover) a:not(:hover) :is(.bottle, .caption) { opacity: 0.35; }
+  .ledges a:hover .bottle { transform: translateY(-8px) scale(1.1); }
+  .ledges a:hover [data-glow] { opacity: 1; scale: 1.25; }
+}
+.ledges a:focus-visible { outline-color: currentColor; }
+
+/* The first ledge with nothing on it. */
+.empty { grid-column: 1 / -1; display: grid; align-content: center; justify-items: start; gap: var(--space-4); height: var(--bottle); }
 /* The site's button follows the theme; on the wall it keeps its light-theme look. */
-.empty a { background: var(--color-on-field); border-color: var(--color-on-field); color: #ffffff; }
-
-
-.name { position: absolute; top: 100%; left: 50%; transform: translateX(-50%); padding: 14px var(--space-1) 0; font-size: 13px; font-weight: 500; line-height: 1.3; text-align: center; }
-.name > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; text-wrap: balance; }
+.ledges .empty > a { display: inline-flex; height: auto; background: var(--color-on-field); border-color: var(--color-on-field); color: #ffffff; }
 .error { margin: var(--space-4) var(--layout-gutter); }
-
-/* ---------- The library ---------- */
-.library { --row: calc(var(--bottle) + 62px); margin: var(--space-6) var(--layout-gutter) 0; min-height: 60vh; }
-.grid { position: relative; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-auto-rows: var(--row); margin: 0; padding: 0; list-style: none; }
-/* The ledges, one under every row, from wall to wall. */
-.grid::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--layout-gutter) * -1); background: repeating-linear-gradient(transparent 0 var(--bottle), rgb(255 255 255 / 0.85) 0, rgb(255 255 255 / 0.35) calc(var(--bottle) + 7px), transparent 0 var(--row)); }
-.grid li { position: relative; }
-.grid a { position: relative; display: block; height: var(--bottle); transform-origin: 50% 100%; transition: transform var(--dur-move) var(--ease-liquid); }
-.grid li[data-hot] { z-index: 1; }
-.grid li[data-hot] a { transform: scale(1.12); }
-.tag { position: absolute; left: 0; top: calc(var(--bottle) + 13px); display: flex; gap: var(--space-2); max-height: 34px; padding: 0 var(--space-2) 0 var(--space-1); font: inherit; font-size: 13px; font-weight: 600; line-height: 1.3; letter-spacing: 0; }
-.tag > span:first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.count, .tag[data-more] { font-weight: 400; }
-.tip { position: absolute; z-index: 1; left: 0; bottom: calc(var(--row) + var(--bottle) * 0.16); display: grid; width: max-content; max-width: min(260px, 60vw); padding: var(--space-2) var(--space-3); border-radius: var(--radius-md); background: var(--color-on-field); color: var(--color-wall); font-size: 13px; line-height: 1.35; pointer-events: none; }
-.tip[data-right] { left: auto; right: 0; }
-.tip b { font-weight: 600; }
-@media (prefers-reduced-motion: no-preference) { .grid { animation: library-in var(--dur-liquid) var(--ease-liquid); } }
-@keyframes library-in { from { opacity: 0; } }
