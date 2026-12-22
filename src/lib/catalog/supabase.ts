@@ -122,16 +122,10 @@ export async function supabaseRelated(p: PerfumeCard, limit: number): Promise<Pe
   return (rows as unknown as CardRow[]).map(toCard);
 }
 
-/** Cards with their notes, for perfumes on someone's shelf. */
-export async function supabaseShelf(slugs: string[]): Promise<(PerfumeCard & { notes: NoteRef[] })[]> {
+/** Cards for the perfumes on someone's shelf, in no particular order. */
+export async function supabaseShelf(slugs: string[]): Promise<PerfumeCard[]> {
   const db = catalogClient()!;
-  const rows = check(await db.from("perfumes").select(`${CARD}, perfume_notes(sort, note:notes(slug, name, family))`).in("slug", slugs)) as unknown as
-    (CardRow & { perfume_notes: { sort: number; note: { slug: string; name: string; family: DbFamily | null } }[] })[];
-  return rows.map((r) => ({
-    ...toCard(r),
-    notes: [...r.perfume_notes].sort((a, b) => a.sort - b.sort)
-      .map(({ note }) => ({ slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug) })),
-  }));
+  return (check(await db.from("perfumes").select(CARD).in("slug", slugs)) as unknown as CardRow[]).map(toCard);
 }
 
 /** Every perfume with a bottle image, most rated first, for the scent map. */

@@ -6,6 +6,7 @@ import { updateProfile } from "./actions";
 import Link from "next/link";
 import { devAccess } from "@/lib/dev";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { ShelfPreview, ShelfPreviewGhost } from "@/components/shelf";
 import { SubmitButton } from "@/components/ui";
 
 export const metadata = { title: "Your account" };
@@ -20,7 +21,7 @@ export default function AccountPage(props: PageProps<"/account">) {
   );
 }
 
-const STAT_LABELS = ["followers", "following", "on your shelf", "reviews"] as const;
+const STAT_LABELS = ["followers", "following", "in collection", "reviews"] as const;
 
 /** The account page's shape while the session and profile load: same headings and fields, ghosted values. */
 function AccountSkeleton() {
@@ -33,6 +34,7 @@ function AccountSkeleton() {
           <div key={label}><i className="ghost-line pulse" style={{ width: 36, height: 44 }} /><span className="mute">{label}</span></div>
         ))}
       </div>
+      <ShelfPreviewGhost />
       <h2>Profile</h2>
       <div className="stack-form">
         {["Username", "Display name", "Bio"].map((label) => (
@@ -77,7 +79,7 @@ async function Content({ searchParams }: PageProps<"/account">) {
         ))}
       </div>
 
-      <div className="row"><Link href="/shelf" className="button">See your shelf</Link></div>
+      <ShelfPreview />
 
       {sp.saved && <p className="notice">Profile saved.</p>}
       {typeof sp.error === "string" && <p className="notice error">{sp.error}</p>}

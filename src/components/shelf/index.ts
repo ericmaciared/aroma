@@ -1,4 +1,4 @@
-export { ShelfLink, ShelfGuess } from "./ShelfLink";
-export { SaveControls } from "./SaveControls";
-export { NextToYours, OwnedNote } from "./NextToYours";
-export { ShelfView } from "./ShelfView";
+export { AddToCollection } from "./AddToCollection";
+export { ShelfPreview, ShelfPreviewGhost } from "./ShelfPreview";
+export { ShelfUser } from "./ShelfUser";
+export { MyShelf, Shelf } from "./Shelf";

@@ -1,0 +1,5 @@
+/* In its 4:5 frame a bottle fills the height from 15.5% to 85.5% (scripts/normalize-bottles.py). */
+.standing { position: absolute; inset: 0; pointer-events: none; }
+.frame { position: absolute; left: 50%; bottom: calc(var(--bottle) / 0.7 * -0.145); width: calc(var(--bottle) / 0.7 * 0.8); height: calc(var(--bottle) / 0.7); transform: translateX(-50%); }
+.frame img { width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: calc(var(--bottle) * 2); height: calc(var(--bottle) * 2.4); transform: translate(-50%, -50%); background: radial-gradient(closest-side, currentColor, transparent); opacity: 0.6; }

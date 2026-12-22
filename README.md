@@ -13,11 +13,12 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 - **Perfume pages** (`/perfume/<slug>`): colour field and bottle, accords, ratings, notes pyramid, perfumers and more from the house. Cards morph into the page.
 - **House, note and perfumer pages** (`/house/<slug>`, `/note/<slug>`, `/perfumer/<slug>`). Houses and perfumers show their bottles, a few facts, a written description and the perfumers (or houses) around them. Notes have their own layout: the painting on a colour field, a description, where the note sits in the pyramid, the accords of its perfumes, the five notes it's most often paired with (as a share of its perfumes), and its origin, on a world map, and how it's made. The map's land is `public/world.svg`, written by `bun scripts/world-map.ts`. Every page then lists all its perfumes, paged and sortable. Indexes at `/houses`, `/notes` and `/perfumers`.
 - **Written copy** for those pages lives in `src/lib/catalog/copy/{houses,notes,perfumers}.json`, by slug: `description` for all three, `founded` and `country` for houses, `origin`, `extraction` and `places` for notes. Each place is `{ name, country, id, at }`: `id` is the country's ISO 3166 numeric code (it tints the country on the origin map) and `at` is `[longitude, latitude]` for its dot. Separate paragraphs with a blank line. Anything missing just isn't shown.
-- **Your shelf** (`/shelf`): save any perfume from its page as **Have**, **Want** or **Tried**, plus a heart. Bottles you have stand on a wall lit by their accord colours; arrange them by hand (drag, or Shift and an arrow key), by scent or by house. Want, Tried and Finished sit below. Perfume pages show how a perfume compares with the bottles you have ("Next to yours").
-  - Signed out, the shelf lives in `localStorage` (`aroma-shelf`). On sign-in it moves to the account (`collection_items` and `likes`, where Tried is stored as `sampled`) without replacing what's there. The store is `src/lib/shelf/store.ts`.
-  - The hand-made order is kept per browser (`aroma-shelf-order`), not in the account.
+- **Your collection**: a small button at the end of each perfume page adds it. The bottles stand on your shelf (`/account/shelf`), with the newest five shown on the account page. Arrange them by newest, scent or house.
+  - Up to 24 bottles stand large on a lit wall, each with its name. Past that the shelf becomes a library: smaller bottles on labelled ledges, with a field to find one. See every size with sample bottles at `/design/shelf`.
+  - A collection is the `collection_items` rows with the status `have`. The table's other statuses and `likes` aren't used yet. The store is `src/lib/shelf/store.ts`.
+  - Signed out, the button leads to sign-in and adds the perfume afterwards.
 - Sign up and sign in with email and password, or with Google.
-- Account page with profile editing (username, display name, bio) and counts for followers, following, bottles on the shelf and reviews.
+- Account page with profile editing (username, display name, bio) and counts for followers, following, collection and reviews.
 - Database schema for the catalogue (houses, perfumers, perfumes, notes pyramid, accords, shops and prices) and the social layer (profiles, follows, likes, collection, reviews), with row level security.
 
 ## Set up
@@ -112,5 +113,5 @@ design/prototype.html       early visual prototype
 
 1. Scrape a first set of brands and perfumes, then enrich them with AI.
 2. ~~Perfume, house, note and perfumer pages~~ (done).
-3. ~~Likes and collection~~ (done), follows and reviews in the UI.
+3. ~~Collection~~ (done), likes, follows and reviews in the UI.
 4. Shop prices by country, then referral links.

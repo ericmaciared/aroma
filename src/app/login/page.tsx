@@ -25,7 +25,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
     <PageTransition>
       <main className="narrow band">
         <h1>Sign in</h1>
-        <p className="mute" style={{ marginTop: 16 }}>Keep your shelf, on every device you use.</p>
+        <p className="mute" style={{ marginTop: 16 }}>Keep your collection, follow people and write reviews.</p>
 
         <Suspense fallback={null}><Notices searchParams={searchParams} /></Suspense>
 
@@ -36,7 +36,7 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
         <div className="divider"><span>or with email</span></div>
 
         <form className="stack-form">
-          <Suspense fallback={<input type="hidden" name="next" value="/shelf" />}><NextField searchParams={searchParams} /></Suspense>
+          <Suspense fallback={<input type="hidden" name="next" value="/account" />}><NextField searchParams={searchParams} /></Suspense>
           <label htmlFor="email">Email</label>
           <input id="email" name="email" type="email" autoComplete="email" required />
           <label htmlFor="password">Password</label>
@@ -66,5 +66,5 @@ async function Notices({ searchParams }: Pick<PageProps<"/login">, "searchParams
 
 async function NextField({ searchParams }: Pick<PageProps<"/login">, "searchParams">) {
   const sp = await searchParams;
-  return <input type="hidden" name="next" value={typeof sp.next === "string" ? sp.next : "/shelf"} />;
+  return <input type="hidden" name="next" value={typeof sp.next === "string" ? sp.next : "/account"} />;
 }

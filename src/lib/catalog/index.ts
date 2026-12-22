@@ -58,7 +58,7 @@ export async function getRelated(p: PerfumeCard, limit = 4) {
   return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
 }
 
-/** The perfumes on someone's shelf, with their notes. Not cached: every shelf is a different list, and it's one query. */
+/** The perfumes on someone's shelf. Not cached: every shelf is a different list, and it's one query. */
 export async function getShelfPerfumes(slugs: string[]) {
   return (await fromSupabase()) ? supabaseShelf(slugs) : fixtureShelf(slugs);
 }

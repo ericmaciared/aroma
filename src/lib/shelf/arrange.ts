@@ -1,4 +1,4 @@
-import type { AccordKey } from "@/design/tokens";
+import { accordLabel, type AccordKey } from "@/design/tokens";
 import type { ShelfPerfume } from "./types";
 
 /** Accords in the order their colours run into each other, cool to warm to dark: "By scent" makes a gradient. */
@@ -8,16 +8,25 @@ const ADJECTIVE: Record<AccordKey, string> = {
   rose: "rosy", fruity: "juicy", spicy: "spicy", amber: "warm", gourmand: "sweet", woody: "woody", smoky: "smoky",
 };
 
-export type Arrangement = "mine" | "scent" | "house";
+export type Arrangement = "recent" | "scent" | "house";
+export type Group = { label: string; perfumes: ShelfPerfume[] };
 
-export function arrange(perfumes: ShelfPerfume[], by: Arrangement, order: string[]) {
-  const list = [...perfumes];
+const month = new Intl.DateTimeFormat("en", { month: "long", year: "numeric" });
+
+/** The collection in order, split where a new month, scent or house begins. */
+export function arrange(perfumes: ShelfPerfume[], by: Arrangement): Group[] {
   const accord = (p: ShelfPerfume, i: number) => { const k = p.accords[i]?.key; return k ? SPECTRUM.indexOf(k) : SPECTRUM.length; };
-  if (by === "scent") return list.sort((a, b) => accord(a, 0) - accord(b, 0) || accord(a, 1) - accord(b, 1));
-  if (by === "house") return list.sort((a, b) => a.house.name.localeCompare(b.house.name) || a.name.localeCompare(b.name));
-  // Bottles added since the last drag go to the end.
-  const place = (p: ShelfPerfume) => { const i = order.indexOf(p.slug); return i < 0 ? order.length : i; };
-  return list.sort((a, b) => place(a) - place(b));
+  const list = [...perfumes].sort((a, b) =>
+    by === "scent" ? accord(a, 0) - accord(b, 0) || accord(a, 1) - accord(b, 1) || a.name.localeCompare(b.name)
+    : by === "house" ? a.house.name.localeCompare(b.house.name) || a.name.localeCompare(b.name)
+    : b.at - a.at);
+  const label = (p: ShelfPerfume) => by === "scent" ? (p.accords[0] ? accordLabel(p.accords[0].key) : "Not known yet") : by === "house" ? p.house.name : month.format(p.at);
+  const groups: Group[] = [];
+  for (const p of list) {
+    const l = label(p), last = groups.at(-1);
+    if (last?.label === l) last.perfumes.push(p); else groups.push({ label: l, perfumes: [p] });
+  }
+  return groups;
 }
 
 /** A shelf in a line, such as "Spicy and sweet, with a green side." */
@@ -31,8 +40,11 @@ export function describe(perfumes: ShelfPerfume[]) {
   return `${first} and ${b}${c ? `, with ${/^[aeiou]/.test(c) ? "an" : "a"} ${c} side` : ""}.`;
 }
 
-export type Slot = { x: number; y: number; w: number };
+export type Slot = { x: number; y: number; w: number; /** Room for its name: its width and its share of the space either side. */ cell: number };
 export type Rack = { slots: Slot[]; bottle: number; ledges: number[]; height: number };
+
+/** Room under the last ledge for the names. */
+const CAPTION = 44;
 
 /**
  * Stands bottles on as few ledges as they fit at a good size. `ratios` are the bottles' widths over
@@ -40,10 +52,10 @@ export type Rack = { slots: Slot[]; bottle: number; ledges: number[]; height: nu
  */
 export function rack(ratios: number[], width: number, viewport: number): Rack {
   // Before the wall has been measured, every bottle waits (unseen) in the corner.
-  if (!ratios.length || width <= 0) return { slots: ratios.map(() => ({ x: 0, y: 0, w: 0 })), bottle: 0, ledges: [], height: 0 };
+  if (!ratios.length || width <= 0) return { slots: ratios.map(() => ({ x: 0, y: 0, w: 0, cell: 0 })), bottle: 0, ledges: [], height: 0 };
   const phone = width < 640;
   const min = phone ? 132 : 190, max = phone ? 190 : Math.max(min, Math.min(300, viewport * 0.36));
-  const gap = phone ? 12 : 20, between = phone ? 38 : 54;
+  const gap = phone ? 12 : 20, between = phone ? 62 : 72;
   const total = ratios.reduce((a, b) => a + b, 0);
   let rows: number[][] = [], bottle = min;
   for (let k = 1; k <= ratios.length; k++) {
@@ -64,7 +76,7 @@ export function rack(ratios: number[], width: number, viewport: number): Rack {
     const used = row.reduce((a, i) => a + ratios[i] * bottle, 0);
     const space = Math.min((width - used) / Math.max(1, row.length - 1), bottle * 0.5);
     let x = (width - used - space * (row.length - 1)) / 2;
-    for (const i of row) { const w = ratios[i] * bottle; slots[i] = { x, y, w }; x += w + space; }
+    for (const i of row) { const w = ratios[i] * bottle; slots[i] = { x, y, w, cell: w + space }; x += w + space; }
   });
-  return { slots, bottle, ledges, height: rows.length * bottle + (rows.length - 1) * between };
+  return { slots, bottle, ledges, height: rows.length * bottle + (rows.length - 1) * between + CAPTION };
 }

@@ -1,33 +1,29 @@
 "use client";
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import type { PerfumeCard } from "@/lib/catalog/types";
 import { createClient } from "@/lib/supabase/client";
-import { SHELF_BATCH, type ShelfItem, type ShelfPerfume, type ShelfStatus } from "./types";
+import { SHELF_BATCH, type ShelfPerfume } from "./types";
 
 /*
- * A visitor's shelf, shared by every component on the page.
+ * A signed-in person's collection, shared by every component on the page.
  *
- * Signed out, it lives in this browser's localStorage. Signed in, it is read from and written to
- * Supabase as that person (row level security lets them change only their own rows). Whatever was saved
- * before signing in is moved to the account on the first load, without replacing what is already there.
- * Changes show at once and are undone if the save fails.
+ * It is read from and written to Supabase as that person (row level security lets them change only their
+ * own rows), and only once something on the page needs it. Changes show at once and are undone if the save fails.
+ * A collection is the `collection_items` rows with the status "have"; the table's other statuses aren't used yet.
  */
 export type ShelfState = {
   /** undefined until the nav has read the session, null when signed out. */
   user: string | null | undefined;
   ready: boolean;
-  items: Record<string, ShelfItem>;
-  loved: string[];
+  /** When each perfume was added, in ms, by slug. */
+  items: Record<string, number>;
   /** Perfumes by slug as they load; null for one that is no longer in the catalogue. */
-  details: Record<string, ShelfPerfume | null>;
+  details: Record<string, PerfumeCard | null>;
   error: string | null;
 };
 
-const LOCAL = "aroma-shelf";
-const DB_STATUS = { have: "have", want: "want", had: "had", tried: "sampled" } as const;
-const FROM_DB: Record<string, ShelfStatus> = { have: "have", want: "want", had: "had", sampled: "tried" };
-
-const INITIAL: ShelfState = { user: undefined, ready: false, items: {}, loved: [], details: {}, error: null };
+const INITIAL: ShelfState = { user: undefined, ready: false, items: {}, details: {}, error: null };
 let state = INITIAL;
 const listeners = new Set<() => void>();
 function set(patch: Partial<ShelfState>) {
@@ -36,36 +32,12 @@ function set(patch: Partial<ShelfState>) {
 }
 const subscribe = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
-export const useShelf = () => useSyncExternalStore(subscribe, () => state, () => INITIAL);
-
-// ---------- this browser ----------
-
-type Saved = Pick<ShelfState, "items" | "loved">;
-function readLocal(): Saved {
-  const out: Saved = { items: {}, loved: [] };
-  try {
-    const raw = JSON.parse(localStorage.getItem(LOCAL) ?? "{}") as { items?: Record<string, ShelfItem>; loved?: unknown };
-    for (const [slug, item] of Object.entries(raw.items ?? {}))
-      if (item && item.status in DB_STATUS) out.items[slug] = { status: item.status, at: Number(item.at) || 0 };
-    if (Array.isArray(raw.loved)) out.loved = raw.loved.filter((s): s is string => typeof s === "string");
-  } catch {
-    // Storage is blocked or holds something unreadable: start empty.
-  }
-  return out;
+/** The collection. Using it is what loads it. */
+export function useShelf() {
+  const shelf = useSyncExternalStore(subscribe, () => state, () => INITIAL);
+  useEffect(() => { if (shelf.user) void load(shelf.user); }, [shelf.user]);
+  return shelf;
 }
-function writeLocal() {
-  try {
-    localStorage.setItem(LOCAL, JSON.stringify({ items: state.items, loved: state.loved }));
-  } catch {
-    set({ error: "This browser won't keep your shelf. Sign in to save it." });
-  }
-}
-const isEmpty = (s: Saved) => !Object.keys(s.items).length && !s.loved.length;
-/** Whether this browser holds a shelf from before signing in. */
-export const hasLocalShelf = () => !isEmpty(readLocal());
-
-if (typeof window !== "undefined")
-  window.addEventListener("storage", (e) => { if (e.key === LOCAL && state.user === null) set(readLocal()); });
 
 // ---------- the account ----------
 
@@ -77,149 +49,120 @@ function ok<T extends { error: { message: string } | null }>(res: T) {
 }
 
 const ids = new Map<string, number>();
-async function perfumeIds(slugs: string[]) {
-  const missing = slugs.filter((s) => !ids.has(s));
-  for (let i = 0; i < missing.length; i += SHELF_BATCH) {
-    const { data } = ok(await db().from("perfumes").select("id, slug").in("slug", missing.slice(i, i + SHELF_BATCH)));
-    for (const p of data ?? []) ids.set(p.slug, p.id);
+async function idOf(slug: string) {
+  if (!ids.has(slug)) {
+    const { data } = ok(await db().from("perfumes").select("id").eq("slug", slug).maybeSingle());
+    if (!data) throw new Error(`No perfume ${slug} in the database`);
+    ids.set(slug, data.id);
   }
-  return ids;
+  return ids.get(slug)!;
 }
 
-/** Moves a shelf saved before signing in to the account. Anything already there stays as it is. */
-async function adoptLocal(user: string) {
-  const local = readLocal();
-  if (isEmpty(local)) return;
-  const known = await perfumeIds([...new Set([...Object.keys(local.items), ...local.loved])]);
-  const items = Object.entries(local.items).filter(([s]) => known.has(s))
-    .map(([s, i]) => ({ user_id: user, perfume_id: known.get(s)!, status: DB_STATUS[i.status], created_at: new Date(i.at || Date.now()).toISOString() }));
-  const likes = local.loved.filter((s) => known.has(s)).map((s) => ({ user_id: user, perfume_id: known.get(s)! }));
-  if (items.length) ok(await db().from("collection_items").upsert(items, { onConflict: "user_id,perfume_id", ignoreDuplicates: true }));
-  if (likes.length) ok(await db().from("likes").upsert(likes, { onConflict: "user_id,perfume_id", ignoreDuplicates: true }));
-  localStorage.removeItem(LOCAL);
+const add = async (user: string, slug: string) =>
+  ok(await db().from("collection_items").upsert({ user_id: user, perfume_id: await idOf(slug), status: "have" }, { onConflict: "user_id,perfume_id" }));
+const remove = async (user: string, slug: string) =>
+  ok(await db().from("collection_items").delete().eq("user_id", user).eq("perfume_id", await idOf(slug)));
+
+/** Called once the server has read the session, and again after signing in or out. */
+export function setShelfUser(user: string | null) {
+  if (user !== state.user) set({ user, ready: false, items: {}, error: null });
 }
 
-async function readAccount(user: string): Promise<Saved> {
-  const [rows, likes] = await Promise.all([
-    db().from("collection_items").select("status, created_at, perfume:perfumes!inner(id, slug)").eq("user_id", user).order("created_at"),
-    db().from("likes").select("perfume:perfumes!inner(id, slug)").eq("user_id", user),
-  ]);
-  type Ref = { id: number; slug: string };
-  const out: Saved = { items: {}, loved: [] };
-  for (const r of (ok(rows).data ?? []) as unknown as { status: string; created_at: string; perfume: Ref }[]) {
-    ids.set(r.perfume.slug, r.perfume.id);
-    if (FROM_DB[r.status]) out.items[r.perfume.slug] = { status: FROM_DB[r.status], at: Date.parse(r.created_at) };
-  }
-  for (const r of (ok(likes).data ?? []) as unknown as { perfume: Ref }[]) {
-    ids.set(r.perfume.slug, r.perfume.id);
-    out.loved.push(r.perfume.slug);
-  }
-  return out;
-}
-
-/** Called by the nav once the server has read the session, and again after signing in or out. */
-export async function setShelfUser(user: string | null) {
-  if (user === state.user) return;
-  if (!user) return set({ user, ready: true, error: null, ...readLocal() });
-  set({ user, ready: false, error: null, items: {}, loved: [] });
+let loading: string | null = null;
+async function load(user: string) {
+  if (state.ready || loading === user) return;
+  loading = user;
   try {
-    await adoptLocal(user);
-    const saved = await readAccount(user);
-    if (state.user === user) set({ ...saved, ready: true });
+    const asked = takeAsked();
+    if (asked) await add(user, asked);
+    const { data } = ok(await db().from("collection_items").select("created_at, perfume:perfumes!inner(id, slug)").eq("user_id", user).eq("status", "have"));
+    const items: ShelfState["items"] = {};
+    for (const r of (data ?? []) as unknown as { created_at: string; perfume: { id: number; slug: string } }[]) {
+      ids.set(r.perfume.slug, r.perfume.id);
+      items[r.perfume.slug] = Date.parse(r.created_at);
+    }
+    if (state.user === user) set({ items, ready: true });
   } catch (e) {
-    console.error("Shelf failed to load:", e);
-    if (state.user === user) set({ error: "Your shelf didn't load. Refresh the page to try again." });
+    console.error("Collection failed to load:", e);
+    if (state.user === user) set({ error: "Your collection didn't load. Refresh the page to try again." });
+  } finally {
+    if (loading === user) loading = null;
   }
 }
 
-/** Account writes run one after another, so quick taps land in the order they were made. */
+/** Writes run one after another, so quick taps land in the order they were made. */
 let queue: Promise<void> = Promise.resolve();
-function write(user: string, run: () => Promise<unknown>, undo: () => void) {
+
+export function setOwned(slug: string, on: boolean) {
+  const { user, ready, items } = state;
+  if (!ready || !user) return;
+  const before = items[slug];
+  const place = (at: number | undefined) => {
+    const next = { ...state.items };
+    if (at === undefined) delete next[slug]; else next[slug] = at;
+    set({ items: next });
+  };
+  const now = on ? Date.now() : undefined;
+  place(now);
+  set({ error: null });
   queue = queue.then(async () => {
     try {
-      await run();
+      await (on ? add : remove)(user, slug);
     } catch (e) {
-      console.error("Shelf change not saved:", e);
-      if (state.user === user) { undo(); set({ error: "That didn't save. Check your connection and try again." }); }
+      console.error("Collection change not saved:", e);
+      // If it has changed again since, that write decides.
+      if (state.user === user && state.items[slug] === now) place(before);
+      if (state.user === user) set({ error: "That didn't save. Check your connection and try again." });
     }
   });
 }
-async function idOf(slug: string) {
-  const id = (await perfumeIds([slug])).get(slug);
-  if (!id) throw new Error(`No perfume ${slug} in the database`);
-  return id;
-}
 
-/** Puts a perfume on the shelf, moves it, or takes it off (null). */
-export function setStatus(slug: string, status: ShelfStatus | null) {
-  const { user, ready, items } = state;
-  if (!ready) return;
-  const before = items[slug];
-  const next = { ...items };
-  if (status) next[slug] = { status, at: before?.at ?? Date.now() };
-  else delete next[slug];
-  set({ items: next, error: null });
-  if (!user) return writeLocal();
-  write(user, async () => {
-    const perfume_id = await idOf(slug);
-    if (status) ok(await db().from("collection_items").upsert({ user_id: user, perfume_id, status: DB_STATUS[status] }, { onConflict: "user_id,perfume_id" }));
-    else ok(await db().from("collection_items").delete().eq("user_id", user).eq("perfume_id", perfume_id));
-  }, () => {
-    if (state.items[slug] !== next[slug]) return; // Changed again since: that write decides.
-    const back = { ...state.items };
-    if (before) back[slug] = before; else delete back[slug];
-    set({ items: back });
-  });
-}
+// ---------- adding before signing in ----------
 
-export function setLoved(slug: string, on: boolean) {
-  const { user, ready } = state;
-  if (!ready) return;
-  const apply = (v: boolean) => set({ loved: v ? [...state.loved.filter((s) => s !== slug), slug] : state.loved.filter((s) => s !== slug) });
-  apply(on);
-  set({ error: null });
-  if (!user) return writeLocal();
-  write(user, async () => {
-    const perfume_id = await idOf(slug);
-    if (on) ok(await db().from("likes").upsert({ user_id: user, perfume_id }, { onConflict: "user_id,perfume_id", ignoreDuplicates: true }));
-    else ok(await db().from("likes").delete().eq("user_id", user).eq("perfume_id", perfume_id));
-  }, () => { if (state.loved.includes(slug) === on) apply(!on); });
+const ASKED = "aroma-add", HOUR = 3_600_000;
+
+/** Remembers the perfume someone wanted to add while they go and sign in. */
+export function askToAdd(slug: string) {
+  try { localStorage.setItem(ASKED, JSON.stringify({ slug, at: Date.now() })); } catch { /* Storage is blocked: they press the button again after signing in. */ }
+}
+function takeAsked(): string | null {
+  try {
+    const v = JSON.parse(localStorage.getItem(ASKED) ?? "null") as { slug?: unknown; at?: unknown } | null;
+    localStorage.removeItem(ASKED);
+    return v && typeof v.slug === "string" && Date.now() - Number(v.at) < HOUR ? v.slug : null;
+  } catch { return null; }
 }
 
 // ---------- what the perfumes look like ----------
 
-const asked = new Set<string>();
+const fetched = new Set<string>();
 async function loadDetails(slugs: string[]) {
-  const missing = slugs.filter((s) => !asked.has(s));
-  missing.forEach((s) => asked.add(s));
-  for (let i = 0; i < missing.length; i += SHELF_BATCH) {
-    const batch = missing.slice(i, i + SHELF_BATCH);
+  const missing = slugs.filter((s) => !fetched.has(s));
+  missing.forEach((s) => fetched.add(s));
+  const batches = Array.from({ length: Math.ceil(missing.length / SHELF_BATCH) }, (_, i) => missing.slice(i * SHELF_BATCH, (i + 1) * SHELF_BATCH));
+  await Promise.all(batches.map(async (batch) => {
     try {
       const res = await fetch("/api/shelf", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ slugs: batch }) });
       if (!res.ok) throw new Error(`/api/shelf answered ${res.status}`);
-      const found = (await res.json()) as ShelfPerfume[];
-      const details = { ...state.details };
-      for (const s of batch) details[s] = found.find((p) => p.slug === s) ?? null;
-      set({ details });
+      const found = new Map(((await res.json()) as PerfumeCard[]).map((p) => [p.slug, p]));
+      set({ details: { ...state.details, ...Object.fromEntries(batch.map((s) => [s, found.get(s) ?? null])) } });
     } catch (e) {
-      console.error("Shelf perfumes failed to load:", e);
-      batch.forEach((s) => asked.delete(s));
+      console.error("Bottles failed to load:", e);
+      batch.forEach((s) => fetched.delete(s));
       set({ error: "Some bottles didn't load. Refresh the page to try again." });
     }
-  }
+  }));
 }
 
-/** The perfumes for these slugs, in the same order, and whether they have all arrived. */
-export function useShelfPerfumes(slugs: string[]) {
-  const { details } = useShelf();
-  const key = slugs.join(" ");
-  useEffect(() => { if (key) void loadDetails(key.split(" ")); }, [key]);
-  return {
-    perfumes: slugs.map((s) => details[s]).filter((p): p is ShelfPerfume => !!p),
-    loaded: slugs.every((s) => s in details),
-  };
+/** The newest `limit` bottles in the collection, newest first, once they have all loaded. */
+export function useCollection(limit = Infinity) {
+  const { user, ready, items, details, error } = useShelf();
+  const slugs = useMemo(() => Object.keys(items).sort((a, b) => items[b] - items[a]).slice(0, limit), [items, limit]);
+  useEffect(() => { if (slugs.length) void loadDetails(slugs); }, [slugs]);
+  const loaded = ready && slugs.every((s) => s in details);
+  const perfumes = useMemo(
+    () => (loaded ? slugs.flatMap((s): ShelfPerfume[] => (details[s] ? [{ ...details[s], at: items[s] }] : [])) : []),
+    [loaded, slugs, details, items],
+  );
+  return { user, perfumes, total: Object.keys(items).length, waiting: !error && user !== null && !loaded, error };
 }
-
-/** Slugs with a status, oldest first. */
-export const withStatus = (items: ShelfState["items"], status: ShelfStatus) =>
-  Object.keys(items).filter((s) => items[s].status === status).sort((a, b) => items[a].at - items[b].at);

@@ -9,7 +9,7 @@ import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
 import { entityHref, getHome, getPerfume, getRelated, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
-import { NextToYours, OwnedNote, SaveControls } from "@/components/shelf";
+import { AddToCollection } from "@/components/shelf";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
@@ -64,7 +64,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
-            <BottleImage key={p.image ?? "none"} className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" data-fly-from="" />
+            <BottleImage key={p.image ?? "none"} className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />
           </ScentField>
         </ViewTransition>
 
@@ -76,8 +76,6 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           <h1>{p.name}</h1>
           <p className={styles.tagline}>{p.tagline ?? summary(p)}</p>
           {p.gender && <p className="small mute">{GENDER[p.gender]}</p>}
-
-          <SaveControls slug={p.slug} name={p.name} />
 
           {p.accords.length > 0 && (
             <section className={styles.section}>
@@ -99,15 +97,15 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
-          <NextToYours slug={p.slug} accord={p.accords[0]?.key ?? null} notes={Object.values(p.notes).flat()} />
-
-          <Notes slug={p.slug} notes={p.notes} />
+          <Notes notes={p.notes} />
 
           {p.description && <p>{p.description}</p>}
 
           {p.perfumers.length > 0 && (
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={entityHref("perfumer", x.slug)}>{x.name}</Link></span>)}</p>
           )}
+
+          <AddToCollection slug={p.slug} name={p.name} />
         </div>
       </main>
       <Suspense fallback={null}><DevPerfume perfume={p} /></Suspense>
@@ -144,7 +142,7 @@ function summary(p: Perfume) {
   return `${article} ${a} perfume${b ? ` with ${c ? `${b} and ${c}` : b} facets` : ""}.`;
 }
 
-function Notes({ slug, notes }: { slug: string; notes: Perfume["notes"] }) {
+function Notes({ notes }: { notes: Perfume["notes"] }) {
   const tiers: [string, NoteRef[]][] = [["Top", notes.top], ["Heart", notes.heart], ["Base", notes.base], ["Notes", notes.general]];
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
@@ -155,7 +153,7 @@ function Notes({ slug, notes }: { slug: string; notes: Perfume["notes"] }) {
         {shown.map(([label, list]) => (
           <div key={label}>
             {(shown.length > 1 || label !== "Notes") && <dt className="label mute">{label}</dt>}
-            <dd>{list.map((n) => <OwnedNote key={n.slug} perfume={slug} note={n}><Chip accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip></OwnedNote>)}</dd>
+            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}</dd>
           </div>
         ))}
       </dl>
