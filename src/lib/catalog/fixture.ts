@@ -69,6 +69,11 @@ export function fixtureHome(): Home {
   };
 }
 
+export const fixtureShelf = (slugs: string[]) => slugs.flatMap((slug) => {
+  const c = cards.find((x) => x.slug === slug), n = fixturePerfume(slug)?.notes;
+  return c && n ? [{ ...c, notes: [...n.top, ...n.heart, ...n.base, ...n.general] }] : [];
+});
+
 export const fixtureSlugs = () => data.perfumes.map((p) => p.slug);
 
 export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {

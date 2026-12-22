@@ -4,7 +4,7 @@ import { useSyncExternalStore } from "react";
 
 const noop = () => () => {};
 /** Supabase keeps the session in a cookie named sb-<project>-auth-token (split into .0, .1… when long). */
-const hasSessionCookie = () => /(?:^|;\s*)sb-[^=]+-auth-token(?:\.\d+)?=/.test(document.cookie);
+export const hasSessionCookie = () => /(?:^|;\s*)sb-[^=]+-auth-token(?:\.\d+)?=/.test(document.cookie);
 
 /**
  * Stands in for the account link while the server checks the session, which can take a moment.

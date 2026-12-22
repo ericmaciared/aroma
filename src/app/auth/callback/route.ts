@@ -16,5 +16,5 @@ export async function GET(request: Request) {
 }
 
 function safeNext(next: string | null) {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/account";
+  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/shelf";
 }

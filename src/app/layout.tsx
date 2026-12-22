@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
-import { AccountGuess, FieldMemory, Nav, NavAccount, NavPending } from "@/components/ui";
+import { AccountGuess, FieldMemory, Nav, NavAccount } from "@/components/ui";
+import { ShelfGuess, ShelfLink } from "@/components/shelf";
 import { Footer } from "@/components/site";
 import { DevBar } from "@/components/dev";
 import { SITE_URL } from "@/lib/site";
@@ -28,17 +29,27 @@ export const viewport: Viewport = {
   ],
 };
 
-async function AuthLink() {
+const readUser = cache(async () => {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  return <NavAccount signedIn={!!data?.claims} />;
+  return data?.claims?.sub ?? null;
+});
+
+/** The footer's account link. */
+async function AuthLink() {
+  return <NavAccount signedIn={!!(await readUser())} />;
+}
+
+/** The nav's shelf link, which also tells the shelf whose it is. */
+async function MyShelf() {
+  return <ShelfLink user={await readUser()} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${manrope.variable} ${instrument.variable}`}>
       <body>
-        <Nav account={<Suspense fallback={<NavPending />}><AuthLink /></Suspense>} />
+        <Nav account={<Suspense fallback={<ShelfGuess />}><MyShelf /></Suspense>} />
         {children}
         <Footer account={<Suspense fallback={<AccountGuess />}><AuthLink /></Suspense>} />
         <FieldMemory />

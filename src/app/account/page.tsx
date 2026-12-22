@@ -20,7 +20,7 @@ export default function AccountPage(props: PageProps<"/account">) {
   );
 }
 
-const STAT_LABELS = ["followers", "following", "in collection", "reviews"] as const;
+const STAT_LABELS = ["followers", "following", "on your shelf", "reviews"] as const;
 
 /** The account page's shape while the session and profile load: same headings and fields, ghosted values. */
 function AccountSkeleton() {
@@ -59,7 +59,7 @@ async function Content({ searchParams }: PageProps<"/account">) {
     supabase.from("profiles").select("username, display_name, bio").eq("id", claims.sub).single(),
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("following_id", claims.sub),
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", claims.sub),
-    supabase.from("collection_items").select("*", { count: "exact", head: true }).eq("user_id", claims.sub),
+    supabase.from("collection_items").select("*", { count: "exact", head: true }).eq("user_id", claims.sub).eq("status", "have"),
     supabase.from("reviews").select("*", { count: "exact", head: true }).eq("user_id", claims.sub),
   ]);
 
@@ -76,6 +76,8 @@ async function Content({ searchParams }: PageProps<"/account">) {
           <div key={label}><span className="big">{n}</span><span className="mute">{label}</span></div>
         ))}
       </div>
+
+      <div className="row"><Link href="/shelf" className="button">See your shelf</Link></div>
 
       {sp.saved && <p className="notice">Profile saved.</p>}
       {typeof sp.error === "string" && <p className="notice error">{sp.error}</p>}

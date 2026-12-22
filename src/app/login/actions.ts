@@ -27,7 +27,7 @@ export async function signIn(form: FormData) {
   // they say "Account" straight away. refresh() leaves the cached catalogue alone.
   refresh();
   const next = field(form, "next");
-  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/account");
+  redirect(next.startsWith("/") && !next.startsWith("//") ? next : "/shelf");
 }
 
 export async function signUp(form: FormData) {
