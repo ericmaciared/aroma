@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { getShelfPerfumes, listPerfumeSlugs } from "@/lib/catalog";
+import { getHome, getShelfPerfumes, listPerfumeSlugs } from "@/lib/catalog";
 import { SHELF_BATCH } from "@/lib/shelf/types";
 import { Sizes } from "./Sizes";
 
@@ -15,5 +15,6 @@ async function samples() {
 
 /** The shelf with sample collections, from none to hundreds, to check how it looks at each size. */
 export default async function ShelfSizes() {
-  return <Sizes perfumes={await samples()} />;
+  const [perfumes, { accords }] = await Promise.all([samples(), getHome()]);
+  return <Sizes perfumes={perfumes} catalogue={accords} />;
 }

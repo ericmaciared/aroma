@@ -1,43 +1,65 @@
-.wall { position: relative; isolation: isolate; overflow: clip; padding-bottom: var(--space-6); background: var(--color-wall); color: var(--color-on-field); }
-.head { padding: clamp(24px, 4vh, 48px) var(--layout-gutter) var(--space-6); }
+.wall { position: relative; isolation: isolate; overflow: clip; padding-bottom: var(--space-5); background: var(--color-wall); color: var(--color-on-field); }
+/* The wall is light in both themes, so its loading lines are too. */
+.wall :global(.pulse) { background: color-mix(in srgb, var(--color-on-field) 22%, transparent); }
+
+/* What the collection is like */
+.head { display: grid; grid-template: "say coverage" 1fr "find coverage" auto / minmax(0, 1fr) minmax(0, 480px); gap: var(--space-5) var(--space-7); padding: clamp(24px, 4vh, 48px) var(--layout-gutter) var(--space-5); }
+.head > section { grid-area: coverage; }
+.say { grid-area: say; }
 .title { font-family: var(--type-hero-family); font-size: var(--type-hero-size); font-weight: var(--type-hero-weight); line-height: var(--type-hero-leading); letter-spacing: var(--type-hero-tracking); }
 .line { min-height: 1.25em; margin-top: var(--space-3); font-family: var(--type-title-family); font-size: clamp(18px, 1vw + 14px, 26px); font-style: italic; line-height: 1.25; }
-.ghostLine { width: 14em; max-width: 100%; height: 1em; }
-/* The wall is light in both themes, so its loading lines are too. */
-.line .ghostLine, .caption i { background: color-mix(in srgb, var(--color-on-field) 22%, transparent); }
+.line i { width: 14em; max-width: 100%; height: 1.1em; }
+.gaps { min-height: 1.5em; margin-top: var(--space-2); font-size: var(--type-small-size); line-height: 1.5; }
+.gaps i { width: 18em; max-width: 100%; height: 1.2em; }
+.gaps a { text-underline-offset: 3px; }
+.find { grid-area: find; width: 100%; max-width: 340px; min-height: calc(var(--layout-tap) + var(--space-1)); padding-inline: var(--space-4); border: 0; border-radius: var(--radius-pill); background: rgb(255 255 255 / 0.6); color: inherit; color-scheme: light; }
+.find::placeholder { color: inherit; opacity: 0.7; }
+@media (max-width: 900px) { .head { grid-template: "say" "coverage" "find" / minmax(0, 1fr); } .find { max-width: none; } }
 
-/* Rows have one height, so the ledges can be drawn once behind them all, from wall to wall. */
-.ledges {
-  --bottle: 168px; --caption: 100px; --cell: 140px; --row: calc(var(--bottle) + var(--caption));
-  position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--cell), 1fr)); grid-auto-rows: var(--row);
-  margin: 0 var(--layout-gutter); padding: 0; list-style: none;
+/*
+ * A few bottles are a little taller than --bottle, so the brand's name keeps clear of their caps.
+ * Brands stand side by side while they fit on a ledge, and a bigger one carries on to the next.
+ * Rows have one height, so each brand can draw its ledges from wall to wall and they meet its neighbours'.
+ */
+.brands {
+  --cols: 9; --bottle: 164px; --caption: 98px; --label: 66px; --row: calc(var(--bottle) + var(--caption));
+  display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); margin-inline: var(--layout-gutter);
 }
-@media (max-width: 640px) { .ledges { --bottle: 118px; --caption: 104px; --cell: 100px; } }
-.ledges::before { content: ""; position: absolute; z-index: -1; inset: 0 calc(var(--layout-gutter) * -1); background: repeating-linear-gradient(transparent 0 var(--bottle), rgb(255 255 255 / 0.85) 0, rgb(255 255 255 / 0.35) calc(var(--bottle) + 7px), transparent 0 var(--row)); }
-/* Until the number of bottles is known, only the first ledge shows. */
-.ledges[data-one] { height: var(--row); overflow-y: clip; }
+@media (min-width: 1701px) { .brands { --cols: 11; } }
+@media (max-width: 1360px) { .brands { --cols: 8; } }
+@media (max-width: 1200px) { .brands { --cols: 6; } }
+@media (max-width: 900px) { .brands { --cols: 5; --bottle: 136px; } }
+@media (max-width: 640px) { .brands { --cols: 4; --bottle: 124px; --caption: 108px; } }
+@media (max-width: 480px) { .brands { --cols: 3; --bottle: 118px; } }
+.brand { grid-column: span min(var(--n), var(--cols)); }
+.name { display: flex; align-items: end; height: var(--label); padding: 0 var(--space-1) 26px; font: inherit; font-size: 15px; font-weight: 600; line-height: 1.2; letter-spacing: 0; }
+.name i { width: 6em; height: 1em; }
+.count { font-weight: 400; opacity: 0.75; }
+.bottles { position: relative; display: grid; grid-template-columns: repeat(min(var(--n), var(--cols)), minmax(0, 1fr)); grid-auto-rows: var(--row); margin: 0; padding: 0; list-style: none; }
+.bottles::before { --edge: color-mix(in srgb, var(--color-wall) 20%, #ffffff); content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: repeating-linear-gradient(transparent 0 var(--bottle), var(--edge) 0, color-mix(in srgb, var(--color-wall) 60%, #ffffff) calc(var(--bottle) + 7px), transparent 0 var(--row)); }
+/* Until the brands are known, only the first ledge shows. */
+.brands[data-one] { height: calc(var(--label) + var(--row)); overflow-y: clip; }
 
-.ledges li > a { display: block; height: 100%; color: inherit; text-decoration: none; }
-.bottle { position: relative; display: block; height: var(--bottle); transform-origin: 50% 100%; }
-.caption { display: grid; align-content: start; gap: 2px; padding: calc(var(--space-3) + 7px) var(--space-1) 0; font-size: 13px; line-height: 1.3; text-align: center; }
-.house { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: 0.75; }
-.name { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; font-weight: 600; text-wrap: balance; }
-.strength { font-weight: 400; }
-.caption i { justify-self: center; width: 45%; height: 11px; margin-block: 3px; }
-.caption i + i { width: 70%; }
+.bottles a { display: block; height: 100%; color: inherit; text-decoration: none; }
+.bottles a:focus-visible { outline-color: currentColor; }
+.bottle { position: relative; display: block; height: var(--bottle); }
+.caption { display: block; padding: calc(var(--space-2) + 9px) var(--space-1) 0; font-size: 13px; font-weight: 500; line-height: 1.3; text-align: center; overflow-wrap: break-word; }
+.caption > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance; }
+.caption i { width: 70%; height: 12px; margin: 3px auto; }
+.strength { font-weight: 400; opacity: 0.75; }
 
-/* Pointing at a bottle picks it out where it stands: it rises, its scent lights up around it, and the rest step back. */
-.bottle, .caption { transition: transform var(--dur-move) var(--ease-liquid), opacity var(--dur-move) var(--ease-move); }
+@media (max-width: 640px) { .caption > span { -webkit-line-clamp: 4; } }
+
+/* Pointing at a bottle: it rises and its scent lights up behind it. Only the image moves, so the light stays behind the names. */
+.bottle [data-frame] { transition: transform var(--dur-move) var(--ease-liquid); }
 .bottle [data-glow] { transition: opacity var(--dur-move) var(--ease-move), scale var(--dur-liquid) var(--ease-liquid); }
 @media (hover: hover) {
-  .ledges:has(a:hover) a:not(:hover) :is(.bottle, .caption) { opacity: 0.35; }
-  .ledges a:hover .bottle { transform: translateY(-8px) scale(1.1); }
-  .ledges a:hover [data-glow] { opacity: 1; scale: 1.25; }
+  .bottles a:hover [data-frame] { transform: translateY(-8px) scale(1.12); }
+  .bottles a:hover [data-glow] { opacity: 1; scale: 1.25; }
+  .bottles a:hover .caption > span { text-decoration: underline; text-underline-offset: 3px; }
 }
-.ledges a:focus-visible { outline-color: currentColor; }
 
-/* The first ledge with nothing on it. */
-.empty { grid-column: 1 / -1; display: grid; align-content: center; justify-items: start; gap: var(--space-4); height: var(--bottle); }
+.action { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-4) var(--layout-gutter) var(--space-7); }
 /* The site's button follows the theme; on the wall it keeps its light-theme look. */
-.ledges .empty > a { display: inline-flex; height: auto; background: var(--color-on-field); border-color: var(--color-on-field); color: #ffffff; }
+.action a { background: var(--color-on-field); border-color: var(--color-on-field); color: #ffffff; }
 .error { margin: var(--space-4) var(--layout-gutter); }

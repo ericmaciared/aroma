@@ -18,12 +18,14 @@ export type ShelfState = {
   ready: boolean;
   /** When each perfume was added, in ms, by slug. */
   items: Record<string, number>;
+  /** House names by slug, which come with the collection: enough to lay out the shelf before its bottles load. */
+  houses: Record<string, string>;
   /** Perfumes by slug as they load; null for one that is no longer in the catalogue. */
   details: Record<string, PerfumeCard | null>;
   error: string | null;
 };
 
-const INITIAL: ShelfState = { user: undefined, ready: false, items: {}, details: {}, error: null };
+const INITIAL: ShelfState = { user: undefined, ready: false, items: {}, houses: {}, details: {}, error: null };
 let state = INITIAL;
 const listeners = new Set<() => void>();
 function set(patch: Partial<ShelfState>) {
@@ -75,13 +77,14 @@ async function load(user: string) {
   try {
     const asked = takeAsked();
     if (asked) await add(user, asked);
-    const { data } = ok(await db().from("collection_items").select("created_at, perfume:perfumes!inner(id, slug)").eq("user_id", user).eq("status", "have"));
-    const items: ShelfState["items"] = {};
-    for (const r of (data ?? []) as unknown as { created_at: string; perfume: { id: number; slug: string } }[]) {
+    const { data } = ok(await db().from("collection_items").select("created_at, perfume:perfumes!inner(id, slug, house:houses!inner(name))").eq("user_id", user).eq("status", "have"));
+    const items: ShelfState["items"] = {}, houses: ShelfState["houses"] = {};
+    for (const r of (data ?? []) as unknown as { created_at: string; perfume: { id: number; slug: string; house: { name: string } } }[]) {
       ids.set(r.perfume.slug, r.perfume.id);
       items[r.perfume.slug] = Date.parse(r.created_at);
+      houses[r.perfume.slug] = r.perfume.house.name;
     }
-    if (state.user === user) set({ items, ready: true });
+    if (state.user === user) set({ items, houses, ready: true });
   } catch (e) {
     console.error("Collection failed to load:", e);
     if (state.user === user) set({ error: "Your collection didn't load. Refresh the page to try again." });
@@ -156,7 +159,7 @@ async function loadDetails(slugs: string[]) {
 
 /** The newest `limit` bottles in the collection, newest first, once they have all loaded. */
 export function useCollection(limit = Infinity) {
-  const { user, ready, items, details, error } = useShelf();
+  const { user, ready, items, houses, details, error } = useShelf();
   const slugs = useMemo(() => Object.keys(items).sort((a, b) => items[b] - items[a]).slice(0, limit), [items, limit]);
   useEffect(() => { if (slugs.length) void loadDetails(slugs); }, [slugs]);
   const loaded = ready && slugs.every((s) => s in details);
@@ -164,5 +167,10 @@ export function useCollection(limit = Infinity) {
     () => (loaded ? slugs.flatMap((s) => details[s] ?? []) : []),
     [loaded, slugs, details],
   );
-  return { user, perfumes, /** How many there are, known before the bottles load. */ total: ready ? Object.keys(items).length : undefined, waiting: !error && user !== null && !loaded, error };
+  return {
+    user, perfumes, error,
+    waiting: !error && user !== null && !loaded,
+    /** The house of every bottle there is, known before the bottles load. */
+    houses: useMemo(() => (ready ? Object.keys(items).map((s) => houses[s] ?? "") : undefined), [ready, items, houses]),
+  };
 }

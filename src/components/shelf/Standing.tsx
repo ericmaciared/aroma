@@ -12,7 +12,7 @@ export function Standing({ perfume: p, sizes }: { perfume?: PerfumeCard; sizes?:
   return (
     <span className={styles.standing} aria-hidden>
       {p?.accords[0] && <i className={styles.glow} style={{ color: accordColor(p.accords[0].key) }} data-glow />}
-      <span className={styles.frame}>
+      <span className={styles.frame} data-frame>
         {p ? <BottleImage src={p.image} initial={p.house.name.charAt(0)} alt="" width={720} height={900} sizes={sizes} /> : <BottleSilhouette variant="ghost" />}
       </span>
     </span>

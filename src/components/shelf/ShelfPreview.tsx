@@ -9,9 +9,10 @@ const FIT = 5;
 
 /** The shelf on the account page: the last few bottles added, on one lit ledge. It opens the whole shelf. */
 export function ShelfPreview() {
-  const { perfumes, total = 0, waiting, error } = useCollection(FIT);
+  const { perfumes, houses, waiting, error } = useCollection(FIT);
   if (waiting) return <ShelfPreviewGhost />;
   if (error && !perfumes.length) return <p className="notice error" role="alert">{error}</p>;
+  const total = houses?.length ?? 0;
   return (
     <Link href="/account/shelf" className={styles.card}>
       <span className={styles.head}><span className={styles.title}>Your <em>shelf</em></span><span>{total > perfumes.length ? `See all ${total}` : "Open"}</span></span>
