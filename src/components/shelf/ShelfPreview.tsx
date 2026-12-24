@@ -1,35 +1,50 @@
 "use client";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { useCollection } from "@/lib/shelf/store";
 import { Standing } from "./Standing";
 import styles from "./ShelfPreview.module.css";
 
-/** How many bottles the card holds. */
-const FIT = 5;
+/** How many bottles the widest row holds. Narrower ones hide the last few. */
+const FIT = 8;
 
-/** The shelf on the account page: the last few bottles added, on one lit ledge. It opens the whole shelf. */
+const Section = ({ link, children }: { link?: ReactNode; children: ReactNode }) => (
+  <section className={styles.section} aria-labelledby="shelf-title"><div className={styles.head}><h2 id="shelf-title">Shelf</h2>{link}</div>{children}</section>
+);
+
+/** The shelf on the account page: one lit row of the last bottles added, with a link to all of them. */
 export function ShelfPreview() {
   const { perfumes, labels, waiting, error } = useCollection(FIT);
   if (waiting) return <ShelfPreviewGhost />;
-  if (error && !perfumes.length) return <p className="notice error" role="alert">{error}</p>;
-  const total = labels?.length ?? 0;
+  if (error && !perfumes.length) return <Section><p className="notice error" role="alert">{error}</p></Section>;
+  if (!perfumes.length)
+    return <Section><div className={styles.empty}><p>Keep the bottles you own in one place.</p><Link href="/search" className="button">Add your first bottle</Link></div></Section>;
   return (
-    <Link href="/account/shelf" className={styles.card}>
-      <span className={styles.head}><span className={styles.title}>Your <em>shelf</em></span><span>{total > perfumes.length ? `See all ${total}` : "Open"}</span></span>
-      <span className={styles.ledge}>
-        {perfumes.map((p) => <span key={p.slug} className={styles.slot}><Standing perfume={p} sizes="180px" /></span>)}
-        {!perfumes.length && <span className={styles.empty}>Nothing on it yet. Add a perfume from its page.</span>}
-      </span>
-    </Link>
+    <Section link={<Link href="/account/shelf">See all {labels?.length}</Link>}>
+      <ul className={styles.row}>
+        {perfumes.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/perfume/${p.slug}`}>
+              <span className={styles.bottle}><Standing perfume={p} sizes="180px" /></span>
+              <span className={styles.brand}>{p.house.name}</span>
+              <span className={styles.name}>{p.name}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </Section>
   );
 }
 
-/** The same card with bottle shapes in the bottles' places, while the collection loads. */
+/** The same row with bottle shapes in the bottles' places, while the collection loads. */
 export function ShelfPreviewGhost() {
   return (
-    <div className={styles.card} aria-hidden>
-      <span className={styles.head}><span className={styles.title}>Your <em>shelf</em></span></span>
-      <span className={styles.ledge}>{Array.from({ length: FIT }, (_, i) => <span key={i} className={styles.slot}><Standing /></span>)}</span>
-    </div>
+    <Section>
+      <ul className={styles.row} aria-hidden>
+        {Array.from({ length: FIT }, (_, i) => (
+          <li key={i}><span className={styles.bottle}><Standing /></span><i className="ghost-line pulse" /><i className="ghost-line pulse" /></li>
+        ))}
+      </ul>
+    </Section>
   );
 }

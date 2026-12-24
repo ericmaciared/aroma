@@ -1,0 +1,15 @@
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-3) var(--space-5); }
+.head h2 { margin: 0; }
+.head input { flex: 0 1 340px; padding-inline: var(--space-4); border-radius: var(--radius-pill); }
+.status:not(:empty) { padding-top: var(--space-4); }
+/* On the wall, like the shelf, so dark bottles show in the dark theme too. */
+.list { display: grid; grid-auto-flow: column; grid-auto-columns: 124px; justify-content: start; min-height: 236px; margin: var(--space-5) 0 var(--space-2); padding: var(--space-3); border-radius: var(--radius-lg); background: var(--color-wall); color: var(--color-on-field); overflow-x: auto; list-style: none; }
+.list button { display: flex; flex-direction: column; gap: 2px; width: 100%; height: 100%; padding: 14px 6px 10px; border: 0; border-radius: var(--radius-md); background: none; color: inherit; font: inherit; font-size: 13px; line-height: 1.3; text-align: center; text-wrap: balance; cursor: pointer; }
+.list button:focus-visible { outline-offset: -2px; }
+.list button[aria-pressed="true"] { background: rgb(255 255 255 / 0.55); }
+.bottle { --bottle: 104px; position: relative; isolation: isolate; display: block; flex: none; height: var(--bottle); margin-bottom: 14px; }
+.bottle [data-glow] { display: none; }
+.brand { opacity: 0.75; }
+.name { font-weight: 600; }
+.remove { min-height: var(--layout-tap); padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: var(--type-small-size); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
+@media (max-width: 640px) { .head input { flex: 1 1 100%; } }
