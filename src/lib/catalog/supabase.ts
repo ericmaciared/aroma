@@ -122,6 +122,12 @@ export async function supabaseRelated(p: PerfumeCard, limit: number): Promise<Pe
   return (rows as unknown as CardRow[]).map(toCard);
 }
 
+/** Cards for the perfumes on someone's shelf, in no particular order. */
+export async function supabaseShelf(slugs: string[]): Promise<PerfumeCard[]> {
+  const db = catalogClient()!;
+  return (check(await db.from("perfumes").select(CARD).in("slug", slugs)) as unknown as CardRow[]).map(toCard);
+}
+
 /** Every perfume with a bottle image, most rated first, for the scent map. */
 export async function supabaseAll(): Promise<PerfumeCard[]> {
   const db = catalogClient()!;

@@ -9,6 +9,7 @@ import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
 import { entityHref, getPerfume, getRelated, listPerfumeSlugs, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { AddToCollection } from "@/components/shelf";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
@@ -105,6 +106,8 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           {p.perfumers.length > 0 && (
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={entityHref("perfumer", x.slug)}>{x.name}</Link></span>)}</p>
           )}
+
+          <AddToCollection slug={p.slug} name={p.name} />
         </div>
       </main>
       <Suspense fallback={null}><DevPerfume perfume={p} /></Suspense>

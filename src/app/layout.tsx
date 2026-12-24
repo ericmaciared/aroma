@@ -1,8 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Suspense } from "react";
+import { cache, Suspense } from "react";
 import { Instrument_Serif, Manrope } from "next/font/google";
 import { createClient } from "@/lib/supabase/server";
 import { AccountGuess, FieldMemory, Nav, NavAccount, NavPending } from "@/components/ui";
+import { ShelfUser } from "@/components/shelf";
 import { Footer } from "@/components/site";
 import { DevBar } from "@/components/dev";
 import { SITE_URL } from "@/lib/site";
@@ -28,10 +29,19 @@ export const viewport: Viewport = {
   ],
 };
 
-async function AuthLink() {
+const readUser = cache(async () => {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
-  return <NavAccount signedIn={!!data?.claims} />;
+  return data?.claims?.sub ?? null;
+});
+
+async function AuthLink() {
+  return <NavAccount signedIn={!!(await readUser())} />;
+}
+
+/** Tells the collection in the browser whose it is. */
+async function CollectionOwner() {
+  return <ShelfUser user={await readUser()} />;
 }
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -42,6 +52,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {children}
         <Footer account={<Suspense fallback={<AccountGuess />}><AuthLink /></Suspense>} />
         <FieldMemory />
+        <Suspense fallback={null}><CollectionOwner /></Suspense>
         <Suspense fallback={null}><DevBar /></Suspense>
       </body>
     </html>

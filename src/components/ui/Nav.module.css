@@ -9,3 +9,5 @@
 .account { display: grid; }
 .account::before { content: "Account"; grid-area: 1 / 1; visibility: hidden; padding: 10px 12px; font-size: 15px; white-space: nowrap; }
 .account > * { grid-area: 1 / 1; justify-self: center; }
+/* Small phones: every link fits without scrolling sideways. */
+@media (max-width: 480px) { .nav { gap: var(--space-1); } .links { gap: 0; } .links a, .pending, .account::before { padding: 10px 7px; font-size: 14px; } }
