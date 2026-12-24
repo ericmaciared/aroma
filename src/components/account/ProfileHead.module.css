@@ -4,12 +4,10 @@
 /* With a panel open the ledge steps back, so what's being changed stays in view. */
 .hero[data-open] { --stage: clamp(200px, 34svh, 330px); }
 
-/* The colours fade out at the bottom, into the shelf's wall. */
+/* The colours fade out at the bottom, into the shelf's wall. Until a signature is chosen they're three pale ones. */
 .field { position: absolute; inset: 0; z-index: -2; mask-image: linear-gradient(#000 62%, transparent); }
 .field > div { position: absolute; inset: -12%; }
-.field i { --a: var(--accord-powdery); --b: var(--accord-citrus); --c: var(--accord-rose); position: absolute; inset: 0; background: radial-gradient(circle at 74% 38%, color-mix(in srgb, var(--c), #ffffff 35%) 0, transparent 40%), radial-gradient(circle at 12% 80%, var(--b) 0, transparent 58%), linear-gradient(150deg, color-mix(in srgb, var(--a), #ffffff 55%) 0%, var(--a) 52%, color-mix(in srgb, var(--a), var(--c) 55%) 100%); }
-/* Nothing chosen yet: three pale colours, waiting. */
-.field i:not([style]) { opacity: 0.45; }
+.field i { --a: color-mix(in srgb, var(--accord-powdery) 50%, var(--color-wall)); --b: color-mix(in srgb, var(--accord-citrus) 50%, var(--color-wall)); --c: color-mix(in srgb, var(--accord-rose) 50%, var(--color-wall)); position: absolute; inset: 0; background: radial-gradient(circle at 74% 38%, color-mix(in srgb, var(--c), #ffffff 35%) 0, transparent 40%), radial-gradient(circle at 12% 80%, var(--b) 0, transparent 58%), linear-gradient(150deg, color-mix(in srgb, var(--a), #ffffff 55%) 0%, var(--a) 52%, color-mix(in srgb, var(--a), var(--c) 55%) 100%); }
 @media (prefers-reduced-motion: no-preference) { .field i:not([data-under]) { animation: wash calc(var(--dur-liquid) * 2) var(--ease-liquid) both; } }
 @keyframes wash { from { opacity: 0; } }
 

@@ -126,11 +126,14 @@ function fit(name: string) {
 /** The signature's colours. A new one washes in over the last, so the page never blinks back to the bare wall. */
 function Field({ signature }: { signature: PerfumeCard | null | undefined }) {
   const [now, setNow] = useState(signature);
-  const [before, setBefore] = useState<typeof signature>(null);
+  const [before, setBefore] = useState<typeof signature>();
   if (now?.slug !== signature?.slug) { setBefore(now); setNow(signature); }
   return (
     <div className={styles.field} aria-hidden>
-      <div className="drift">{[before, now].map((p, i) => <i key={i ? p?.slug ?? "none" : `under-${p?.slug}`} data-under={!i || undefined} style={p ? fieldColors(p) : undefined} />)}</div>
+      <div className="drift">
+        {before !== undefined && <i data-under style={before ? fieldColors(before) : undefined} />}
+        <i key={now?.slug ?? "none"} style={now ? fieldColors(now) : undefined} />
+      </div>
     </div>
   );
 }
