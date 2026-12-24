@@ -11,7 +11,6 @@ export function Sizes({ perfumes, catalogue }: { perfumes: PerfumeCard[]; catalo
   const [size, setSize] = useState(8);
   const [loading, setLoading] = useState(false);
   const sample = useMemo(() => perfumes.slice(0, size), [perfumes, size]);
-  const houses = useMemo(() => sample.map((p) => p.house.name), [sample]);
   return (
     <main>
       <div className={styles.bar} role="group" aria-label="Sample collection">
@@ -19,7 +18,7 @@ export function Sizes({ perfumes, catalogue }: { perfumes: PerfumeCard[]; catalo
         {SIZES.map((n) => <button key={n} type="button" aria-pressed={n === size} onClick={() => setSize(n)}>{n}</button>)}
         <button type="button" aria-pressed={loading} onClick={() => setLoading(!loading)}>Loading</button>
       </div>
-      <Shelf perfumes={sample} catalogue={catalogue} loading={loading} houses={houses} />
+      <Shelf perfumes={sample} catalogue={catalogue} loading={loading} labels={sample} />
     </main>
   );
 }

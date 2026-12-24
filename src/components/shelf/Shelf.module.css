@@ -10,42 +10,28 @@
 .find::placeholder { color: inherit; opacity: 0.7; }
 @media (max-width: 640px) { .find { flex: 1 1 100%; } }
 
-/*
- * Brands stand side by side as groups with a little space between them, and a big one carries on to the next ledge.
- * A group is as wide as its bottles or its name, whichever is wider, so names always fit on one line.
- * Rows have one height, so each group can draw its ledges from wall to wall and they meet its neighbours'.
- */
-.brands { container-type: inline-size; margin: var(--space-5) var(--layout-gutter) 0; }
-.groups {
-  --cols: 9; --bottle: 164px; --caption: 98px; --label: 74px; --row: calc(var(--bottle) + var(--caption)); --cell: calc(100cqi / var(--cols));
-  display: flex; flex-wrap: wrap; column-gap: var(--space-6);
-}
-@media (min-width: 1701px) { .groups { --cols: 11; } }
-@media (max-width: 1360px) { .groups { --cols: 8; } }
-@media (max-width: 1200px) { .groups { --cols: 6; } }
-@media (max-width: 900px) { .groups { --cols: 5; --bottle: 136px; } }
-@media (max-width: 640px) { .groups { --cols: 4; --bottle: 124px; --caption: 108px; column-gap: 0; } }
-@media (max-width: 480px) { .groups { --cols: 3; --bottle: 118px; } }
-.brand { flex: none; max-width: 100%; }
-/* A few bottles are a little taller than --bottle, so the name keeps clear of their caps. */
-.name { height: var(--label); padding: 0 var(--space-3) 28px; display: flex; align-items: end; font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
-.name > span { overflow: hidden; text-overflow: ellipsis; }
-.name i { width: 6em; height: 1em; }
-.count { font-family: var(--font-sans); font-size: 13px; letter-spacing: 0; opacity: 0.75; }
-.bottles { position: relative; display: grid; grid-template-columns: repeat(min(var(--n), var(--cols)), var(--cell)); grid-auto-rows: var(--row); margin: 0; padding: 0; list-style: none; }
-.bottles::before { --edge: color-mix(in srgb, var(--color-wall) 20%, #ffffff); content: ""; position: absolute; z-index: -1; inset: 0 -100vw; background: repeating-linear-gradient(transparent 0 var(--bottle), var(--edge) 0, color-mix(in srgb, var(--color-wall) 60%, #ffffff) calc(var(--bottle) + 7px), transparent 0 var(--row)); }
-/* Until the brands are known, only the first ledge shows. */
-.groups[data-one] { height: calc(var(--label) + var(--row)); overflow-y: clip; }
+/* One even grid. A row is as tall as its longest name needs, and every bottle draws its ledge from wall to wall, so they meet as one. */
+.bottles { --cols: 9; --bottle: 164px; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); row-gap: 44px; margin: 44px var(--layout-gutter) var(--space-6); padding: 0; list-style: none; }
+@media (min-width: 1701px) { .bottles { --cols: 11; } }
+@media (max-width: 1360px) { .bottles { --cols: 8; } }
+@media (max-width: 1200px) { .bottles { --cols: 6; } }
+@media (max-width: 900px) { .bottles { --cols: 5; --bottle: 136px; } }
+@media (max-width: 640px) { .bottles { --cols: 4; --bottle: 124px; } }
+@media (max-width: 480px) { .bottles { --cols: 3; --bottle: 118px; } }
+/* Until it's known what's coming, only the first ledge shows. */
+.bottles[data-one] { grid-template-rows: auto; grid-auto-rows: 0; row-gap: 0; overflow-y: clip; overflow-clip-margin: 0; }
+.bottles li { position: relative; }
+.bottles li::before { content: ""; position: absolute; z-index: -1; top: var(--bottle); left: -100vw; right: -100vw; height: 7px; background: linear-gradient(color-mix(in srgb, var(--color-wall) 20%, #ffffff), color-mix(in srgb, var(--color-wall) 60%, #ffffff)); }
 
 .bottles a { display: block; height: 100%; color: inherit; text-decoration: none; }
 .bottles a:focus-visible { outline-color: currentColor; }
 .bottle { position: relative; display: block; height: var(--bottle); }
-.caption { display: block; padding: calc(var(--space-2) + 9px) var(--space-1) 0; font-size: 13px; font-weight: 500; line-height: 1.3; text-align: center; overflow-wrap: break-word; }
-.caption > span { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; text-wrap: balance; }
-.caption i { width: 70%; height: 12px; margin: 3px auto; }
-.strength { font-weight: 400; opacity: 0.75; }
-
-@media (max-width: 640px) { .caption > span { -webkit-line-clamp: 4; } }
+.caption { display: grid; gap: 2px; padding: calc(var(--space-2) + 9px) var(--space-1) 0; font-size: 13px; line-height: 1.3; text-align: center; overflow-wrap: break-word; }
+.caption > span { text-wrap: balance; }
+.brand { opacity: 0.75; }
+.name { font-weight: 600; }
+.caption i { justify-self: center; width: 45%; height: 12px; margin-block: 2px; }
+.caption i + i { width: 70%; }
 
 /* Pointing at a bottle: it rises and its scent lights up behind it. Only the image moves, so the light stays behind the names. */
 .bottle [data-frame] { transition: transform var(--dur-move) var(--ease-liquid); }
@@ -53,7 +39,7 @@
 @media (hover: hover) {
   .bottles a:hover [data-frame] { transform: translateY(-8px) scale(1.12); }
   .bottles a:hover [data-glow] { opacity: 1; scale: 1.25; }
-  .bottles a:hover .caption > span { text-decoration: underline; text-underline-offset: 3px; }
+  .bottles a:hover .name { text-decoration: underline; text-underline-offset: 3px; }
 }
 
 .action { display: grid; justify-items: start; gap: var(--space-4); padding: var(--space-4) var(--layout-gutter) var(--space-7); }

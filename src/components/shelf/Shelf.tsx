@@ -1,61 +1,53 @@
 "use client";
 import Link from "next/link";
-import { useMemo, useState, type CSSProperties } from "react";
+import { useMemo, useState } from "react";
 import type { PerfumeCard } from "@/lib/catalog/types";
 import { analyse, type Catalogue } from "@/lib/shelf/analyse";
 import { useCollection } from "@/lib/shelf/store";
+import type { ShelfLabel } from "@/lib/shelf/types";
 import { Profile } from "./Profile";
 import { Standing } from "./Standing";
 import styles from "./Shelf.module.css";
 
 /** The signed-in person's own shelf. */
 export function MyShelf({ catalogue }: { catalogue: Catalogue }) {
-  const { user, perfumes, houses, waiting, error } = useCollection();
+  const { user, perfumes, labels, waiting, error } = useCollection();
   return (
     <>
       {error && <p className={`notice error ${styles.error}`} role="alert">{error}</p>}
-      <Shelf perfumes={perfumes} catalogue={catalogue} loading={waiting} houses={houses} signedOut={user === null} />
+      <Shelf perfumes={perfumes} catalogue={catalogue} loading={waiting} labels={labels} signedOut={user === null} />
     </>
   );
 }
 
-type Brand = { name: string; count: number; bottles: { p: PerfumeCard; /** Shown when the same perfume is there in another strength. */ strength: string | null }[] };
-
-function byBrand(perfumes: PerfumeCard[]): Brand[] {
-  const brands = new Map<string, PerfumeCard[]>();
-  for (const p of perfumes) brands.set(p.house.name, [...(brands.get(p.house.name) ?? []), p]);
-  return [...brands].sort(([a], [b]) => a.localeCompare(b)).map(([name, list]) => ({
-    name, count: list.length,
-    bottles: list.sort((a, b) => a.name.localeCompare(b.name)).map((p) => ({ p, strength: list.some((q) => q !== p && q.name === p.name) ? p.concentration : null })),
-  }));
-}
-
-/** The same places before the bottles have loaded. Until the houses are known too, one ledge of them. */
-function placesFor(houses: string[] | undefined): Brand[] {
-  if (!houses) return [{ name: "", count: ONE_LEDGE, bottles: [] }];
-  const counts = new Map<string, number>();
-  for (const h of houses) counts.set(h, (counts.get(h) ?? 0) + 1);
-  return [...counts].sort(([a], [b]) => a.localeCompare(b)).map(([name, count]) => ({ name, count, bottles: [] }));
-}
-/** Enough to fill a ledge on the widest screen. */
+/** Enough places to fill a ledge on the widest screen, for when it isn't known yet what's coming. */
 const ONE_LEDGE = 11;
 
-const matches = (p: PerfumeCard, words: string[]) => { const text = `${p.name} ${p.house.name}`.toLowerCase(); return words.every((w) => text.includes(w)); };
+const byBrand = (a: ShelfLabel, b: ShelfLabel) => a.house.name.localeCompare(b.house.name) || a.name.localeCompare(b.name);
+const matches = (p: ShelfLabel, words: string[]) => { const text = `${p.name} ${p.house.name}`.toLowerCase(); return words.every((w) => text.includes(w)); };
+const twinKey = (p: ShelfLabel) => `${p.house.name} ${p.name}`;
 
-type ShelfProps = { perfumes: PerfumeCard[]; catalogue: Catalogue; loading?: boolean; /** The house of every bottle that's loading, once known. */ houses?: string[]; signedOut?: boolean };
+type ShelfProps = { perfumes: PerfumeCard[]; catalogue: Catalogue; loading?: boolean; /** What's loading, once known: the shelf is laid out from the names before the bottles arrive. */ labels?: ShelfLabel[]; signedOut?: boolean };
 
-/** A collection: what it smells of, then every bottle on lit ledges, grouped by brand. The same for one bottle or hundreds. */
-export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut = false }: ShelfProps) {
+/** A collection: what it smells of, then every bottle on lit ledges, sorted by brand. The same for one bottle or hundreds. */
+export function Shelf({ perfumes, catalogue, loading = false, labels, signedOut = false }: ShelfProps) {
   const [find, setFind] = useState("");
   const analysis = useMemo(() => (loading ? null : analyse(perfumes, catalogue)), [loading, perfumes, catalogue]);
   const query = find.trim();
-  const brands = useMemo(() => {
-    if (loading) return placesFor(houses);
+  const known: ShelfLabel[] | undefined = loading ? labels : perfumes;
+  const shown = useMemo(() => {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
-    return byBrand(words.length ? perfumes.filter((p) => matches(p, words)) : perfumes);
-  }, [loading, houses, perfumes, query]);
+    return known?.filter((p) => matches(p, words)).sort(byBrand);
+  }, [known, query]);
+  // The same perfume in two strengths needs telling apart: those also show the strength.
+  const twins = useMemo(() => {
+    const seen = new Set<string>(), twice = new Set<string>();
+    for (const p of known ?? []) { const k = twinKey(p); if (seen.has(k)) twice.add(k); seen.add(k); }
+    return twice;
+  }, [known]);
+  const bottles = useMemo(() => new Map(perfumes.map((p) => [p.slug, p])), [perfumes]);
 
-  if (loading ? houses?.length === 0 : !perfumes.length)
+  if (known?.length === 0)
     return (
       <div className={styles.wall}>
         <header className={styles.head}>
@@ -76,27 +68,27 @@ export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut 
       </header>
       <Profile analysis={analysis} places={catalogue.length} />
 
-      <div className={styles.brands}><div className={styles.groups} data-one={(loading && !houses) || undefined}>
-        {brands.map((b) => (
-          <section key={b.name} className={styles.brand} style={{ "--n": b.count } as CSSProperties}>
-            <h2 className={styles.name}>{b.name ? <span>{b.name}{b.count > 1 && <span className={styles.count}> {b.count}</span>}</span> : <i className="ghost-line pulse" />}</h2>
-            <ul className={styles.bottles}>
-              {loading
-                ? Array.from({ length: b.count }, (_, i) => <li key={i} aria-hidden><span className={styles.bottle}><Standing /></span><span className={styles.caption}><i className="ghost-line pulse" /></span></li>)
-                : b.bottles.map(({ p, strength }) => (
-                  <li key={p.slug}>
-                    <Link href={`/perfume/${p.slug}`} title={p.name}>
-                      <span className={styles.bottle}><Standing perfume={p} sizes="240px" /></span>
-                      <span className={styles.caption}><span>{p.name}{strength && <span className={styles.strength}> {strength}</span>}</span></span>
-                    </Link>
-                  </li>
-                ))}
-            </ul>
-          </section>
+      <ul className={styles.bottles} data-one={!shown || undefined}>
+        {shown ? shown.map((p) => (
+          <li key={p.slug}>
+            <Link href={`/perfume/${p.slug}`}>
+              <span className={styles.bottle}><Standing perfume={loading ? undefined : bottles.get(p.slug)} sizes="240px" /></span>
+              <span className={styles.caption}>
+                <span className={styles.brand}>{p.house.name}</span>
+                <span className={styles.name}>{p.name}</span>
+                {p.concentration && twins.has(twinKey(p)) && <span className={styles.brand}>{p.concentration}</span>}
+              </span>
+            </Link>
+          </li>
+        )) : Array.from({ length: ONE_LEDGE }, (_, i) => (
+          <li key={i} aria-hidden>
+            <span className={styles.bottle}><Standing /></span>
+            <span className={styles.caption}><i className="ghost-line pulse" /><i className="ghost-line pulse" /></span>
+          </li>
         ))}
-      </div></div>
-      <p className="sr-only" role="status">{query && !loading && `${brands.reduce((n, b) => n + b.count, 0)} found`}</p>
-      {query && !loading && !brands.length && (
+      </ul>
+      <p className="sr-only" role="status">{query && shown && `${shown.length} found`}</p>
+      {query && shown?.length === 0 && (
         <div className={styles.action}>
           <p>Nothing called &ldquo;{query}&rdquo; in your collection.</p>
           <Link href={`/search?${new URLSearchParams({ q: query })}`} className="button">Look in all perfumes</Link>
