@@ -1,12 +1,12 @@
 export { AccordBars } from "./AccordBars";
 export { BottleCard, BottleCardSkeleton } from "./BottleCard";
-export { BottleImage, BottleSilhouette } from "./Bottle";
+export { BottleImage, BottleSilhouette, CardBottle } from "./Bottle";
 export { Button } from "./Button";
 export { Chip } from "./Chip";
 export { Nav, NavAccount, NavPending } from "./Nav";
 export { ScentField } from "./ScentField";
 export { SearchField } from "./SearchField";
 export { Wordmark } from "./Wordmark";
-export { FieldMemory, rememberedField } from "./FieldMemory";
+export { FieldMemory, rememberedBottle, rememberedField } from "./FieldMemory";
 export { SubmitButton } from "./SubmitButton";
 export { AccountGuess } from "./AccountGuess";

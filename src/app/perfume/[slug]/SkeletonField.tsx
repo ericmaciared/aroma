@@ -1,7 +1,7 @@
 "use client";
 import { usePathname } from "next/navigation";
 import { ViewTransition } from "react";
-import { BottleSilhouette, rememberedField } from "@/components/ui";
+import { BottleSilhouette, CardBottle, rememberedBottle, rememberedField } from "@/components/ui";
 import fieldStyles from "@/components/ui/ScentField.module.css";
 import styles from "./perfume.module.css";
 
@@ -13,11 +13,12 @@ export function SkeletonField() {
   const slug = decodeURIComponent(usePathname().split("/")[2] ?? "");
   const bg = rememberedField(slug);
   if (!bg) return <GhostField />;
+  const bottle = rememberedBottle(slug);
   return (
     <ViewTransition name={`field-${slug}`} share="morph" default="none">
       <div className={`${fieldStyles.field} ${styles.field}`}>
         <div className={`${fieldStyles.layer} drift`} style={{ background: bg }} aria-hidden />
-        <BottleSilhouette variant="ghost" />
+        {bottle ? <CardBottle src={bottle} className={styles.bottle} /> : <BottleSilhouette variant="ghost" />}
       </div>
     </ViewTransition>
   );

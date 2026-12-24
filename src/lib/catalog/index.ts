@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
 import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
-import { supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
+import { catalogClient, supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
 import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
@@ -14,7 +14,7 @@ import { journeyOf } from "./world";
 /**
  * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
  * Chanel fixture until then (or always, with CATALOG_SOURCE=fixture). Results are cached
- * for an hour under the "catalog" tag: call revalidateTag("catalog") after a load.
+ * under the "catalog" tag and refreshed hourly: call revalidateTag("catalog") after a load.
  */
 async function fromSupabase() {
   if (process.env.CATALOG_SOURCE === "fixture") return false;
@@ -29,15 +29,21 @@ async function catalogueReady() {
   return supabaseHasCatalogue();
 }
 
+/**
+ * Refreshed hourly in the background. The long expiry matters for quiet pages: visitors get the copy we
+ * have at once while it refreshes, instead of waiting for the database when nobody came for a day.
+ */
 function cached() {
-  cacheLife("hours");
+  cacheLife({ stale: 300, revalidate: 3600, expire: 30 * 24 * 3600 });
   cacheTag("catalog");
 }
 
 export async function getPerfume(slug: string) {
   "use cache";
   cached();
-  return (await fromSupabase()) ? supabasePerfume(slug) : fixturePerfume(slug);
+  // Finding it proves Supabase has the catalogue, which saves a new server the extra query to check.
+  const found = process.env.CATALOG_SOURCE !== "fixture" && catalogClient() ? await supabasePerfume(slug).catch(() => null) : null;
+  return found ?? ((await fromSupabase()) ? supabasePerfume(slug) : fixturePerfume(slug));
 }
 
 export async function searchPerfumes(query: SearchQuery) {

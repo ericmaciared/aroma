@@ -148,6 +148,14 @@ const MATCH_SLUG = { house: "m.slug", note: "m.note.slug", perfumer: "m.perfumer
 /** Up to this many of an entity's most rated perfumes make its portrait. */
 const SUMMARY_ROWS = 1000;
 
+/** Whether one page's slug is in the catalogue: a single indexed lookup. False when unsure. */
+export async function supabaseHasSlug(kind: "perfume" | EntityKind, slug: string): Promise<boolean> {
+  const db = catalogClient();
+  if (!db) return false;
+  const { data } = await db.from(kind === "perfume" ? "perfumes" : TABLE[kind]).select("slug").eq("slug", slug).maybeSingle();
+  return !!data;
+}
+
 /** Every row of a table, read 1000 at a time (the Data API's page limit). */
 async function everyRow<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
   const rows: T[] = [];

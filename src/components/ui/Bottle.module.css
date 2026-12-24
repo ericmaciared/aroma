@@ -8,6 +8,8 @@
 }
 .ghost[data-done] { opacity: 0; }
 @keyframes bottle-breathe { from { opacity: 0.2; } to { opacity: 0.08; } }
+/* Taking over from the clicked card's bottle: no fade, so the bottle never dims. */
+.swap:not([data-loaded]) { opacity: 0; }
 /* On a plain skeleton card (no colour field yet) the shape uses the page's line colour. */
 .onLine { color: var(--color-ink); }
 
