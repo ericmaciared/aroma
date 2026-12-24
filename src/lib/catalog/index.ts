@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureSearch, fixtureSlugs } from "./fixture";
-import { supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseSlugs } from "./supabase";
+import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
+import { supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
 import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
@@ -56,6 +56,11 @@ export async function getRelated(p: PerfumeCard, limit = 4) {
   "use cache";
   cached();
   return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
+}
+
+/** The perfumes on someone's shelf. Not cached: every shelf is a different list, and it's one query. */
+export async function getShelfPerfumes(slugs: string[]) {
+  return (await fromSupabase()) ? supabaseShelf(slugs) : fixtureShelf(slugs);
 }
 
 /** Every perfume with a bottle, placed on the accord wheel. */

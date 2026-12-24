@@ -1,0 +1,20 @@
+.add { display: grid; justify-items: start; gap: var(--space-2); }
+.pill { display: flex; align-items: center; max-width: 100%; margin-left: calc(var(--space-3) * -1); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--color-mute); font-size: var(--type-small-size); white-space: nowrap; transition: border-color var(--dur-move) var(--ease-move), color var(--dur-snap) var(--ease-snap); }
+.pill[data-open] { border-color: var(--color-line); color: var(--color-ink); }
+@media (hover: hover) { .pill:hover { color: var(--color-ink); } }
+.pill button, .pill a { display: flex; align-items: center; min-height: var(--layout-tap); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
+.pill .main:disabled { cursor: default; }
+.fold a:hover, .fold button:hover { text-decoration: underline; text-underline-offset: 3px; }
+/* 0fr to 1fr animates to the width of the words, whatever they are. */
+.fold { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns var(--dur-liquid) var(--ease-liquid), opacity var(--dur-move) var(--ease-move); }
+.fold[data-open] { grid-template-columns: 1fr; opacity: 1; }
+.fold > span { display: flex; overflow: hidden; }
+.main .fold > span { display: block; }
+.main .fold[data-open] { margin-left: var(--space-2); }
+/* The plus turns and fades as the tick is drawn. */
+.main svg { flex: none; width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.main path { transform-origin: 50% 50%; transition: transform var(--dur-move) var(--ease-move), opacity var(--dur-move) var(--ease-move), stroke-dashoffset var(--dur-liquid) var(--ease-liquid); }
+.main path:last-child { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0; }
+.main svg[data-on] path { transform: rotate(90deg); opacity: 0; }
+.main svg[data-on] path:last-child { transform: none; stroke-dashoffset: 0; opacity: 1; }
+.error { color: var(--color-danger); }

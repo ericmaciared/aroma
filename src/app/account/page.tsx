@@ -6,6 +6,7 @@ import { updateProfile } from "./actions";
 import Link from "next/link";
 import { devAccess } from "@/lib/dev";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
+import { ShelfPreview, ShelfPreviewGhost } from "@/components/shelf";
 import { SubmitButton } from "@/components/ui";
 
 export const metadata = { title: "Your account" };
@@ -33,6 +34,7 @@ function AccountSkeleton() {
           <div key={label}><i className="ghost-line pulse" style={{ width: 36, height: 44 }} /><span className="mute">{label}</span></div>
         ))}
       </div>
+      <ShelfPreviewGhost />
       <h2>Profile</h2>
       <div className="stack-form">
         {["Username", "Display name", "Bio"].map((label) => (
@@ -59,7 +61,7 @@ async function Content({ searchParams }: PageProps<"/account">) {
     supabase.from("profiles").select("username, display_name, bio").eq("id", claims.sub).single(),
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("following_id", claims.sub),
     supabase.from("follows").select("*", { count: "exact", head: true }).eq("follower_id", claims.sub),
-    supabase.from("collection_items").select("*", { count: "exact", head: true }).eq("user_id", claims.sub),
+    supabase.from("collection_items").select("*", { count: "exact", head: true }).eq("user_id", claims.sub).eq("status", "have"),
     supabase.from("reviews").select("*", { count: "exact", head: true }).eq("user_id", claims.sub),
   ]);
 
@@ -76,6 +78,8 @@ async function Content({ searchParams }: PageProps<"/account">) {
           <div key={label}><span className="big">{n}</span><span className="mute">{label}</span></div>
         ))}
       </div>
+
+      <ShelfPreview />
 
       {sp.saved && <p className="notice">Profile saved.</p>}
       {typeof sp.error === "string" && <p className="notice error">{sp.error}</p>}
