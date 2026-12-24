@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
+import { useLean } from "@/components/motion";
 import { BottleImage } from "@/components/ui";
 import styles from "./HeroStage.module.css";
 
@@ -16,31 +17,13 @@ const HOLD_MS = 6500;
 export function HeroStage({ slides, children }: { slides: HeroSlide[]; children: ReactNode }) {
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
-  const stage = useRef<HTMLElement>(null);
+  const stage = useLean<HTMLElement>();
 
   useEffect(() => {
     if (paused || slides.length < 2 || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const id = setInterval(() => { if (!document.hidden) setActive((i) => (i + 1) % slides.length); }, HOLD_MS);
     return () => clearInterval(id);
   }, [paused, slides.length]);
-
-  useEffect(() => {
-    const el = stage.current;
-    if (!el || !matchMedia("(hover: hover) and (prefers-reduced-motion: no-preference)").matches) return;
-    let frame = 0;
-    const onMove = (e: PointerEvent) => {
-      cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const r = el.getBoundingClientRect();
-        el.style.setProperty("--mx", ((e.clientX - r.left) / r.width - 0.5).toFixed(3));
-        el.style.setProperty("--my", ((e.clientY - r.top) / r.height - 0.5).toFixed(3));
-      });
-    };
-    const onLeave = () => { el.style.setProperty("--mx", "0"); el.style.setProperty("--my", "0"); };
-    el.addEventListener("pointermove", onMove);
-    el.addEventListener("pointerleave", onLeave);
-    return () => { cancelAnimationFrame(frame); el.removeEventListener("pointermove", onMove); el.removeEventListener("pointerleave", onLeave); };
-  }, []);
 
   const current = slides[active];
   return (
