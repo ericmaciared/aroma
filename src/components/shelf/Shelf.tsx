@@ -4,7 +4,7 @@ import { useMemo, useState, type CSSProperties } from "react";
 import type { PerfumeCard } from "@/lib/catalog/types";
 import { analyse, type Catalogue } from "@/lib/shelf/analyse";
 import { useCollection } from "@/lib/shelf/store";
-import { Coverage, Gaps } from "./Coverage";
+import { Profile } from "./Profile";
 import { Standing } from "./Standing";
 import styles from "./Shelf.module.css";
 
@@ -44,7 +44,7 @@ const matches = (p: PerfumeCard, words: string[]) => { const text = `${p.name} $
 
 type ShelfProps = { perfumes: PerfumeCard[]; catalogue: Catalogue; loading?: boolean; /** The house of every bottle that's loading, once known. */ houses?: string[]; signedOut?: boolean };
 
-/** A collection: what it's like, then every bottle on lit ledges, grouped by brand. The same for one bottle or hundreds. */
+/** A collection: what it smells of, then every bottle on lit ledges, grouped by brand. The same for one bottle or hundreds. */
 export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut = false }: ShelfProps) {
   const [find, setFind] = useState("");
   const analysis = useMemo(() => (loading ? null : analyse(perfumes, catalogue)), [loading, perfumes, catalogue]);
@@ -59,7 +59,7 @@ export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut 
     return (
       <div className={styles.wall}>
         <header className={styles.head}>
-          <div className={styles.say}><Title /><p className={styles.line}>{signedOut ? "Sign in to see your bottles." : "Nothing on it yet. Find a perfume you own and add it from its page."}</p></div>
+          <div><Title /><p className={styles.line}>{signedOut ? "Sign in to see your bottles." : "Nothing on it yet. Find a perfume you own and add it from its page."}</p></div>
         </header>
         <p className={styles.action}>{signedOut ? <Link href="/login?next=/account/shelf" className="button">Sign in</Link> : <Link href="/search" className="button">Find a perfume</Link>}</p>
       </div>
@@ -68,16 +68,15 @@ export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut 
   return (
     <div className={styles.wall} aria-busy={loading || undefined}>
       <header className={styles.head}>
-        <div className={styles.say}>
+        <div>
           <Title />
-          <p className={styles.line}>{analysis ? `${perfumes.length} ${perfumes.length === 1 ? "bottle" : "bottles"}. ${analysis.line}` : <i className="ghost-line pulse" />}</p>
-          <p className={styles.gaps}>{analysis ? <Gaps {...analysis} /> : <i className="ghost-line pulse" />}</p>
+          <p className={styles.line}>{loading ? <i className="ghost-line pulse" /> : perfumes.length === 1 ? "1 bottle" : `${perfumes.length} bottles`}</p>
         </div>
-        <Coverage analysis={analysis} places={catalogue.length} />
         <input type="search" className={styles.find} value={find} onChange={(e) => setFind(e.target.value)} placeholder="Find a bottle or brand" aria-label="Find in your collection" autoComplete="off" />
       </header>
+      <Profile analysis={analysis} places={catalogue.length} />
 
-      <div className={styles.brands} data-one={(loading && !houses) || undefined}>
+      <div className={styles.brands}><div className={styles.groups} data-one={(loading && !houses) || undefined}>
         {brands.map((b) => (
           <section key={b.name} className={styles.brand} style={{ "--n": b.count } as CSSProperties}>
             <h2 className={styles.name}>{b.name ? <span>{b.name}{b.count > 1 && <span className={styles.count}> {b.count}</span>}</span> : <i className="ghost-line pulse" />}</h2>
@@ -95,7 +94,7 @@ export function Shelf({ perfumes, catalogue, loading = false, houses, signedOut 
             </ul>
           </section>
         ))}
-      </div>
+      </div></div>
       <p className="sr-only" role="status">{query && !loading && `${brands.reduce((n, b) => n + b.count, 0)} found`}</p>
       {query && !loading && !brands.length && (
         <div className={styles.action}>
