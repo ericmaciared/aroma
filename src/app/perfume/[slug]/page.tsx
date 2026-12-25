@@ -10,6 +10,7 @@ import { DevPerfume } from "@/components/dev";
 import { entityHref, getPerfume, getRelated, listPerfumeSlugs, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AddToCollection } from "@/components/shelf";
+import { CountUsage } from "@/components/site";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
@@ -63,6 +64,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+      <CountUsage event="view" subject={p.slug} />
       <main className={styles.page}>
         <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
           <ScentField {...field} drift className={styles.field}>
