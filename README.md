@@ -46,11 +46,12 @@ Open http://localhost:3000.
 
 1. Import this repository in Vercel (**Add New > Project**).
 2. Add the environment variables `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, or connect the Supabase integration from the Vercel Marketplace, which sets them for you.
-3. Deploy, then add the deployment URL to Supabase's redirect URLs (step 1.3).
+3. `vercel.json` runs the server in Dublin (`dub1`), next to the Supabase project in `eu-west-1`. If the database is somewhere else, change it to the [closest Vercel region](https://vercel.com/docs/regions#region-list): every query crosses that distance.
+4. Deploy, then add the deployment URL to Supabase's redirect URLs (step 1.3).
 
 ## Catalogue
 
-The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached under the `catalog` tag and refreshed hourly in the background. The 500 most rated perfume pages are built with each deploy; the others are built and kept on their first visit. Call `revalidateTag("catalog")` after loading new data.
+The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfumes`, `getPerfume`, `getRelated`), cached under the `catalog` tag and refreshed hourly in the background. The 500 most rated perfume pages, and the 250 houses, notes and perfumers of each kind with most perfumes, are built with each deploy; the others are built and kept on their first visit. What is read while a visitor waits (search, the grids on house, note and perfumer pages) uses `"use cache: remote"`, which all of Vercel's servers share. Call `revalidateTag("catalog")` after loading new data.
 
 - **Until Supabase has perfumes**, the pages use `src/lib/catalog/fixture.json`: 10 Chanel perfumes from the scrape, stored as the same table rows Supabase holds. Set `CATALOG_SOURCE=fixture` to force it. Rebuild it with `bun scripts/fixture.mjs <scrape.json> <webp-dir>`.
 - **Once Supabase has perfumes**, it switches over by itself. Search runs in Postgres through the `search_perfumes` function (trigram matching on names, houses and notes).

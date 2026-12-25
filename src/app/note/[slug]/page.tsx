@@ -1,5 +1,5 @@
 import { entityPage } from "@/components/catalog";
 
-const { generateMetadata, Page } = entityPage("note");
-export { generateMetadata };
+const { generateStaticParams, generateMetadata, Page } = entityPage("note");
+export { generateStaticParams, generateMetadata };
 export default Page;
