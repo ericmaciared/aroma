@@ -1,0 +1,127 @@
+# Direction
+
+What Aroma is for, what comes first, and the rules new work follows. Agreed with Eric on 25 December 2026.
+Read this before designing or building a page. When a decision changes, change it here in the same pull request.
+
+Background and evidence: [user journeys](https://claude.ai/artifact/CRauTxQwDUF6QCDYwP1psV) and
+[discovery, home page and statistics](https://claude.ai/artifact/Mt5Fj4CQztAmnt7z1EdA5o) (private to Eric).
+
+## The idea
+
+Aroma is a **directory first**. Someone who knows what they want finds it in seconds. What makes it one of a
+kind starts once they have: a perfume is a place you're in, and you move on from it by smell.
+
+> Find a perfume in seconds, feel what it's like, then follow it somewhere new.
+
+- **Directory first, then personal, then community.** The home page becomes yours once you save a perfume.
+  Community appears only when there is enough activity for it to feel alive.
+- **Never overwhelming.** One perfume on screen at a time, and at most three choices, each with a short reason.
+- **Search is always in reach.** Nobody has to explore to get an answer.
+
+## User journeys
+
+"Today" is the live site on 25 December 2026. Update it when a pull request changes it.
+
+### First
+
+| Journey | Today | What good looks like |
+| --- | --- | --- |
+| Find a perfume whose name I know | Partly | Bottles appear as I type, on any page. Typos are forgiven, and Enter opens the perfume |
+| Get the right version (eau de parfum, extrait) | Partly | One perfume with a switch between versions |
+| Look one up on my phone, in a shop | Partly | Search is one thumb tap away, with the answer on the first screen |
+| Know what it smells like without smelling it | Partly | The whole page takes on the scent: colours, painted notes, movement |
+| See how it changes through the day | Missing | "Wear it": move from the first spray to what's left at night |
+| Know how long it lasts and how far it carries | Works | Hours on a clock; distance as arm's length or a whole room |
+| Find something like one I love | Missing | The three ways on, below |
+| Get back in when I forget my password | Missing | Standard and quick |
+| Report something wrong | Missing | Point at the wrong note or image and send |
+| Use Aroma in my language and currency | Missing | English and Spanish; euros, pounds and dollars |
+
+### By launch
+
+| Journey | Today |
+| --- | --- |
+| Arrive from Google or a friend's link | Works |
+| Browse a house | Works |
+| Ask for a perfume that isn't here | Missing |
+| Know when to wear it | Missing |
+| See what other people think | Partly |
+| Learn about a note I don't know | Works |
+| Start from a note or accord | Works |
+| Combine notes, or leave one out | Partly |
+| Know where to start as a beginner | Missing |
+| Choose between two or three | Missing |
+| Keep a list to try | Missing |
+| Know roughly what it costs | Missing |
+| Add the bottles I own | Works |
+| See my taste and what's missing | Partly |
+| Remember what I thought of a scent | Missing |
+| Say which scent is me | Works |
+| Share a perfume | Partly |
+| Show my shelf to others | Missing |
+| Sign up without losing my place | Works |
+
+### Later
+
+Identify a bottle from a photo · describe a feeling or a memory · wander without a goal ("Blind") · follow a
+perfumer's work · see what's new · find a cheaper one like it · buy it in my country · choose a gift · choose what
+to wear today · follow people with my taste.
+
+## Home page
+
+| Visitor | First screen | Below it |
+| --- | --- | --- |
+| New | One perfume filling the screen, and search | Three things: start by feel, one finding from the data, one perfume few people know |
+| Has saved a perfume | Their signature scent's colours, and search | One suggestion for their shelf, and their list to try |
+| Follows people (later) | The same | What those people wore or wrote about this week |
+
+The lists of all accords and houses move from the home page to search.
+
+## Discovery: three ways on
+
+Every perfume page ends with three doors. Each shows one perfume and one plain reason.
+
+- **Closer:** almost the same character.
+- **Same note, new mood:** keep one note and change everything else.
+- **Somewhere new:** a well-liked scent with none of its main accords.
+
+Rules:
+
+1. One perfume on screen at a time, with no more than three choices.
+2. Every choice says why it's there, in a few words.
+3. Going back always works, and the trail so far stays visible as small bottles.
+4. After about five steps, offer to save the trail as a list to go and smell.
+
+Beginners start with three choices between two atmospheres, then get one perfume with its three doors. The scent
+map and the globe stay for people who want to see everything.
+
+Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked split them into top, heart and
+base. Features that need notes or tiers need an answer for the rest.
+
+## Statistics
+
+Visitors see one finding at a time, with a page of charts behind it. Eric gets a private Trends tab in `/dev`.
+
+| Measure | Definition | Data |
+| --- | --- | --- |
+| Mass appeal | At least 2,500 ratings and a score of 8 or more | Ready |
+| Hidden gem | 100 to 499 ratings and a score of 8.4 or more | Ready |
+| Winning note | Score against other perfumes from the same house and period | Ready |
+| Taste shift | Share of new releases by accord or note, by launch year | Ready |
+| Rising this week | Growth in views, searches and saves | Being recorded, see below |
+| Unmet demand | Searches that find nothing | Being recorded, see below |
+| Divisive | People love it or hate it | Needs our own ratings: we only have averages |
+
+Say what a number covers: the catalogue is 16 houses, not the market, and a note scoring well doesn't prove the
+note is why.
+
+### Usage counts
+
+`usage_daily` holds one row per day, event and subject: how often a perfume was viewed, a search was made (and
+whether it found anything), and a perfume was added to a collection. It holds nothing about who did it: no account,
+IP address, cookie or device. Searches that look like they contain an email address or a long number aren't kept.
+
+## Still open
+
+- **Whether we may publish rankings from the Parfumo scores.** They are a snapshot from December 2026 of another
+  site's community. Don't publish rankings from them until this is settled.

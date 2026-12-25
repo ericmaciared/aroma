@@ -1,3 +1,5 @@
+Before designing or building a page, read [docs/direction.md](docs/direction.md): what Aroma is for, what comes first, and the rules for the home page, discovery and statistics.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know
