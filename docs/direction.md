@@ -121,7 +121,18 @@ note is why.
 whether it found anything), and a perfume was added to a collection. It holds nothing about who did it: no account,
 IP address, cookie or device. Searches that look like they contain an email address or a long number aren't kept.
 
+## Privacy and legal
+
+None of this exists yet. A lawyer should check it before the public launch.
+
+- **Privacy policy:** needed now, because the site stores emails, profiles and collections. It also describes the usage counts.
+- **Account deletion:** people must be able to have their data erased.
+- **Terms of use:** before launch, and before any reviews or public shelves.
+- **Legal notice (aviso legal):** before Aroma earns anything, including from referral links.
+- **Cookies:** only technical ones today, so no banner. Adding any other kind changes that.
+
 ## Still open
 
+- **Rights to the bottle photos and the scraped catalogue data**, to be checked with the same lawyer.
 - **Whether we may publish rankings from the Parfumo scores.** They are a snapshot from December 2026 of another
   site's community. Don't publish rankings from them until this is settled.
