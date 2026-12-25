@@ -71,6 +71,13 @@
 /* Leaving pages fade quickly; arriving pages rise and settle. */
 ::view-transition-old(.page) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
 ::view-transition-new(.page) { animation: var(--dur-liquid) var(--ease-liquid) calc(var(--dur-snap) * 0.6) both aroma-page-in; }
+/* A page that arrives as its loading placeholder shows at once. React holds the content back until a running
+   transition ends, so animating the placeholder would delay the page itself. */
+:root:has(main[role="status"], [data-page-loading]) {
+  &::view-transition-group(.page), &::view-transition-new(.page),
+  &::view-transition-group(root), &::view-transition-new(root) { animation: none; }
+  &::view-transition-old(.page), &::view-transition-old(root) { display: none; }
+}
 /* Loading placeholders hand over to content: skeleton sinks away, content rises in. */
 ::view-transition-old(.skeleton-out) { animation: var(--dur-snap) var(--ease-snap) both aroma-fade-out; }
 ::view-transition-new(.content-in) { animation: var(--dur-liquid) var(--ease-liquid) both aroma-page-in; }
