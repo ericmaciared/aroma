@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { ACCORDS, accordLabel } from "@/design/tokens";
 import { Button, Chip, SearchField } from "@/components/ui";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
+import { CountUsage } from "@/components/site";
 import { CONCENTRATIONS, getHome, parseSearch, searchHref, searchPerfumes, type SearchQuery } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AutoSubmit } from "./AutoSubmit";
@@ -90,6 +91,10 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
   const pages = Math.max(1, Math.ceil(result.total / result.pageSize));
   return (
     <>
+      {/* Only the search itself: turning pages or changing filters isn't searching again. */}
+      {query.q && result.page === 1 && !query.accord && !query.house && !query.concentration && (
+        <CountUsage event={result.total ? "search" : "search_empty"} subject={query.q} />
+      )}
       <div className={styles.summary}>
         <p className="small mute" aria-live="polite">
           <span className={styles.count}>{result.total.toLocaleString("en")} {result.total === 1 ? "perfume" : "perfumes"}</span>

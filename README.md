@@ -2,7 +2,7 @@
 
 An editorial, visual perfume directory with social features. Next.js (App Router) on Vercel, with Supabase for the database and accounts.
 
-- **Concept and decisions:** see the product concept doc in the project thread.
+- **Direction:** what Aroma is for, what comes first and the rules new work follows: [docs/direction.md](docs/direction.md).
 - **Design system:** live at `/design` when the app runs. Tokens live in `src/design/tokens.json`; see [Design system](#design-system).
 - **Visual prototype:** `design/prototype.html` (an early exploration, superseded by the design system).
 
@@ -18,6 +18,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
   - Signed out, the button leads to sign-in and adds the perfume afterwards.
 - Sign up and sign in with email and password, or with Google.
 - **Account page** (`/account`): your name, set to fill its side whatever its length, stands on the same ledge as your signature scent, the one perfume that's most you. Its three strongest accords colour the wall behind them. "Edit profile" and the signature picker open under the ledge, and what you change shows on it at once. The wall runs on into the shelf: a line on what your collection smells of, over the last bottles added. The signature is `profiles.signature`, a perfume's slug; until its migration has run, the page leaves it out. The picker searches through `/api/perfumes?q=`.
+- **Usage counts**: perfume views, searches (and whether they found anything) and additions to a collection are counted per day in `usage_daily`, with nothing about who did it. They need the `20261225000000_usage.sql` migration and `SUPABASE_SERVICE_ROLE_KEY`; without them nothing is counted (`src/lib/usage.ts`, `/api/usage`).
 - Database schema for the catalogue (houses, perfumers, perfumes, notes pyramid, accords, shops and prices) and the social layer (profiles, follows, likes, collection, reviews), with row level security.
 
 ## Set up
@@ -25,7 +26,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
 ### 1. Supabase
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`, then `20261219000001_dev_dashboard.sql`, then `20261224000000_signature.sql`. (Or with the Supabase CLI: `bunx supabase link --project-ref <ref>` then `bunx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
+2. Open **SQL Editor** and run each file in `supabase/migrations/` in order: `20261216000000_init.sql`, `20261216000001_grants.sql`, then `20261219000000_catalogue_pages.sql`, then `20261219000001_dev_dashboard.sql`, then `20261224000000_signature.sql`, then `20261225000000_usage.sql`. (Or with the Supabase CLI: `bunx supabase link --project-ref <ref>` then `bunx supabase db push`.) The grants file is required: Supabase no longer exposes new tables to the Data API automatically.
 3. In **Authentication > URL Configuration**, set the Site URL to your Vercel URL and add these redirect URLs:
    - `http://localhost:3000/**`
    - `https://<your-vercel-domain>/**`
