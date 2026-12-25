@@ -121,11 +121,11 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
 
 function SearchSkeleton({ houses }: { houses: { slug: string; name: string }[] }) {
   return (
-    <>
+    <div data-page-loading>
       <Suspense fallback={<SearchHeadGhost />}><SearchHead houses={houses.map(({ slug, name }) => ({ slug, name }))} /></Suspense>
       <div className={styles.accords}>{Array.from({ length: 8 }, (_, i) => <i key={i} className={`${styles.ghostChip} pulse`} />)}</div>
       <div className={styles.summary}><p className="small mute">Searching…</p></div>
       <PerfumeGridSkeleton />
-    </>
+    </div>
   );
 }
