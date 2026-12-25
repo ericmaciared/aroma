@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { accordColor, accordLabel } from "@/design/tokens";
 import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/ui";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
-import { entityHref, getEntity, getEntityPerfumes, parseSearch, type Entity, type EntityKind, type Sort } from "@/lib/catalog";
+import { entityHref, getEntity, getEntityPerfumes, getIndex, parseSearch, type Entity, type EntityKind, type Sort } from "@/lib/catalog";
 import { PerfumeGrid, PerfumeGridSkeleton } from "./PerfumeGrid";
 import { NoteMap } from "./NoteMap";
 import { originOf } from "@/lib/catalog/world";
@@ -23,7 +23,14 @@ type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<s
 const KIND_LABEL: Record<EntityKind, string> = { house: "House", note: "Note", perfumer: "Perfumer" };
 const SORTS: [Sort, string][] = [["popular", "Most rated"], ["newest", "Newest"], ["name", "A to Z"]];
 
+/** The ones with most perfumes are ready before anyone visits (every house and perfumer, for now); the rest are built and kept on their first visit. */
+const PREBUILT = 250;
+
 export function entityPage(kind: EntityKind) {
+  async function generateStaticParams() {
+    return [...(await getIndex(kind))].sort((a, b) => b.count - a.count).slice(0, PREBUILT).map(({ slug }) => ({ slug }));
+  }
+
   async function generateMetadata({ params }: Props): Promise<Metadata> {
     const e = await getEntity(kind, (await params).slug);
     if (!e) return { title: "Not found" };
@@ -43,7 +50,7 @@ export function entityPage(kind: EntityKind) {
     );
   }
 
-  return { generateMetadata, Page };
+  return { generateStaticParams, generateMetadata, Page };
 }
 
 /** The meta description: the written copy's first sentence, or the plain facts. */

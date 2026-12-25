@@ -15,6 +15,10 @@ import { journeyOf } from "./world";
  * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
  * Chanel fixture until then (or always, with CATALOG_SOURCE=fixture). Results are cached
  * under the "catalog" tag and refreshed hourly: call revalidateTag("catalog") after a load.
+ *
+ * What pages read while a visitor waits uses "use cache: remote", which all of Vercel's servers share: plain
+ * "use cache" is kept in one server's memory there, so the next visitor would wait for the database again.
+ * What is only read while building a stored page stays with "use cache".
  */
 async function fromSupabase() {
   if (process.env.CATALOG_SOURCE === "fixture") return false;
@@ -23,7 +27,7 @@ async function fromSupabase() {
 
 /** Checked once and cached, so an empty or unreachable Supabase doesn't slow every uncached query. */
 async function catalogueReady() {
-  "use cache";
+  "use cache: remote";
   cacheLife("minutes");
   cacheTag("catalog");
   return supabaseHasCatalogue();
@@ -47,13 +51,13 @@ export async function getPerfume(slug: string) {
 }
 
 export async function searchPerfumes(query: SearchQuery) {
-  "use cache";
+  "use cache: remote";
   cached();
   return (await fromSupabase()) ? supabaseSearch(query) : fixtureSearch(query);
 }
 
 export async function getHome() {
-  "use cache";
+  "use cache: remote";
   cached();
   return (await fromSupabase()) ? supabaseHome() : fixtureHome();
 }
@@ -78,7 +82,7 @@ export async function getMapPoints() {
 
 /** A perfume's notes on their way from where they grow to its house, for the notes globe; null when there is no such perfume. */
 export async function getJourney(slug: string) {
-  "use cache";
+  "use cache: remote";
   cached();
   const p = (await fromSupabase()) ? await supabasePerfume(slug) : fixturePerfume(slug);
   return p ? journeyOf(p) : null;
@@ -93,14 +97,14 @@ export async function listPerfumeSlugs() {
 
 /** A house, note or perfumer page's header, or null when there is no such one. */
 export async function getEntity(kind: EntityKind, slug: string) {
-  "use cache";
+  "use cache: remote";
   cached();
   return (await fromSupabase()) ? supabaseEntity(kind, slug) : fixtureEntity(kind, slug);
 }
 
 /** One page of a house's, note's or perfumer's perfumes. */
 export async function getEntityPerfumes(kind: EntityKind, slug: string, sort: Sort, page: number) {
-  "use cache";
+  "use cache: remote";
   cached();
   return (await fromSupabase()) ? supabaseEntityPerfumes(kind, slug, sort, page) : fixtureEntityPerfumes(kind, slug, sort, page);
 }

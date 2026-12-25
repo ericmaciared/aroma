@@ -2,7 +2,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { ACCORDS } from "@/design/tokens";
 import { familyFromName, familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { noteArt } from "./note-art";
-import { summarise, type EntityRow } from "./entity";
+import { SHOWCASE, summarise, type EntityRow } from "./entity";
 
 /**
  * The catalogue read from Supabase. Catalogue data is public, so this uses a cookie-less
@@ -166,27 +166,42 @@ async function everyRow<T>(read: (from: number, to: number) => PromiseLike<{ dat
   }
 }
 
+/** What each kind of page counts across its perfumes, and nothing else: a popular note is in hundreds of them. */
+const COUNTED = {
+  house: "perfume_perfumers(perfumer:perfumers(slug, name))",
+  note: "perfume_accords(family, strength), perfume_notes(position, note:notes(slug, name, family))",
+  perfumer: "house:houses!inner(slug, name)",
+} as const;
+
 export async function supabaseEntity(kind: EntityKind, slug: string): Promise<Entity | null> {
   const db = catalogClient()!;
-  const self = check(await db.from(TABLE[kind]).select(kind === "note" ? "slug, name, family" : "slug, name").eq("slug", slug).maybeSingle()) as
-    { slug: string; name: string; family?: DbFamily | null } | null;
+  const mine = (columns: string, count?: "exact") => db.from("perfumes").select(`${columns}, ${MATCH[kind]}`, { count })
+    .eq(MATCH_SLUG[kind], slug).order("rating_votes", { ascending: false }).order("name");
+  const [found, counted, best] = await Promise.all([
+    db.from(TABLE[kind]).select(kind === "note" ? "slug, name, family" : "slug, name").eq("slug", slug).maybeSingle(),
+    mine(`launch_year, ${COUNTED[kind]}`, "exact").limit(SUMMARY_ROWS),
+    mine(CARD).not("image_path", "is", null).limit(SHOWCASE),
+  ]);
+  const self = check(found) as unknown as { slug: string; name: string; family?: DbFamily | null } | null;
   if (!self) return null;
-  const res = await db.from("perfumes")
-    .select(`${CARD}, ${MATCH[kind]}, perfume_notes(position, note:notes(slug, name, family)), perfume_perfumers(perfumer:perfumers(slug, name))`, { count: "exact" })
-    .eq(MATCH_SLUG[kind], slug)
-    .order("rating_votes", { ascending: false }).order("name").limit(SUMMARY_ROWS);
-  const rows = check(res) as unknown as (CardRow & {
-    perfume_notes: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
-    perfume_perfumers: { perfumer: { slug: string; name: string } }[];
-  })[];
+  const rows = check(counted) as unknown as {
+    launch_year: number | null;
+    house?: { slug: string; name: string };
+    perfume_accords?: AccordRow[];
+    perfume_notes?: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
+    perfume_perfumers?: { perfumer: { slug: string; name: string } }[];
+  }[];
   const entityRows: EntityRow[] = rows.map((r) => ({
-    card: toCard(r),
-    notes: r.perfume_notes.map(({ position, note }) => ({
+    year: r.launch_year,
+    house: r.house,
+    accords: r.perfume_accords && accords(r.perfume_accords),
+    notes: r.perfume_notes?.map(({ position, note }) => ({
       position, slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug),
     })),
-    perfumers: r.perfume_perfumers.map((p) => p.perfumer),
+    perfumers: r.perfume_perfumers?.map((p) => p.perfumer),
   }));
-  return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family) : null }, entityRows, res.count ?? rows.length);
+  return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family) : null },
+    entityRows, (check(best) as unknown as CardRow[]).map(toCard), counted.count ?? rows.length);
 }
 
 /** One page of an entity's perfumes. */
