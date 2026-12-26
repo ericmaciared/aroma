@@ -32,7 +32,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Know what it smells like without smelling it | Partly | The whole page takes on the scent: colours, painted notes, movement |
 | See how it changes through the day | Missing | "Wear it": move from the first spray to what's left at night |
 | Know how long it lasts and how far it carries | Works | Hours on a clock; distance as arm's length or a whole room |
-| Find something like one I love | Missing | The three ways on, below |
+| Find something like one I love | Missing | "Find similar", below |
 | Get back in when I forget my password | Missing | Standard and quick |
 | Report something wrong | Missing | Point at the wrong note or image and send |
 | Use Aroma in my language and currency | Missing | English and Spanish; euros, pounds and dollars |
@@ -77,26 +77,35 @@ to wear today · follow people with my taste.
 
 The lists of all accords and houses move from the home page to search.
 
-## Discovery: three ways on
+## The perfume page and "Find similar"
 
-Every perfume page ends with three doors. Each shows one perfume and one plain reason.
+These are two separate journeys, and the perfume page stays a directory page.
 
-- **Something very similar:** almost the same character.
-- **Another with vanilla** (or another of its notes): shares that note, with a different character.
-- **Something completely different:** a well-liked scent with none of its main accords.
+1. Someone opens a perfume and sees everything about it: rating, wear, accords, notes, perfumer, more from the house.
+   Pressing a note opens the list of perfumes with that note.
+2. They press "Find similar perfumes".
+3. They go through a chain of suggestions, two perfumes side by side.
 
-Rules:
+Rules for the chain:
 
-1. The perfume someone chose stays on screen. A suggestion appears beside it, with the notes both share in the middle.
-2. No more than three choices, and each says why it's there in a few words.
-3. Pressing a note shows another perfume that has it. It never changes or builds a perfume.
-4. Nothing moves on until someone opens the suggestion. They can save it to a list to go and smell, and going back
-   always works.
+1. The perfume on the left is the one being matched. The suggestion is on the right, with a line on what they share.
+2. "Show another" changes only the suggestion. "Continue from this one" moves it to the left and adds it to the path.
+3. Pressing a note keeps it: every later suggestion must have it, until it's released. It never changes a perfume.
+4. The path shows names, any step can be reopened, and one button goes back to the perfume page.
 
-An earlier sketch moved from perfume to perfume and kept a trail of bottles. Eric found that it lost its sense quickly:
-it wasn't clear whether notes were being added to the first perfume or a new one was being made.
+How suggestions are chosen:
 
-Beginners start with three choices between two atmospheres, then get one perfume with its three doors. The scent
+- Accords count most: which ones the two share, and how strongly each perfume has them (cosine similarity).
+- Shared notes add up to half as much again (notes in common divided by all their notes together).
+- The same house loses a little, so the list isn't all one brand. Other versions of the same perfume are left out, and so
+  is everything already in the path.
+- Ratings, popularity and price don't count, and it doesn't learn from visitors yet.
+- "Very similar" means an accord match of 0.85 or more, "Similar" 0.6 or more, and anything lower says "Less alike".
+
+Earlier sketches ended every perfume in three doors, and pressing a note jumped to a very different perfume that shared
+it. Eric found that unclear, so the doors were dropped. "Something different" stays as an idea for the home page.
+
+Beginners start with three choices between two atmospheres, then get one perfume. The scent
 map and the globe stay for people who want to see everything.
 
 Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked split them into top, heart and
