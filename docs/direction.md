@@ -81,16 +81,20 @@ The lists of all accords and houses move from the home page to search.
 
 Every perfume page ends with three doors. Each shows one perfume and one plain reason.
 
-- **Closer:** almost the same character.
-- **Same note, new mood:** keep one note and change everything else.
-- **Somewhere new:** a well-liked scent with none of its main accords.
+- **Something very similar:** almost the same character.
+- **Another with vanilla** (or another of its notes): shares that note, with a different character.
+- **Something completely different:** a well-liked scent with none of its main accords.
 
 Rules:
 
-1. One perfume on screen at a time, with no more than three choices.
-2. Every choice says why it's there, in a few words.
-3. Going back always works, and the trail so far stays visible as small bottles.
-4. After about five steps, offer to save the trail as a list to go and smell.
+1. The perfume someone chose stays on screen. A suggestion appears beside it, with the notes both share in the middle.
+2. No more than three choices, and each says why it's there in a few words.
+3. Pressing a note shows another perfume that has it. It never changes or builds a perfume.
+4. Nothing moves on until someone opens the suggestion. They can save it to a list to go and smell, and going back
+   always works.
+
+An earlier sketch moved from perfume to perfume and kept a trail of bottles. Eric found that it lost its sense quickly:
+it wasn't clear whether notes were being added to the first perfume or a new one was being made.
 
 Beginners start with three choices between two atmospheres, then get one perfume with its three doors. The scent
 map and the globe stay for people who want to see everything.
