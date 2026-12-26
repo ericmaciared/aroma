@@ -1,32 +1,26 @@
 /**
- * What the legal pages (/privacy, /terms, /legal) need to know about who runs Aroma.
+ * Who runs Aroma, for the legal pages (/privacy, /terms, /legal). The text itself is in src/content/legal, one file per language.
  *
- * Until `published` is true they are drafts: they open by their address, say they are drafts, stay out of
- * search engines, and nothing on the site links to them. To publish, fill in every null that applies, have the
- * text checked, set `updated` to that day and `published` to true.
+ * Until `published` is true the pages are drafts: they open by their address, say they are drafts, stay out of
+ * search engines, and nothing on the site links to them. To publish, fill in `email`, have the text checked,
+ * set `updated` to that day and `published` to true.
  */
 export const LEGAL = {
   published: false,
   updated: "2026-12-26",
 
   /** The person or company that runs Aroma, as it appears on official papers. */
-  owner: null as string | null,
+  owner: "Eric Macià Redondo",
+  /** ISO code of the country Aroma is run from. Its law governs the terms. */
+  country: "ES",
+  /** That country's data protection authority. */
+  authority: { name: "Agencia Española de Protección de Datos", url: "https://www.aepd.es" },
   /** Where people write about their data, corrections and rights. */
   email: null as string | null,
-  /** The country Aroma is run from. Its law governs the terms. */
-  country: null as string | null,
-  /** That country's data protection authority. */
-  authority: null as { name: string; url: string } | null,
-  /** Shown in the legal notice. */
+  /** Only in the legal notice, and only shown once set. Spain asks for them when a site is an economic activity (LSSI, article 10): add them before Aroma earns anything. */
   address: null as string | null,
   taxId: null as string | null,
 
-  /** The youngest someone can be to open an account. 16 is the highest age of digital consent in the EU. */
-  minimumAge: 16,
+  /** The youngest someone can be to open an account. 14 is the age in Spain (LOPDGDD, article 7). */
+  minimumAge: 14,
 };
-
-export const LEGAL_PAGES = [
-  { href: "/privacy", title: "Privacy" },
-  { href: "/terms", title: "Terms" },
-  { href: "/legal", title: "Legal notice" },
-] as const;

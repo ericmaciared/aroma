@@ -1,1 +1,1 @@
-export { Blank, ContactEmail, LegalPage, LegalSection, legalMetadata } from "./LegalPage";
+export { LegalPage, legalMetadata } from "./LegalPage";
