@@ -1,0 +1,19 @@
+.head { display: grid; gap: var(--space-3); max-width: 640px; margin-bottom: var(--space-7); }
+.head h1 { font-size: clamp(40px, 4.4vw + 8px, 72px); }
+.draft { max-width: 640px; margin-bottom: var(--space-6); }
+.others { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); }
+.others a, .text a { text-underline-offset: 3px; }
+
+/* Heading on the left, text on the right. */
+.section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: var(--space-4) clamp(24px, 4vw, 64px); padding-block: var(--space-6); border-top: 1px solid var(--color-line); scroll-margin-top: var(--layout-nav); }
+.section h2 { font-size: 30px; line-height: 1.1; }
+.text { display: grid; gap: var(--space-4); max-width: 38em; overflow-wrap: break-word; }
+.text ul { margin: 0; padding-left: 1.2em; display: grid; gap: var(--space-2); }
+.text dl { margin: 0; display: grid; gap: var(--space-4); }
+.text dl > div { display: grid; gap: var(--space-1); }
+.text dt { font-weight: 600; }
+.text dd { margin: 0; }
+
+.blank { background: var(--color-pollen); color: var(--color-on-field); padding: 1px 6px; border-radius: var(--radius-sm); }
+
+@media (max-width: 800px) { .section { grid-template-columns: minmax(0, 1fr); } }

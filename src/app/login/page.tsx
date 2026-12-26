@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import Link from "next/link";
 import { PageTransition } from "@/components/motion";
 import { SubmitButton } from "@/components/ui";
+import { LEGAL } from "@/lib/legal";
 import { signIn, signInWithGoogle, signUp } from "./actions";
 
 export const metadata = { title: "Sign in" };
@@ -46,6 +47,12 @@ export default function LoginPage({ searchParams }: PageProps<"/login">) {
             <SubmitButton className="button ghost" formAction={signUp} pending="Creating account…">Create account</SubmitButton>
           </div>
         </form>
+
+        {LEGAL.published && (
+          <p className="mute small">
+            By creating an account, with Google or by email, you agree to the <Link href="/terms">terms</Link>. The <Link href="/privacy">privacy policy</Link> says what we keep. You stay signed in on this browser until you sign out.
+          </p>
+        )}
 
         <p className="mute small"><Link href="/">Back to the directory</Link></p>
       </main>

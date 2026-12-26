@@ -18,6 +18,7 @@ An editorial, visual perfume directory with social features. Next.js (App Router
   - Signed out, the button leads to sign-in and adds the perfume afterwards.
 - Sign up and sign in with email and password, or with Google.
 - **Account page** (`/account`): your name, set to fill its side whatever its length, stands on the same ledge as your signature scent, the one perfume that's most you. Its three strongest accords colour the wall behind them. "Edit profile" and the signature picker open under the ledge, and what you change shows on it at once. The wall runs on into the shelf: a line on what your collection smells of, over the last bottles added. The signature is `profiles.signature`, a perfume's slug; until its migration has run, the page leaves it out. The picker searches through `/api/perfumes?q=`.
+- **Legal pages** (`/privacy`, `/terms`, `/legal`): drafts for now. The owner's details and the switch that publishes them are in `src/lib/legal.ts`; until `published` is true they carry a draft notice, stay out of search engines, and nothing links to them. The privacy policy describes what the code does, so change it along with anything that stores or shares personal data.
 - Database schema for the catalogue (houses, perfumers, perfumes, notes pyramid, accords, shops and prices) and the social layer (profiles, follows, likes, collection, reviews), with row level security.
 
 ## Set up

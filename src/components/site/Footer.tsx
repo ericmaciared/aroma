@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { Wordmark } from "@/components/ui";
+import { LEGAL, LEGAL_PAGES } from "@/lib/legal";
 import styles from "./Footer.module.css";
 
 /** `account` is the session-aware link (Account or Sign in), streamed in like the nav's. */
@@ -21,7 +22,14 @@ export function Footer({ account }: { account?: ReactNode }) {
           {account}
         </nav>
       </div>
-      <p className={`${styles.fine} small mute`}>Bottle images and perfume names belong to their houses.</p>
+      <div className={`${styles.fine} small mute`}>
+        <p>Bottle images and perfume names belong to their houses.</p>
+        {LEGAL.published && (
+          <nav className={styles.legal} aria-label="Legal">
+            {LEGAL_PAGES.map((p) => <Link key={p.href} href={p.href}>{p.title}</Link>)}
+          </nav>
+        )}
+      </div>
     </footer>
   );
 }
