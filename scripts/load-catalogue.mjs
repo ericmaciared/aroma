@@ -7,7 +7,7 @@
 // (product_kind "ancillary") are skipped. Slugs and bottle paths come
 // from house, name and concentration, never from a source. source_url is set only when a source asks for a
 // credit (credit_url), and the perfume's page then shows it. Run `revalidateTag("catalog")` or redeploy afterwards.
-// Only complete perfumes go on the site (catalogue/complete.mjs says what that means). One that isn't is taken off
+// Only complete perfumes still on the market go on the site (catalogue/complete.mjs says what that means). One that isn't is taken off
 // if an earlier load put it there, unless someone has it on a shelf, liked or reviewed it, or chose it as their signature.
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
 // project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
@@ -17,6 +17,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
 import { ready } from "./catalogue/complete.mjs";
+import { marketStatus } from "./catalogue/market.mjs";
 import { assignSlugs, slug } from "./catalogue/slugs.mjs";
 
 const args = process.argv.slice(2);
@@ -63,7 +64,7 @@ if (!dryRun) {
   remove = online.filter((r) => !inUse(r));
   const kept = online.filter(inUse).map((r) => heldBySlug.get(r.slug));
   perfumes = [...shown, ...kept];
-  if (kept.length) console.log(`${kept.length} incomplete but in someone's collection, so still online: ${kept.map((p) => p.name).join(", ")}`);
+  if (kept.length) console.log(`${kept.length} held back but in someone's collection, so still online: ${kept.map((p) => p.name).join(", ")}`);
 }
 
 const uniq = (list, key) => [...new Map(list.map((x) => [x[key], x])).values()];
@@ -143,7 +144,7 @@ const perfumeRows = perfumes.map((p) => {
   const r = p.ratings ?? {};
   return {
     slug: p._slug, house_id: houseIds.get(slug(p.house)), name: p.name, launch_year: p.year ?? null,
-    concentration: p.concentration ?? null, status: "current",
+    concentration: p.concentration ?? null, status: marketStatus(p) === "gone" ? "discontinued" : "current",
     image_path: imagePath.get(p._slug) ?? null, gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
@@ -193,8 +194,8 @@ for (const [table, rows] of Object.entries(links))
 // Last, so the site is never left with fewer perfumes than it should have if something above fails.
 for (const part of chunks(remove, 200)) {
   const { error } = await db.from("perfumes").delete().in("id", part.map((r) => r.id));
-  if (error) throw new Error(`taking off incomplete perfumes: ${error.message}`);
+  if (error) throw new Error(`taking off held-back perfumes: ${error.message}`);
 }
-if (remove.length) console.log(`Took ${remove.length} incomplete perfumes off the site`);
+if (remove.length) console.log(`Took ${remove.length} held-back perfumes off the site`);
 
 console.log(`Loaded ${perfumeIds.size} perfumes, ${uploaded} bottles, ${links.perfume_notes.length} note links, ${links.perfume_accords.length} accords.`);

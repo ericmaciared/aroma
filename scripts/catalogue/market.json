@@ -1,0 +1,610 @@
+{
+ "checked": "2026-12-27",
+ "sold": {
+  "harrods-chanel": [
+   "chanel-coromandel-eau-de-parfum",
+   "chanel-le-lion-de-chanel",
+   "chanel-pour-monsieur-eau-de-toilette",
+   "chanel-allure-homme-edition-blanche-eau-de-toilette-concentree",
+   "chanel-1957-eau-de-parfum",
+   "chanel-sycomore-eau-de-parfum",
+   "chanel-boy",
+   "chanel-comete",
+   "chanel-beige-eau-de-parfum",
+   "chanel-paris-venise",
+   "chanel-paris-deauville",
+   "chanel-cristalle-eau-de-parfum",
+   "chanel-no-19-eau-de-toilette",
+   "chanel-coco-mademoiselle-crush-absolu",
+   "chanel-paris-paris",
+   "chanel-bois-des-iles-eau-de-parfum"
+  ],
+  "selfridges-chanel": [
+   "chanel-eau-de-cologne"
+  ],
+  "unsourced": [
+   "chanel-no-5-parfum",
+   "le-labo-gaiac-10",
+   "le-labo-labdanum-18-eau-de-parfum",
+   "yves-saint-laurent-babycat",
+   "dior-ambre-nuit-eau-de-parfum",
+   "dior-bois-d-argent-eau-de-parfum",
+   "dior-rouge-trafalgar-eau-de-parfum",
+   "dior-new-look"
+  ],
+  "zgo-mfk": [
+   "maison-francis-kurkdjian-grand-soir-eau-de-parfum",
+   "maison-francis-kurkdjian-baccarat-rouge-540-eau-de-parfum",
+   "maison-francis-kurkdjian-oud-satin-mood-eau-de-parfum",
+   "maison-francis-kurkdjian-gentle-fluidity-silver",
+   "maison-francis-kurkdjian-baccarat-rouge-540-extrait-de-parfum",
+   "maison-francis-kurkdjian-oud-satin-mood-extrait-de-parfum",
+   "maison-francis-kurkdjian-masculin-pluriel",
+   "maison-francis-kurkdjian-gentle-fluidity-gold-eau-de-parfum",
+   "maison-francis-kurkdjian-amyris-homme-eau-de-toilette",
+   "maison-francis-kurkdjian-724-eau-de-parfum",
+   "maison-francis-kurkdjian-petit-matin",
+   "maison-francis-kurkdjian-oud-eau-de-parfum",
+   "maison-francis-kurkdjian-aqua-media-cologne-forte",
+   "maison-francis-kurkdjian-aqua-universalis-eau-de-toilette",
+   "maison-francis-kurkdjian-apom-eau-de-parfum",
+   "maison-francis-kurkdjian-l-homme-a-la-rose",
+   "maison-francis-kurkdjian-a-la-rose-eau-de-parfum",
+   "maison-francis-kurkdjian-amyris-femme-eau-de-parfum",
+   "maison-francis-kurkdjian-oud-silk-mood-extrait-de-parfum",
+   "maison-francis-kurkdjian-kurky-eau-de-parfum",
+   "maison-francis-kurkdjian-oud-silk-mood-eau-de-parfum",
+   "maison-francis-kurkdjian-aqua-celestia",
+   "maison-francis-kurkdjian-oud-extrait-de-parfum",
+   "maison-francis-kurkdjian-aqua-celestia-forte",
+   "maison-francis-kurkdjian-feminin-pluriel-eau-de-parfum",
+   "maison-francis-kurkdjian-aqua-celestia-cologne-forte"
+  ],
+  "businesstoday": [
+   "maison-francis-kurkdjian-absolue-pour-le-soir",
+   "maison-francis-kurkdjian-cologne-pour-le-soir"
+  ],
+  "harrods-creed": [
+   "creed-sublime-vanille"
+  ],
+  "printemps-creed": [
+   "creed-spice-and-wood",
+   "creed-bois-du-portugal"
+  ],
+  "selfridges-creed": [
+   "creed-royal-mayfair"
+  ],
+  "nordstrom-le-labo": [
+   "le-labo-santal-33-eau-de-parfum",
+   "le-labo-the-noir-29-eau-de-parfum",
+   "le-labo-another-13-eau-de-parfum",
+   "le-labo-bergamote-22-eau-de-parfum",
+   "le-labo-the-matcha-26",
+   "le-labo-rose-31-eau-de-parfum",
+   "le-labo-baie-19-eau-de-parfum"
+  ],
+  "marais-byredo": [
+   "byredo-bal-d-afrique-eau-de-parfum",
+   "byredo-sundazed-eau-de-parfum",
+   "byredo-vanille-antique",
+   "byredo-tobacco-mandarin"
+  ],
+  "harrods-tom-ford": [
+   "tom-ford-oud-wood-eau-de-parfum",
+   "tom-ford-tobacco-vanille-eau-de-parfum",
+   "tom-ford-ombre-leather-eau-de-parfum",
+   "tom-ford-lost-cherry-eau-de-parfum",
+   "tom-ford-fucking-fabulous-eau-de-parfum",
+   "tom-ford-black-orchid-eau-de-parfum",
+   "tom-ford-soleil-blanc-eau-de-parfum",
+   "tom-ford-bitter-peach-eau-de-parfum",
+   "tom-ford-oud-minerale",
+   "tom-ford-soleil-neige-eau-de-parfum",
+   "tom-ford-eau-d-ombre-leather",
+   "tom-ford-santal-blush",
+   "tom-ford-tobacco-chocolat"
+  ],
+  "selfridges-tom-ford": [
+   "tom-ford-beau-de-jour-eau-de-parfum",
+   "tom-ford-eau-de-soleil-blanc",
+   "tom-ford-ombre-leather-parfum"
+  ],
+  "nordstrom-tom-ford": [
+   "tom-ford-cafe-rose",
+   "tom-ford-vanille-fatale"
+  ],
+  "harrods-hermes": [
+   "hermes-terre-d-hermes-eau-de-toilette",
+   "hermes-terre-d-hermes-parfum",
+   "hermes-un-jardin-sur-le-nil-eau-de-toilette",
+   "hermes-terre-d-hermes-eau-givree",
+   "hermes-h24-eau-de-toilette",
+   "hermes-ambre-narguile",
+   "hermes-un-jardin-sur-le-toit",
+   "hermes-terre-d-hermes-eau-intense-vetiver",
+   "hermes-le-jardin-de-monsieur-li",
+   "hermes-un-jardin-en-mediterranee",
+   "hermes-twilly-d-hermes-eau-de-parfum",
+   "hermes-voyage-d-hermes-eau-de-toilette",
+   "hermes-un-jardin-a-cythere-eau-de-toilette",
+   "hermes-eau-de-rhubarbe-ecarlate",
+   "hermes-concentre-d-orange-verte",
+   "hermes-bel-ami-eau-de-toilette",
+   "hermes-un-jardin-sur-la-lagune",
+   "hermes-eau-d-orange-verte",
+   "hermes-eau-de-citron-noir",
+   "hermes-terre-d-hermes-eau-de-parfum-intense",
+   "hermes-barenia-eau-de-parfum",
+   "hermes-vetiver-tonka",
+   "hermes-l-ambre-des-merveilles",
+   "hermes-voyage-d-hermes-parfum",
+   "hermes-jour-d-hermes-eau-de-parfum",
+   "hermes-elixir-des-merveilles",
+   "hermes-equipage-eau-de-toilette",
+   "hermes-h24-herbes-vives",
+   "hermes-eau-des-merveilles-bleue",
+   "hermes-l-ombre-des-merveilles",
+   "hermes-rocabar-eau-de-toilette",
+   "hermes-hiris",
+   "hermes-24-faubourg-eau-de-parfum",
+   "hermes-bel-ami-vetiver",
+   "hermes-cuir-d-ange",
+   "hermes-eau-de-pamplemousse-rose",
+   "hermes-eau-de-gentiane-blanche",
+   "hermes-eau-de-mandarine-ambree",
+   "hermes-caleche-eau-de-toilette",
+   "hermes-rose-ikebana",
+   "hermes-osmanthe-yunnan",
+   "hermes-eau-d-hermes",
+   "hermes-jour-d-hermes-absolu",
+   "hermes-poivre-samarcande"
+  ],
+  "nocibe-hermes": [
+   "hermes-eau-des-merveilles-eau-de-toilette",
+   "hermes-h24-eau-de-parfum"
+  ],
+  "jpg": [
+   "jean-paul-gaultier-le-male-le-parfum",
+   "jean-paul-gaultier-ultra-male",
+   "jean-paul-gaultier-le-beau-le-parfum",
+   "jean-paul-gaultier-la-belle-le-parfum",
+   "jean-paul-gaultier-le-male-elixir-absolu",
+   "jean-paul-gaultier-classique-eau-de-parfum",
+   "jean-paul-gaultier-so-scandal"
+  ],
+  "sephora-jpg": [
+   "jean-paul-gaultier-scandal-le-parfum"
+  ],
+  "dillards-jo-malone": [
+   "jo-malone-wood-sage-and-sea-salt-cologne",
+   "jo-malone-myrrh-and-tonka-cologne-intense",
+   "jo-malone-english-pear-and-freesia-cologne",
+   "jo-malone-scarlet-poppy",
+   "jo-malone-blackberry-and-bay-cologne",
+   "jo-malone-peony-and-blush-suede-cologne",
+   "jo-malone-oud-and-bergamot",
+   "jo-malone-mimosa-and-cardamom-cologne",
+   "jo-malone-lime-basil-and-mandarin-cologne",
+   "jo-malone-dark-amber-and-ginger-lily",
+   "jo-malone-wild-bluebell-cologne",
+   "jo-malone-cypress-and-grapevine-cologne-intense",
+   "jo-malone-hinoki-and-cedarwood",
+   "jo-malone-pomegranate-noir-cologne"
+  ],
+  "nocibe-armani": [
+   "giorgio-armani-emporio-armani-stronger-with-you-intensely",
+   "giorgio-armani-acqua-di-gio-pour-homme-eau-de-toilette",
+   "giorgio-armani-emporio-armani-stronger-with-you",
+   "giorgio-armani-emporio-armani-stronger-with-you-absolutely",
+   "giorgio-armani-acqua-di-gio-parfum",
+   "giorgio-armani-acqua-di-gio-profondo-eau-de-parfum-2024",
+   "giorgio-armani-armani-code-eau-de-toilette-2023",
+   "giorgio-armani-armani-code-parfum",
+   "giorgio-armani-si-eau-de-parfum",
+   "giorgio-armani-my-way-eau-de-parfum",
+   "giorgio-armani-armani-code-pour-femme-eau-de-parfum",
+   "giorgio-armani-acqua-di-gioia-eau-de-parfum",
+   "giorgio-armani-emporio-armani-power-of-you",
+   "giorgio-armani-armani-prive-rouge-malachite",
+   "giorgio-armani-acqua-di-gio-pour-homme-eau-de-parfum",
+   "giorgio-armani-emporio-armani-lui-il-he-el",
+   "giorgio-armani-emporio-armani-stronger-with-you-powerfully",
+   "giorgio-armani-emporio-armani-lei-elle-she-ella",
+   "giorgio-armani-armani-prive-the-yulong",
+   "giorgio-armani-armani-code-eau-de-parfum",
+   "giorgio-armani-armani-prive-bleu-turquoise",
+   "giorgio-armani-i-will",
+   "giorgio-armani-si-passione-eau-de-parfum",
+   "giorgio-armani-emporio-armani-stronger-with-you-parfum",
+   "giorgio-armani-acqua-di-gio-elixir",
+   "giorgio-armani-emporio-armani-stronger-with-you-amber",
+   "giorgio-armani-armani-prive-vert-malachite",
+   "giorgio-armani-armani-prive-vetiver-d-hiver",
+   "giorgio-armani-emporio-armani-because-it-s-you",
+   "giorgio-armani-acqua-di-gio-profondo-parfum",
+   "giorgio-armani-armani-prive-pivoine-suzhou",
+   "giorgio-armani-acqua-di-gio",
+   "giorgio-armani-si-eau-de-parfum-intense",
+   "giorgio-armani-my-way-intense"
+  ],
+  "marionnaud-armani-prive": [
+   "giorgio-armani-armani-prive-rose-d-arabie",
+   "giorgio-armani-armani-prive-oud-royal",
+   "giorgio-armani-armani-prive-figuier-eden"
+  ],
+  "beautyplaza-armani-prive": [
+   "giorgio-armani-armani-prive-bois-d-encens",
+   "giorgio-armani-armani-prive-bleu-lazuli"
+  ],
+  "ahlens-armani-prive": [
+   "giorgio-armani-armani-prive-magenta-tanzanite"
+  ],
+  "nocibe-ysl": [
+   "yves-saint-laurent-la-nuit-de-l-homme-eau-de-toilette",
+   "yves-saint-laurent-y-eau-de-parfum",
+   "yves-saint-laurent-black-opium-eau-de-parfum",
+   "yves-saint-laurent-libre-eau-de-parfum",
+   "yves-saint-laurent-myslf-eau-de-parfum",
+   "yves-saint-laurent-l-homme-eau-de-toilette",
+   "yves-saint-laurent-libre-eau-de-parfum-intense",
+   "yves-saint-laurent-kouros-eau-de-toilette",
+   "yves-saint-laurent-cinema-eau-de-parfum",
+   "yves-saint-laurent-myslf-le-parfum",
+   "yves-saint-laurent-y-le-parfum",
+   "yves-saint-laurent-libre-le-parfum",
+   "yves-saint-laurent-black-opium-le-parfum",
+   "yves-saint-laurent-black-opium-eau-de-parfum-over-red",
+   "yves-saint-laurent-mon-paris-eau-de-parfum",
+   "yves-saint-laurent-myslf-l-absolu",
+   "yves-saint-laurent-y-eau-de-toilette",
+   "yves-saint-laurent-paris-eau-de-toilette",
+   "yves-saint-laurent-libre-vanille-couture",
+   "yves-saint-laurent-y-iced-cologne",
+   "yves-saint-laurent-opium-eau-de-parfum",
+   "yves-saint-laurent-l-homme-le-parfum",
+   "yves-saint-laurent-libre-berry-crush"
+  ],
+  "harrods-ysl": [
+   "yves-saint-laurent-tuxedo-eau-de-parfum",
+   "yves-saint-laurent-muse-eau-de-parfum",
+   "yves-saint-laurent-y-eau-de-parfum-intense",
+   "yves-saint-laurent-y-l-elixir",
+   "yves-saint-laurent-24-rue-de-l-universite",
+   "yves-saint-laurent-gold"
+  ],
+  "sephora-ysl": [
+   "yves-saint-laurent-opium-pour-homme-eau-de-toilette"
+  ],
+  "nocibe-dior": [
+   "dior-dior-homme-intense",
+   "dior-sauvage-eau-de-toilette",
+   "dior-sauvage-elixir",
+   "dior-sauvage-eau-de-parfum",
+   "dior-fahrenheit-eau-de-toilette",
+   "dior-dior-homme-original-eau-de-toilette",
+   "dior-dior-homme-eau-de-toilette",
+   "dior-dior-homme-cologne",
+   "dior-j-adore-eau-de-parfum",
+   "dior-dior-homme-sport",
+   "dior-eau-sauvage-eau-de-toilette",
+   "dior-sauvage-parfum",
+   "dior-dior-homme-parfum-2024",
+   "dior-dior-addict-eau-de-parfum",
+   "dior-pure-poison",
+   "dior-poison-girl-eau-de-parfum",
+   "dior-dune-eau-de-toilette",
+   "dior-sauvage-extrait",
+   "dior-miss-dior-eau-de-parfum",
+   "dior-miss-dior-blooming-bouquet",
+   "dior-forever-and-ever-dior",
+   "dior-dolce-vita-eau-de-toilette",
+   "dior-j-adore-parfum-d-eau",
+   "dior-dune-pour-homme-eau-de-toilette",
+   "dior-joy-eau-de-parfum",
+   "dior-diorella-eau-de-toilette",
+   "dior-higher-eau-de-toilette"
+  ],
+  "marionnaud-dior": [
+   "dior-eau-sauvage-parfum",
+   "dior-fahrenheit-parfum"
+  ],
+  "harrods-dior": [
+   "dior-hypnotic-poison-eau-de-toilette",
+   "dior-poison-eau-de-toilette"
+  ],
+  "selfridges-dior": [
+   "dior-sauvage-eau-forte"
+  ],
+  "valuedrivepost": [
+   "dior-gris-dior-eau-de-parfum",
+   "dior-oud-ispahan-eau-de-parfum"
+  ],
+  "whowhatwear": [
+   "dior-vanilla-diorama",
+   "dior-eden-roc",
+   "dior-tobacolor"
+  ],
+  "harrods-guerlain": [
+   "guerlain-l-homme-ideal-eau-de-parfum",
+   "guerlain-angelique-noire",
+   "guerlain-cuir-beluga-eau-de-parfum",
+   "guerlain-mon-guerlain-eau-de-parfum",
+   "guerlain-spiritueuse-double-vanille",
+   "guerlain-l-instant-de-guerlain-pour-homme-eau-de-parfum",
+   "guerlain-vetiver-eau-de-toilette",
+   "guerlain-l-instant-magic-eau-de-parfum",
+   "guerlain-santal-royal-eau-de-parfum",
+   "guerlain-aqua-allegoria-mandarine-basilic",
+   "guerlain-habit-rouge-eau-de-toilette",
+   "guerlain-l-homme-ideal-extreme",
+   "guerlain-tobacco-honey",
+   "guerlain-l-homme-ideal-eau-de-toilette",
+   "guerlain-la-petite-robe-noire-eau-de-parfum",
+   "guerlain-mitsouko-eau-de-parfum",
+   "guerlain-mon-guerlain-eau-de-parfum-intense",
+   "guerlain-guerlain-homme-eau-de-parfum",
+   "guerlain-neroli-outrenoir-eau-de-parfum",
+   "guerlain-l-heure-bleue",
+   "guerlain-heritage-eau-de-toilette",
+   "guerlain-samsara-eau-de-parfum",
+   "guerlain-jicky-eau-de-parfum",
+   "guerlain-aqua-allegoria-pamplelune",
+   "guerlain-vanille-planifolia-extrait-21",
+   "guerlain-habit-rouge-eau-de-parfum",
+   "guerlain-aqua-allegoria-herba-fresca",
+   "guerlain-apres-l-ondee-eau-de-toilette",
+   "guerlain-shalimar-l-essence",
+   "guerlain-l-homme-ideal-intense",
+   "guerlain-heritage-eau-de-parfum",
+   "guerlain-vol-de-nuit-eau-de-toilette",
+   "guerlain-aqua-allegoria-bergamote-calabria",
+   "guerlain-oud-nude",
+   "guerlain-feve-gourmande",
+   "guerlain-shalimar-eau-de-toilette",
+   "guerlain-aqua-allegoria-forte-bosca-vanilla",
+   "guerlain-musc-outreblanc-eau-de-parfum",
+   "guerlain-aqua-allegoria-nerolia-vetiver",
+   "guerlain-aqua-allegoria-forte-mandarine-basilic",
+   "guerlain-tonka-sarrapia-extrait-75",
+   "guerlain-shalimar-souffle-de-parfum",
+   "guerlain-idylle-eau-de-parfum",
+   "guerlain-peche-mirage",
+   "guerlain-rose-barbare",
+   "guerlain-aqua-allegoria-pera-granita",
+   "guerlain-aqua-allegoria-granada-salvia",
+   "guerlain-rose-cherie",
+   "guerlain-cherry-oud",
+   "guerlain-habit-rouge-parfum",
+   "guerlain-l-homme-ideal-parfum",
+   "guerlain-cuir-intense",
+   "guerlain-cruel-gardenia",
+   "guerlain-ambre-samar",
+   "guerlain-eau-de-tulle-eau-de-parfum",
+   "guerlain-aqua-allegoria-forte-florabloom",
+   "guerlain-eau-de-lingerie",
+   "guerlain-l-heure-bleue-1912-eau-de-toilette",
+   "guerlain-oud-essentiel",
+   "guerlain-aqua-allegoria-rosa-verde"
+  ],
+  "nocibe-guerlain": [
+   "guerlain-shalimar-eau-de-parfum",
+   "guerlain-l-heure-bleue-1912-eau-de-parfum",
+   "guerlain-insolence-eau-de-parfum",
+   "guerlain-insolence-eau-de-toilette",
+   "guerlain-l-instant-de-guerlain-eau-de-parfum"
+  ],
+  "sephora-guerlain": [
+   "guerlain-l-homme-ideal-cologne-forte"
+  ]
+ },
+ "gone": {
+  "replaced": [
+   "chanel-coromandel-eau-de-toilette",
+   "chanel-sycomore-eau-de-toilette",
+   "chanel-beige-eau-de-toilette",
+   "chanel-bois-des-iles-eau-de-toilette",
+   "chanel-cuir-de-russie-eau-de-toilette",
+   "chanel-jersey-eau-de-toilette",
+   "chanel-cristalle-eau-verte-eau-de-toilette-concentree",
+   "maison-francis-kurkdjian-apom-homme",
+   "maison-francis-kurkdjian-apom-femme-eau-de-parfum",
+   "maison-francis-kurkdjian-aqua-universalis-forte",
+   "maison-francis-kurkdjian-aqua-vitae-forte",
+   "tom-ford-cafe-rose-2012",
+   "giorgio-armani-acqua-di-gio-profondo-eau-de-parfum",
+   "giorgio-armani-armani-code-eau-de-toilette",
+   "dior-dior-homme-parfum",
+   "dior-dior-addict-eau-de-parfum-2002",
+   "dior-eau-sauvage-parfum-2012",
+   "dior-dior-homme-sport-eau-de-toilette",
+   "dior-dior-homme-sport-2017",
+   "dior-dior-homme-intense-2007",
+   "dior-dior-homme",
+   "dior-miss-dior-cherie-eau-de-parfum",
+   "dior-miss-dior-eau-de-parfum-2012"
+  ],
+  "sniff-test": [
+   "l-artisan-parfumeur-dzing",
+   "tom-ford-noir-pour-femme",
+   "tom-ford-plum-japonais",
+   "tom-ford-vert-d-encens",
+   "tom-ford-noir-anthracite",
+   "tom-ford-white-patchouli",
+   "tom-ford-lavender-extreme",
+   "tom-ford-violet-blonde",
+   "tom-ford-sahara-noir",
+   "tom-ford-shanghai-lily",
+   "jean-paul-gaultier-le-male-essence-de-parfum",
+   "jean-paul-gaultier-classique-essence-de-parfum",
+   "giorgio-armani-acqua-di-gio-profumo-parfum",
+   "giorgio-armani-armani-code-profumo",
+   "giorgio-armani-armani-code-absolu-pour-homme",
+   "giorgio-armani-acqua-di-gio-absolu",
+   "giorgio-armani-acqua-di-gio-essenza",
+   "yves-saint-laurent-l-homme-ultime",
+   "yves-saint-laurent-belle-d-opium-eau-de-parfum",
+   "dior-midnight-poison-eau-de-parfum",
+   "dior-dior-homme-eau-for-men-eau-de-toilette",
+   "dior-fahrenheit-32-eau-de-toilette",
+   "dior-fahrenheit-absolute"
+  ],
+  "trendyground": [
+   "tom-ford-amber-absolute",
+   "tom-ford-for-men-eau-de-toilette"
+  ],
+  "jpg": [
+   "jean-paul-gaultier-le-male-pride-edition",
+   "jean-paul-gaultier-kokorico-eau-de-toilette",
+   "jean-paul-gaultier-le-male-eau-fraiche-popeye-edition",
+   "jean-paul-gaultier-scandal-by-night"
+  ]
+ },
+ "sources": {
+  "harrods-chanel": {
+   "name": "Harrods, Chanel",
+   "url": "https://www.harrods.com/en-au/designers/chanel/beauty/perfume"
+  },
+  "selfridges-chanel": {
+   "name": "Selfridges, Chanel",
+   "url": "https://www.selfridges.com/US/en/cat/chanel/beauty/fragrance/womens-perfume/"
+  },
+  "zgo-mfk": {
+   "name": "ZGO Perfumery, Maison Francis Kurkdjian",
+   "url": "https://zgoperfumery.com/collections/maison-francis-kurkdjian"
+  },
+  "businesstoday": {
+   "name": "BusinessToday, returning perfumes, July 2026",
+   "url": "https://www.businesstoday.com.my/2026/07/02/these-discontinued-fragrances-are-making-a-comeback/"
+  },
+  "harrods-creed": {
+   "name": "Harrods, Creed Sublime Vanille",
+   "url": "https://www.harrods.com/en-gb/p/creed-royale-exclusives-sublime-vanille-eau-de-parfum-75ml-000000000005340063"
+  },
+  "printemps-creed": {
+   "name": "Printemps, Creed",
+   "url": "https://www.printemps.com/uk/en/creed-royal-exclusives-spice-wood-eau-de-parfum-6264474"
+  },
+  "selfridges-creed": {
+   "name": "Selfridges, Creed Royal Mayfair (sold out)",
+   "url": "https://www.selfridges.com/GB/zh/cat/creed-royal-mayfair-eau-de-parfum_365-83022651-CMRM50/"
+  },
+  "nordstrom-le-labo": {
+   "name": "Nordstrom, Le Labo",
+   "url": "https://www.nordstrom.com/brands/le-labo--12597"
+  },
+  "marais-byredo": {
+   "name": "Le Secret du Marais, Byredo (some sold out)",
+   "url": "https://www.lesecretdumarais.com/en/byredo"
+  },
+  "harrods-tom-ford": {
+   "name": "Harrods, Tom Ford",
+   "url": "https://www.harrods.com/en-bs/designers/tom-ford/perfume"
+  },
+  "selfridges-tom-ford": {
+   "name": "Selfridges, Tom Ford",
+   "url": "https://www.selfridges.com/FR/en/cat/tom-ford/beauty/fragrance/"
+  },
+  "nordstrom-tom-ford": {
+   "name": "Nordstrom, Tom Ford",
+   "url": "https://www.nordstrom.com/browse/beauty/fragrance/perfume?filterByBrand=tom-ford"
+  },
+  "harrods-hermes": {
+   "name": "Harrods, Hermès",
+   "url": "https://www.harrods.com/en-ao/designers/hermes/perfume"
+  },
+  "nocibe-hermes": {
+   "name": "Nocibé, Hermès",
+   "url": "https://www.nocibe.fr/fr/b/hermes/b0076"
+  },
+  "jpg": {
+   "name": "Jean Paul Gaultier's own range",
+   "url": "https://www.jeanpaulgaultier.com/us/en_US/c/scandal-parfums-collection"
+  },
+  "sephora-jpg": {
+   "name": "Sephora, Scandal Le Parfum",
+   "url": "https://www.sephora.fr/p/scandal-le-parfum---eau-de-parfum-P10026337.html"
+  },
+  "dillards-jo-malone": {
+   "name": "Dillard's, Jo Malone London",
+   "url": "https://www.dillards.com/brand/Jo+Malone+London"
+  },
+  "nocibe-armani": {
+   "name": "Nocibé, Armani",
+   "url": "https://www.nocibe.fr/fr/b/armani/b0014"
+  },
+  "marionnaud-armani-prive": {
+   "name": "Marionnaud, Armani Privé",
+   "url": "https://www.marionnaud.fr/armani-prive/b/100735"
+  },
+  "beautyplaza-armani-prive": {
+   "name": "Beautyplaza, Armani Privé (some sold out)",
+   "url": "https://www.beautyplaza.com/en-eu/brands/armani-prive"
+  },
+  "ahlens-armani-prive": {
+   "name": "Åhléns, Armani Privé",
+   "url": "https://www.ahlens.se/varumarken/armani-prive/skonhet/doft"
+  },
+  "nocibe-ysl": {
+   "name": "Nocibé, Yves Saint Laurent",
+   "url": "https://www.nocibe.fr/fr/b/yves-saint-laurent/parfum/b0611_01"
+  },
+  "harrods-ysl": {
+   "name": "Harrods, Yves Saint Laurent",
+   "url": "https://www.harrods.com/en-us/designers/ysl/perfume/mens-aftershave"
+  },
+  "sephora-ysl": {
+   "name": "Sephora, Yves Saint Laurent",
+   "url": "https://www.sephora.fr/marques/de-a-a-z/yves-saint-laurent-ysl/?scgid=C309"
+  },
+  "nocibe-dior": {
+   "name": "Nocibé, Dior",
+   "url": "https://www.nocibe.fr/fr/b/dior/parfum/b0690_01"
+  },
+  "marionnaud-dior": {
+   "name": "Marionnaud, Dior",
+   "url": "https://www.marionnaud.fr/dior/b/100188/parfum-homme/bc/100188_P0200"
+  },
+  "harrods-dior": {
+   "name": "Harrods, Dior",
+   "url": "https://www.harrods.com/en-am/designers/dior/perfume"
+  },
+  "selfridges-dior": {
+   "name": "Selfridges, Sauvage Eau Forte",
+   "url": "https://www.selfridges.com/US/en/product/dior-sauvage-eau-forte-parfum_R04362183/"
+  },
+  "valuedrivepost": {
+   "name": "Guide to La Collection Privée, October 2026",
+   "url": "https://valuedrivepost.com/blog/dior-la-collection-priv%C3%A9e-fragrances-a-guide-to-couture-scents-in-a-bottle"
+  },
+  "whowhatwear": {
+   "name": "Who What Wear, La Collection Privée, November 2022",
+   "url": "https://www.whowhatwear.com/dior-la-collection-privee-perfumes"
+  },
+  "harrods-guerlain": {
+   "name": "Harrods, Guerlain",
+   "url": "https://www.harrods.com/en-pt/designers/guerlain/perfume"
+  },
+  "nocibe-guerlain": {
+   "name": "Nocibé, Guerlain",
+   "url": "https://www.nocibe.fr/fr/b/guerlain/parfum/b0009_01"
+  },
+  "sephora-guerlain": {
+   "name": "Sephora, L'Homme Idéal Cologne Forte",
+   "url": "https://www.sephora.fr/p/l-homme-ideal-cologne-forte---eau-de-parfum-edition-limitee-P1000212311.html"
+  },
+  "sniff-test": {
+   "name": "The Sniff Test, discontinued fragrances, October 2026",
+   "url": "https://thesnifftest.co.uk/discontinued-fragrances/"
+  },
+  "trendyground": {
+   "name": "Trendyground, Tom Ford guide 2026",
+   "url": "https://trendyground.com/blogs/tom-ford-guide/the-complete-tom-ford-perfume-guide-private-blend-discontinued-scents-authentication-top-10-fragrances-2026"
+  },
+  "replaced": {
+   "name": "A newer version of the same perfume is the one on sale"
+  },
+  "unsourced": {
+   "name": "Known to be sold, but no shop page was read"
+  }
+ }
+}

@@ -4,6 +4,8 @@ import { allowed, createReader, parseRobots, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
 import { newPerfumes } from "./add.mjs";
 import { missing, ready } from "./complete.mjs";
+import market from "./market.json";
+import { marketStatus } from "./market.mjs";
 import { consolidate, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
@@ -308,10 +310,28 @@ describe("one list of notes", () => {
 });
 
 describe("only complete perfumes are shown", () => {
-  const whole = { image: { webp_720x900: "a.webp" }, notes: { top: ["Iris"] }, accords: ["Floral"] };
+  const whole = { official_url: "https://brand.example/iris", image: { webp_720x900: "a.webp" }, notes: { top: ["Iris"] }, accords: ["Floral"] };
   test("each gap is counted", () => {
     expect(missing(whole)).toEqual([]);
     const { shown, held, gaps } = ready([whole, { ...whole, image: undefined }, { ...whole, notes: { top: [] }, image: {} }]);
     expect([shown.length, held.length, gaps]).toEqual([1, 2, { picture: 2, notes: 1 }]);
+  });
+});
+
+describe("only perfumes still on the market are shown", () => {
+  test("the brand's own page is proof, and so is a shop in market.json", () => {
+    expect(marketStatus({ slug: "x", official_url: "https://brand.example/x" })).toBe("sold");
+    expect(marketStatus({ slug: "chanel-comete" })).toBe("sold");
+    expect(marketStatus({ slug: "x", image: { origin: "parfumo" } })).toBe("unknown");
+  });
+  test("a discontinued one stays off, even with a page on the brand's site", () => {
+    const p = { slug: "dior-fahrenheit-32-eau-de-toilette", official_url: "https://brand.example/32", image: { webp_720x900: "a.webp" }, notes: { top: ["Mint"] }, accords: ["Fresh"] };
+    expect(missing(p)).toEqual(["proof it's still sold"]);
+  });
+  test("every perfume is listed once, under a source we name", () => {
+    const groups = [...Object.entries(market.sold), ...Object.entries(market.gone)];
+    const slugs = groups.flatMap(([, list]) => list);
+    expect(new Set(slugs).size).toBe(slugs.length);
+    expect(groups.filter(([source]) => !market.sources[source]?.name)).toEqual([]);
   });
 });
