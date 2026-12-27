@@ -79,7 +79,8 @@ The lists of all accords and houses move from the home page to search.
 
 ## The perfume page and "Find similar"
 
-These are two separate journeys, and the perfume page stays a directory page.
+These are two separate journeys, and the perfume page stays a directory page. The map is at `/perfume/<slug>/similar`;
+its rules are in `src/lib/catalog/similar.ts` and its page in `src/components/similar`.
 
 1. Someone opens a perfume and sees everything about it: rating, wear, accords, notes, perfumer, more from the house.
    Pressing a note opens the list of perfumes with that note.
@@ -107,13 +108,15 @@ How the branches are chosen:
 
 - **Alike** is a score out of 100, always the same in both directions: 60 for the accords the two overlap on, 25 for
   shared notes, where a rare note counts more than a common one, and 15 for how they last and carry.
-- A suggestion needs a score of 45 or more and a rating of 7.6 or more. On the full catalogue it also needs at least 30
-  ratings. The higher score always comes first; rating and house don't change the order.
+- A suggestion needs a score of 45 or more, a rating of 7.6 or more from at least 30 people, its notes, and a bottle
+  image: 460 of the 2,919 perfumes. Any perfume with accords can be the one people start from. The higher score always comes first; rating and house don't change the order.
 - "Closest" holds the highest scores overall. The rest of a branch must be within 8 points of its first.
-- **A twist of...** needs a score of at least 55, plus a common note the first perfume doesn't list.
+- **A twist of...** needs a score of at least 55, plus a common note the first perfume doesn't list. It is left out when
+  we don't have the first perfume's notes.
 - When nothing reaches 45, the map says so and shows the nearest two.
-- Tried on the 1,941 perfumes with notes and accords: the best match is typically 69, half have 85 or more candidates,
-  34 have fewer than five, and 7 have none.
+- Tried on all 2,919 perfumes on 27 December 2026: the best match is typically 63, 1,915 get all six branches, 54 get
+  only the nearest two, and 144 have no accords, so their page doesn't offer the map.
+- A perfume whose notes we don't have can still be compared, but loses up to 25 points, so its percentages read low.
 - The first version compared only the direction of the accords and mixed ratings into the order. Tobacco Honey and
   Myrrh & Tonka scored 88 both ways, but one was listed as the closest match and the other wasn't. They now score 61.
 - **Sweeter, less sweet, fresher, warmer, woodier, more floral, smokier, fruitier and softer** compare accord strength.
