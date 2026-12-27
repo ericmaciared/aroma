@@ -25,6 +25,7 @@
     "Oriental": "amber",
     "Powdery": "powdery",
     "Resinous": "amber",
+    "Rose": "rose",
     "Smoky": "smoky_leather",
     "Spicy": "spicy",
     "Sweet": "gourmand",
@@ -32,6 +33,9 @@
     "Woody": "woody"
   },
   "notes": [
+    ["salted caramel", "gourmand"],
+    ["matcha", "green"],
+    ["clover", "green"],
     ["rosemary", "aromatic"],
     ["peppermint", "aromatic"],
     ["orange blossom", "white_floral"],

@@ -4,8 +4,9 @@
 //   <export-dir>      folder the export's image paths are relative to (images/webp/...)
 // Safe to re-run: houses, perfumers, notes and perfumes are upserted by slug, and each loaded
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
-// (product_kind "ancillary") are skipped. Nothing public names the data source: slugs and bottle
-// paths come from house, name and concentration, and source_url is left empty. Run `revalidateTag("catalog")` or redeploy afterwards.
+// (product_kind "ancillary") are skipped. Slugs and bottle paths come
+// from house, name and concentration, never from a source. source_url is set only when a source asks for a
+// credit (credit_url), and the perfume's page then shows it. Run `revalidateTag("catalog")` or redeploy afterwards.
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
 // project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
 // the bucket already holds a file of the same size. --all-images uploads every bottle again.
@@ -13,6 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { assignSlugs, slug } from "./catalogue/slugs.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -21,9 +23,6 @@ const [catalogPath, exportDir] = args.filter((a) => !a.startsWith("--"));
 if (!catalogPath || !exportDir) throw new Error("usage: bun scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run] [--all-images]");
 
 const accordMap = JSON.parse(fs.readFileSync("src/lib/catalog/accord-map.json", "utf8"));
-const slug = (s) =>
-  s.replace(/°/g, "o ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Big fashion and beauty houses are "designer"; the rest of the first brand list is niche.
 const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-laurent", "giorgio-armani", "hermes", "jean-paul-gaultier"]);
@@ -31,18 +30,7 @@ const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-
 const all = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const perfumes = all.filter((p) => p.product_kind !== "ancillary" && p.name && p.house);
 
-// Slugs must be unique: the same name and concentration can appear twice (reissues, editions).
-// The more-rated one keeps the plain slug; the others get the year, then a counter.
-const votes = (p) => p.ratings?.scent?.votes ?? 0;
-const taken = new Set();
-for (const p of [...perfumes].sort((a, b) => votes(b) - votes(a))) {
-  const base = slug(`${p.house} ${p.name} ${p.concentration ?? ""}`);
-  let s = base;
-  if (taken.has(s) && p.year) s = `${base}-${p.year}`;
-  for (let n = 2; taken.has(s); n++) s = `${base}-${n}`;
-  taken.add(s);
-  p._slug = s;
-}
+assignSlugs(perfumes);
 
 const uniq = (list, key) => [...new Map(list.map((x) => [x[key], x])).values()];
 const houses = uniq(perfumes.map((p) => ({ slug: slug(p.house), name: p.house, kind: DESIGNER.has(slug(p.house)) ? "designer" : "niche" })), "slug");
@@ -128,8 +116,9 @@ const perfumeRows = perfumes.map((p) => {
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
     // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.
-    // The export JSON keeps source_url for our own re-scrapes.
-    source_url: null,
+    // The export JSON keeps source_url for our own re-scrapes. The exception is a site that asks for
+    // a credit and a link where its facts are shown: the page shows the one stored here.
+    source_url: p.credit_url ?? null,
   };
 });
 const perfumeIds = await upsert("perfumes", perfumeRows, "slug");
