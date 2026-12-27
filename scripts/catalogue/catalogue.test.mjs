@@ -5,6 +5,8 @@ import { matchRecords } from "./match.mjs";
 import { newPerfumes } from "./add.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
+import { addPictures } from "./pictures.mjs";
+import picks from "./pictures.json";
 import { candidates, pyramid, SHOPS } from "./shops.mjs";
 import { applyReference, notesIn, parsePerfume, reinforce, vocabularyOf } from "./reference.mjs";
 import { assignSlugs } from "./slugs.mjs";
@@ -254,5 +256,22 @@ describe("Osmetheca", () => {
   test("a perfumer keeps the spelling we have", () => {
     const { added } = applyReference([perfume({ perfumers: ["Pierre Négrin"] })], [{ ...record, name: "Other" }], (n) => n);
     expect(added[0].perfumers).toEqual(["Pierre Négrin"]);
+  });
+});
+
+describe("picked pictures", () => {
+  const pick = (slug, flags = []) => ({ slug, page: `https://brand.test/${slug}`, picture: `https://brand.test/${slug}.png`, flags });
+  test("each perfume gets its picture and what could be better about it", () => {
+    const perfumes = [{ slug: "a" }, { slug: "b", image: { source_url: "https://brand.test/old.png", webp_720x900: "images/webp/old.webp" } }, { slug: "c" }];
+    const { added, skipped } = addPictures(perfumes, [pick("a", ["angled"]), pick("b"), pick("c"), pick("d")], (webp) => webp !== "images/webp/c.webp");
+    expect(added).toBe(1);
+    expect(perfumes[0].image).toEqual({ origin: "brand_site", page_url: "https://brand.test/a", source_url: "https://brand.test/a.png", webp_720x900: "images/webp/a.webp", flags: ["angled"] });
+    expect(perfumes[1].image.webp_720x900).toBe("images/webp/old.webp");
+    expect(perfumes[2].image).toBeUndefined();
+    expect(skipped).toHaveLength(3);
+  });
+  test("the list names every perfume once, with flags we know", () => {
+    expect(new Set(picks.map((p) => p.slug)).size).toBe(picks.length);
+    for (const p of picks) for (const flag of p.flags) expect(flag).toMatch(/^(angled|covered|source only \d+x\d+px .+)$/);
   });
 });
