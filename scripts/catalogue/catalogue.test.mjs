@@ -3,6 +3,8 @@ import { independentLists, mergePerfume } from "./compare.mjs";
 import { allowed, createReader, parseRobots, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
 import { newPerfumes } from "./add.mjs";
+import { missing, ready } from "./complete.mjs";
+import { consolidate, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { addPictures } from "./pictures.mjs";
@@ -238,7 +240,7 @@ describe("Osmetheca", () => {
   const record = { ...parsePerfume(html, "u"), house: "Creed", name: "Aventus", concentration: "Eau de Parfum" };
   test("what we have stays, gaps are filled, and the page is credited", () => {
     const p = reinforce(perfume({ source: "parfumo", year: 2010, notes: { top: [], heart: [], base: [], unstructured: ["Bergamot", "Birch"] } }), record);
-    expect(p).toMatchObject({ year: 2010, perfumers: ["Pierre Negrin"], credit_url: "u", notes: { top: ["Bergamot", "Lemon"], unstructured: ["Birch", "Black truffle"] } });
+    expect(p).toMatchObject({ year: 2010, perfumers: ["Pierre Negrin"], credit_url: "u", notes: { top: ["Bergamot", "Lemon"], unstructured: [] }, evidence: { notes: { osmetheca: { left_out: ["Birch"] } } } });
     expect(p.evidence.year.differ.osmetheca).toBe(2006);
   });
   test("the brand wins, then the page, then Parfumo", () => {
@@ -273,5 +275,43 @@ describe("picked pictures", () => {
   test("the list names every perfume once, with flags we know", () => {
     expect(new Set(picks.map((p) => p.slug)).size).toBe(picks.length);
     for (const p of picks) for (const flag of p.flags) expect(flag).toMatch(/^(angled|covered|source only \d+x\d+px .+)$/);
+  });
+});
+
+describe("one list of notes", () => {
+  const list = (over) => ({ top: [], heart: [], base: [], unstructured: [], ...over });
+  const pyramids = Array.from({ length: 5 }, () => ({ notes: list({ top: ["Bergamot", "Lavender"], heart: ["Rose", "Jasmine"], base: ["Tonka bean", "Rose"] }) }));
+  const usual = usualTier(pyramids);
+  test("Grand Soir: a list and a pyramid become one pyramid", () => {
+    const ours = list({ unstructured: ["Siam benzoin", "Vanilla", "Spanish labdanum", "Brazilian tonka bean", "Ceylonese cinnamon leaf", "Provençal lavender", "Venezuelan tonka bean"] });
+    const page = list({ top: ["Cistus labdanum", "Lavandin", "Cinnamon leaf"], heart: ["Siam benzoin"], base: ["Amber", "Vanilla"] });
+    const { notes, placed, adds } = consolidate(ours, page, { usual });
+    expect(notes).toEqual(list({ top: ["Spanish labdanum", "Provençal lavender", "Ceylonese cinnamon leaf"], heart: ["Siam benzoin"], base: ["Amber", "Vanilla", "Tonka bean"] }));
+    expect([placed.length, adds]).toEqual([2, ["Amber"]]);
+  });
+  test("two pyramids: the fuller one, with only what another source confirms", () => {
+    const page = list({ top: ["Bergamot"], heart: ["Rose"], base: ["Musk"] });
+    expect(consolidate(list({ top: ["Lemon", "Bergamot"], heart: ["Iris"], base: ["Oud"] }), page, { usual }).notes).toMatchObject({ top: ["Lemon", "Bergamot"], base: ["Oud"] });
+    const same = list({ top: ["Lemon"], heart: ["Iris"], base: ["Oud"] });
+    expect(consolidate(same, page, { usual, confirmed: (n) => n === "Oud" })).toMatchObject({ notes: list({ top: ["Bergamot"], heart: ["Rose"], base: ["Musk", "Oud"] }), left_out: ["Lemon", "Iris"] });
+  });
+  test("a list beside a pyramid is placed or left out, and families go", () => {
+    const { notes, placed, left_out } = settle(list({ top: ["Lemon"], base: ["Vanilla"], unstructured: ["Woods", "Tonka bean", "Matcha", "Bourbon vanilla"] }), usual);
+    expect(notes).toEqual(list({ top: ["Lemon"], base: ["Vanilla", "Tonka bean"] }));
+    expect([placed, left_out]).toEqual([["Tonka bean"], ["Woods", "Matcha", "Bourbon vanilla"]]);
+    expect(settle(list({ unstructured: ["Woods", "Iris"] }), usual).notes.unstructured).toEqual(["Woods", "Iris"]);
+  });
+  test("same material, or not", () => {
+    expect(materialOf("Lavandin")).toBe(materialOf("Provençal lavender"));
+    for (const [a, b] of [["Orange", "Orange blossom"], ["Damask rose", "May rose"], ["Fig", "Fig leaf"]]) expect(materialOf(a)).not.toBe(materialOf(b));
+  });
+});
+
+describe("only complete perfumes are shown", () => {
+  const whole = { image: { webp_720x900: "a.webp" }, notes: { top: ["Iris"] }, accords: ["Floral"] };
+  test("each gap is counted", () => {
+    expect(missing(whole)).toEqual([]);
+    const { shown, held, gaps } = ready([whole, { ...whole, image: undefined }, { ...whole, notes: { top: [] }, image: {} }]);
+    expect([shown.length, held.length, gaps]).toEqual([1, 2, { picture: 2, notes: 1 }]);
   });
 });

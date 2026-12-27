@@ -7,6 +7,8 @@
 // (product_kind "ancillary") are skipped. Slugs and bottle paths come
 // from house, name and concentration, never from a source. source_url is set only when a source asks for a
 // credit (credit_url), and the perfume's page then shows it. Run `revalidateTag("catalog")` or redeploy afterwards.
+// Only complete perfumes go on the site (catalogue/complete.mjs says what that means). One that isn't is taken off
+// if an earlier load put it there, unless someone has it on a shelf, liked or reviewed it, or chose it as their signature.
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
 // project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
 // the bucket already holds a file of the same size. --all-images uploads every bottle again.
@@ -14,6 +16,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { ready } from "./catalogue/complete.mjs";
 import { assignSlugs, slug } from "./catalogue/slugs.mjs";
 
 const args = process.argv.slice(2);
@@ -28,20 +31,49 @@ const accordMap = JSON.parse(fs.readFileSync("src/lib/catalog/accord-map.json", 
 const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-laurent", "giorgio-armani", "hermes", "jean-paul-gaultier"]);
 
 const all = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
-const perfumes = all.filter((p) => p.product_kind !== "ancillary" && p.name && p.house);
+const known = all.filter((p) => p.product_kind !== "ancillary" && p.name && p.house);
 
-assignSlugs(perfumes);
+assignSlugs(known);
+const { shown, held, gaps } = ready(known);
+let perfumes = shown;
+console.log(`${shown.length} complete perfumes to show, ${held.length} held back (no ${Object.entries(gaps).map(([k, n]) => `${k}: ${n}`).join(", no ")})`);
+if (!shown.length) throw new Error("no complete perfume in this file, so nothing was changed");
+
+const db = dryRun ? null : createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
+const chunks = (list, n = 500) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+/** Every row a query matches, read 1000 at a time (the Data API's page limit). */
+async function everyRow(what, query) {
+  const rows = [];
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await query().range(from, from + 999);
+    if (error) throw new Error(`${what}: ${error.message}`);
+    rows.push(...data);
+    if (data.length < 1000) return rows;
+  }
+}
+// Held back, but on the site from an earlier load. The ones people use stay, and are updated like the rest.
+let remove = [];
+if (!dryRun) {
+  const heldBySlug = new Map(held.map((p) => [p._slug, p]));
+  const online = (await everyRow("perfumes", () => db.from("perfumes").select("id, slug").order("id"))).filter((r) => heldBySlug.has(r.slug));
+  const used = new Set();
+  for (const table of ["collection_items", "likes", "reviews"]) for (const r of await everyRow(table, () => db.from(table).select("perfume_id").order("perfume_id"))) used.add(r.perfume_id);
+  const signatures = new Set((await everyRow("profiles", () => db.from("profiles").select("signature").not("signature", "is", null).order("id"))).map((r) => r.signature));
+  const inUse = (r) => used.has(r.id) || signatures.has(r.slug);
+  remove = online.filter((r) => !inUse(r));
+  const kept = online.filter(inUse).map((r) => heldBySlug.get(r.slug));
+  perfumes = [...shown, ...kept];
+  if (kept.length) console.log(`${kept.length} incomplete but in someone's collection, so still online: ${kept.map((p) => p.name).join(", ")}`);
+}
 
 const uniq = (list, key) => [...new Map(list.map((x) => [x[key], x])).values()];
 const houses = uniq(perfumes.map((p) => ({ slug: slug(p.house), name: p.house, kind: DESIGNER.has(slug(p.house)) ? "designer" : "niche" })), "slug");
 const perfumers = uniq(perfumes.flatMap((p) => (p.perfumers ?? []).map((name) => ({ slug: slug(name), name }))), "slug");
 const notes = uniq(perfumes.flatMap((p) => Object.values(p.notes ?? {}).flat().map((name) => ({ slug: slug(name), name }))), "slug");
 const withImage = perfumes.filter((p) => p.image?.webp_720x900).length;
-console.log(`${perfumes.length} perfumes (${all.length - perfumes.length} ancillary skipped), ${houses.length} houses, ${perfumers.length} perfumers, ${notes.length} notes, ${withImage} bottle images`);
+console.log(`${perfumes.length} perfumes (${all.length - known.length} ancillary skipped), ${houses.length} houses, ${perfumers.length} perfumers, ${notes.length} notes, ${withImage} bottle images`);
 if (dryRun) process.exit(0);
 
-const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
-const chunks = (list, n = 500) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
 async function upsert(table, rows, onConflict) {
   const ids = new Map();
   for (const part of chunks(rows)) {
@@ -157,5 +189,12 @@ for (const [table, rows] of Object.entries(links))
     const { error } = await db.from(table).insert(part);
     if (error) throw new Error(`${table}: ${error.message}`);
   }
+
+// Last, so the site is never left with fewer perfumes than it should have if something above fails.
+for (const part of chunks(remove, 200)) {
+  const { error } = await db.from("perfumes").delete().in("id", part.map((r) => r.id));
+  if (error) throw new Error(`taking off incomplete perfumes: ${error.message}`);
+}
+if (remove.length) console.log(`Took ${remove.length} incomplete perfumes off the site`);
 
 console.log(`Loaded ${perfumeIds.size} perfumes, ${uploaded} bottles, ${links.perfume_notes.length} note links, ${links.perfume_accords.length} accords.`);

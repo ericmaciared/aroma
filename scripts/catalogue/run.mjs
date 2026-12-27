@@ -1,10 +1,11 @@
 // Builds the catalogue: brand sites, shops, Osmetheca, Parfumo and Fragrantica, compared, cleaned and ready to load.
-// Usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "Diptyque,Creed"] [--import fragrantica=<file.json>] [--no-shops] [--offline]
+// Usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "Diptyque,Creed"] [--import fragrantica=<file.json>] [--no-shops] [--offline] [--reuse]
 //   <catalogue.json>   the Parfumo export we already have
 //   --houses           read only these brands' sites and no shops (default: every open one with a reader)
 //   --import           a licensed export in the catalogue's own record format (see README)
 //   --no-shops         brand sites only
 //   --offline          no brand sites or shops, only comparison and clean-up
+//   --reuse            what the last run in <out-dir> read, without visiting any site: for trying a new rule
 // Writes <out-dir>/catalogue.json, which scripts/load-catalogue.mjs loads, and <out-dir>/report.md.
 // It never writes to the database. Pages are cached in <out-dir>/cache, so a stopped run carries on.
 import fs from "node:fs";
@@ -14,6 +15,7 @@ import { createBrowser } from "./browser.mjs";
 import { allNotes, mergePerfume } from "./compare.mjs";
 import { createReader, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
+import { settle, usualTier } from "./notes.mjs";
 import { readBrand } from "./official.mjs";
 import { applyReference, readReference, vocabularyOf } from "./reference.mjs";
 import { readShop, SHOPS } from "./shops.mjs";
@@ -26,7 +28,7 @@ const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
 const houses = option("--houses")?.split(",").map((h) => h.trim());
 const imported = option("--import");
-const offline = args.includes("--offline"), noShops = args.includes("--no-shops") || !!houses;
+const offline = args.includes("--offline"), reuse = args.includes("--reuse"), noShops = args.includes("--no-shops") || !!houses;
 const [cataloguePath, outDir] = args.filter((a) => !a.startsWith("--"));
 if (!cataloguePath || !outDir) throw new Error('usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "A,B"] [--import fragrantica=<file.json>] [--offline]');
 for (const h of houses ?? []) if (!SOURCES[h]?.reader) throw new Error(`no brand reader for ${h}`);
@@ -43,7 +45,9 @@ const vocabulary = [...new Set([...counts.keys()].map(noteName))].filter((n) => 
 
 let official = [], shops = [], reference = [];
 const skipped = [];
-if (!offline) {
+if (reuse) {
+  [official, shops, reference] = ["official", "shops", "reference"].map((f) => JSON.parse(fs.readFileSync(path.join(outDir, `${f}.json`), "utf8")));
+} else if (!offline) {
   const read = createReader(path.join(outDir, "cache")), browse = createBrowser(path.join(outDir, "cache"), read);
   const wanted = Object.entries(SOURCES).filter(([house, s]) => s.reader && mayRead(s) && (!houses || houses.includes(house)));
   // Different sites at once; within a site, one page at a time.
@@ -99,9 +103,16 @@ assignSlugs([...merged, ...added]);
 for (const { _slug, ...record } of added) merged.push({ ...record, slug: _slug });
 for (const p of merged) delete p._slug;
 
+const usual = usualTier(perfumes);
 // Last, the reference site: it confirms and completes what we have, then adds the perfumes we lack.
-const ref = applyReference(merged, reference, vocabularyOf(counts, noteName));
+const ref = applyReference(merged, reference, vocabularyOf(counts, noteName), usual);
 merged = [...ref.perfumes, ...ref.added];
+// Whatever the sources, a perfume ends with one list.
+for (const p of merged) {
+  const { notes, placed, left_out } = settle(p.notes, usual, noteName);
+  p.notes = notes;
+  if (placed.length || left_out.length) p.evidence.notes = { ...p.evidence.notes, settled: { placed, left_out } };
+}
 assignSlugs(merged);
 merged = merged.map(({ _slug, ...p }) => ({ ...p, slug: _slug }));
 fs.writeFileSync(path.join(outDir, "catalogue.json"), JSON.stringify(merged, null, 1));
