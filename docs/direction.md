@@ -94,22 +94,28 @@ Rules for the map:
 2. Close and well-liked beats complete. At most six branches: up to three perfumes in "Closest" and one or two in the
    others. A branch with nothing close enough is left out, and a perfume appears once.
 3. Bottles stand on the page without a coloured card, in the same columns in every row, centred on the branch label.
-   Each shows how alike it is, such as "84% alike".
+   Each shows how alike it is, such as "62% alike".
 4. Hovering a perfume shows the comparison: the percentage, one line in words ("Woodier. Fades sooner."), a bar per
    accord with a mark for the first perfume, and three key notes people are likely to recognise. On a phone, the first
    tap shows it with a button to open the perfume. Full note lists stay on the perfume page.
 
+Motion on the map says something each time: lines grow from the bottle to each branch as it scrolls into view, then
+the bottles arrive along them. On hover, a spark runs along the line, the others step back, and the accord bars move from
+the first perfume's level to the new one. People who ask their device for less motion see it all at once.
+
 How the branches are chosen:
 
-- **Alike** is a score out of 100: 80 for the accords (cosine similarity of their strengths) and 20 for the share of
-  notes in common, counted against the shorter list.
-- A suggestion needs a score of 70 or more and a rating of 7.6 or more. On the full catalogue it also needs at least 30
-  ratings. The order mixes the two, and the same house loses a little.
-- The second and third in a branch must be within 8 points of the first, and at least 75.
-- **A twist of...** needs a score of at least 78, plus a common note the first perfume doesn't list.
-- When nothing reaches 70, the map says so and shows the nearest two.
-- Tried on the 1,941 perfumes with notes and accords: half have 72 or more candidates, 63 have fewer than five, and 12
-  have none.
+- **Alike** is a score out of 100, always the same in both directions: 60 for the accords the two overlap on, 25 for
+  shared notes, where a rare note counts more than a common one, and 15 for how they last and carry.
+- A suggestion needs a score of 45 or more and a rating of 7.6 or more. On the full catalogue it also needs at least 30
+  ratings. The higher score always comes first; rating and house don't change the order.
+- "Closest" holds the highest scores overall. The rest of a branch must be within 8 points of its first.
+- **A twist of...** needs a score of at least 55, plus a common note the first perfume doesn't list.
+- When nothing reaches 45, the map says so and shows the nearest two.
+- Tried on the 1,941 perfumes with notes and accords: the best match is typically 69, half have 85 or more candidates,
+  34 have fewer than five, and 7 have none.
+- The first version compared only the direction of the accords and mixed ratings into the order. Tobacco Honey and
+  Myrrh & Tonka scored 88 both ways, but one was listed as the closest match and the other wasn't. They now score 61.
 - **Sweeter, less sweet, fresher, warmer, woodier, more floral, smokier, fruitier and softer** compare accord strength.
 - **Lasts longer** compares the longevity ratings.
 - **More for the office** and **more for the evening** are our own estimate: lighter, cleaner accords that stay close, or
