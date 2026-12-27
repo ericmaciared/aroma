@@ -3,13 +3,15 @@
 //   open      nothing found against automated reading
 //   personal  copies are limited to personal, non-commercial use
 //   closed    the site bans automated collection, or refuses automated visitors
-// fetch.mjs refuses "closed" sources. If a site gives written permission, record it as
+// `hosts` are the other addresses a site serves its own pages from. fetch.mjs refuses "closed" sources. If a site gives written permission, record it as
 // `permission: "who, when, for what"` and it opens. Never get around a block instead.
 export const SOURCES = {
   "Diptyque": { host: "diptyqueparis.com", access: "open", reader: "diptyque" },
   "Maison Crivelli": { host: "maisoncrivelli.com", access: "open", reader: "crivelli" },
   "L'Artisan Parfumeur": { host: "api.artisanparfumeur.com", access: "personal", reader: "artisan" },
   "Creed": { host: "www.creedfragrance.com", access: "personal", reader: "creed" },
+  // Its terms allow personal use through the site's own pages, so browser.mjs opens those instead of calling its API.
+  "Penhaligon's": { host: "www.penhaligons.com", hosts: ["api.penhaligons.com", "dynamic-assets.penhaligons.com"], access: "personal", reader: "penhaligons" },
   "Le Labo": { host: "www.lelabofragrances.com", access: "closed", why: "terms ban robots and scraping" },
   "Tom Ford": { host: "www.tomfordbeauty.com", access: "closed", why: "terms ban robots and scraping" },
   "Byredo": { host: "www.byredo.com", access: "closed", why: "robots.txt asks every automated tool to stay out" },

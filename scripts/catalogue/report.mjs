@@ -5,18 +5,18 @@ const label = (p) => [p.house, p.name, p.concentration].filter(Boolean).join(", 
 const show = (v) => (Array.isArray(v) ? v.join(", ") : String(v));
 const section = (title, lines) => (lines.length ? `\n## ${title} (${lines.length})\n\n${lines.map((l) => `- ${l}`).join("\n")}\n` : "");
 
-export function report({ before, after, brand, frag, shop, skipped, cleanPerfumers }) {
+export function report({ before, after, brand, added: fresh,  frag, shop, skipped, cleanPerfumers }) {
   const count = (list, test) => list.filter(test).length;
   const both = (test) => `${count(before, test)} | ${count(after, test)}`;
   const distinct = (list, pick) => new Set(list.flatMap(pick)).size;
   const disputes = [];
   for (const p of after) for (const [field, e] of Object.entries(p.evidence)) {
-    if (e.differ) for (const [source, value] of Object.entries(e.differ)) disputes.push(`${label(p)}: ${field} is "${show(p[field])}" (${e.from}), but ${source} says "${show(value)}"`);
+    if (e?.differ) for (const [source, value] of Object.entries(e.differ)) disputes.push(`${label(p)}: ${field} is "${show(p[field])}" (${e.from}), but ${source} says "${show(value)}"`);
   }
   for (const p of after) if (p.evidence.concentration?.disputed) disputes.push(`${label(p)}: strength left empty, because ${Object.entries(p.evidence.concentration.disputed).map(([s, v]) => `${s} says "${v}"`).join(" and ")}`);
   // Brands date a revived scent by its original, so an old year on a perfume still sold needs a second source.
   const sold = new Set(shop.matched.map((m) => `${m.perfume.house}|${m.perfume.name}`));
-  const old = after.filter((p) => p.year && p.year < 1990 && (p.official_url || sold.has(`${p.house}|${p.name}`)) && !p.evidence.year.agree.length);
+  const old = after.filter((p) => p.year && p.year < 1990 && (p.official_url || sold.has(`${p.house}|${p.name}`)) && !p.evidence.year?.agree.length);
   const fromShops = after.filter((p) => p.evidence.notes?.shop_lists && (p.evidence.notes.added || !["parfumo", "official", "fragrantica"].includes(p.evidence.notes.from)));
   const added = after.filter((p) => p.evidence.notes?.brand_adds?.length);
   return `# Catalogue run
@@ -33,5 +33,5 @@ export function report({ before, after, brand, frag, shop, skipped, cleanPerfume
 Brand sites: ${brand.records.length} fragrances read, ${brand.matched.length} matched, ${brand.ambiguous.length} unclear, ${brand.unknown.length} not in the catalogue.
 Shops: ${shop.records.length} perfumes read, ${shop.matched.length} matched, ${shop.ambiguous.length} unclear.
 Fragrantica: ${frag.records.length} records, ${frag.matched.length} matched.
-${section("Sources that refused", skipped)}${section("Sources disagree", disputes)}${section("Year before 1990 on a perfume still sold, from one source", old.map((p) => `${label(p)}: ${p.year}`))}${section("Notes that came from shops", fromShops.map((p) => `${label(p)}: ${p.evidence.notes.added ? `added ${p.evidence.notes.added.join(", ")}` : `list from ${p.evidence.notes.from}`}`))}${section("Notes the brand names that ours lack", added.map((p) => `${label(p)}: ${p.evidence.notes.brand_adds.join(", ")}${p.evidence.notes.brand_source ? " (from its description)" : ""}`))}${section("Unclear matches", [...brand.ambiguous, ...shop.ambiguous].map(({ record, candidates }) => `${label(record)}: could be ${candidates.map((c) => `${c.name} (${c.concentration ?? "strength unknown"}, ${c.year ?? "no year"})`).join(" or ")}`))}${section("On the brand's site but not in the catalogue", brand.unknown.map((r) => `${label(r)}: ${r.url}`))}`;
+${section("New perfumes, from the brand's own site", fresh.map((p) => `${label(p)}: ${allNotes(p).join(", ") || "no notes"}`))}${section("Sources that refused", skipped)}${section("Sources disagree", disputes)}${section("Year before 1990 on a perfume still sold, from one source", old.map((p) => `${label(p)}: ${p.year}`))}${section("Notes that came from shops", fromShops.map((p) => `${label(p)}: ${p.evidence.notes.added ? `added ${p.evidence.notes.added.join(", ")}` : `list from ${p.evidence.notes.from}`}`))}${section("Notes the brand names that ours lack", added.map((p) => `${label(p)}: ${p.evidence.notes.brand_adds.join(", ")}${p.evidence.notes.brand_source ? " (from its description)" : ""}`))}${section("Unclear matches", [...brand.ambiguous, ...shop.ambiguous].map(({ record, candidates }) => `${label(record)}: could be ${candidates.map((c) => `${c.name} (${c.concentration ?? "strength unknown"}, ${c.year ?? "no year"})`).join(" or ")}`))}${section("On the brand's site but not in the catalogue", brand.unknown.map((r) => `${label(r)}: ${r.url}`))}`;
 }

@@ -2,6 +2,7 @@ import { describe, expect, test } from "bun:test";
 import { independentLists, mergePerfume } from "./compare.mjs";
 import { allowed, createReader, parseRobots, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
+import { newPerfumes } from "./add.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { candidates, pyramid, SHOPS } from "./shops.mjs";
@@ -179,4 +180,35 @@ describe("shops", () => {
     expect(SHOPS["Les Senteurs"].parse(`{"vendor":"Creed"}<script>"sku":"C1","title":"50ml Extrait"</script><div class="product__title" ><h1>Aventus</h1></div><p class="product__gender x">Men</p><div class="product__notes x"><p>Top Notes: Apple. Base Notes: Birch.</p></div>`))
       .toEqual({ house: "Creed", name: "Aventus", concentration: "Extrait de Parfum", gender: "men", notes: full({ top: ["Apple"], base: ["Birch"] }) });
   });
+});
+
+describe("Penhaligon's", () => {
+  const { parse, combine, pages, browser } = READERS.penhaligons;
+  const page = (more) => JSON.stringify({ name: "THE TRAGEDY OF LORD GEORGE", productType: "FRAGRANCE", typeOfPerfume: { name: "Eau de Parfum" }, genders: [{ name: "Male" }], sizing: "75ml",
+    keyIngredients: { keyIngredientItems: [{ title: "Ambrox", shortDescription: "HEAD NOTE" }, { title: "Rum Accord", shortDescription: "HEART NOTE" }] }, stock: { stockLevelStatus: "outOfStock" },
+    images: [{ imageType: "PRIMARY", url: "https://x/is/image/puig/Lord?$Transparent-png$&amp;version=1" }], ...more });
+  test("one page", () => {
+    expect(parse(page())).toEqual({ name: "The Tragedy of Lord George", concentration: "Eau de Parfum", gender: "men", perfumers: [], key_notes: ["Ambrox", "Rum"], key_tiers: ["top", "heart"], family: null,
+      sizes_ml: [75], in_stock: false, image_url: "https://x/is/image/puig/Lord?$Transparent-png$" });
+    expect(parse(page({ name: "PENHALIGON'S ALULA" })).name).toBe("Alula");
+    expect(parse(page({ typeOfPerfume: null }))).toBe(null);
+  });
+  test("two regions: gaps are filled, and a tier they disagree on is dropped", () => {
+    const us = page({ creator: { name: "ALBERTO MORILLAS" }, stock: { stockLevelStatus: "inStock" }, keyIngredients: { keyIngredientItems: [{ title: "Rum", shortDescription: "BASE NOTE" }, { title: "Ambrox", shortDescription: "HEAD NOTE" }] } });
+    expect(combine(parse(page()), parse(us))).toMatchObject({ perfumers: ["Alberto Morillas"], in_stock: true, key_notes: ["Ambrox", "Rum"], key_tiers: ["top", null] });
+  });
+  test("the biggest bottle of each perfume, and nothing else", async () => {
+    const url = (s) => `https://www.penhaligons.com/uk/en/p/${s}--000000000065173406`;
+    const map = ["luna-eau-de-toilette-30ml", "luna-eau-de-toilette-100ml", "luna-soap-150g", "luna-body-mist-150ml", "the-blazing-mister-sam-eau-de-parfum-75ml", "a-balm-of-calm-eau-de-parfum-100ml", "cairo-sample-15ml"].map((s) => `<loc>${url(s)}</loc>`).join("");
+    expect(await pages(async (u) => (u.includes("Uk") ? map : ""))).toEqual(["luna-eau-de-toilette-100ml", "the-blazing-mister-sam-eau-de-parfum-75ml", "a-balm-of-calm-eau-de-parfum-100ml"].map(url));
+    expect(browser(url("x")).test("https://api.x/products/000000000065173406?fields=FULL")).toBe(true);
+  });
+});
+
+test("a house we don't have is added, one we have isn't", () => {
+  const record = { house: "New House", name: "One", concentration: "Eau de Parfum", key_notes: ["rose", "Oud"], key_tiers: ["top", null], family: "Leather", url: "u" };
+  const [p, ...rest] = newPerfumes([perfume()], [record, { ...record, house: "Creed" }], (n) => n);
+  expect(rest).toEqual([]);
+  expect(p).toMatchObject({ house: "New House", notes: { top: [], unstructured: ["Rose", "Oud"] }, evidence: { notes: { key_only: true } } });
+  expect(p.accords.slice(0, 2)).toEqual(["Leathery", "Rose"]);
 });

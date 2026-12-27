@@ -9,6 +9,8 @@
 // It never writes to the database. Pages are cached in <out-dir>/cache, so a stopped run carries on.
 import fs from "node:fs";
 import path from "node:path";
+import { newPerfumes } from "./add.mjs";
+import { createBrowser } from "./browser.mjs";
 import { allNotes, mergePerfume } from "./compare.mjs";
 import { createReader, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
@@ -41,15 +43,16 @@ const vocabulary = [...new Set([...counts.keys()].map(noteName))].filter((n) => 
 let official = [], shops = [];
 const skipped = [];
 if (!offline) {
-  const read = createReader(path.join(outDir, "cache"));
+  const read = createReader(path.join(outDir, "cache")), browse = createBrowser(path.join(outDir, "cache"), read);
   const wanted = Object.entries(SOURCES).filter(([house, s]) => s.reader && mayRead(s) && (!houses || houses.includes(house)));
   // Different sites at once; within a site, one page at a time.
   const shopNames = noShops ? [] : Object.keys(SHOPS).filter((s) => mayRead(SOURCES[s]));
   const jobs = [
-    ...wanted.map(([house, s]) => [house, official, readBrand(house, s.reader, read, { vocabulary }, console.log)]),
+    ...wanted.map(([house, s]) => [house, official, readBrand(house, s.reader, read, { vocabulary, browse }, console.log)]),
     ...shopNames.map((s) => [s, shops, readShop(s, perfumes, read, console.log)]),
   ];
   const results = await Promise.allSettled(jobs.map(([, , job]) => job));
+  await browse.close();
   results.forEach((r, i) => {
     const [name, into] = jobs[i];
     if (r.status === "fulfilled") into.push(...r.value);
@@ -68,7 +71,10 @@ if (imported) {
   fragrantica = JSON.parse(fs.readFileSync(file, "utf8"));
 }
 
-const brand = matchRecords(perfumes, official), frag = matchRecords(perfumes, fragrantica);
+// A house the export doesn't have at all: what its site sells becomes its catalogue.
+const added = newPerfumes(perfumes, official, noteName);
+const known = official.filter((r) => !added.some((p) => p.house === r.house));
+const brand = matchRecords(perfumes, known), frag = matchRecords(perfumes, fragrantica);
 const byPerfume = ({ matched }) => {
   const map = new Map(), twice = [];
   for (const { perfume, record } of matched) {
@@ -86,7 +92,10 @@ const merged = perfumes.map((p) => {
   const { _slug, ...record } = mergePerfume(p, { official: b.map.get(p), fragrantica: f.map.get(p), shops: shopMaps.map((m) => m.get(p)).filter(Boolean) }, noteName);
   return { ...record, slug: _slug };
 });
+assignSlugs([...merged, ...added]);
+for (const { _slug, ...record } of added) merged.push({ ...record, slug: _slug });
+for (const p of merged) delete p._slug;
 fs.writeFileSync(path.join(outDir, "catalogue.json"), JSON.stringify(merged, null, 1));
-const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: official }, frag: { ...frag, records: fragrantica }, shop: { records: shops, matched: shopMatches.flatMap((m) => m.matched), ambiguous: shopMatches.flatMap((m) => m.ambiguous) }, skipped, cleanPerfumers });
+const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: known }, added, frag: { ...frag, records: fragrantica }, shop: { records: shops, matched: shopMatches.flatMap((m) => m.matched), ambiguous: shopMatches.flatMap((m) => m.ambiguous) }, skipped, cleanPerfumers });
 fs.writeFileSync(path.join(outDir, "report.md"), summary);
 console.log(summary.split("\n## ")[0]);

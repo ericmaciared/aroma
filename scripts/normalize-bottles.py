@@ -2,8 +2,9 @@
 
 Usage: python3 scripts/normalize-bottles.py <in-dir> <out-dir> [--size 720x900] [--matte 255]
 
-Reads every transparent PNG or WebP in <in-dir> and writes <name>.webp to <out-dir>:
+Reads every PNG or WebP in <in-dir> and writes <name>.webp to <out-dir>:
 
+0. Cut out: a picture with no transparency at all loses the white that reaches its edges.
 1. Defringe: semi-transparent edge pixels still carry the light studio background, which shows
    as a pale halo on colour. Their colour is un-mixed from the matte, and the edge is choked
    by about a pixel so the silhouette is clean.
@@ -18,12 +19,33 @@ import argparse
 import pathlib
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 AREA = 0.29        # share of the frame the silhouette should cover
 MAX_H = 0.76       # caps, as a share of the frame
 MAX_W = 0.72
+BACKGROUND = 10    # how far from white, of 255, still counts as background
+SHADOW = 30        # the same for the lowest tenth, where the bottle's soft shadow lies
 BASELINE = 0.855   # where the bottle stands, from the top
+
+
+def cut_out(im: Image.Image) -> Image.Image:
+    """Clears a white background, from the corners inwards, so white inside the bottle stays."""
+    im = im.convert("RGBA")
+    if im.getchannel("A").getextrema()[0] < 255:
+        return im
+    # How far each pixel is from white, with a one-pixel border so the fill can go round the bottle.
+    dark = ImageChops.invert(im.convert("RGB"))
+    r, g, b = dark.split()
+    far = Image.new("L", (im.width + 2, im.height + 2), 0)
+    far.paste(ImageChops.lighter(ImageChops.lighter(r, g), b), (1, 1))
+    solid = far.point(lambda v: 255 if v > BACKGROUND else 0)
+    _, top, _, bottom = solid.getbbox() or (0, 0, *far.size)
+    foot = (0, bottom - (bottom - top) // 10, far.width, far.height)
+    solid.paste(far.crop(foot).point(lambda v: 255 if v > SHADOW else 0), foot)
+    ImageDraw.floodfill(solid, (0, 0), 128)
+    im.putalpha(solid.crop((1, 1, im.width + 1, im.height + 1)).point(lambda v: 0 if v == 128 else 255))
+    return im
 
 
 def defringe(im: Image.Image, matte: float) -> Image.Image:
@@ -72,7 +94,7 @@ def main():
     dst.mkdir(parents=True, exist_ok=True)
     files = sorted(p for p in pathlib.Path(args.src).iterdir() if p.suffix.lower() in (".png", ".webp"))
     for p in files:
-        out = normalise(defringe(Image.open(p), args.matte), size)
+        out = normalise(defringe(cut_out(Image.open(p)), args.matte), size)
         out.save(dst / f"{p.stem}.webp", "WEBP", quality=88, method=6)
         print(p.name)
 

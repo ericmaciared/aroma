@@ -41,6 +41,9 @@ export function allowed(robots, target) {
   return best.allow;
 }
 
+/** The source a host belongs to. */
+export const sourceOf = (host) => Object.values(SOURCES).find((s) => s.host === host || s.hosts?.includes(host));
+
 export class Refused extends Error {}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -76,19 +79,27 @@ export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
     return robots.get(origin);
   }
 
-  // The page's text, or null when it doesn't exist. Throws Refused when the site says no.
-  return async function read(url) {
-    const { host, origin, pathname, search } = new URL(url);
-    const source = Object.values(SOURCES).find((s) => s.host === host);
+  function check(host) {
+    const source = sourceOf(host);
     if (!source) throw new Refused(`${host} is not in sources.mjs`);
     if (!mayRead(source)) throw new Refused(`${host} is closed: ${source.why}`);
     if (stopped.has(host)) throw new Refused(stopped.get(host));
+  }
+  async function rulesAllow(url) {
+    const { origin, pathname, search } = new URL(url);
+    const rules = await rulesFor(origin);
+    if (!allowed(rules, pathname + search)) throw new Refused(`robots.txt disallows ${url}`);
+    return rules;
+  }
 
+  // The page's text, or null when it doesn't exist. Throws Refused when the site says no.
+  async function read(url) {
+    const { host } = new URL(url);
+    check(host);
     const file = path.join(cacheDir, crypto.createHash("md5").update(url).digest("hex") + ".txt");
     if (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < maxAgeDays * 864e5) return fs.readFileSync(file, "utf8");
 
-    const rules = await rulesFor(origin);
-    if (!allowed(rules, pathname + search)) throw new Refused(`robots.txt disallows ${url}`);
+    const rules = await rulesAllow(url);
     const res = await request(url, Math.max(delay, rules.delay * 1000));
     if (res.status === 404 || res.status === 410) return null;
     if (res.status === 401 || res.status === 403 || res.status === 429 || /<title>Just a moment/i.test(res.body.slice(0, 3000))) {
@@ -98,5 +109,8 @@ export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
     if (res.status !== 200) throw new Error(`${url}: HTTP ${res.status}`);
     fs.writeFileSync(file, res.body);
     return res.body;
-  };
+  }
+  /** Throws Refused unless this page may be read. For browser.mjs, which opens the page itself. */
+  read.check = async (url) => { check(new URL(url).host); await rulesAllow(url); };
+  return read;
 }
