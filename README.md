@@ -65,6 +65,14 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
   - Notes without tiers use the `general` position.
   - Bottles go in the public `bottles` storage bucket at `<house-slug>/<perfume-slug>.webp`, saved in `perfumes.image_path`.
   - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`.
+- **Building the catalogue** (`scripts/catalogue/`): brand sites, Parfumo and Fragrantica are read or imported, matched, compared field by field, cleaned up and written to one file for the loader:
+  1. `bun scripts/catalogue/run.mjs <catalogue.json> <out-dir>` reads the brand sites that allow it, compares them with the export, and writes `<out-dir>/catalogue.json` and `<out-dir>/report.md`. Read the report: it lists where sources disagree and matches it wasn't sure of. It never writes to the database.
+  2. `bun scripts/load-catalogue.mjs <out-dir>/catalogue.json <export-dir>` loads it, with the original export's folder for the bottles.
+  - **Sources:** `sources.mjs` lists every site and whether it may be read automatically. The reader refuses the closed ones, obeys robots.txt, names itself, and stops at a refusal or bot check. Record a site's written permission there to open it. Fragrantica's terms ban scraping, so its data only comes in as a licensed file (`--import fragrantica=<file.json>`, records shaped like the export's).
+  - **Who decides:** the brand for concentration, year and perfumers, then Parfumo, then Fragrantica. Brands publish a few key notes, so those confirm a full list, or stand in when we have none. Ratings are never mixed. Each perfume's `evidence` says who agreed and who didn't.
+  - **Clean-up:** fragrance suppliers are removed from the perfumers, and notes lose trademarks and extraction words ("Vanilla absolute Orpur®" is "Vanilla") when we have the plain note.
+  - **Addresses never change:** each perfume keeps its slug, even when its concentration becomes known, so links and collections survive.
+  - `bun run test` checks all of this without touching the network.
 - **Loading the full catalogue:** `SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs <catalogue.json> <export-dir>` (add `--dry-run` to only count). It follows the rules above, uploads only new or changed bottles, remembered in `<export-dir>/.uploaded-bottles.json` (`--all-images` re-uploads every one), skips after-shaves and body or hair products, and is safe to re-run. It leaves `source_url` empty, so no public row names where the data came from. When two perfumes would share a slug, the less-rated one gets its year appended.
 
 ## Dev dashboard

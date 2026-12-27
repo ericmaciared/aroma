@@ -13,6 +13,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { assignSlugs, slug } from "./catalogue/slugs.mjs";
 
 const args = process.argv.slice(2);
 const dryRun = args.includes("--dry-run");
@@ -21,9 +22,6 @@ const [catalogPath, exportDir] = args.filter((a) => !a.startsWith("--"));
 if (!catalogPath || !exportDir) throw new Error("usage: bun scripts/load-catalogue.mjs <catalogue.json> <export-dir> [--dry-run] [--all-images]");
 
 const accordMap = JSON.parse(fs.readFileSync("src/lib/catalog/accord-map.json", "utf8"));
-const slug = (s) =>
-  s.replace(/°/g, "o ").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase()
-    .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Big fashion and beauty houses are "designer"; the rest of the first brand list is niche.
 const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-laurent", "giorgio-armani", "hermes", "jean-paul-gaultier"]);
@@ -31,18 +29,7 @@ const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-
 const all = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const perfumes = all.filter((p) => p.product_kind !== "ancillary" && p.name && p.house);
 
-// Slugs must be unique: the same name and concentration can appear twice (reissues, editions).
-// The more-rated one keeps the plain slug; the others get the year, then a counter.
-const votes = (p) => p.ratings?.scent?.votes ?? 0;
-const taken = new Set();
-for (const p of [...perfumes].sort((a, b) => votes(b) - votes(a))) {
-  const base = slug(`${p.house} ${p.name} ${p.concentration ?? ""}`);
-  let s = base;
-  if (taken.has(s) && p.year) s = `${base}-${p.year}`;
-  for (let n = 2; taken.has(s); n++) s = `${base}-${n}`;
-  taken.add(s);
-  p._slug = s;
-}
+assignSlugs(perfumes);
 
 const uniq = (list, key) => [...new Map(list.map((x) => [x[key], x])).values()];
 const houses = uniq(perfumes.map((p) => ({ slug: slug(p.house), name: p.house, kind: DESIGNER.has(slug(p.house)) ? "designer" : "niche" })), "slug");

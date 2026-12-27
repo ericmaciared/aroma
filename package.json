@@ -7,7 +7,8 @@
     "build": "bun scripts/tokens.mjs --check && next build",
     "start": "next start",
     "lint": "bun scripts/tokens.mjs --check && eslint",
-    "tokens": "bun scripts/tokens.mjs"
+    "tokens": "bun scripts/tokens.mjs",
+    "test": "bun test scripts"
   },
   "dependencies": {
     "@supabase/ssr": "^0.12.7",
