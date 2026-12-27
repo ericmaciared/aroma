@@ -83,18 +83,18 @@ These are two separate journeys, and the perfume page stays a directory page.
 
 1. Someone opens a perfume and sees everything about it: rating, wear, accords, notes, perfumer, more from the house.
    Pressing a note opens the list of perfumes with that note.
-2. They press "Find similar perfumes" and get one question: what do you like most about it? The answers are feelings
-   drawn from its main accords, such as "How sweet it is" or "How warm it feels", plus "I'm not sure, I just like it".
-   People rarely know which note they like, so notes are never asked about.
-3. They get a map. Their perfume stays in place, and labelled branches lead to a list that scrolls. Each branch says how
-   its perfumes differ. Choosing one makes it the centre of a new map.
+2. They press "Find similar perfumes" and get one map. Their perfume stays in place, and labelled branches lead to a
+   list that scrolls. Each branch says how its perfumes differ: "Sweeter", "More for the office", "A twist of rose".
+3. Opening one goes to its own perfume page, where they can look for similar perfumes again.
 
 Rules for the map:
 
-1. At most seven branches, with up to three perfumes each. A perfume appears once.
-2. What they said they like is kept in every suggestion, and can be changed at any time.
-3. The path at the top names each step by its difference: "Grand Soir, smokier, Tobacco Vanille". Any step can be
-   reopened, and one button goes back to the perfume page.
+1. One map, with no chain and no questions first. People don't know how the first suggestion smells, so stacking more
+   suggestions on it doesn't help, and they rarely know which note they like.
+2. At most seven branches, with up to three perfumes each. A perfume appears once.
+3. Bottles stand on the page without a coloured card behind them.
+4. Hovering a perfume shows its note differences: what it adds, what it leaves out and what both have. On a phone, the
+   first tap shows them with a button to open the perfume.
 
 How the branches are chosen:
 
@@ -107,9 +107,6 @@ How the branches are chosen:
   richer ones that carry. We have no data on where people wear a perfume, so this needs checking with real visitors.
 - Ratings, popularity and price don't count, and it doesn't learn from visitors yet.
 - Accord strength comes from the order of a perfume's accords, not from a measurement, so small differences mean little.
-
-Earlier sketches used three doors, then one suggestion at a time with notes to keep. Eric found the notes unclear and
-asked for a map that shows how each perfume is different.
 
 Beginners start with three choices between two atmospheres, then get one perfume. The scent
 map and the globe stay for people who want to see everything.
