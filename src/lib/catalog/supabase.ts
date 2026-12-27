@@ -103,7 +103,7 @@ export async function supabaseHome(): Promise<Home> {
   return {
     featured: (check(featured) as unknown as CardRow[]).map(toCard),
     houses: (check(houses) as { slug: string; name: string; perfumes: { count: number }[] }[])
-      .map((h) => ({ slug: h.slug, name: h.name, count: h.perfumes[0]?.count ?? 0 })),
+      .map((h) => ({ slug: h.slug, name: h.name, count: h.perfumes[0]?.count ?? 0 })).filter((h) => h.count > 0),
     accords: ACCORDS.map((key, i) => ({ key, count: families[i].count ?? 0 })).filter((a) => a.count > 0),
     total: total.count ?? 0,
   };

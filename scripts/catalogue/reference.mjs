@@ -6,6 +6,7 @@ import { Refused } from "./fetch.mjs";
 import { accordsOf } from "./add.mjs";
 import { allNotes } from "./compare.mjs";
 import { matchRecords } from "./match.mjs";
+import { consolidate, TIERS as NOTE_TIERS } from "./notes.mjs";
 import { cleanPerfumers, concentrationOf, noteCore, plain, sameNote } from "./standardize.mjs";
 
 const INDEX = "https://osmetheca.be/en/perfumes/index.html";
@@ -88,9 +89,9 @@ export async function readReference(read, log = () => {}) {
 }
 
 // Whole impressions some houses list as notes. They aren't materials, and no other perfume would share them.
-const VAGUE = /^(notes|milky|crystalline|saline|spiced glow|citruses|ambery|green|woody|fruity|spicy|smoky|marine|mineral|floral|chypre|glow|outdoors|breeze|resin|old growth|pollen|clean-air|crystalline woods|subtle woods|.*\bfog|.*\bmusky|musky wood|velvet musks|enigmatic musks|transparent floral|(fruity|tea|spicy) roses|vibrato .*|wax)( notes?)?$/i;
+const VAGUE = /^(notes|urban|milky|crystalline|saline|spiced glow|citruses|ambery|green|woody|fruity|spicy|smoky|marine|mineral|floral|chypre|glow|outdoors|breeze|resin|old growth|pollen|clean-air|crystalline woods|subtle woods|.*\bfog|.*\bmusky|musky wood|velvet musks|enigmatic musks|transparent floral|(fruity|tea|spicy) roses|vibrato .*|wax)( notes?)?$/i;
 const SPELLINGS = [[/^oak moss$/i, "Oakmoss"], [/^jasmin\b/i, "Jasmine"], [/^g[ua]+iacwood$/i, "Guaiac wood"], [/^opopanax$/i, "Opoponax"], [/^whiskey$/i, "Whisky"], [/^cistus[- ]labdanum$/i, "Labdanum"], [/^tobacco lea(f|ves)$/i, "Tobacco"], [/^animalic /i, ""],
-  [/^sweet orange$/i, "Orange"], [/ (petals|resin|accents?|absolute SFE|over-absolute)$/i, ""]];
+  [/^sweet orange$/i, "Orange"], [/^chocolat noir\b.*/i, "Dark chocolate"], [/^patchouli cœur\b.*/i, "Patchouli"], [/ (petals|resin|accents?|absolute SFE|over-absolute)$/i, ""]];
 /** "Black Currant" as "Black currant", keeping places ("Wild Siberian musk") and abbreviations. */
 const sentence = (s) => s.split(" ").map((w, i) => (i === 0 ? w[0].toUpperCase() + w.slice(1) : /(an|ese|ish)$|^\p{Lu}+$/u.test(w) ? w : w.toLowerCase())).join(" ");
 /**
@@ -106,18 +107,14 @@ export function vocabularyOf(counts, noteName) {
     const direct = noteName(raw);
     if (counts.has(direct)) return direct;
     if (VAGUE.test(raw) || VAGUE.test(stated)) return null;
-    return byCore.get(core(raw))?.name ?? noteName(raw.replace(/ notes?$/i, ""));
+    const known = byCore.get(core(raw))?.name;
+    return known ? noteName(known) : noteName(raw.replace(/ notes?$/i, ""));
   };
 }
 
 const FIELDS = {
   year: (a, b) => a === b, concentration: (a, b) => (concentrationOf(a) ?? a) === b, gender: (a, b) => a === b,
   perfumers: (a, b) => a.length === b.length && a.every((x) => b.some((y) => plain(x) === plain(y))),
-};
-// "Griotte" says nothing new next to "Griotte syrup".
-const within = (a, b) => {
-  const [short, long] = [noteCore(a), noteCore(b)].sort((x, y) => x.size - y.size);
-  return short.size > 0 && [...short].every((w) => long.has(w));
 };
 const empty = (v) => v == null || (Array.isArray(v) && !v.length);
 
@@ -129,7 +126,7 @@ const contains = (a, b) => [...people(b)].every((n) => people(a).has(n));
  * ours is this version's and the page's is often the original launch; and the longer of two credits stays when
  * it includes the shorter.
  */
-export function reinforce(perfume, record, noteName = (n) => n) {
+export function reinforce(perfume, record, noteName = (n) => n, usual = () => null) {
   const p = { ...perfume, evidence: { ...perfume.evidence } };
   let used = false;
   for (const [field, same] of Object.entries(FIELDS)) {
@@ -144,19 +141,15 @@ export function reinforce(perfume, record, noteName = (n) => n) {
     p[field] = theirs; used = true;
   }
 
-  const tiers = ["top", "heart", "base", "unstructured"];
-  const theirs = tiers.flatMap((tier) => (record.notes[tier] ?? []).map((n) => ({ tier, name: noteName(n) })).filter((n) => n.name));
-  if (theirs.length) {
-    const ours = tiers.flatMap((tier) => (p.notes?.[tier] ?? []).map((name) => ({ tier, name })));
-    const confirms = ours.filter((n) => theirs.some((t) => sameNote(t.name, n.name)));
-    // A note both lists have takes the page's tier, unless the page gives it none.
-    const tierFor = (n) => { const tiersOf = theirs.filter((t) => sameNote(t.name, n.name) && t.tier !== "unstructured").map((t) => t.tier); return !tiersOf.length || tiersOf.includes(n.tier) ? n.tier : tiersOf[0]; };
-    const all = ours.map((n) => ({ ...n, tier: tierFor(n) })), moved = all.some((n, i) => n.tier !== ours[i].tier);
-    const adds = [];
-    for (const t of theirs) if (!all.some((n) => sameNote(n.name, t.name) || within(n.name, t.name))) { all.push(t); adds.push(t.name); }
-    p.notes = Object.fromEntries(tiers.map((tier) => [tier, [...new Set(all.filter((n) => n.tier === tier).map((n) => n.name))]]));
-    p.evidence.notes = { ...(ours.length ? perfume.evidence?.notes : { from: "osmetheca" }), osmetheca: { confirms: confirms.map((n) => n.name), adds } };
-    if (adds.length || moved) used = true;
+  const page = Object.fromEntries(NOTE_TIERS.map((tier) => [tier, [...new Set((record.notes[tier] ?? []).map(noteName).filter(Boolean))]]));
+  if (allNotes({ notes: page }).length) {
+    const e = perfume.evidence?.notes, had = allNotes(p);
+    // Confirmed: the brand names it, or a shop's list has it as well as ours.
+    const confirmed = (n) => e?.from === "official" || (e?.brand_confirms ?? []).some((x) => sameNote(x, n)) || !!e?.unconfirmed && !e.unconfirmed.includes(n);
+    const { notes, ...how } = consolidate(p.notes, page, { usual, noteName: (n) => noteName(n) ?? n, confirmed });
+    p.notes = notes;
+    p.evidence.notes = { ...(had.length ? e : { from: "osmetheca" }), osmetheca: how };
+    if (JSON.stringify(notes) !== JSON.stringify(perfume.notes)) used = true;
   }
   if (!p.accords?.length) {
     p.accords = accordsOf(record.family, allNotes(p));
@@ -166,7 +159,7 @@ export function reinforce(perfume, record, noteName = (n) => n) {
 }
 
 /** Reinforces the entries the records are about and makes new ones for the rest. */
-export function applyReference(perfumes, stated, noteName) {
+export function applyReference(perfumes, stated, noteName, usual) {
   // One person, one spelling: "Pierre Négrin" takes the name the catalogue already has.
   const people = new Map();
   for (const n of perfumes.flatMap((p) => p.perfumers ?? [])) if (!people.has(plain(n))) people.set(plain(n), n);
@@ -184,7 +177,7 @@ export function applyReference(perfumes, stated, noteName) {
   const names = new Map(perfumes.map((p) => [plain(p.house), p.house]));
   const added = first.unknown.map((r) => {
     const blank = { source: "osmetheca", source_url: r.url, name: r.name, house: names.get(plain(r.house)) ?? r.house, year: null, concentration: null, gender: null, perfumers: [], notes: {}, accords: [], ratings: {}, evidence: {} };
-    return { ...reinforce(blank, r, noteName), credit_url: r.url };
+    return { ...reinforce(blank, r, noteName, usual), credit_url: r.url };
   });
-  return { perfumes: perfumes.map((p) => (byPerfume.has(p) ? reinforce(p, byPerfume.get(p), noteName) : p)), added, matched, ambiguous };
+  return { perfumes: perfumes.map((p) => (byPerfume.has(p) ? reinforce(p, byPerfume.get(p), noteName, usual) : p)), added, matched, ambiguous };
 }
