@@ -1,9 +1,10 @@
 import { describe, expect, test } from "bun:test";
-import { mergePerfume } from "./compare.mjs";
+import { independentLists, mergePerfume } from "./compare.mjs";
 import { allowed, createReader, parseRobots, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
+import { candidates, pyramid, SHOPS } from "./shops.mjs";
 import { assignSlugs } from "./slugs.mjs";
 import { cleanPerfumers, concentrationOf, noteNames, sameNote } from "./standardize.mjs";
 
@@ -133,5 +134,49 @@ describe("brand readers", () => {
   });
   test("Maison Crivelli skips what isn't a fragrance", () => {
     expect(READERS.crivelli.parse(`<h1>Candle</h1><p>Scented candle</p>`)).toBe(null);
+  });
+});
+
+describe("shops", () => {
+  const full = (o) => ({ top: [], heart: [], base: [], unstructured: [], ...o });
+  const shop = (name, notes, more) => ({ shop: name, notes: full(notes), ...more });
+  test("a pyramid in text, once, without the prose around it", () => {
+    expect(pyramid("<p>Creamy.<br>Top Notes: Marine bergamot, Yuzu.<br> Heart Notes: Neroli and Rose. <br>Base Notes: Musk. Made in England. Top notes: Marine bergamot</p>"))
+      .toEqual(full({ top: ["Marine bergamot", "Yuzu"], heart: ["Neroli", "Rose"], base: ["Musk"] }));
+    expect(pyramid("Top notes: a bright and sparkling opening that recalls the sea at dawn")).toEqual(full());
+  });
+  test("brackets, places and prose in a shop's list", () => {
+    expect(pyramid("Top notes: Pepper (pink/rose)... Heart notes: Bulgarian and Turkish Roses, Florals (Mock Orange, Sweet Pea), Rose (Centifolia). Base notes: A rush of galbanum, Musk"))
+      .toEqual(full({ top: ["pink Pepper"], heart: ["Turkish Roses", "Florals", "Rose"] }));
+  });
+  test("the same list in two shops counts once", () => {
+    const a = shop("A", { top: ["Saffron", "Coriander"] }), b = shop("B", { top: ["coriander"], base: ["saffron"] });
+    expect(independentLists([a, b]).map((l) => l.shops)).toEqual([["A", "B"]]);
+    const mine = perfume({ notes: full({ unstructured: ["Oud"] }) });
+    expect(mergePerfume(mine, { shops: [a, b] }).notes.unstructured).toEqual(["Oud"]);
+  });
+  test("two different lists that share a note add it", () => {
+    const shops = [shop("A", { top: ["Coriander"], base: ["Oud"] }), shop("B", { heart: ["Coriander", "Nutmeg"] })];
+    const m = mergePerfume(perfume({ notes: full({ unstructured: ["Oud"] }) }), { shops });
+    expect(m.notes.unstructured).toEqual(["Oud", "Coriander"]);
+    expect(m.evidence.notes.only_shops).toEqual(["Nutmeg"]);
+  });
+  test("a shop's list fills a gap, with what the brand names", () => {
+    const m = mergePerfume(perfume(), { shops: [shop("A", { top: ["Lemon"], base: ["Musk"] })], official: { key_notes: ["Musk", "Birch"], url: "u" } });
+    expect(m.notes).toEqual(full({ top: ["Lemon"], base: ["Musk"], unstructured: ["Birch"] }));
+    expect(m.evidence.notes.unconfirmed).toEqual(["Lemon", "Birch"]);
+  });
+  test("shops that disagree on the strength leave it empty; the brand settles it", () => {
+    const shops = [shop("A", {}, { concentration: "Extrait de Parfum" }), shop("B", {}, { concentration: "Eau de Parfum" })];
+    expect(mergePerfume(perfume(), { shops }).concentration).toBe(null);
+    expect(mergePerfume(perfume(), { shops, official: { concentration: "Eau de Parfum", url: "u" } }).concentration).toBe("Eau de Parfum");
+  });
+  test("only pages that could be ours are read", () => {
+    const url = (slug, title) => `<url><loc>https://x/products/${slug}</loc><image:title>${title}</image:title></url>`;
+    expect(candidates(url("aventus", "Aventus") + url("creed-viking", "V") + url("other", "Other") + url("creed-sample", "S"), [perfume()])).toEqual(["https://x/products/aventus", "https://x/products/creed-viking"]);
+  });
+  test("Les Senteurs", () => {
+    expect(SHOPS["Les Senteurs"].parse(`{"vendor":"Creed"}<script>"sku":"C1","title":"50ml Extrait"</script><div class="product__title" ><h1>Aventus</h1></div><p class="product__gender x">Men</p><div class="product__notes x"><p>Top Notes: Apple. Base Notes: Birch.</p></div>`))
+      .toEqual({ house: "Creed", name: "Aventus", concentration: "Extrait de Parfum", gender: "men", notes: full({ top: ["Apple"], base: ["Birch"] }) });
   });
 });

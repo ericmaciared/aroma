@@ -22,6 +22,13 @@ export const SOURCES = {
   "Maison Francis Kurkdjian": { host: "www.franciskurkdjian.com", access: "closed", why: "refuses automated visitors" },
   "Hermès": { host: "www.hermes.com", access: "closed", why: "refused automated visitors when last tried (2026-12-19)" },
   "Jean Paul Gaultier": { host: "www.jeanpaulgaultier.com", access: "open", why: "product pages are drawn by scripts; no reader yet" },
+  // Shops (shops.mjs).
+  "Les Senteurs": { host: "www.lessenteurs.com", access: "open" },
+  "Libertine": { host: "www.libertineparfumerie.com.au", access: "personal" },
+  "The Perfume Shop": { host: "www.theperfumeshop.com", access: "closed", why: "refuses automated visitors" },
+  "Aedes": { host: "aedes.com", access: "closed", why: "terms ban scraping" },
+  "Escentual": { host: "escentual.com", access: "closed", why: "terms ban robots" },
+  "Nose": { host: "noseparis.com", access: "closed", why: "terms ask for written permission to extract content" },
   // Community sites. Fragrantica only ever comes in as a file (--import), never by reading its pages.
   "parfumo": { host: "www.parfumo.com", access: "personal" },
   "fragrantica": { host: "www.fragrantica.com", access: "closed", why: "terms ban scraping, datasets and competing products without a licence" },

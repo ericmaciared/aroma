@@ -1,9 +1,10 @@
-// Builds the catalogue: brand sites, Parfumo and Fragrantica, compared, cleaned and ready to load.
-// Usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "Diptyque,Creed"] [--import fragrantica=<file.json>] [--offline]
+// Builds the catalogue: brand sites, shops, Parfumo and Fragrantica, compared, cleaned and ready to load.
+// Usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "Diptyque,Creed"] [--import fragrantica=<file.json>] [--no-shops] [--offline]
 //   <catalogue.json>   the Parfumo export we already have
-//   --houses           read only these brands' sites (default: every open one with a reader)
+//   --houses           read only these brands' sites and no shops (default: every open one with a reader)
 //   --import           a licensed export in the catalogue's own record format (see README)
-//   --offline          no brand sites, only comparison and clean-up
+//   --no-shops         brand sites only
+//   --offline          no brand sites or shops, only comparison and clean-up
 // Writes <out-dir>/catalogue.json, which scripts/load-catalogue.mjs loads, and <out-dir>/report.md.
 // It never writes to the database. Pages are cached in <out-dir>/cache, so a stopped run carries on.
 import fs from "node:fs";
@@ -12,6 +13,7 @@ import { allNotes, mergePerfume } from "./compare.mjs";
 import { createReader, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
 import { readBrand } from "./official.mjs";
+import { readShop, SHOPS } from "./shops.mjs";
 import { SOURCES, mayRead } from "./sources.mjs";
 import { assignSlugs } from "./slugs.mjs";
 import { cleanPerfumers, noteNames } from "./standardize.mjs";
@@ -21,7 +23,7 @@ const args = process.argv.slice(2);
 const option = (name) => { const i = args.indexOf(name); return i < 0 ? null : args.splice(i, 2)[1]; };
 const houses = option("--houses")?.split(",").map((h) => h.trim());
 const imported = option("--import");
-const offline = args.includes("--offline");
+const offline = args.includes("--offline"), noShops = args.includes("--no-shops") || !!houses;
 const [cataloguePath, outDir] = args.filter((a) => !a.startsWith("--"));
 if (!cataloguePath || !outDir) throw new Error('usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "A,B"] [--import fragrantica=<file.json>] [--offline]');
 for (const h of houses ?? []) if (!SOURCES[h]?.reader) throw new Error(`no brand reader for ${h}`);
@@ -36,18 +38,25 @@ for (const p of perfumes) for (const n of allNotes(p)) counts.set(n, (counts.get
 const noteName = noteNames(counts);
 const vocabulary = [...new Set([...counts.keys()].map(noteName))].filter((n) => n.length > 3 && counts.get(n) >= 5);
 
-let official = [];
+let official = [], shops = [];
 const skipped = [];
 if (!offline) {
   const read = createReader(path.join(outDir, "cache"));
   const wanted = Object.entries(SOURCES).filter(([house, s]) => s.reader && mayRead(s) && (!houses || houses.includes(house)));
   // Different sites at once; within a site, one page at a time.
-  const results = await Promise.allSettled(wanted.map(([house, s]) => readBrand(house, s.reader, read, { vocabulary }, console.log)));
+  const shopNames = noShops ? [] : Object.keys(SHOPS).filter((s) => mayRead(SOURCES[s]));
+  const jobs = [
+    ...wanted.map(([house, s]) => [house, official, readBrand(house, s.reader, read, { vocabulary }, console.log)]),
+    ...shopNames.map((s) => [s, shops, readShop(s, perfumes, read, console.log)]),
+  ];
+  const results = await Promise.allSettled(jobs.map(([, , job]) => job));
   results.forEach((r, i) => {
-    if (r.status === "fulfilled") official.push(...r.value);
-    else if (r.reason instanceof Refused) { skipped.push(`${wanted[i][0]}: ${r.reason.message}`); console.error(skipped.at(-1)); }
+    const [name, into] = jobs[i];
+    if (r.status === "fulfilled") into.push(...r.value);
+    else if (r.reason instanceof Refused) { skipped.push(`${name}: ${r.reason.message}`); console.error(skipped.at(-1)); }
     else throw r.reason;
   });
+  fs.writeFileSync(path.join(outDir, "shops.json"), JSON.stringify(shops, null, 1));
   fs.writeFileSync(path.join(outDir, "official.json"), JSON.stringify(official, null, 1));
 }
 
@@ -68,13 +77,16 @@ const byPerfume = ({ matched }) => {
   }
   return { map, twice };
 };
+// Each shop is matched by itself: two shops selling a perfume in different strengths isn't two products.
+const shopMatches = Object.keys(SHOPS).map((s) => matchRecords(perfumes, shops.filter((r) => r.shop === s)));
+const shopMaps = shopMatches.map((m) => byPerfume(m).map);
 const b = byPerfume(brand), f = byPerfume(frag);
 
 const merged = perfumes.map((p) => {
-  const { _slug, ...record } = mergePerfume(p, { official: b.map.get(p), fragrantica: f.map.get(p) }, noteName);
+  const { _slug, ...record } = mergePerfume(p, { official: b.map.get(p), fragrantica: f.map.get(p), shops: shopMaps.map((m) => m.get(p)).filter(Boolean) }, noteName);
   return { ...record, slug: _slug };
 });
 fs.writeFileSync(path.join(outDir, "catalogue.json"), JSON.stringify(merged, null, 1));
-const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: official }, frag: { ...frag, records: fragrantica }, skipped, cleanPerfumers });
+const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: official }, frag: { ...frag, records: fragrantica }, shop: { records: shops, matched: shopMatches.flatMap((m) => m.matched), ambiguous: shopMatches.flatMap((m) => m.ambiguous) }, skipped, cleanPerfumers });
 fs.writeFileSync(path.join(outDir, "report.md"), summary);
 console.log(summary.split("\n## ")[0]);
