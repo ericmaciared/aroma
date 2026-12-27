@@ -12,3 +12,12 @@ create policy "own collection read" on public.collection_items for select to aut
 
 -- Visitors who aren't signed in have no reason to reach these tables at all.
 revoke select on public.profiles, public.collection_items from anon;
+
+-- New profiles start without a name. It used to be copied from Google, which could show a real name nobody chose to show.
+create or replace function public.handle_new_user() returns trigger
+language plpgsql security definer set search_path = '' as $$
+begin
+  insert into public.profiles (id) values (new.id);
+  return new;
+end;
+$$;
