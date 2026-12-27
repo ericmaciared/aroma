@@ -83,27 +83,33 @@ These are two separate journeys, and the perfume page stays a directory page.
 
 1. Someone opens a perfume and sees everything about it: rating, wear, accords, notes, perfumer, more from the house.
    Pressing a note opens the list of perfumes with that note.
-2. They press "Find similar perfumes".
-3. They go through a chain of suggestions, two perfumes side by side.
+2. They press "Find similar perfumes" and get one question: what do you like most about it? The answers are feelings
+   drawn from its main accords, such as "How sweet it is" or "How warm it feels", plus "I'm not sure, I just like it".
+   People rarely know which note they like, so notes are never asked about.
+3. They get a map. Their perfume stays in place, and labelled branches lead to a list that scrolls. Each branch says how
+   its perfumes differ. Choosing one makes it the centre of a new map.
 
-Rules for the chain:
+Rules for the map:
 
-1. The perfume on the left is the one being matched. The suggestion is on the right, with a line on what they share.
-2. "Show another" changes only the suggestion. "Continue from this one" moves it to the left and adds it to the path.
-3. Pressing a note keeps it: every later suggestion must have it, until it's released. It never changes a perfume.
-4. The path shows names, any step can be reopened, and one button goes back to the perfume page.
+1. At most seven branches, with up to three perfumes each. A perfume appears once.
+2. What they said they like is kept in every suggestion, and can be changed at any time.
+3. The path at the top names each step by its difference: "Grand Soir, smokier, Tobacco Vanille". Any step can be
+   reopened, and one button goes back to the perfume page.
 
-How suggestions are chosen:
+How the branches are chosen:
 
-- Accords count most: which ones the two share, and how strongly each perfume has them (cosine similarity).
-- Shared notes add up to half as much again (notes in common divided by all their notes together).
-- The same house loses a little, so the list isn't all one brand. Other versions of the same perfume are left out, and so
-  is everything already in the path.
+- Every suggestion must share enough of the character: an accord match (cosine similarity) of 0.45 or more. Within a
+  branch, the most alike come first. Shared notes add up to half as much again, and the same house loses a little.
+- **Closest** has the best matches. **A twist of...** has a match of at least 0.7 plus a note the first one doesn't list.
+- **Sweeter, less sweet, fresher, warmer, woodier, more floral, smokier, fruitier and softer** compare accord strength.
+- **Lasts longer** compares the longevity ratings.
+- **More for the office** and **more for the evening** are our own estimate: lighter, cleaner accords that stay close, or
+  richer ones that carry. We have no data on where people wear a perfume, so this needs checking with real visitors.
 - Ratings, popularity and price don't count, and it doesn't learn from visitors yet.
-- "Very similar" means an accord match of 0.85 or more, "Similar" 0.6 or more, and anything lower says "Less alike".
+- Accord strength comes from the order of a perfume's accords, not from a measurement, so small differences mean little.
 
-Earlier sketches ended every perfume in three doors, and pressing a note jumped to a very different perfume that shared
-it. Eric found that unclear, so the doors were dropped. "Something different" stays as an idea for the home page.
+Earlier sketches used three doors, then one suggestion at a time with notes to keep. Eric found the notes unclear and
+asked for a map that shows how each perfume is different.
 
 Beginners start with three choices between two atmospheres, then get one perfume. The scent
 map and the globe stay for people who want to see everything.
