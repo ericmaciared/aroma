@@ -154,7 +154,7 @@ IP address, cookie or device. Searches that look like they contain an email addr
 
 ## Privacy and legal
 
-None of this exists yet. A lawyer should check it before the public launch.
+The privacy policy, terms and legal notice are written as drafts, in English and Spanish (`src/content/legal`). A lawyer should check them before the public launch.
 
 - **Privacy policy:** needed now, because the site stores emails, profiles and collections. It also describes the usage counts.
 - **Account deletion:** people must be able to have their data erased.
