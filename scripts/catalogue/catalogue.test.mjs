@@ -127,8 +127,8 @@ describe("brand readers", () => {
       .toEqual({ name: "Orphéon", concentration: "Eau de Parfum", key_notes: ["Juniper berry", "Cedar"] });
   });
   test("L'Artisan Parfumeur: the perfumer comes from the byline only", () => {
-    const page = (summary) => JSON.stringify({ name: "Mirabilis", typeOfPerfume: { name: "Eau de Parfum" }, summary, sizing: "75ml", url: "/p/x", keyIngredients: { keyIngredientItems: [{ name: "Incense" }] } });
-    expect(READERS.artisan.parse(page("By Daphné Bugey"))).toMatchObject({ perfumers: ["Daphné Bugey"], key_notes: ["Incense"], sizes_ml: [75] });
+    const page = (summary) => JSON.stringify({ name: "Mirabilis", typeOfPerfume: { name: "Eau de Parfum" }, summary, sizing: "75ml", genders: [{ name: "Unisex" }], url: "/p/x", keyIngredients: { keyIngredientItems: [{ name: "Incense" }] } });
+    expect(READERS.artisan.parse(page("By Daphné Bugey"))).toMatchObject({ perfumers: ["Daphné Bugey"], gender: "unisex", key_notes: ["Incense"], sizes_ml: [75] });
     expect(READERS.artisan.parse(page("By the sea at dawn")).perfumers).toEqual([]);
   });
   test("Maison Crivelli skips what isn't a fragrance", () => {

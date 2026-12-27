@@ -1,5 +1,5 @@
 // Readers for the brands' own sites. Each lists a brand's fragrance pages and reads the facts from one:
-//   { house, name, concentration, key_notes, perfumers, sizes_ml, url }
+//   { house, name, concentration, key_notes, perfumers, gender, sizes_ml, url }
 // Facts only: no descriptions are kept. Brands publish a few "key notes", never the whole pyramid,
 // so key_notes is a partial list. Fields a brand doesn't state are left out.
 import { decode, first, locs, text } from "./html.mjs";
@@ -7,6 +7,8 @@ import { Refused } from "./fetch.mjs";
 import { concentrationOf } from "./standardize.mjs";
 
 const list = (s) => (s ? s.split(/,|;/).map((x) => x.replace(/\.$/, "").trim()).filter(Boolean) : []);
+const GENDERS = { woman: "women", women: "women", man: "men", men: "men", unisex: "unisex" };
+const genderOf = (names) => { const g = [...new Set(names.map((n) => GENDERS[n.toLowerCase()]).filter(Boolean))]; return g.length > 1 ? "unisex" : g[0] ?? null; };
 const sizes = (s) => [...new Set([...s.matchAll(/\b(\d+(?:[.,]\d+)?)\s?ml\b/gi)].map((m) => Number(m[1].replace(",", "."))))];
 
 export const READERS = {
@@ -53,7 +55,7 @@ export const READERS = {
       if (!p.name || !concentration) return null;
       const by = p.summary?.match(/^By (\p{Lu}[\p{L}'’-]+(?: \p{L}[\p{L}'’-]+){1,3})\.?$/u)?.[1];
       return {
-        name: decode(p.name), concentration, perfumers: by ? [by] : [],
+        name: decode(p.name), concentration, gender: genderOf((p.genders ?? []).map((g) => g.name)), perfumers: by ? [by] : [],
         key_notes: (p.keyIngredients?.keyIngredientItems ?? []).map((k) => k.name).filter(Boolean),
         sizes_ml: sizes(p.sizing ?? ""), url: "https://www.artisanparfumeur.com/uk/en_GB" + p.url,
       };
