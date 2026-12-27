@@ -3,6 +3,7 @@ import { useEffect, useMemo, useSyncExternalStore } from "react";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { PerfumeCard } from "@/lib/catalog/types";
 import { createClient } from "@/lib/supabase/client";
+import { countUsage } from "@/lib/usage";
 import { SHELF_BATCH, type ShelfLabel } from "./types";
 
 /*
@@ -76,7 +77,10 @@ async function load(user: string) {
   loading = user;
   try {
     const asked = takeAsked();
-    if (asked) await add(user, asked);
+    if (asked) {
+      await add(user, asked);
+      countUsage("save", asked);
+    }
     const { data } = ok(await db().from("collection_items").select("created_at, perfume:perfumes!inner(id, slug, name, concentration, house:houses!inner(name))").eq("user_id", user).eq("status", "have"));
     const items: ShelfState["items"] = {}, labels: ShelfState["labels"] = {};
     for (const r of (data ?? []) as unknown as { created_at: string; perfume: ShelfLabel & { id: number } }[]) {
@@ -111,6 +115,7 @@ export function setOwned(slug: string, on: boolean) {
   queue = queue.then(async () => {
     try {
       await (on ? add : remove)(user, slug);
+      if (on) countUsage("save", slug);
     } catch (e) {
       console.error("Collection change not saved:", e);
       // If it has changed again since, that write decides.
