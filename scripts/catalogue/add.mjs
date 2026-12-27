@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { cleanPerfumers, plain } from "./standardize.mjs";
 
 const accordMap = JSON.parse(fs.readFileSync(new URL("../../src/lib/catalog/accord-map.json", import.meta.url), "utf8"));
-const FAMILY_WORDS = { chypre: "Chypre", leather: "Leathery", fougere: "Fougère" };
+const FAMILY_WORDS = { amber: "Oriental", chypre: "Chypre", leather: "Leathery", fougere: "Fougère" };
 const words = Object.keys(accordMap.map);
 // Several words can mean one accord ("Earthy" and "Woody"); these are the plainest.
 const PLAIN = ["Woody", "Green", "Gourmand", "Smoky", "Herbal"];

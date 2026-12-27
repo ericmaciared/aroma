@@ -4,8 +4,9 @@
 //   <export-dir>      folder the export's image paths are relative to (images/webp/...)
 // Safe to re-run: houses, perfumers, notes and perfumes are upserted by slug, and each loaded
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
-// (product_kind "ancillary") are skipped. Nothing public names the data source: slugs and bottle
-// paths come from house, name and concentration, and source_url is left empty. Run `revalidateTag("catalog")` or redeploy afterwards.
+// (product_kind "ancillary") are skipped. Slugs and bottle paths come
+// from house, name and concentration, never from a source. source_url is set only when a source asks for a
+// credit (credit_url), and the perfume's page then shows it. Run `revalidateTag("catalog")` or redeploy afterwards.
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
 // project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
 // the bucket already holds a file of the same size. --all-images uploads every bottle again.
@@ -115,8 +116,9 @@ const perfumeRows = perfumes.map((p) => {
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
     // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.
-    // The export JSON keeps source_url for our own re-scrapes.
-    source_url: null,
+    // The export JSON keeps source_url for our own re-scrapes. The exception is a site that asks for
+    // a credit and a link where its facts are shown: the page shows the one stored here.
+    source_url: p.credit_url ?? null,
   };
 });
 const perfumeIds = await upsert("perfumes", perfumeRows, "slug");

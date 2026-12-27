@@ -6,6 +6,7 @@ import { newPerfumes } from "./add.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { candidates, pyramid, SHOPS } from "./shops.mjs";
+import { applyReference, notesIn, parsePerfume, reinforce, vocabularyOf } from "./reference.mjs";
 import { assignSlugs } from "./slugs.mjs";
 import { cleanPerfumers, concentrationOf, noteNames, sameNote } from "./standardize.mjs";
 
@@ -211,4 +212,39 @@ test("a house we don't have is added, one we have isn't", () => {
   expect(rest).toEqual([]);
   expect(p).toMatchObject({ house: "New House", notes: { top: [], unstructured: ["Rose", "Oud"] }, evidence: { notes: { key_only: true } } });
   expect(p.accords.slice(0, 2)).toEqual(["Leathery", "Rose"]);
+});
+
+describe("Osmetheca", () => {
+  const html = `<h1>Black Orchid</h1><div class="hero-meta"><div><span>Year</span> &middot; 2006</div><div><span>House</span> &middot; Tom Ford</div><div><span>Family</span> &middot; Amber</div></div>
+    <div class="signature-cell-label">Perfumer</div><div class="signature-cell-content"><a href="/en/perfumers/a.html">Pierre Negrin</a>, under the creative direction of <a href="/en/perfumers/b.html">Tom Ford</a></div>
+    <div class="signature-cell-label">Audience</div><div class="signature-cell-content">Historically marketed to women.</div>
+    <div class="signature-cell-label">Concentration</div><div class="signature-cell-content">Eau de parfum, also offered as an extrait</div>
+    <div class="pyramid-row-label">Top</div><span class="pyramid-row-note-name">Bergamot, lemon</span><div class="pyramid-row-label">Palette</div><span class="pyramid-row-note-name">Fruity facets &middot; Black truffle</span></section>`;
+  test("one page", () => {
+    expect(parsePerfume(html, "u")).toEqual({ house: "Tom Ford", name: "Black Orchid", year: 2006, concentration: "Eau de Parfum", perfumers: ["Pierre Negrin"], gender: "women", family: "Amber",
+      notes: { top: ["Bergamot", "Lemon"], heart: [], base: [], unstructured: ["Black truffle"] }, url: "u" });
+  });
+  test("other names for the tiers", () => {
+    const page = html.replace(">Top<", ">Head<").replace(">Palette<", ">Soul<");
+    expect(parsePerfume(page, "u").notes).toEqual({ top: ["Bergamot", "Lemon"], heart: [], base: ["Black truffle"], unstructured: [] });
+  });
+  test("impressions aren't notes", () => expect(notesIn("Luminous citrus &middot; Balsamic warmth · Bitter orange (bigarade) and gin-and-tonic")).toEqual(["Citrus", "Bitter orange", "Gin-and-tonic"]));
+  test("notes take the names we use", () => {
+    const name = vocabularyOf(new Map([["Juniper berry", 9], ["Musk", 50], ["Green notes", 3]]), (n) => n);
+    expect(["Juniper berries", "Musks", "Green notes", "Woody", "Sansho"].map(name)).toEqual(["Juniper berry", "Musk", "Green notes", null, "Sansho"]);
+  });
+  const record = { ...parsePerfume(html, "u"), house: "Creed", name: "Aventus", concentration: "Eau de Parfum" };
+  test("what we have stays, gaps are filled, and the page is credited", () => {
+    const p = reinforce(perfume({ source: "parfumo", year: 2010, notes: { top: [], heart: [], base: [], unstructured: ["Bergamot", "Birch"] } }), record);
+    expect(p).toMatchObject({ year: 2010, perfumers: ["Pierre Negrin"], credit_url: "u", notes: { top: ["Bergamot", "Lemon"], unstructured: ["Birch", "Black truffle"] } });
+    expect(p.evidence.year.differ.osmetheca).toBe(2006);
+  });
+  test("perfumes we lack are added", () => {
+    const { perfumes, added } = applyReference([perfume({ concentration: "Eau de Parfum" })], [record, { ...record, name: "Other" }], (n) => n);
+    expect([perfumes.length, added.map((p) => [p.name, p.credit_url, p.accords[0]])]).toEqual([1, [["Other", "u", "Oriental"]]]);
+  });
+  test("a perfumer keeps the spelling we have", () => {
+    const { added } = applyReference([perfume({ perfumers: ["Pierre Négrin"] })], [{ ...record, name: "Other" }], (n) => n);
+    expect(added[0].perfumers).toEqual(["Pierre Négrin"]);
+  });
 });

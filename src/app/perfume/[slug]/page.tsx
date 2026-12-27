@@ -110,6 +110,8 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={entityHref("perfumer", x.slug)}>{x.name}</Link></span>)}</p>
           )}
 
+          <Credit url={p.sourceUrl} />
+
           <AddToCollection slug={p.slug} name={p.name} />
         </div>
       </main>
@@ -145,6 +147,15 @@ function summary(p: Perfume) {
   if (!a) return "";
   const article = /^[aeiou]/.test(a) ? "An" : "A";
   return `${article} ${a} perfume${b ? ` with ${c ? `${b} and ${c}` : b} facets` : ""}.`;
+}
+
+/** Reference sites that let us use their facts if we name them and link to the page. */
+const CREDITED: Record<string, string> = { "osmetheca.be": "Osmetheca" };
+
+function Credit({ url }: { url: string | null }) {
+  const name = url && CREDITED[new URL(url).host];
+  if (!name) return null;
+  return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
 }
 
 function Notes({ notes }: { notes: Perfume["notes"] }) {

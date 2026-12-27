@@ -1,4 +1,4 @@
-// Builds the catalogue: brand sites, shops, Parfumo and Fragrantica, compared, cleaned and ready to load.
+// Builds the catalogue: brand sites, shops, Osmetheca, Parfumo and Fragrantica, compared, cleaned and ready to load.
 // Usage: bun scripts/catalogue/run.mjs <catalogue.json> <out-dir> [--houses "Diptyque,Creed"] [--import fragrantica=<file.json>] [--no-shops] [--offline]
 //   <catalogue.json>   the Parfumo export we already have
 //   --houses           read only these brands' sites and no shops (default: every open one with a reader)
@@ -15,6 +15,7 @@ import { allNotes, mergePerfume } from "./compare.mjs";
 import { createReader, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
 import { readBrand } from "./official.mjs";
+import { applyReference, readReference, vocabularyOf } from "./reference.mjs";
 import { readShop, SHOPS } from "./shops.mjs";
 import { SOURCES, mayRead } from "./sources.mjs";
 import { assignSlugs } from "./slugs.mjs";
@@ -40,7 +41,7 @@ for (const p of perfumes) for (const n of allNotes(p)) counts.set(n, (counts.get
 const noteName = noteNames(counts);
 const vocabulary = [...new Set([...counts.keys()].map(noteName))].filter((n) => n.length > 3 && counts.get(n) >= 5);
 
-let official = [], shops = [];
+let official = [], shops = [], reference = [];
 const skipped = [];
 if (!offline) {
   const read = createReader(path.join(outDir, "cache")), browse = createBrowser(path.join(outDir, "cache"), read);
@@ -49,6 +50,7 @@ if (!offline) {
   const shopNames = noShops ? [] : Object.keys(SHOPS).filter((s) => mayRead(SOURCES[s]));
   const jobs = [
     ...wanted.map(([house, s]) => [house, official, readBrand(house, s.reader, read, { vocabulary, browse }, console.log)]),
+    ...(!houses && mayRead(SOURCES.Osmetheca) ? [["Osmetheca", reference, readReference(read, console.log)]] : []),
     ...shopNames.map((s) => [s, shops, readShop(s, perfumes, read, console.log)]),
   ];
   const results = await Promise.allSettled(jobs.map(([, , job]) => job));
@@ -60,6 +62,7 @@ if (!offline) {
     else throw r.reason;
   });
   fs.writeFileSync(path.join(outDir, "shops.json"), JSON.stringify(shops, null, 1));
+  fs.writeFileSync(path.join(outDir, "reference.json"), JSON.stringify(reference, null, 1));
   fs.writeFileSync(path.join(outDir, "official.json"), JSON.stringify(official, null, 1));
 }
 
@@ -88,14 +91,20 @@ const shopMatches = Object.keys(SHOPS).map((s) => matchRecords(perfumes, shops.f
 const shopMaps = shopMatches.map((m) => byPerfume(m).map);
 const b = byPerfume(brand), f = byPerfume(frag);
 
-const merged = perfumes.map((p) => {
+let merged = perfumes.map((p) => {
   const { _slug, ...record } = mergePerfume(p, { official: b.map.get(p), fragrantica: f.map.get(p), shops: shopMaps.map((m) => m.get(p)).filter(Boolean) }, noteName);
   return { ...record, slug: _slug };
 });
 assignSlugs([...merged, ...added]);
 for (const { _slug, ...record } of added) merged.push({ ...record, slug: _slug });
 for (const p of merged) delete p._slug;
+
+// Last, the reference site: it confirms and completes what we have, then adds the perfumes we lack.
+const ref = applyReference(merged, reference, vocabularyOf(counts, noteName));
+merged = [...ref.perfumes, ...ref.added];
+assignSlugs(merged);
+merged = merged.map(({ _slug, ...p }) => ({ ...p, slug: _slug }));
 fs.writeFileSync(path.join(outDir, "catalogue.json"), JSON.stringify(merged, null, 1));
-const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: known }, added, frag: { ...frag, records: fragrantica }, shop: { records: shops, matched: shopMatches.flatMap((m) => m.matched), ambiguous: shopMatches.flatMap((m) => m.ambiguous) }, skipped, cleanPerfumers });
+const summary = report({ before: perfumes, after: merged, brand: { ...brand, twice: b.twice, records: known }, added, ref, frag: { ...frag, records: fragrantica }, shop: { records: shops, matched: shopMatches.flatMap((m) => m.matched), ambiguous: shopMatches.flatMap((m) => m.ambiguous) }, skipped, cleanPerfumers });
 fs.writeFileSync(path.join(outDir, "report.md"), summary);
 console.log(summary.split("\n## ")[0]);
