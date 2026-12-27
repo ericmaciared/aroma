@@ -121,7 +121,14 @@ const within = (a, b) => {
 };
 const empty = (v) => v == null || (Array.isArray(v) && !v.length);
 
-/** Adds what the reference page knows to an entry we have. What we already say is kept; a different answer is recorded. */
+const people = (list) => new Set(list.map(plain));
+const contains = (a, b) => [...people(b)].every((n) => people(a).has(n));
+/**
+ * Adds what the reference page knows to an entry we have. The brand's own answer stands; otherwise the page
+ * wins over Parfumo and shops, and the answer it replaced is recorded. Two exceptions: the year stays, because
+ * ours is this version's and the page's is often the original launch; and the longer of two credits stays when
+ * it includes the shorter.
+ */
 export function reinforce(perfume, record, noteName = (n) => n) {
   const p = { ...perfume, evidence: { ...perfume.evidence } };
   let used = false;
@@ -130,22 +137,26 @@ export function reinforce(perfume, record, noteName = (n) => n) {
     if (empty(theirs)) continue;
     if (empty(p[field])) { p[field] = theirs; p.evidence[field] = { from: "osmetheca", agree: [] }; used = true; continue; }
     const e = p.evidence[field] ?? { from: perfume.source, agree: [] };
-    p.evidence[field] = same(p[field], theirs) ? { ...e, agree: [...e.agree, "osmetheca"] } : { ...e, differ: { ...e.differ, osmetheca: theirs } };
+    if (same(p[field], theirs)) { p.evidence[field] = { ...e, agree: [...e.agree, "osmetheca"] }; continue; }
+    const keep = e.from === "official" || e.agree.includes("official") || field === "year" || (field === "perfumers" && contains(p[field], theirs));
+    if (keep) { p.evidence[field] = { ...e, differ: { ...e.differ, osmetheca: theirs } }; continue; }
+    p.evidence[field] = { from: "osmetheca", agree: [], differ: { ...e.differ, [e.from]: p[field] } };
+    p[field] = theirs; used = true;
   }
 
   const tiers = ["top", "heart", "base", "unstructured"];
   const theirs = tiers.flatMap((tier) => (record.notes[tier] ?? []).map((n) => ({ tier, name: noteName(n) })).filter((n) => n.name));
   if (theirs.length) {
     const ours = tiers.flatMap((tier) => (p.notes?.[tier] ?? []).map((name) => ({ tier, name })));
-    const flat = ours.every((n) => n.tier === "unstructured");
     const confirms = ours.filter((n) => theirs.some((t) => sameNote(t.name, n.name)));
-    // A flat list takes the tiers of the notes they share.
-    const all = ours.map((n) => (flat ? { ...n, tier: theirs.find((t) => sameNote(t.name, n.name))?.tier ?? n.tier } : n));
+    // A note both lists have takes the page's tier, unless the page gives it none.
+    const tierFor = (n) => { const tiersOf = theirs.filter((t) => sameNote(t.name, n.name) && t.tier !== "unstructured").map((t) => t.tier); return !tiersOf.length || tiersOf.includes(n.tier) ? n.tier : tiersOf[0]; };
+    const all = ours.map((n) => ({ ...n, tier: tierFor(n) })), moved = all.some((n, i) => n.tier !== ours[i].tier);
     const adds = [];
     for (const t of theirs) if (!all.some((n) => sameNote(n.name, t.name) || within(n.name, t.name))) { all.push(t); adds.push(t.name); }
     p.notes = Object.fromEntries(tiers.map((tier) => [tier, [...new Set(all.filter((n) => n.tier === tier).map((n) => n.name))]]));
     p.evidence.notes = { ...(ours.length ? perfume.evidence?.notes : { from: "osmetheca" }), osmetheca: { confirms: confirms.map((n) => n.name), adds } };
-    if (adds.length || (flat && confirms.length)) used = true;
+    if (adds.length || moved) used = true;
   }
   if (!p.accords?.length) {
     p.accords = accordsOf(record.family, allNotes(p));

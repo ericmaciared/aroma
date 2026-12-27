@@ -239,6 +239,14 @@ describe("Osmetheca", () => {
     expect(p).toMatchObject({ year: 2010, perfumers: ["Pierre Negrin"], credit_url: "u", notes: { top: ["Bergamot", "Lemon"], unstructured: ["Birch", "Black truffle"] } });
     expect(p.evidence.year.differ.osmetheca).toBe(2006);
   });
+  test("the brand wins, then the page, then Parfumo", () => {
+    const base = perfume({ source: "parfumo", gender: "men", perfumers: ["Someone Else"], notes: { top: [], heart: [], base: ["Bergamot"], unstructured: [] } });
+    const p = reinforce(base, record);
+    expect(p).toMatchObject({ gender: "women", perfumers: ["Pierre Negrin"], notes: { top: ["Bergamot", "Lemon"], base: [] } });
+    expect(p.evidence.gender).toMatchObject({ from: "osmetheca", differ: { parfumo: "men" } });
+    expect(reinforce({ ...base, evidence: { perfumers: { from: "official", agree: [] } } }, record).perfumers).toEqual(["Someone Else"]);
+    expect(reinforce({ ...base, perfumers: ["Pierre Negrin", "David Apel"] }, record).perfumers).toEqual(["Pierre Negrin", "David Apel"]);
+  });
   test("perfumes we lack are added", () => {
     const { perfumes, added } = applyReference([perfume({ concentration: "Eau de Parfum" })], [record, { ...record, name: "Other" }], (n) => n);
     expect([perfumes.length, added.map((p) => [p.name, p.credit_url, p.accords[0]])]).toEqual([1, [["Other", "u", "Oriental"]]]);
