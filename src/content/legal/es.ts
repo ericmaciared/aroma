@@ -21,7 +21,7 @@ export const es: Translation = {
         what: section("Qué guardamos y para qué",
           { terms: [
             ["Tu cuenta", "Tu correo electrónico, una versión irreconocible (hash) de tu contraseña si usas una, y cuándo te registraste y entraste por última vez. Si usas Google, recibimos tu nombre, correo, foto de perfil e identificador de cuenta de Google, pero nunca tu contraseña de Google. Lo necesitamos para darte la cuenta que has pedido (ejecución de un contrato)."],
-            ["Tu perfil y tu colección", "El nombre, el nombre de usuario y el texto sobre ti que decidas añadir, tu perfume insignia y los perfumes de tu colección, con la fecha en que añadiste cada uno. Si te registras con Google, tu nombre será al principio el de tu cuenta de Google, y puedes cambiarlo o quitarlo. Lo necesitamos para mostrarte tu cuenta y tu estantería (ejecución de un contrato)."],
+            ["Tu perfil y tu colección", "El nombre, el nombre de usuario y el texto sobre ti que decidas añadir, tu perfume insignia y los perfumes de tu colección, con la fecha en que añadiste cada uno. No copiamos a tu perfil tu nombre de Google. Lo necesitamos para mostrarte tu cuenta y tu estantería (ejecución de un contrato)."],
             ["Registros de acceso y del servidor", "Tu dirección IP, el tipo de navegador, las páginas solicitadas y cuándo. El servidor de cualquier web recibe estos datos. Tenemos un interés legítimo en usarlos para que Aroma sea segura y funcione."],
             ["Los correos que nos envías", "Tu dirección y lo que escribes, para poder responderte. Tenemos un interés legítimo en contestarte, o la obligación legal de hacerlo cuando ejerces tus derechos sobre tus datos."],
             ["Recuentos diarios", "Cuántas veces al día se ve un perfume o se añade a una colección, y qué palabras se buscan. Los recuentos no registran quién lo hizo: ni cuenta, ni dirección IP, ni cookie, ni dispositivo. No se cuentan las búsquedas que parecen contener un correo electrónico o un número largo."],
@@ -29,7 +29,7 @@ export const es: Translation = {
           "No tienes que darnos nada de esto para consultar el directorio. Sin un correo electrónico no podemos abrirte una cuenta. No tomamos decisiones automatizadas sobre ti que tengan efectos jurídicos o de importancia similar."),
         public: section("Qué pueden ver otras personas",
           "Tu perfil y tu colección son privados. Al iniciar sesión solo ves los tuyos, y Aroma no tiene páginas de perfil públicas. Quienes gestionan Aroma pueden acceder a esta información cuando hace falta, por ejemplo para borrar una cuenta.",
-          "Si añadimos perfiles públicos, el tuyo seguirá siendo privado salvo que decidas mostrarlo."),
+          "Tenemos previsto añadir perfiles públicos. Antes de hacerlo te diremos qué verían los demás, y podrás mantener el tuyo privado."),
         others: section("Quién más trata tus datos",
           "Estas empresas tratan datos por encargo nuestro, con contratos que limitan lo que pueden hacer con ellos:",
           { list: [

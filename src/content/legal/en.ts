@@ -22,7 +22,7 @@ export const en = {
         what: section("What we keep, and why",
           { terms: [
             ["Your account", "Your email address, a scrambled (hashed) version of your password if you use one, and when you signed up and last signed in. If you use Google, we receive your name, email address, profile picture and Google account ID, and never your Google password. We need this to give you the account you asked for."],
-            ["Your profile and collection", "The name, username and text about you that you choose to add, your signature scent, and the perfumes in your collection with the date you added each one. If you sign up with Google, your name starts as the one on your Google account, and you can change or remove it. We need this to show you your account and shelf."],
+            ["Your profile and collection", "The name, username and text about you that you choose to add, your signature scent, and the perfumes in your collection with the date you added each one. We don’t copy your name from Google into your profile. We need this to show you your account and shelf."],
             ["Sign-in and server records", "Your IP address, your browser type, the pages requested and when. Every website’s server receives these. We have a legitimate interest in using them to keep Aroma secure and working."],
             ["Emails you send us", "Your address and what you write, so we can answer. We have a legitimate interest in replying to you, or a legal duty when you are using your data rights."],
             ["Daily counts", "How many times a day a perfume is viewed or added to a collection, and which words are searched. The counts don’t record who did it: no account, IP address, cookie or device. Searches that look like they contain an email address or a long number aren’t counted."],
@@ -30,7 +30,7 @@ export const en = {
           "You don’t have to give us any of this to browse. Without an email address we can’t open an account for you. We make no automated decisions about you that have legal or similarly important effects."),
         public: section("What other people can see",
           "Your profile and collection are private. When you’re signed in, you see yours and nobody else’s, and Aroma has no public profile pages. The people who run Aroma can reach this information when they need to, for example to delete an account.",
-          "If we add public profiles, yours will stay private unless you choose to show it."),
+          "We plan to add public profiles. Before we do, we’ll tell you what others would see, and you’ll be able to keep yours private."),
         others: section("Who else handles it",
           "These companies process data for us, under contracts that limit what they can do with it:",
           { list: [

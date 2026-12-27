@@ -152,6 +152,17 @@ note is why.
 whether it found anything), and a perfume was added to a collection. It holds nothing about who did it: no account,
 IP address, cookie or device. Searches that look like they contain an email address or a long number aren't kept.
 
+## Public profiles
+
+Decided by Eric on 27 December 2026: when public profiles are built, they are **public by default**. Until then the
+database keeps profiles and collections private to their owner.
+
+- Choosing a username is the step that makes a profile public. It says plainly what others will see, with a switch to
+  stay private beside it. Nobody becomes public without passing through it, and that includes accounts opened before then.
+- A name from Google is never copied into a profile. People type the name they want shown.
+- To check with the lawyer: EU law (GDPR, article 25) doesn't let personal data reach everyone by default without the
+  person doing something. The username step is meant to be that something. Under-18s may need to start private.
+
 ## Privacy and legal
 
 The privacy policy, terms and legal notice are written as drafts, in English and Spanish (`src/content/legal`). A lawyer should check them before the public launch.
