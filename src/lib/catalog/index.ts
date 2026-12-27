@@ -1,7 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
-import { catalogClient, supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
+import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureScents, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
+import { catalogClient, supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseScents, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
 import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
@@ -10,6 +10,8 @@ export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
 export { globeNotes, originOf, type GlobeNote, type Journey, type Leg } from "./world";
 import { journeyOf } from "./world";
+export type { Branch, Similar, Suggestion } from "./similar";
+import { similarity, type ScentRow, type Similar } from "./similar";
 
 /**
  * The catalogue for the site pages. Reads Supabase once it has perfumes, and the bundled
@@ -66,6 +68,34 @@ export async function getRelated(p: PerfumeCard, limit = 4) {
   "use cache";
   cached();
   return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
+}
+
+/*
+ * "Find similar" compares a perfume with the whole catalogue, which takes several queries to read. Each server keeps
+ * it in memory for a while, so building many maps in a row reads it once.
+ */
+const SCENTS_MS = 10 * 60 * 1000;
+type Scents = { rows: Map<string, ScentRow>; branches: ReturnType<typeof similarity>["branches"] };
+let scents: { at: number; ready: Promise<Scents> } | null = null;
+function allScents() {
+  if (scents && Date.now() - scents.at < SCENTS_MS) return scents.ready;
+  const ready = (async () => {
+    const rows = (await fromSupabase()) ? await supabaseScents() : fixtureScents();
+    return { rows: new Map(rows.map((r) => [r.slug, r])), branches: similarity(rows).branches };
+  })();
+  const entry = { at: Date.now(), ready };
+  scents = entry;
+  ready.catch(() => { if (scents === entry) scents = null; });
+  return ready;
+}
+
+/** The map of perfumes similar to one, or null when there is no such perfume. */
+export async function getSimilar(slug: string): Promise<Similar | null> {
+  "use cache";
+  cached();
+  const { rows, branches } = await allScents();
+  const p = rows.get(slug);
+  return p ? { perfume: { slug: p.slug, name: p.name, house: p.house, image: p.image, accords: p.accords }, branches: branches(p) } : null;
 }
 
 /** The perfumes on someone's shelf. Not cached: every shelf is a different list, and it's one query. */

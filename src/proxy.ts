@@ -4,7 +4,7 @@ import { pageExists, type PageKind } from "@/lib/catalog/slugs";
 
 export async function proxy(request: NextRequest, event: NextFetchEvent) {
   // A perfume, house, note or perfumer that doesn't exist gets the not-found page with a real 404, before any loading state streams.
-  const page = request.nextUrl.pathname.match(/^\/(perfume|house|note|perfumer)\/([^/]+)\/?$/);
+  const page = request.nextUrl.pathname.match(/^\/(perfume|house|note|perfumer)\/([^/]+)(?:\/similar)?\/?$/);
   if (page && !(await pageExists(page[1] as PageKind, decodeURIComponent(page[2]), (work) => event.waitUntil(work)))) {
     return NextResponse.rewrite(new URL("/_missing-page", request.url));
   }

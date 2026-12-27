@@ -3,6 +3,8 @@
 .bottle { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(var(--shadow-bottle)); }
 .info { display: grid; gap: var(--space-4); align-content: start; padding-top: var(--space-4); }
 .info a { text-decoration-color: var(--color-line); text-underline-offset: 3px; }
+.info .similar { margin-top: var(--space-2); }
+.info .similar a { text-decoration: none; }
 .section { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
 .h { font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); letter-spacing: var(--type-heading-tracking); }
 .tagline { font-family: var(--type-title-family); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--color-mute); max-width: 22em; }

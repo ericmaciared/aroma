@@ -1,0 +1,21 @@
+.comparison { display: grid; gap: var(--space-3); font-size: 14px; line-height: 1.4; }
+.alike { font-family: var(--type-title-family); font-size: 30px; line-height: 1; }
+.bars { display: grid; gap: 7px; }
+.bars > div { display: grid; grid-template-columns: 84px minmax(0, 1fr); align-items: center; font-size: 13px; }
+.bars i { position: relative; height: 12px; border-radius: var(--radius-sm); background: color-mix(in srgb, var(--color-ink) 8%, transparent); }
+.bars em { display: block; height: 100%; border-radius: var(--radius-sm); transform: scaleX(var(--to)); transform-origin: left; }
+.comparison s { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--color-ink); }
+.key { display: flex; align-items: center; gap: var(--space-2); margin-top: -4px; font-size: 13px; color: var(--color-mute); }
+.key s { position: static; flex: none; height: 14px; margin: 0; }
+.notes { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-3); }
+.notes b { flex-basis: 100%; font-size: 13px; font-weight: 600; }
+.notes span { display: inline-flex; align-items: center; gap: var(--space-1); }
+.notes img { width: 28px; height: 28px; object-fit: contain; }
+
+/* The bars move from the first perfume's level to the new one. */
+@media (prefers-reduced-motion: no-preference) {
+  .bars em { animation: shift 700ms 120ms cubic-bezier(0.45, 0, 0.15, 1) backwards; }
+  .notes span { animation: pop 400ms calc(350ms + var(--i) * 80ms) var(--ease-liquid) backwards; }
+}
+@keyframes shift { from { transform: scaleX(var(--from)); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }

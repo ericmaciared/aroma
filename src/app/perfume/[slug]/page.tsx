@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
-import { AccordBars, BottleImage, Chip, ScentField } from "@/components/ui";
+import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/ui";
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
@@ -80,6 +80,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
           <h1>{p.name}</h1>
           <p className={styles.tagline}>{p.tagline ?? summary(p)}</p>
           {p.gender && <p className="small mute">{GENDER[p.gender]}</p>}
+          {p.accords.length > 0 && <p className={styles.similar}><Button href={`/perfume/${p.slug}/similar`} prefetch>Find similar perfumes</Button></p>}
 
           {p.accords.length > 0 && (
             <section className={styles.section}>

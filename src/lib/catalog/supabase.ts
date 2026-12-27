@@ -3,6 +3,7 @@ import { ACCORDS } from "@/design/tokens";
 import { familyFromName, familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { noteArt } from "./note-art";
 import { SHOWCASE, summarise, type EntityRow } from "./entity";
+import type { ScentRow } from "./similar";
 
 /**
  * The catalogue read from Supabase. Catalogue data is public, so this uses a cookie-less
@@ -133,6 +134,23 @@ export async function supabaseAll(): Promise<PerfumeCard[]> {
   const db = catalogClient()!;
   const rows = check(await db.from("perfumes").select(CARD).not("image_path", "is", null).order("rating_votes", { ascending: false }).limit(1000));
   return (rows as unknown as CardRow[]).map(toCard);
+}
+
+/** Every perfume, with only what "Find similar" compares. */
+export async function supabaseScents(): Promise<ScentRow[]> {
+  const db = catalogClient()!;
+  type Row = Omit<CardRow, "launch_year" | "concentration"> & {
+    longevity_score: number | null; sillage_score: number | null; perfume_notes: { note: { slug: string; name: string } }[];
+  };
+  const rows = await everyRow<Row>((from, to) => db.from("perfumes")
+    .select("slug, name, image_path, rating, rating_votes, longevity_score, sillage_score, house:houses!inner(slug, name), perfume_accords(family, strength), perfume_notes(note:notes(slug, name))")
+    .order("slug").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: { message: string } | null }>);
+  const number = (n: number | null) => (n === null ? null : Number(n));
+  return rows.map((r) => ({
+    slug: r.slug, name: r.name, house: r.house, image: imageUrl(r.image_path), accords: accords(r.perfume_accords),
+    rating: number(r.rating), votes: r.rating_votes, longevity: number(r.longevity_score), sillage: number(r.sillage_score),
+    notes: r.perfume_notes.map((n) => n.note),
+  }));
 }
 
 // ---------- houses, notes and perfumers ----------

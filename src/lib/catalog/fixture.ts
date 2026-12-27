@@ -3,6 +3,7 @@ import data from "./fixture.json";
 import { noteArt } from "./note-art";
 import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { SHOWCASE, summarise, type EntityRow } from "./entity";
+import type { ScentRow } from "./similar";
 
 /**
  * The catalogue read from src/lib/catalog/fixture.json: the same table rows Supabase holds,
@@ -77,6 +78,11 @@ export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {
 }
 
 export const fixtureAll = (): PerfumeCard[] => cards.filter((c) => c.image);
+
+export const fixtureScents = (): ScentRow[] => data.perfumes.map((p, i) => ({
+  ...cards[i], longevity: p.longevity_score, sillage: p.sillage_score,
+  notes: data.perfume_notes.filter((n) => n.perfume_id === p.id).map((n) => notes.get(n.note_id)!).map(({ slug, name }) => ({ slug, name })),
+}));
 
 // ---------- houses, notes and perfumers ----------
 
