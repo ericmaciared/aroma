@@ -2,6 +2,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { PlainBottle } from "@/components/ui";
 import { accordColor, accordLabel } from "@/design/tokens";
 import type { GlobeNote, Journey } from "@/lib/catalog";
 import { GlobeEngine, type Marker } from "./engine";
@@ -344,7 +345,7 @@ function NoteCard({ note, place, onPlace }: { note: GlobeNote; place: number; on
   return (
     <div className={styles.cardBody} style={{ ["--tint" as string]: accordColor(note.accord) } as CSSProperties}>
       <div className={styles.cardHead}>
-        {note.artLarge ? <Image src={note.artLarge} alt="" width={120} height={120} className={styles.cardArt} /> : <span className={`${styles.cardArt} ${styles.dot}`} aria-hidden>{note.name.charAt(0)}</span>}
+        {note.artLarge ? <Image src={note.artLarge} alt="" width={120} height={120} unoptimized className={styles.cardArt} /> : <span className={`${styles.cardArt} ${styles.dot}`} aria-hidden>{note.name.charAt(0)}</span>}
         <div>
           <p className="label mute">{accordLabel(note.accord)} · {note.places.length} {note.places.length === 1 ? "place" : "places"}</p>
           <h2 className={styles.cardTitle}>{note.name}</h2>
@@ -373,7 +374,7 @@ function JourneyCard({ journey: j, onNote }: { journey: Journey; onNote: (slug: 
   return (
     <div className={styles.cardBody}>
       <div className={styles.cardHead}>
-        {j.perfume.image && <Image src={j.perfume.image} alt="" width={72} height={96} className={styles.bottle} />}
+        {j.perfume.image && <PlainBottle key={j.perfume.image} src={j.perfume.image} alt="" width={72} height={96} className={styles.bottle} />}
         <div>
           <p className="label mute">{j.perfume.house}</p>
           <h2 className={styles.cardTitle}>{j.perfume.name}</h2>
@@ -390,7 +391,7 @@ function JourneyCard({ journey: j, onNote }: { journey: Journey; onNote: (slug: 
         {j.legs.map((l) => (
           <li key={l.note + l.place.name} style={{ ["--tint" as string]: accordColor(l.accord) } as CSSProperties}>
             <button type="button" onClick={() => onNote(l.note, l.place.name)}>
-              {l.art ? <Image src={l.art} alt="" width={32} height={32} /> : <span className={styles.dot} aria-hidden>{l.name.charAt(0)}</span>}
+              {l.art ? <Image src={l.art} alt="" width={32} height={32} unoptimized /> : <span className={styles.dot} aria-hidden>{l.name.charAt(0)}</span>}
               <span className={styles.legName}>{l.name}<span className="mute"> · {l.place.name === l.place.country ? l.place.country : `${l.place.name}, ${l.place.country}`}</span></span>
               <span className="mute small">{l.km.toLocaleString("en")} km</span>
             </button>
