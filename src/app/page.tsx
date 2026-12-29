@@ -12,9 +12,8 @@ import styles from "./home.module.css";
 
 export default async function Home() {
   const { featured, houses, accords, total } = await getHome();
-  // The hero leads with the best-rated perfumes, so it doesn't repeat the grid's lead card.
-  const byRating = featured.filter((p) => p.image && p.slug !== featured[0]?.slug).sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
-  const slides: HeroSlide[] = byRating.slice(0, 5).map((p) => {
+  // The hero shows well-known perfumes, but not the first, which leads the grid below.
+  const slides: HeroSlide[] = featured.slice(1).filter((p) => p.image).slice(0, 5).map((p) => {
     const field = { accords: p.accords, seed: p.slug };
     return { slug: p.slug, name: p.name, house: p.house.name, year: p.year, image: p.image!, field: scentField(field), accent: fieldAccent(field) };
   });
@@ -40,8 +39,8 @@ export default async function Home() {
         <div className="wrap">
           <header className={`${styles.head} rise`}>
             <div>
-              <p className="label mute">The most rated</p>
-              <h2>Most <em>loved</em></h2>
+              <p className="label mute">Where to start</p>
+              <h2>Best <em>known</em></h2>
             </div>
             <Link href="/search" className={styles.more}>See all {total.toLocaleString("en")}</Link>
           </header>

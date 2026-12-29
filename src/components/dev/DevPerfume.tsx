@@ -15,7 +15,7 @@ export async function DevPerfume({ perfume: p }: { perfume: Perfume }) {
     ["field seed", p.slug],
     ["accords", p.accords.map((a) => `${a.key} ${a.strength}`).join(", ") || "none"],
     ["notes", `${notes} (top ${p.notes.top.length}, heart ${p.notes.heart.length}, base ${p.notes.base.length}, general ${p.notes.general.length})`],
-    ["rating", p.rating === null ? "none" : `${p.rating} from ${p.votes} votes`],
+    ["votes", String(p.votes)],
     ["longevity / sillage", `${p.longevity ?? "–"} / ${p.sillage ?? "–"}`],
   ];
   return (

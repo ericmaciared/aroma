@@ -23,14 +23,14 @@ type AccordRow = { family: DbFamily; strength: number };
 const accords = (rows: AccordRow[]) =>
   [...rows].sort((a, b) => b.strength - a.strength).map((a) => ({ key: familyToKey(a.family), strength: a.strength }));
 
-const CARD = "slug, name, launch_year, concentration, image_path, rating, rating_votes, house:houses!inner(slug, name), perfume_accords(family, strength)";
+const CARD = "slug, name, launch_year, concentration, image_path, rating_votes, house:houses!inner(slug, name), perfume_accords(family, strength)";
 type CardRow = {
   slug: string; name: string; launch_year: number | null; concentration: string | null; image_path: string | null;
-  rating: number | null; rating_votes: number; house: { slug: string; name: string }; perfume_accords: AccordRow[];
+  rating_votes: number; house: { slug: string; name: string }; perfume_accords: AccordRow[];
 };
 const toCard = (r: CardRow): PerfumeCard => ({
   slug: r.slug, name: r.name, house: r.house, year: r.launch_year, concentration: r.concentration,
-  image: imageUrl(r.image_path), accords: accords(r.perfume_accords), rating: r.rating === null ? null : Number(r.rating), votes: r.rating_votes,
+  image: imageUrl(r.image_path), accords: accords(r.perfume_accords), votes: r.rating_votes,
 });
 
 function check<T>(res: { data: T | null; error: { message: string } | null }): T {
@@ -80,12 +80,12 @@ export async function supabaseSearch({ q, accord, house, concentration, sort = "
     concentration: concentration || null, sort, page_size: PAGE_SIZE, page,
   })) as {
     slug: string; name: string; house_slug: string; house_name: string; launch_year: number | null; concentration: string | null;
-    image_path: string | null; rating: number | null; rating_votes: number; accords: AccordRow[]; total: number;
+    image_path: string | null; rating_votes: number; accords: AccordRow[]; total: number;
   }[];
   return {
     items: rows.map((r) => ({
       slug: r.slug, name: r.name, house: { slug: r.house_slug, name: r.house_name }, year: r.launch_year, concentration: r.concentration,
-      image: imageUrl(r.image_path), accords: accords(r.accords), rating: r.rating === null ? null : Number(r.rating), votes: r.rating_votes,
+      image: imageUrl(r.image_path), accords: accords(r.accords), votes: r.rating_votes,
     })),
     total: Number(rows[0]?.total ?? 0), page, pageSize: PAGE_SIZE,
   };
@@ -143,12 +143,12 @@ export async function supabaseScents(): Promise<ScentRow[]> {
     longevity_score: number | null; sillage_score: number | null; perfume_notes: { note: { slug: string; name: string } }[];
   };
   const rows = await everyRow<Row>((from, to) => db.from("perfumes")
-    .select("slug, name, image_path, rating, rating_votes, longevity_score, sillage_score, house:houses!inner(slug, name), perfume_accords(family, strength), perfume_notes(note:notes(slug, name))")
+    .select("slug, name, image_path, rating_votes, longevity_score, sillage_score, house:houses!inner(slug, name), perfume_accords(family, strength), perfume_notes(note:notes(slug, name))")
     .order("slug").range(from, to) as unknown as PromiseLike<{ data: Row[] | null; error: { message: string } | null }>);
   const number = (n: number | null) => (n === null ? null : Number(n));
   return rows.map((r) => ({
     slug: r.slug, name: r.name, house: r.house, image: imageUrl(r.image_path), accords: accords(r.perfume_accords),
-    rating: number(r.rating), votes: r.rating_votes, longevity: number(r.longevity_score), sillage: number(r.sillage_score),
+    votes: r.rating_votes, longevity: number(r.longevity_score), sillage: number(r.sillage_score),
     notes: r.perfume_notes.map((n) => n.note),
   }));
 }

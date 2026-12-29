@@ -14,7 +14,6 @@ export type ScentRow = {
   house: HouseRef;
   image: string | null;
   accords: Accord[];
-  rating: number | null;
   votes: number;
   longevity: number | null;
   sillage: number | null;
@@ -43,8 +42,8 @@ export type Similar = {
   branches: Branch[];
 };
 
-/** A suggestion scores at least this, is rated at least this, by at least this many people. */
-const CLOSE = 45, LIKED = 7.6, RATINGS = 30;
+/** A suggestion scores at least this. */
+const CLOSE = 45;
 const MAX_BRANCHES = 6;
 /** A twist needs a closer match, on a note that at least this share of perfumes has. */
 const TWIST_CLOSE = 55, TWIST_SHARE = 0.075;
@@ -123,7 +122,7 @@ export function similarity(rows: ScentRow[]) {
     );
   }
 
-  const candidates = rows.filter((r) => r.image && r.accords.length > 0 && r.notes.length > 0 && r.votes >= RATINGS && (r.rating ?? 0) >= LIKED);
+  const candidates = rows.filter((r) => r.image && r.accords.length > 0 && r.notes.length > 0);
 
   type Scored = { row: ScentRow; score: number };
   function suggestion(p: ScentRow, { row, score }: Scored, twist?: string): Suggestion {

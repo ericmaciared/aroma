@@ -8,7 +8,7 @@ import { ScentField } from "@/components/ui";
 import { getPerfume, getSimilar, listPerfumeSlugs } from "@/lib/catalog";
 import styles from "./similar.module.css";
 
-/** The most rated perfumes' maps are ready before anyone visits; the rest are built and kept on their first visit. */
+/** The best known perfumes' maps are ready before anyone visits; the rest are built and kept on their first visit. */
 const PREBUILT = 500;
 
 export async function generateStaticParams() {

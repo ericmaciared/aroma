@@ -21,7 +21,7 @@ import styles from "./Entity.module.css";
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> };
 
 const KIND_LABEL: Record<EntityKind, string> = { house: "House", note: "Note", perfumer: "Perfumer" };
-const SORTS: [Sort, string][] = [["popular", "Most rated"], ["newest", "Newest"], ["name", "A to Z"]];
+const SORTS: [Sort, string][] = [["popular", "Best known"], ["newest", "Newest"], ["name", "A to Z"]];
 
 /** The ones with most perfumes are ready before anyone visits (every house and perfumer, for now); the rest are built and kept on their first visit. */
 const PREBUILT = 250;
@@ -181,7 +181,7 @@ function Prose({ text, className }: { text: string; className?: string }) {
   return <div className={className}>{text.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}</div>;
 }
 
-/** The header picture of a house or perfumer: their three most rated bottles standing together. */
+/** The header picture of a house or perfumer: their three best known bottles standing together. */
 function Showcase({ entity: e }: { entity: Entity }) {
   if (!e.showcase.length) return <span className={styles.initial} aria-hidden>{e.name.charAt(0)}</span>;
   return (

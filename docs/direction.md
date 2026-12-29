@@ -82,7 +82,7 @@ The lists of all accords and houses move from the home page to search.
 These are two separate journeys, and the perfume page stays a directory page. The map is at `/perfume/<slug>/similar`;
 its rules are in `src/lib/catalog/similar.ts` and its page in `src/components/similar`.
 
-1. Someone opens a perfume and sees everything about it: rating, wear, accords, notes, perfumer, more from the house.
+1. Someone opens a perfume and sees everything about it: wear, accords, notes, perfumer, more from the house.
    Pressing a note opens the list of perfumes with that note.
 2. They press "Find similar perfumes" and get one map. Their perfume stays in place, and labelled branches lead to a
    list that scrolls. Each branch says how its perfumes differ: "Sweeter", "More for the office", "A twist of rose".
@@ -92,7 +92,7 @@ Rules for the map:
 
 1. One map, with no chain and no questions first. People don't know how the first suggestion smells, so stacking more
    suggestions on it doesn't help, and they rarely know which note they like.
-2. Close and well-liked beats complete. At most six branches: up to three perfumes in "Closest" and one or two in the
+2. Close beats complete. At most six branches: up to three perfumes in "Closest" and one or two in the
    others. A branch with nothing close enough is left out, and a perfume appears once.
 3. Bottles stand on the page without a coloured card, in the same columns in every row, centred on the branch label.
    Each shows how alike it is, such as "62% alike".
@@ -108,14 +108,15 @@ How the branches are chosen:
 
 - **Alike** is a score out of 100, always the same in both directions: 60 for the accords the two overlap on, 25 for
   shared notes, where a rare note counts more than a common one, and 15 for how they last and carry.
-- A suggestion needs a score of 45 or more, a rating of 7.6 or more from at least 30 people, its notes, and a bottle
-  image: 460 of the 2,919 perfumes. Any perfume with accords can be the one people start from. The higher score always comes first; rating and house don't change the order.
+- A suggestion needs a score of 45 or more, its notes, and a bottle image. Any perfume with accords can be the one
+  people start from. The higher score always comes first, and house doesn't change the order. Until 29 December 2026 it
+  also needed a grade of 7.6, which kept out every perfume without one, such as all of Penhaligon's.
 - "Closest" holds the highest scores overall. The rest of a branch must be within 8 points of its first.
 - **A twist of...** needs a score of at least 55, plus a common note the first perfume doesn't list. It is left out when
   we don't have the first perfume's notes.
 - When nothing reaches 45, the map says so and shows the nearest two.
-- Tried on all 2,919 perfumes on 27 December 2026: the best match is typically 63, 1,915 get all six branches, 54 get
-  only the nearest two, and 144 have no accords, so their page doesn't offer the map.
+- Tried on the 789 perfumes on the site on 29 December 2026: the best match is typically 65, 647 get all six branches,
+  none is left with only the nearest two, and 780 are suggested somewhere.
 - A perfume whose notes we don't have can still be compared, but loses up to 25 points, so its percentages read low.
 - The first version compared only the direction of the accords and mixed ratings into the order. Tobacco Honey and
   Myrrh & Tonka scored 88 both ways, but one was listed as the closest match and the other wasn't. They now score 61.
@@ -132,15 +133,24 @@ map and the globe stay for people who want to see everything.
 Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked split them into top, heart and
 base. Features that need notes or tiers need an answer for the rest.
 
+## Grades
+
+Decided by Eric on 29 December 2026: **no grades on the site for now**, to be rethought later. The ones we have are
+averages from one other community. 8 in 10 fall between 7.2 and 8.3, so they hardly tell perfumes apart, and 293 of the
+789 have none. They stay in the database, unshown and unused. How long a perfume lasts and carries is still shown, and
+the number of voters still sorts "Best known".
+
 ## Statistics
+
+Mass appeal, hidden gem and winning note need grades, so they wait for that decision.
 
 Visitors see one finding at a time, with a page of charts behind it. Eric gets a private Trends tab in `/dev`.
 
 | Measure | Definition | Data |
 | --- | --- | --- |
-| Mass appeal | At least 2,500 ratings and a score of 8 or more | Ready |
-| Hidden gem | 100 to 499 ratings and a score of 8.4 or more | Ready |
-| Winning note | Score against other perfumes from the same house and period | Ready |
+| Mass appeal | At least 2,500 ratings and a score of 8 or more | On hold, needs grades |
+| Hidden gem | 100 to 499 ratings and a score of 8.4 or more | On hold, needs grades |
+| Winning note | Score against other perfumes from the same house and period | On hold, needs grades |
 | Taste shift | Share of new releases by accord or note, by launch year | Ready |
 | Rising this week | Growth in views, searches and saves | Being recorded, see below |
 | Unmet demand | Searches that find nothing | Being recorded, see below |

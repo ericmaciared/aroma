@@ -8,16 +8,12 @@
 .section { display: grid; gap: var(--space-4); margin-top: var(--space-4); }
 .h { font-size: var(--type-heading-size); font-weight: var(--type-heading-weight); letter-spacing: var(--type-heading-tracking); }
 .tagline { font-family: var(--type-title-family); font-style: italic; font-size: 26px; line-height: 1.2; color: var(--color-mute); max-width: 22em; }
-.profile { display: grid; grid-template-columns: auto 1fr 1fr; gap: var(--space-5); align-items: end; margin-block: var(--space-4); padding-block: var(--space-5); border-block: 1px solid var(--color-line); }
-.rating { display: grid; gap: var(--space-1); }
-.score { font-family: var(--type-display-family); font-size: 64px; line-height: 0.9; letter-spacing: -0.03em; }
-.score small { font-size: 22px; color: var(--color-mute); margin-left: 2px; }
+.profile { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-5); align-items: end; margin-block: var(--space-4); padding-block: var(--space-5); border-block: 1px solid var(--color-line); }
 .meter { display: grid; gap: var(--space-1); }
 .meterWord { font-weight: 500; }
 .meterBar { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; margin-top: var(--space-1); }
 .meterBar i { height: 6px; border-radius: 2px; background: var(--color-line); }
 .meterBar i[data-on] { background: var(--color-ink); }
-@media (max-width: 520px) { .profile { grid-template-columns: 1fr 1fr; } .rating { grid-column: 1 / -1; } }
 .pyramid { display: grid; gap: var(--space-4); margin: 0; }
 .pyramid div { display: grid; gap: var(--space-2); }
 .pyramid dd { display: flex; flex-wrap: wrap; gap: var(--space-2); margin: 0; }

@@ -31,7 +31,7 @@ export default async function SearchPage(props: PageProps<"/search">) {
   );
 }
 
-const SORTS = [["popular", "Most rated"], ["newest", "Newest"], ["name", "A to Z"]] as const;
+const SORTS = [["popular", "Best known"], ["newest", "Newest"], ["name", "A to Z"]] as const;
 
 async function Results({ searchParams }: Pick<PageProps<"/search">, "searchParams">) {
   const query = parseSearch(await searchParams);

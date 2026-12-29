@@ -16,7 +16,7 @@
 .bottles { position: absolute; inset: 0; }
 .bottle { position: absolute; bottom: 8%; width: 46%; aspect-ratio: 4 / 5; filter: drop-shadow(var(--shadow-bottle)); transition: transform var(--dur-move) var(--ease-liquid); }
 .bottle img, .bottle svg { width: 100%; height: 100%; object-fit: contain; }
-/* The most rated stands in front and in the middle; the others flank it a little smaller and higher. */
+/* The best known stands in front and in the middle; the others flank it a little smaller and higher. */
 .bottle:nth-child(1) { left: 20%; width: 60%; bottom: 6%; z-index: 3; }
 .bottle:nth-child(2) { left: -2%; width: 46%; bottom: 14%; z-index: 2; }
 .bottle:nth-child(3) { left: 56%; width: 46%; bottom: 14%; z-index: 1; }

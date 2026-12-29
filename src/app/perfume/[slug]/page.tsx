@@ -14,7 +14,7 @@ import { CountUsage } from "@/components/site";
 import { SITE_URL } from "@/lib/site";
 import styles from "./perfume.module.css";
 
-/** The most rated perfumes are ready before anyone visits; the rest are built and kept on their first visit. */
+/** The best known perfumes are ready before anyone visits; the rest are built and kept on their first visit. */
 const PREBUILT = 500;
 
 export async function generateStaticParams() {
@@ -45,7 +45,6 @@ export default function PerfumePage(props: PageProps<"/perfume/[slug]">) {
 }
 
 const GENDER = { women: "Made for women", men: "Made for men", unisex: "Made to share" } as const;
-const score = (n: number | null) => (n === null ? "–" : n.toFixed(1));
 
 async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "params">) {
   const p = await getPerfume((await params).slug);
@@ -91,12 +90,8 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
-          {p.votes > 0 && (
+          {(p.longevity !== null || p.sillage !== null) && (
             <section className={styles.profile} aria-label="How it wears">
-              <div className={styles.rating}>
-                <span className={styles.score}>{score(p.rating)}<small>/10</small></span>
-                <span className="small mute">{p.votes.toLocaleString("en")} ratings</span>
-              </div>
               <Meter label="Longevity" value={p.longevity} words={LONGEVITY} />
               <Meter label="Sillage" value={p.sillage} words={SILLAGE} />
             </section>
