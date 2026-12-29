@@ -50,6 +50,7 @@ export function checkProfile(p, pageOf) {
   if (!p.perfumers?.length) look.push("perfumer not stated");
   if (p.says) proven("the brand's description", p.says);
   if (p.bestseller) { proven("bestseller", p.bestseller); if (!/best.?sell/i.test(p.bestseller.said ?? "")) blocks.push(`bestseller: "${p.bestseller.said}" doesn't say so`); }
+  if (p.exclusive) { proven("exclusive", p.exclusive); if (!/exclusiv|\bonly\b|private/i.test(p.exclusive.said ?? "")) blocks.push(`exclusive: "${p.exclusive.said}" doesn't say so`); }
 
   const notes = p.notes ?? [], seen = new Map();
   if (notes.length < BAR.notes) blocks.push(`only ${notes.length} notes`);

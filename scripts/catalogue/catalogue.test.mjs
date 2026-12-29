@@ -413,12 +413,17 @@ describe("estimates by fixed rules", () => {
     expect(seasons([{ family: "amber", strength: 100 }])).toEqual(["autumn", "winter"]);
     expect([genderLean("men", [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "musky", strength: 100 }])]).toEqual(["men", "women", "unisex"]);
   });
-  test("popularity comes from the house first, then from what sets the perfume apart", () => {
-    const big = { shops: { value: 1500 } };
-    expect([houseLevel(big), houseLevel({ countries: { value: 20 } }), houseLevel({})]).toEqual([5, 3, 1]);
-    expect(popularity({}, { house: big }).level).toBe("popular");
-    expect(popularity({ bestseller: {} }, { house: big }).level).toBe("very popular");
-    expect(popularity({ year: { value: 2026 } }, { house: {}, year: 2026 }).score).toBe(0);
+  test("popularity is a place among all perfumes: the house gives the level, and only a best-seller list goes above well known", () => {
+    const big = { shops: { value: 1500 } }, level = (p, house) => popularity(p, { house }).level;
+    expect([houseLevel(big), houseLevel({ countries: { value: 30 } }), houseLevel({ countries: { value: 20 } }), houseLevel({})]).toEqual([5, 3, 2, 1]);
+    expect([level({ house: "Dior", name: "Sauvage" }), level({ house: "Dior", name: "Sauvage Elixir" }), level({ house: "Yves Saint Laurent", name: "Libre" })]).toEqual(["everywhere", "mainstream", "mainstream"]);
+    expect([level({}, big), level({ exclusive: {} }, big), level({}, { countries: { value: 30 } }), level({}, { countries: { value: 20 } }), level({}, {})]).toEqual(["well known", "uncommon", "uncommon", "rare", "not known"]);
+    expect(level({ house: "Someone Else", name: "Sauvage" }, { countries: { value: 5 } })).toBe("rare");
+  });
+  test("small signs order perfumes inside a level and never change it", () => {
+    const big = { shops: { value: 1500 } }, all = { bestseller: {}, year: { value: 1990 } };
+    expect(popularity(all, { house: big, found: { forms: 5 }, year: 2026 })).toMatchObject({ level: "well known", score: 59 });
+    expect(popularity({ year: { value: 2026 } }, { house: { countries: { value: 5 } }, year: 2026 }).score).toBe(5);
   });
 });
 

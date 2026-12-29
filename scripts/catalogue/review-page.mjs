@@ -18,7 +18,7 @@ ${PYRAMID.map((t) => `<dt>${t}</dt><dd>${(p.notes ?? []).filter((n) => n.tier ==
 <dt>strength</dt><dd>${fact(p.concentration)}</dd><dt>year</dt><dd>${fact(p.year)}</dd><dt>for</dt><dd>${fact(p.gender)}</dd>
 <dt>perfumer</dt><dd>${(p.perfumers ?? []).map(fact).join(", ") || "<i>not stated</i>"}</dd>
 </dl>
-<p class="guess"><b>Our estimates, by fixed rules.</b> Leans ${words(est.gender_lean)}. Best in ${words(est.seasons.join(" and "))}. <span title="${esc(est.popularity.why.join(", "))}">Popularity: ${words(est.popularity.level)}, ${est.popularity.score} of 100</span>.</p>
+<p class="guess"><b>Our estimates, by fixed rules.</b> Leans ${words(est.gender_lean)}. Best in ${words(est.seasons.join(" and "))}. <span title="${esc(est.popularity.why.join(", "))}">Among all perfumes: ${words(est.popularity.level)}${est.popularity.score == null ? "" : `, ${est.popularity.score} of 100`}</span>.</p>
 <p class="guess">Rating and sillage: empty until people vote.</p>
 ${blocks.length ? `<ul class="blocks">${blocks.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}${look.length ? `<ul>${look.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>` : ""}
 </div></article>`;

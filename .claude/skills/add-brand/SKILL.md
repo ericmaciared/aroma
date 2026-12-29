@@ -36,6 +36,7 @@ WebFetch, curl or a browser of your own.
    Then look for what those pages leave out, usually the year and the perfumer: search the web for the collection, and read the
    brand's own newsroom or press release first, then any other source the guidelines allow. Search results only point to a
    page: the fact must be on one you read with `read`. One good search is enough: an empty year or perfumer is fine until someone finds it.
+   Look once for a published best-seller list that names one of its perfumes, as the guidelines describe, and add it to `best-sellers.json`.
    Read the brand's page about itself as well, for `house.json`: how many shops of its own it has, or the countries it sells in.
 5. **Write the profiles** to `catalogue/<brand>/profiles.json`, in the shape below.
 6. **Pictures.** `pictures "<brand>"`, then the picture check below.
@@ -71,12 +72,13 @@ Leave a fact `null` when no source states it.
   "accords": [{ "family": "smoky_leather", "because": ["Birch tar", "Labdanum"] }],
   "says": { "said": "Woody floral fragrance", "url": "https://…/hyde" },
   "bestseller": { "said": "our bestseller", "url": "https://…/hyde" },
+  "exclusive": { "said": "only in our own boutiques", "url": "https://…/hyde" },
   "picture": { "page": "https://…/hyde", "url": "https://…/Hyde.png", "ok": true, "issues": [] },
   "doubts": []
 }
 ```
 
-`says` is the brand's shortest description of the scent, and `bestseller` is only there when the brand calls it one. Leave either out when
+`says` is the brand's shortest description of the scent, and `bestseller` is only there when the brand calls it one, and `exclusive` when it says the perfume is sold in only a few places. Leave any out when
 the page doesn't have it. Don't write seasons, gender lean, popularity or accord strengths: the script works them out.
 
 `house.json` holds the house's size. Give the number the page states, or the names it lists, which are counted:

@@ -208,7 +208,7 @@ function review() {
   for (const r of all) console.log(`${r.blocks.length ? "HELD " : "READY"} ${r.slug}${r.onSite ? " (already on the site)" : ""}${[...r.blocks.map((b) => `\n      needs: ${b}`), ...r.look.map((l) => `\n      look:  ${l}`), ...(r.news?.added ?? []).map((l) => `\n      new:   ${l}`), ...(r.news?.differs ?? []).map((l) => `\n      differs: ${l}`)].join("")}`);
   if (missing.length) console.log(`\nFOUND BUT NOT EXPLAINED, ${missing.length}: ${missing.join(", ")}. Write a profile for each, or its reason in left-out.json.`);
   if (!fs.existsSync(file("found.json"))) console.log("Run find first, so nothing the brand sells is missed.");
-  console.log(`\nHouse size: ${houseLevel(houseFacts())} of 5${fs.existsSync(file("house.json")) ? "" : ". There's no house.json, so popularity is a low guess"}`);
+  console.log(`\nHouse size: ${houseLevel(houseFacts())} of 5${fs.existsSync(file("house.json")) ? "" : ". There's no house.json, so popularity is not known unless a best-seller list names the perfume"}`);
   console.log(`\n${all.filter((r) => !r.blocks.length).length} ready, ${all.filter((r) => r.blocks.length).length} held back. Open ${path.resolve(file("review.html"))}`);
   if (all.some((r) => r.onSite === null)) console.log("Not compared with the site yet: run on-site first.");
 }

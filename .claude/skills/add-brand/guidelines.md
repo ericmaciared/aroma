@@ -61,10 +61,22 @@ The same facts always give the same answer. No AI is asked, and a change to a ru
 
 - **Gender lean:** what the brand says. If it says nothing, two thirds of the accords' strength must point one way; otherwise unisex.
 - **Seasons:** every accord gives points to the seasons it suits, times its strength. The best season wins, and a second one with at least 65% of its points joins it.
-- **Popularity, 0 to 100:** the house comes first, 10 points for each of 5 sizes. Size goes by its own shops (1, 30, 200, 1,000) or the
-  countries it sells in (5, 15, 50, 100), whichever says more. Then: +20 when the brand calls it a bestseller, +10 when it's in 5 or more
-  of the countries read, +10 when the scent also comes as 3 or more other products, +10 after ten years, -10 in its first year.
-  70 is very popular, 45 popular, 25 known to enthusiasts, less is little known. It's about how known it is, not how good.
+- **Popularity:** how widely worn a perfume is among all perfumes in the world, not within its brand. It's for finding rare or
+  mainstream scents, and says nothing about how good one is. Five levels:
+
+  | Level | Score | What puts a perfume there |
+  |---|---|---|
+  | Everywhere | 80 to 100 | A published best-seller list for the world names it: Sauvage, Le Male |
+  | Mainstream | 60 to 79 | Such a list for a region or country names it, or it's another version of an "everywhere" perfume |
+  | Well known | 40 to 59 | A big house (size 4 or 5), but on no list |
+  | Uncommon | 20 to 39 | A middle-sized house (size 3) |
+  | Rare | 0 to 19 | A small house (size 1 or 2) |
+
+  House size goes by its own shops (1, 30, 200, 1,000) or the countries it sells in (10, 25, 60, 100), whichever says more. A perfume the brand
+  sells only in a few places goes down one level. With no list and no house size, popularity is "not known", never a guess. Inside a level: +5 when the brand calls it a bestseller, +2 when the scent comes as 3 or more
+  other products, +2 after ten years, -5 in its first year. These never change the level.
+- **Best-seller lists** are in `scripts/catalogue/best-sellers.json`, with the source's own words. Add one only from sales figures or
+  a company's results. Not from blogs, social posts, a shop's advertising, or votes on perfume sites, which show what collectors like.
 
 ## Pictures
 
