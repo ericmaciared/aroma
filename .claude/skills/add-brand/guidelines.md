@@ -52,6 +52,7 @@ refills or limited bottles of the same scent. One profile for each name and stre
   powdery, rose, spicy.
 - Strongest first: the first is what the perfume mostly smells of. The brand's own summary ("a smoky leather") decides the first
   one. After that, more notes and deeper tiers weigh more: a base note counts more than a top note.
+- The order is all we store. The site turns it into bars of 100, 85, 70, 55 and 40, so a bar shows rank, not a measured share.
 - Name the notes behind each accord. One light top note is rarely an accord. A family with two or more notes should be there.
 
 ## Estimates
