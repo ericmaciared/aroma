@@ -8,6 +8,7 @@ import market from "./market.json";
 import { marketStatus } from "./market.mjs";
 import { brandPyramid, consolidate, estimate, likelyTier, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
+import { compare, markOf, toReview, whatChanged } from "./update.mjs";
 import { genderLean, houseLevel, popularity, seasons, strengths } from "./estimate.mjs";
 import { addTo, fromSite, onSiteAs } from "./existing.mjs";
 import { pickSitemaps, scentOf, sortProducts, unexplained } from "./find.mjs";
@@ -467,5 +468,26 @@ describe("a perfume the site already has", () => {
     expect([record.ratings.scent, record.credit_url, record.image_path, record.slug, missing(record)]).toEqual([{ score_out_of_10: 8, votes: 3 }, "https://osmetheca.be/x", "h/h-hyde.webp", "h-hyde", []]);
     expect(fromSite(row).accord_strengths).toEqual([100, 85]);
     expect(onSiteAs([row], "h-hyde-eau-de-parfum", { name: "Hyde", concentration: { value: "Eau de Parfum" } })).toBe(row);
+  });
+});
+
+describe("updating a brand", () => {
+  const url = (n) => `https://x.com/en-gb/${n}.html`, page = (name, notes, price = 1) => `<meta name="description" content="${name} smells of ${notes}"><h1>${name}</h1><p>${notes}</p><p>${price}</p>`;
+  const profile = (name, n, note) => ({ name, sold: { url: url(n), said: name }, notes: [{ name: note, tier: "top", said: note, url: url(n) }] });
+  const [hyde, vale] = [profile("Hyde", "hyde-50ml-1000001", "Lemon"), profile("Vale", "vale-50ml-1000002", "Rose")];
+  test("a price is no change, a lost note or a rewritten description is, and a missing page is gone", () => {
+    const old = page("Hyde", "Lemon"), mark = markOf(old);
+    expect(compare(hyde, page("Hyde", "Lemon", 2), mark).state).toBe("same");
+    expect(compare(hyde, page("Hyde", "Pepper"), mark)).toEqual({ state: "changed", why: 'its page doesn\'t say this any more: note Lemon ("Lemon")' });
+    expect(compare(hyde, page("Hyde", "Lemon and pepper"), mark).why).toBe("its description was rewritten");
+    expect([compare(hyde, null).state, compare(hyde, "<h1>All perfumes</h1>").state]).toEqual(["gone", "gone"]);
+  });
+  test("what's new, moved, gone and unread, and only new or changed ones come up for review", () => {
+    const memory = { profiles: [hyde, vale], left_out: { "old-*": "candle" }, marks: {} };
+    const found = sortProducts([url("vale-50ml-2000002"), url("dusk-50ml-1000003"), url("old-one-50ml-1000004")]);
+    const c = whatChanged(memory, found, new Map([[url("vale-50ml-1000002"), null]]));
+    expect([c.new.map((n) => n.scent), c.changed.map((x) => [x.name, x.moved]), c.gone, c.unread.map((x) => x.name)]).toEqual([["dusk"], [["Vale", true]], [], ["Hyde"]]);
+    expect(whatChanged(memory, sortProducts([]), new Map([[hyde.sold.url, null], [vale.sold.url, page("Vale", "Rose")]])).gone.map((g) => g.name)).toEqual(["Hyde"]);
+    expect(toReview([hyde, vale, profile("Dusk", "dusk-50ml-1000003", "Oud")], memory, c).map((p) => p.name)).toEqual(["Vale", "Dusk"]);
   });
 });

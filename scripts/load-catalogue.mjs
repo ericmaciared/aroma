@@ -38,7 +38,8 @@ assignSlugs(known);
 const { shown, held, gaps } = ready(known);
 let perfumes = shown;
 console.log(`${shown.length} complete perfumes to show, ${held.length} held back (no ${Object.entries(gaps).map(([k, n]) => `${k}: ${n}`).join(", no ")})`);
-if (!shown.length) throw new Error("no complete perfume in this file, so nothing was changed");
+// A file can also only take perfumes off, once market.json says they're gone.
+if (!shown.length && !held.some((p) => marketStatus(p) === "gone")) throw new Error("no complete perfume in this file, so nothing was changed");
 
 const db = dryRun ? null : createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, { auth: { persistSession: false } });
 const chunks = (list, n = 500) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
@@ -145,7 +146,8 @@ const perfumeRows = perfumes.map((p) => {
   return {
     slug: p._slug, house_id: houseIds.get(slug(p.house)), name: p.name, launch_year: p.year ?? null,
     concentration: p.concentration ?? null, status: marketStatus(p) === "gone" ? "discontinued" : "current",
-    image_path: imagePath.get(p._slug) ?? p.image_path ?? null,   // image_path: a bottle already in the bucket gender: p.gender ?? null,
+    image_path: imagePath.get(p._slug) ?? p.image_path ?? null,   // p.image_path: a bottle already in the bucket
+    gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
     // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.

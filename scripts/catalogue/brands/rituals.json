@@ -1,0 +1,2922 @@
+{
+ "brand": "Rituals",
+ "last_run": "2026-12-29",
+ "collections": [
+  "https://www.rituals.com/en-gb/perfumes",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-women",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-women?page=2",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-women?page=3",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-men",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=2",
+  "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=3"
+ ],
+ "left_out": {
+  "tiny-rituals-eau-parfumee": "baby eau parfumée, not one of the strengths we list",
+  "private-collection-*": "home fragrance sets",
+  "uukumwe-collection-tea": "tea",
+  "*-tea": "tea",
+  "the-ritual-of-jing-gua-sha-stone": "massage stone",
+  "intuitia-scented-charms": "home fragrance",
+  "sport-magnesium-spray": "body spray",
+  "refreshing-spray-sakura": "body spray",
+  "*-mist": "hair, body or pillow mist"
+ },
+ "house": {
+  "shops": {
+   "value": 1500,
+   "said": "+1500 boutiques worldwide",
+   "url": "https://www.rituals.com/newsroom/en-WW/pages/facts-figures/"
+  },
+  "countries": {
+   "value": 112,
+   "said": "+112 countries",
+   "url": "https://www.rituals.com/newsroom/en-WW/pages/facts-figures/"
+  }
+ },
+ "marks": {
+  "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html": "7d65406898db",
+  "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html": "2112a6b5969e",
+  "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html": "bae8982f8124",
+  "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html": "3709199b1832",
+  "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html": "e099b2ba0b6f",
+  "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html": "5d7e26ec5731",
+  "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html": "6f538b89afdb",
+  "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html": "8507fdfa5b3b",
+  "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html": "2b495c7fd87d",
+  "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html": "3ed659172d7e",
+  "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html": "39bf9c5ea8d0",
+  "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html": "21df0d3f24ef",
+  "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html": "68628bfbd32a",
+  "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html": "41d46669c60d",
+  "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html": "63b4b398bc14",
+  "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html": "b41a6d7f6321",
+  "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html": "fda98bb3fed3",
+  "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html": "809a1577283e",
+  "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html": "f01789149848",
+  "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html": "e0fc4b6bb0c1",
+  "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html": "05a998aa3947",
+  "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html": "6bd82b25ab1d",
+  "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html": "12af881a7f29",
+  "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html": "94d390ddd97b",
+  "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html": "dd62e00747b6",
+  "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html": "9c39735794fe",
+  "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html": "95717c42589d",
+  "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html": "8aa974edf0e4",
+  "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html": "e239ab343555",
+  "https://www.rituals.com/en-gb/leclat-1118792.html": "4b69d33f402a",
+  "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html": "cb40119197eb",
+  "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html": "ea0bf5f17491"
+ },
+ "profiles": [
+  {
+   "house": "Rituals",
+   "name": "Love Whisper",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html",
+    "said": "Love Whisper"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Love Whisper",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Neroli",
+     "tier": "top",
+     "said": "Neroli",
+     "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html"
+    },
+    {
+     "name": "Iris",
+     "tier": "heart",
+     "said": "Orris",
+     "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html"
+    },
+    {
+     "name": "White musk",
+     "tier": "base",
+     "said": "White musk",
+     "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Neroli"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Iris"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "White musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html",
+    "url": "https://www.rituals.com/assets/1120729/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Fresh fragrance family",
+    "url": "https://www.rituals.com/en-gb/love-whisper-50ml-1120729.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Silent Waters",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html",
+    "said": "Silent Waters"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "men",
+    "said": "Silent Waters",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html"
+    },
+    {
+     "name": "Aquatic notes",
+     "tier": "heart",
+     "said": "fresh aquatic notes",
+     "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html"
+    },
+    {
+     "name": "Clearwood",
+     "tier": "base",
+     "said": "Clearwood",
+     "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aquatic",
+     "because": [
+      "Aquatic notes"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Bergamot"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Clearwood"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html",
+    "url": "https://www.rituals.com/assets/1120730/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Fresh fragrance family",
+    "url": "https://www.rituals.com/en-gb/silent-waters-50ml-1120730.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Himalaya Bloom",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html",
+    "said": "Himalaya Bloom"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Himalaya Bloom",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Peach",
+     "tier": "top",
+     "said": "Peach",
+     "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "Musk",
+     "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Peach"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html",
+    "url": "https://www.rituals.com/assets/1120731/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Floral fragrance family",
+    "url": "https://www.rituals.com/en-gb/himalaya-bloom-50ml-1120731.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Aura Blossom",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html",
+    "said": "Aura Blossom"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Aura Blossom",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Mandarin orange",
+     "tier": "top",
+     "said": "Mandarin",
+     "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html"
+    },
+    {
+     "name": "Salt",
+     "tier": "base",
+     "said": "Salty crystal",
+     "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Mandarin orange"
+     ]
+    },
+    {
+     "family": "aquatic",
+     "because": [
+      "Salt"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html",
+    "url": "https://www.rituals.com/assets/1120732/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Floral fragrance family",
+    "url": "https://www.rituals.com/en-gb/aura-blossom-50ml-1120732.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Inner Flame",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html",
+    "said": "Inner Flame"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Inner Flame",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Pistachio",
+     "tier": "top",
+     "said": "Pistachio",
+     "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html"
+    },
+    {
+     "name": "Lychee",
+     "tier": "heart",
+     "said": "Lychee",
+     "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "blooming rose",
+     "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html"
+    },
+    {
+     "name": "Tonka bean",
+     "tier": "base",
+     "said": "Tonka bean",
+     "url": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Pistachio",
+      "Tonka bean"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Lychee"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/inner-flame-50ml-1120733.html",
+    "url": "https://www.rituals.com/assets/1120733/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "The page contradicts itself: its list puts pistachio on top and lychee in the heart, its text has lychee open, then rose and pistachio."
+   ]
+  },
+  {
+   "house": "Rituals",
+   "name": "Spice Pulse",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html",
+    "said": "Spice Pulse"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "men",
+    "said": "Spice Pulse",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=2"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Juniper berry",
+     "tier": "top",
+     "said": "Juniper",
+     "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html"
+    },
+    {
+     "name": "Sage",
+     "tier": "heart",
+     "said": "Sage",
+     "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html"
+    },
+    {
+     "name": "Cistus",
+     "tier": "heart",
+     "said": "Cistus",
+     "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html"
+    },
+    {
+     "name": "Amber",
+     "tier": "base",
+     "said": "Amber",
+     "url": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aromatic",
+     "because": [
+      "Juniper berry",
+      "Sage"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Amber",
+      "Cistus"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/spice-pulse-50ml-1120734.html",
+    "url": "https://www.rituals.com/assets/1120734/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": []
+  },
+  {
+   "house": "Rituals",
+   "name": "Velvet Heart",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html",
+    "said": "Velvet Heart"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Velvet Heart",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Cardamom",
+     "tier": "top",
+     "said": "Cardamom",
+     "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "heart",
+     "said": "Vanilla",
+     "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html"
+    },
+    {
+     "name": "Cashmere wood",
+     "tier": "base",
+     "said": "Cashmere wood",
+     "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Cashmere wood"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cardamom"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html",
+    "url": "https://www.rituals.com/assets/1120735/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Woody fragrance family",
+    "url": "https://www.rituals.com/en-gb/velvet-heart-50ml-1120735.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Silver Suede",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html",
+    "said": "Silver Suede"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270072-rituals-launches-eight-elegant-eau-de-parfums-for-everyday-moments/"
+   },
+   "gender": {
+    "value": "men",
+    "said": "Silver Suede",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Blackcurrant",
+     "tier": "top",
+     "said": "Black Currant",
+     "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html"
+    },
+    {
+     "name": "Suede",
+     "tier": "heart",
+     "said": "Suede",
+     "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Suede"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Blackcurrant"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html",
+    "url": "https://www.rituals.com/assets/1120736/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Woody fragrance family",
+    "url": "https://www.rituals.com/en-gb/silver-suede-50ml-1120736.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Acqua Verve",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html",
+    "said": "Acqua Verve"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Acqua Verve",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=2"
+   },
+   "perfumers": [
+    {
+     "value": "Elise Benat",
+     "said": "Elise Benat",
+     "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Sicilian lemon",
+     "tier": "top",
+     "said": "Sicilian Lemon",
+     "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+    },
+    {
+     "name": "Neroli",
+     "tier": "heart",
+     "said": "Neroli",
+     "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+    },
+    {
+     "name": "Guaiac wood",
+     "tier": "base",
+     "said": "Guaiac wood",
+     "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "citrus",
+     "because": [
+      "Sicilian lemon"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Guaiac wood"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Neroli"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html",
+    "url": "https://www.rituals.com/assets/1120737/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Fresh fragrance family",
+    "url": "https://www.rituals.com/en-gb/acqua-verve-60ml-1120737.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Suave Musk",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html",
+    "said": "Suave Musk"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Suave Musk",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=2"
+   },
+   "perfumers": [
+    {
+     "value": "Ilias Ermenidis",
+     "said": "Ilias Ermenidis",
+     "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Orange blossom",
+     "tier": "top",
+     "said": "Orange blossom",
+     "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+    },
+    {
+     "name": "Saffron",
+     "tier": "heart",
+     "said": "Saffron",
+     "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "Musk",
+     "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Orange blossom"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html",
+    "url": "https://www.rituals.com/assets/1120738/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Fresh fragrance family",
+    "url": "https://www.rituals.com/en-gb/suave-musk-60ml-1120738.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Rose Veil",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html",
+    "said": "Rose Veil"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Rose Veil",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men?page=2"
+   },
+   "perfumers": [
+    {
+     "value": "Frank Voelkl",
+     "said": "Frank Voelkl",
+     "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Black tea",
+     "tier": "top",
+     "said": "Black tea",
+     "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+    },
+    {
+     "name": "May rose",
+     "tier": "heart",
+     "said": "Rose de Mai",
+     "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "rose",
+     "because": [
+      "May rose"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Sandalwood"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html",
+    "url": "https://www.rituals.com/assets/1120739/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Floral fragrance family",
+    "url": "https://www.rituals.com/en-gb/rose-veil-60ml-1120739.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Solar Bloom",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html",
+    "said": "Solar Bloom"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Solar Bloom",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [
+    {
+     "value": "Frank Voelkl",
+     "said": "Frank Voelkl",
+     "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Mandarin orange",
+     "tier": "top",
+     "said": "Mandarin",
+     "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "White Jasmine",
+     "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+    },
+    {
+     "name": "Dreamwood",
+     "tier": "base",
+     "said": "Dreamwood",
+     "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Jasmine"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Dreamwood"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Mandarin orange"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html",
+    "url": "https://www.rituals.com/assets/1120740/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Floral fragrance family",
+    "url": "https://www.rituals.com/en-gb/solar-bloom-60ml-1120740.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Velvet Vanilla",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html",
+    "said": "Velvet Vanilla"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Velvet Vanilla",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [
+    {
+     "value": "Ilias Ermenidis",
+     "said": "Ilias Ermenidis",
+     "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Ambrette",
+     "tier": "top",
+     "said": "Ambrette",
+     "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "heart",
+     "said": "Vanilla",
+     "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html"
+    },
+    {
+     "name": "Woods",
+     "tier": "base",
+     "said": "Creamy Woods",
+     "url": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Woods"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Ambrette"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/velvet-vanilla-60ml-1120741.html",
+    "url": "https://www.rituals.com/assets/1120741/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "The text also mentions salt and cashmere, which the page leaves out of its own notes list."
+   ]
+  },
+  {
+   "house": "Rituals",
+   "name": "Amber Addiction",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html",
+    "said": "Amber Addiction"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Amber Addiction",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [
+    {
+     "value": "Fabrice Pellegrin",
+     "said": "Fabrice Pellegrin",
+     "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Red fruits",
+     "tier": "top",
+     "said": "Red fruits",
+     "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+    },
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "overdose of saffron",
+     "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+    },
+    {
+     "name": "Amber",
+     "tier": "heart",
+     "said": "Amber",
+     "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+    },
+    {
+     "name": "Moss",
+     "tier": "base",
+     "said": "Crystal Moss",
+     "url": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Amber"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Red fruits"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/amber-addiction-60ml-1120742.html",
+    "url": "https://www.rituals.com/assets/1120742/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": []
+  },
+  {
+   "house": "Rituals",
+   "name": "Santal Signature",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html",
+    "said": "Santal Signature"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Santal Signature",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [
+    {
+     "value": "Fabrice Pellegrin",
+     "said": "Fabrice Pellegrin",
+     "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Cardamom",
+     "tier": "top",
+     "said": "Cardamom",
+     "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+    },
+    {
+     "name": "Fig milk",
+     "tier": "heart",
+     "said": "Fig milk",
+     "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cardamom"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Fig milk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html",
+    "url": "https://www.rituals.com/assets/1120743/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Woody fragrance family",
+    "url": "https://www.rituals.com/en-gb/santal-signature-60ml-1120743.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Everlasting Oudh",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html",
+    "said": "Everlasting Oudh"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/270069-aeonian-the-art-of-a-lasting-impression/"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "Everlasting Oudh",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [
+    {
+     "value": "Ilias Ermenidis",
+     "said": "Ilias Ermenidis",
+     "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Raspberry",
+     "tier": "top",
+     "said": "Raspberry",
+     "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+    },
+    {
+     "name": "Coffee",
+     "tier": "heart",
+     "said": "Coffee",
+     "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+    },
+    {
+     "name": "Oud",
+     "tier": "base",
+     "said": "Oudh",
+     "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Oud"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Coffee"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Raspberry"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html",
+    "url": "https://www.rituals.com/assets/1120744/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [],
+   "says": {
+    "said": "Woody fragrance family",
+    "url": "https://www.rituals.com/en-gb/everlasting-oudh-60ml-1120744.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Velvet Oudh",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html",
+    "said": "Velvet Oudh"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "unisex",
+    "said": "Velvet Oudh",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-men"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "Saffron",
+     "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html"
+    },
+    {
+     "name": "Oud",
+     "tier": "base",
+     "said": "oudh",
+     "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Oud"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html",
+    "url": "https://www.rituals.com/assets/1120018/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Magazines from early 2026 call it new, and add citrus, guaiac wood and vanilla to the notes. Rituals' own page says neither."
+   ],
+   "says": {
+    "said": "Woody floral fragrance",
+    "url": "https://www.rituals.com/en-gb/velvet-oudh-eau-de-parfum-50ml-1120018.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Nouwa",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html",
+    "said": "Nouwa"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "October, 2026",
+    "url": "https://www.rituals.com/newsroom/en-WW/269908-rituals-introduces-its-new-limited-edition-uukumwe/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "Nouwa",
+    "url": "https://www.rituals.com/en-gb/perfumes/perfume-for-women"
+   },
+   "perfumers": [
+    {
+     "value": "Marine Merce",
+     "said": "Marine Merce",
+     "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Marula",
+     "tier": "top",
+     "said": "marula fruit",
+     "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+    },
+    {
+     "name": "Iris",
+     "tier": "heart",
+     "said": "orris",
+     "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+    },
+    {
+     "name": "Tonka bean",
+     "tier": "base",
+     "said": "tonka bean",
+     "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+    },
+    {
+     "name": "Cedar",
+     "tier": "base",
+     "said": "cedarwood",
+     "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "powdery",
+     "because": [
+      "Iris"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Tonka bean"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Cedar"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Marula"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html",
+    "url": "https://www.rituals.com/assets/1121649/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Rituals calls the Uukumwe range it belongs to a limited edition, so it may not stay on sale."
+   ],
+   "says": {
+    "said": "Floral gourmand woody profile",
+    "url": "https://www.rituals.com/en-gb/uukumwe-collection-edp-50ml-1121649.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Roi d'Orient",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html",
+    "said": "Roi d'Orient"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "perfume-for-men-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "White pepper",
+     "tier": "top",
+     "said": "white pepper",
+     "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+    },
+    {
+     "name": "Amber",
+     "tier": "heart",
+     "said": "smoky amber",
+     "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "rich musk",
+     "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Amber"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "White pepper"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html",
+    "url": "https://www.rituals.com/assets/1111074/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "A trade magazine credits the 2022 Iconic line to Elise Benat as a whole, without naming this perfume."
+   ],
+   "says": {
+    "said": "Sensual & woody",
+    "url": "https://www.rituals.com/en-gb/roi-dorient-50ml-1111074.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Nuit de l'Himalaya",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html",
+    "said": "Nuit de l'Himalaya"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Lemon",
+     "tier": "top",
+     "said": "Lemon",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Blackcurrant",
+     "tier": "top",
+     "said": "Blackcurrant",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Pink pepper",
+     "tier": "top",
+     "said": "Pink pepper",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Peony",
+     "tier": "heart",
+     "said": "Himalayan Peony",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "Musk",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    },
+    {
+     "name": "Moss",
+     "tier": "base",
+     "said": "Moss",
+     "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "rose",
+     "because": [
+      "Rose",
+      "Peony"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Blackcurrant"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Lemon"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html",
+    "url": "https://www.rituals.com/assets/1118053/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "The page's short summary gives cedar wood in the base, but its full description gives patchouli, musk and moss."
+   ],
+   "says": {
+    "said": "Floral fruity",
+    "url": "https://www.rituals.com/en-gb/nuit-de-lhimalaya-50ml-1118053.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Fleurs de l'Himalaya",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html",
+    "said": "Fleurs de l'Himalaya"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Orchid",
+     "tier": "top",
+     "said": "wild orchid",
+     "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+    },
+    {
+     "name": "Peony",
+     "tier": "heart",
+     "said": "Himalayan peony",
+     "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "cotton musk",
+     "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Orchid"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Peony"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html",
+    "url": "https://www.rituals.com/assets/1110006/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "A trade magazine credits the 2022 Iconic line to Elise Benat as a whole, without naming this perfume."
+   ],
+   "says": {
+    "said": "Floral & fruity",
+    "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+   },
+   "bestseller": {
+    "said": "This iconic bestseller",
+    "url": "https://www.rituals.com/en-gb/fleurs-de-lhimalaya-50ml-1110006.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Bleu Byzantin",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html",
+    "said": "Bleu Byzantin"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "perfume-for-men-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Water mint",
+     "tier": "top",
+     "said": "water mint",
+     "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+    },
+    {
+     "name": "Juniper berry",
+     "tier": "heart",
+     "said": "juniper berries",
+     "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+    },
+    {
+     "name": "Pine",
+     "tier": "base",
+     "said": "pine wood",
+     "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aquatic",
+     "because": [
+      "Water mint"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "Juniper berry",
+      "Pine"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Pine"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html",
+    "url": "https://www.rituals.com/assets/1118788/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Fresh & aromatic",
+    "url": "https://www.rituals.com/en-gb/bleu-byzantin-50ml-1118788.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Bois Royal",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html",
+    "said": "Bois Royal"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "perfume-for-men-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Mandarin orange",
+     "tier": "top",
+     "said": "Mandarin",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Orange",
+     "tier": "top",
+     "said": "Orange",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Nutmeg",
+     "tier": "top",
+     "said": "Nutmeg",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Sage",
+     "tier": "heart",
+     "said": "Sage",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Juniper berry",
+     "tier": "heart",
+     "said": "Juniper",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Iris",
+     "tier": "heart",
+     "said": "Orris",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Leather",
+     "tier": "base",
+     "said": "Leather",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Tonka bean",
+     "tier": "base",
+     "said": "Tonka bean",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "Sage",
+      "Juniper berry"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Leather"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Tonka bean",
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Mandarin orange",
+      "Orange"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html",
+    "url": "https://www.rituals.com/assets/1118054/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Woody fougère",
+    "url": "https://www.rituals.com/en-gb/bois-royal-50ml-1118054.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Soleil d'Or",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html",
+    "said": "Soleil d'Or"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Pear",
+     "tier": "top",
+     "said": "Pear",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Mandarin orange",
+     "tier": "top",
+     "said": "mandarin",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Freesia",
+     "tier": "heart",
+     "said": "Freesia",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Lotus",
+     "tier": "heart",
+     "said": "lotus flower",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Cedar",
+     "tier": "base",
+     "said": "Cedar",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "musks",
+     "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "citrus",
+     "because": [
+      "Mandarin orange",
+      "Bergamot"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Freesia",
+      "Lotus"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Pear"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Cedar"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html",
+    "url": "https://www.rituals.com/assets/1118795/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Fresh & floral",
+    "url": "https://www.rituals.com/en-gb/soleil-dor-50ml-1118795.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Rêve de Hanami",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html",
+    "said": "Rêve de Hanami"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Pear",
+     "tier": "heart",
+     "said": "Pear",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Lychee",
+     "tier": "heart",
+     "said": "Lychee",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Cherry blossom",
+     "tier": "heart",
+     "said": "Sakura blossom",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "rosy florals",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "rose",
+     "because": [
+      "Rose",
+      "Cherry blossom"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Lychee",
+      "Pear"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html",
+    "url": "https://www.rituals.com/assets/1118794/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "A trade magazine credits the 2022 Iconic line to Elise Benat as a whole, without naming this perfume."
+   ],
+   "says": {
+    "said": "Floral & fruity",
+    "url": "https://www.rituals.com/en-gb/reve-de-hanami-50ml-1118794.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Océan Infini",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html",
+    "said": "Océan Infini"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Marine notes",
+     "tier": "top",
+     "said": "ocean water",
+     "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+    },
+    {
+     "name": "Nashi pear",
+     "tier": "heart",
+     "said": "nashi pear",
+     "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+    },
+    {
+     "name": "Lily of the valley",
+     "tier": "heart",
+     "said": "Lily of the valley",
+     "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+    },
+    {
+     "name": "White musk",
+     "tier": "base",
+     "said": "White musk",
+     "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aquatic",
+     "because": [
+      "Marine notes"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Lily of the valley"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Nashi pear"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "White musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html",
+    "url": "https://www.rituals.com/assets/1118793/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Fresh & floral",
+    "url": "https://www.rituals.com/en-gb/ocean-infini-50ml-1118793.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Voyage d'Ombre",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html",
+    "said": "Voyage d'Ombre"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "perfume-for-men-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Pear",
+     "tier": "top",
+     "said": "Pear",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Violet",
+     "tier": "top",
+     "said": "Violet",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Juniper berry",
+     "tier": "top",
+     "said": "Juniper",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Lavender",
+     "tier": "heart",
+     "said": "Lavender",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Sage",
+     "tier": "heart",
+     "said": "Sage",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Frankincense",
+     "tier": "base",
+     "said": "Olibanum",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    },
+    {
+     "name": "Ambrette",
+     "tier": "base",
+     "said": "Ambrette",
+     "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "musky",
+     "because": [
+      "Ambrette"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "Lavender",
+      "Sage",
+      "Juniper berry"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Violet"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Frankincense"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Pear"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html",
+    "url": "https://www.rituals.com/assets/1118665/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Sensual floral",
+    "url": "https://www.rituals.com/en-gb/voyage-dombre-50ml-1118665.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Ciel Rouge",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html",
+    "said": "Ciel Rouge"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Blackcurrant",
+     "tier": "top",
+     "said": "Blackcurrant",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Cranberry",
+     "tier": "top",
+     "said": "Cranberry",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Davana",
+     "tier": "heart",
+     "said": "Davana",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Jasmine"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli",
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Blackcurrant",
+      "Cranberry"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html",
+    "url": "https://www.rituals.com/assets/1118663/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "The page's short summary also names tuberose, which its full list of notes leaves out."
+   ],
+   "says": {
+    "said": "Floral gourmand",
+    "url": "https://www.rituals.com/en-gb/ciel-rouge-50ml-1118663.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Maharaja d'Or",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html",
+    "said": "Maharaja d'Or"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "perfume-for-men-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Cardamom",
+     "tier": "top",
+     "said": "Cardamom",
+     "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+    },
+    {
+     "name": "Pine",
+     "tier": "heart",
+     "said": "fresh pine",
+     "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aromatic",
+     "because": [
+      "Pine"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cardamom"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html",
+    "url": "https://www.rituals.com/assets/1110008/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Fresh & aromatic",
+    "url": "https://www.rituals.com/en-gb/maharaja-dor-50ml-1110008.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "L'Éclat",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/leclat-1118792.html",
+    "said": "L'Éclat"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/leclat-1118792.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "unisex",
+    "said": "L’Eclat is unisex",
+    "url": "https://www.rituals.com/en-us/mag/home-and-lifestyle/rituals-l-eclat-perfumer-fabrice-pellegrin-on-making-fragrance-and-the-joy-of-wearing-it-78I68UPDMGzeGFpp4iSeRl"
+   },
+   "perfumers": [
+    {
+     "value": "Fabrice Pellegrin",
+     "said": "Fabrice Pellegrin",
+     "url": "https://www.rituals.com/en-us/mag/home-and-lifestyle/rituals-l-eclat-perfumer-fabrice-pellegrin-on-making-fragrance-and-the-joy-of-wearing-it-78I68UPDMGzeGFpp4iSeRl"
+    }
+   ],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Neroli",
+     "tier": "top",
+     "said": "Neroli",
+     "url": "https://www.rituals.com/en-gb/leclat-1118792.html"
+    },
+    {
+     "name": "Mimosa",
+     "tier": "heart",
+     "said": "mimosa",
+     "url": "https://www.rituals.com/en-us/mag/home-and-lifestyle/rituals-l-eclat-perfumer-fabrice-pellegrin-on-making-fragrance-and-the-joy-of-wearing-it-78I68UPDMGzeGFpp4iSeRl"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/leclat-1118792.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Neroli"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Mimosa"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/leclat-1118792.html",
+    "url": "https://www.rituals.com/assets/1118792/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it."
+   ],
+   "says": {
+    "said": "Sensual & woody",
+    "url": "https://www.rituals.com/en-gb/leclat-1118792.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "Seshen",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html",
+    "said": "Seshen"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+   },
+   "year": {
+    "value": 2026,
+    "said": "Available in all stores and online as of March 2026",
+    "url": "https://www.rituals.com/newsroom/en-MER/272667-discover-the-scent-of-the-summer-season-with-the-ritual-of-seshen-rituals-newest-limited-edition/"
+   },
+   "gender": {
+    "value": "women",
+    "said": "perfume-for-women-cop-metadata-sub-sub-category",
+    "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    },
+    {
+     "name": "Melon",
+     "tier": "top",
+     "said": "Melon",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    },
+    {
+     "name": "Cardamom",
+     "tier": "top",
+     "said": "Cardamom",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    },
+    {
+     "name": "Orange blossom",
+     "tier": "heart",
+     "said": "Orange blossom",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    },
+    {
+     "name": "Mineral notes",
+     "tier": "base",
+     "said": "mineral accord",
+     "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Jasmine",
+      "Orange blossom"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Melon"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Bergamot"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cardamom"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html",
+    "url": "https://www.rituals.com/assets/1120638/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "A limited edition from March 2026, so it may not come back.",
+    "Rituals' newsroom describes the whole Seshen range differently, with lotus, peony, green mango, white musk and woods."
+   ],
+   "says": {
+    "said": "Floral, woody, solar",
+    "url": "https://www.rituals.com/en-gb/the-ritual-of-seshen-eau-de-parfum-50ml-1120638.html"
+   }
+  },
+  {
+   "house": "Rituals",
+   "name": "L'Essentiel",
+   "sold": {
+    "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html",
+    "said": "L'Essentiel"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "eau de parfum",
+    "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+   },
+   "year": null,
+   "gender": {
+    "value": "men",
+    "said": "Homme Travel",
+    "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+   },
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Cardamom",
+     "tier": "top",
+     "said": "Cardamom",
+     "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "heart",
+     "said": "Patchouli",
+     "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "base",
+     "said": "Sandalwood",
+     "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli",
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cardamom"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html",
+    "url": "https://www.rituals.com/assets/1118797/packshot/product:3-by-4?fmt=webp-alpha&hei=1600&resMode=sharp2&wid=1200",
+    "width": 1200,
+    "height": 1600,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "Sold out on Rituals' UK shop, and its collection page no longer shows it.",
+    "Only the 15 ml travel bottle still has a page, so the picture shows that size."
+   ],
+   "says": {
+    "said": "Woody & aromatic",
+    "url": "https://www.rituals.com/en-gb/travel---lessentiel-1118797.html"
+   }
+  }
+ ]
+}

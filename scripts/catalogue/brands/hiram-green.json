@@ -1,0 +1,884 @@
+{
+ "brand": "Hiram Green",
+ "last_run": "2026-12-29",
+ "collections": [
+  "https://hiramgreen.com/collections/fragrances"
+ ],
+ "left_out": {},
+ "house": {
+  "countries": {
+   "list": [
+    "Australia",
+    "Belgium",
+    "Bulgaria",
+    "Canada",
+    "China",
+    "Croatia",
+    "Czech Republic",
+    "France",
+    "Germany",
+    "Japan",
+    "Italy",
+    "Latvia",
+    "Luxembourg",
+    "Poland",
+    "Netherlands",
+    "Spain",
+    "Sweden",
+    "Switzerland",
+    "Taiwan",
+    "United States of America"
+   ],
+   "url": "https://hiramgreen.com/pages/store-locator"
+  }
+ },
+ "marks": {
+  "https://hiramgreen.com/products/arbole": "6131353cd1ec",
+  "https://hiramgreen.com/products/arcadia": "01c57650b680",
+  "https://hiramgreen.com/products/hyde": "d3f721818c57",
+  "https://hiramgreen.com/products/moon-bloom": "81cbfefc2443",
+  "https://hiramgreen.com/products/philtre": "c7bd67c101fa",
+  "https://hiramgreen.com/products/slowdive": "aa436b6faa18",
+  "https://hiramgreen.com/products/tryst": "9e300857bf47",
+  "https://hiramgreen.com/products/ultra": "c9ff45c1fbc6",
+  "https://hiramgreen.com/products/shangri-la": "ae960b212c6d"
+ },
+ "profiles": [
+  {
+   "house": "Hiram Green",
+   "name": "Arbolé",
+   "sold": {
+    "url": "https://hiramgreen.com/products/arbole",
+    "said": "Arbolé"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/arbole"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Patchouli",
+     "tier": "top",
+     "said": "Patchouli",
+     "url": "https://hiramgreen.com/products/arbole"
+    },
+    {
+     "name": "Cedar",
+     "tier": "heart",
+     "said": "Cedar",
+     "url": "https://hiramgreen.com/products/arbole"
+    },
+    {
+     "name": "Sandalwood",
+     "tier": "heart",
+     "said": "Sandalwood",
+     "url": "https://hiramgreen.com/products/arbole"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://hiramgreen.com/products/arbole"
+    },
+    {
+     "name": "Tonka bean",
+     "tier": "base",
+     "said": "Tonka bean",
+     "url": "https://hiramgreen.com/products/arbole"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli",
+      "Cedar",
+      "Sandalwood"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Vanilla",
+      "Tonka bean"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Tonka bean",
+      "Vanilla"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/arbole",
+    "url": "https://hiramgreen.com/cdn/shop/files/Arbole.png?v=1705320945",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Arcadia",
+   "sold": {
+    "url": "https://hiramgreen.com/products/arcadia",
+    "said": "Arcadia"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/arcadia"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "Lavender",
+     "tier": "top",
+     "said": "Lavender",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "Tonka bean",
+     "tier": "base",
+     "said": "Tonka bean",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "Patchouli",
+     "tier": "base",
+     "said": "aged patchouli",
+     "url": "https://hiramgreen.com/products/arcadia"
+    },
+    {
+     "name": "New Caledonian sandalwood",
+     "tier": "base",
+     "said": "New Caledonian sandalwood",
+     "url": "https://hiramgreen.com/products/arcadia"
+    }
+   ],
+   "accords": [
+    {
+     "family": "aromatic",
+     "because": [
+      "Lavender",
+      "Bergamot"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Patchouli",
+      "New Caledonian sandalwood"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Jasmine"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/arcadia",
+    "url": "https://hiramgreen.com/cdn/shop/files/Arcadia.png?v=1705321121",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Hyde",
+   "sold": {
+    "url": "https://hiramgreen.com/products/hyde",
+    "said": "Hyde"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/hyde"
+   },
+   "year": null,
+   "gender": {
+    "value": "unisex",
+    "said": "a unisex fragrance",
+    "url": "https://hiramgreen.com/products/hyde"
+   },
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Lemon",
+     "tier": "top",
+     "said": "Lemon",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "Bergamot",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Birch tar",
+     "tier": "heart",
+     "said": "Birch tar",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Cassie",
+     "tier": "heart",
+     "said": "Cassie",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Labdanum",
+     "tier": "base",
+     "said": "Labdanum",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://hiramgreen.com/products/hyde"
+    },
+    {
+     "name": "Oakmoss",
+     "tier": "base",
+     "said": "Oakmoss",
+     "url": "https://hiramgreen.com/products/hyde"
+    }
+   ],
+   "accords": [
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Birch tar",
+      "Labdanum"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Labdanum",
+      "Vanilla"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Lemon",
+      "Bergamot"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/hyde",
+    "url": "https://hiramgreen.com/cdn/shop/files/Hyde.png?v=1705321191",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Moon Bloom",
+   "sold": {
+    "url": "https://hiramgreen.com/products/moon-bloom",
+    "said": "Moon bloom"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/moon-bloom"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Green leaves",
+     "tier": "top",
+     "said": "leafy greens",
+     "url": "https://hiramgreen.com/products/moon-bloom"
+    },
+    {
+     "name": "Tuberose",
+     "tier": "heart",
+     "said": "Tuberose",
+     "url": "https://hiramgreen.com/products/moon-bloom"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://hiramgreen.com/products/moon-bloom"
+    },
+    {
+     "name": "Ylang-ylang",
+     "tier": "heart",
+     "said": "ylang-ylang",
+     "url": "https://hiramgreen.com/products/moon-bloom"
+    },
+    {
+     "name": "Coconut",
+     "tier": "base",
+     "said": "Coconut",
+     "url": "https://hiramgreen.com/products/moon-bloom"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Tuberose",
+      "Jasmine",
+      "Ylang-ylang"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Coconut"
+     ]
+    },
+    {
+     "family": "green",
+     "because": [
+      "Green leaves"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/moon-bloom",
+    "url": "https://hiramgreen.com/cdn/shop/files/MoonBloom.png?v=1705321257",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Philtre",
+   "sold": {
+    "url": "https://hiramgreen.com/products/philtre",
+    "said": "Philtre"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/philtre"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Black pepper",
+     "tier": "top",
+     "said": "Black pepper",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Flower stems",
+     "tier": "top",
+     "said": "Flower stems",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Clove",
+     "tier": "heart",
+     "said": "Clove",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "Rose",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Carnation",
+     "tier": "heart",
+     "said": "Carnation",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://hiramgreen.com/products/philtre"
+    },
+    {
+     "name": "Vanilla",
+     "tier": "base",
+     "said": "Vanilla",
+     "url": "https://hiramgreen.com/products/philtre"
+    }
+   ],
+   "accords": [
+    {
+     "family": "spicy",
+     "because": [
+      "Clove",
+      "Carnation",
+      "Black pepper"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Rose"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Vanilla"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/philtre",
+    "url": "https://hiramgreen.com/cdn/shop/files/Philtre.png?v=1705321313",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Slowdive",
+   "sold": {
+    "url": "https://hiramgreen.com/products/slowdive",
+    "said": "Slowdive"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/slowdive"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Neroli",
+     "tier": "top",
+     "said": "Neroli",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Orange blossom",
+     "tier": "top",
+     "said": "orange flower",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Tobacco blossom",
+     "tier": "heart",
+     "said": "Tobacco blossom",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Tuberose",
+     "tier": "heart",
+     "said": "Tuberose",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Honey",
+     "tier": "heart",
+     "said": "Honey",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Dried fruits",
+     "tier": "heart",
+     "said": "dried fruit",
+     "url": "https://hiramgreen.com/products/slowdive"
+    },
+    {
+     "name": "Resins",
+     "tier": "base",
+     "said": "resin",
+     "url": "https://hiramgreen.com/products/slowdive"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Honey",
+      "Dried fruits"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Orange blossom",
+      "Tuberose",
+      "Neroli"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Resins"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/slowdive",
+    "url": "https://hiramgreen.com/cdn/shop/files/Slowdive_a690e92e-a10e-4978-91c2-a0ceb9845938.png?v=1705327598",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Tryst",
+   "sold": {
+    "url": "https://hiramgreen.com/products/tryst",
+    "said": "Tryst"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/tryst"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Orange zest",
+     "tier": "top",
+     "said": "Orange zest",
+     "url": "https://hiramgreen.com/products/tryst"
+    },
+    {
+     "name": "Green buds",
+     "tier": "top",
+     "said": "green buds",
+     "url": "https://hiramgreen.com/products/tryst"
+    },
+    {
+     "name": "Neroli",
+     "tier": "heart",
+     "said": "Neroli",
+     "url": "https://hiramgreen.com/products/tryst"
+    },
+    {
+     "name": "Orange blossom",
+     "tier": "heart",
+     "said": "orange flower",
+     "url": "https://hiramgreen.com/products/tryst"
+    },
+    {
+     "name": "Honeyed resins",
+     "tier": "base",
+     "said": "honeyed resins",
+     "url": "https://hiramgreen.com/products/tryst"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Orange blossom",
+      "Neroli"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Orange zest"
+     ]
+    },
+    {
+     "family": "green",
+     "because": [
+      "Green buds"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Honeyed resins"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/tryst",
+    "url": "https://hiramgreen.com/cdn/shop/files/Tryst.png?v=1718103711",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Ultra",
+   "sold": {
+    "url": "https://hiramgreen.com/products/ultra",
+    "said": "Ultra"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/ultra"
+   },
+   "year": null,
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Neroli",
+     "tier": "top",
+     "said": "Neroli",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Ylang-ylang",
+     "tier": "heart",
+     "said": "Ylang ylang",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Narcissus",
+     "tier": "heart",
+     "said": "Narcissus",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "Jasmine",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Leather",
+     "tier": "base",
+     "said": "Leather",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Hay",
+     "tier": "base",
+     "said": "Hay",
+     "url": "https://hiramgreen.com/products/ultra"
+    },
+    {
+     "name": "Tobacco",
+     "tier": "base",
+     "said": "Tobacco",
+     "url": "https://hiramgreen.com/products/ultra"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Narcissus",
+      "Jasmine",
+      "Ylang-ylang",
+      "Neroli"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Leather",
+      "Tobacco"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/ultra",
+    "url": "https://hiramgreen.com/cdn/shop/files/Ultra_-_bottle.png?v=1757614677",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   }
+  },
+  {
+   "house": "Hiram Green",
+   "name": "Shangri La",
+   "sold": {
+    "url": "https://hiramgreen.com/products/shangri-la",
+    "said": "Shangri la"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de parfum",
+    "url": "https://hiramgreen.com/products/shangri-la"
+   },
+   "year": {
+    "value": 2014,
+    "said": "introduced in 2014",
+    "url": "https://hiramgreen.com/products/shangri-la"
+   },
+   "gender": null,
+   "perfumers": [],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Lemon",
+     "tier": "top",
+     "said": "Lemon",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Orange",
+     "tier": "top",
+     "said": "orange",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Bergamot",
+     "tier": "top",
+     "said": "bergamot",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Peach",
+     "tier": "heart",
+     "said": "peach",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Jasmine",
+     "tier": "heart",
+     "said": "jasmine",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Iris",
+     "tier": "heart",
+     "said": "orris",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Rose",
+     "tier": "heart",
+     "said": "rose",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Cinnamon",
+     "tier": "heart",
+     "said": "cinnamon",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Vetiver",
+     "tier": "base",
+     "said": "vetiver",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    },
+    {
+     "name": "Oakmoss",
+     "tier": "base",
+     "said": "oakmoss",
+     "url": "https://hiramgreen.com/products/shangri-la"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Vetiver",
+      "Oakmoss"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Lemon",
+      "Orange",
+      "Bergamot"
+     ]
+    },
+    {
+     "family": "fruity",
+     "because": [
+      "Peach"
+     ]
+    },
+    {
+     "family": "white_floral",
+     "because": [
+      "Jasmine"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Cinnamon"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://hiramgreen.com/products/shangri-la",
+    "url": "https://hiramgreen.com/cdn/shop/files/ShangriLa_a887c976-a660-458f-b382-5002166c04b8.png?v=1705327548",
+    "width": 1500,
+    "height": 2250,
+    "ok": true,
+    "issues": []
+   },
+   "doubts": [
+    "2014 is the original; the page says the one sold now is an updated 2022 edition."
+   ]
+  }
+ ]
+}

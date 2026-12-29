@@ -8,7 +8,9 @@
 //   bun scripts/catalogue/brand.mjs read     <brand> <url...> [--browser]   facts, words and pictures of pages
 //   bun scripts/catalogue/brand.mjs pictures <brand>                   downloads and sizes the pictures in profiles.json
 //   bun scripts/catalogue/brand.mjs review   <brand>                   checks profiles.json and writes review.html
-//   bun scripts/catalogue/brand.mjs finish   <brand> <slug,slug|all> [--ours]   writes catalogue.json with the approved ones
+//   bun scripts/catalogue/brand.mjs finish   <brand> <slug,slug|all|none> [--ours]   writes catalogue.json with the approved ones, and the brand's memory
+//   bun scripts/catalogue/brand.mjs update   <brand> [--browser]       what's new, changed and gone since the last run
+//   bun scripts/catalogue/brand.mjs gone     <brand> <slug,slug>       marks perfumes the person wants hidden, for the next finish
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -16,19 +18,21 @@ import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createBrowser } from "./browser.mjs";
 import { estimate, houseLevel } from "./estimate.mjs";
-import { addTo, COLUMNS, onSiteAs } from "./existing.mjs";
+import { addTo, COLUMNS, fromSite, onSiteAs } from "./existing.mjs";
 import { createReader, Refused, sourceOf, USER_AGENT } from "./fetch.mjs";
 import { pickSitemaps, productOf, sortProducts, unexplained } from "./find.mjs";
 import { decode, first, locs, text } from "./html.mjs";
+import { marketStatus } from "./market.mjs";
 import { checkProfile, pageSays, slugOf, toRecord } from "./profile.mjs";
 import { reviewPage } from "./review-page.mjs";
 import { slug } from "./slugs.mjs";
 import { mayRead, SOURCES } from "./sources.mjs";
 import { plain } from "./standardize.mjs";
+import { markOf, toReview, whatChanged } from "./update.mjs";
 
 const args = process.argv.slice(2).filter((a) => !["--browser", "--ours"].includes(a)), inBrowser = process.argv.includes("--browser");
 const [step, brand, ...rest] = args;
-const STEPS = { check, "on-site": onSite, find, links, read, pictures, review, finish };
+const STEPS = { check, "on-site": onSite, find, links, read, pictures, review, finish, update, gone };
 if (!STEPS[step] || !brand) { console.error(`usage: bun scripts/catalogue/brand.mjs <${Object.keys(STEPS).join("|")}> <brand> ...`); process.exit(1); }
 
 const dir = path.join("catalogue", slug(brand)), file = (name) => path.join(dir, name);
@@ -37,6 +41,8 @@ const load = (name) => JSON.parse(fs.readFileSync(file(name), "utf8"));
 const optional = (name, other) => (fs.existsSync(file(name)) ? load(name) : other);
 const pageFile = (url) => file(`pages/${crypto.createHash("md5").update(url).digest("hex")}.html`);
 const pageOf = (url) => (url && fs.existsSync(pageFile(url)) ? fs.readFileSync(pageFile(url), "utf8") : null);
+// What the last run learned, in git, so any computer can go on from it.
+const memoryFile = new URL(`./brands/${slug(brand)}.json`, import.meta.url), memory = () => (fs.existsSync(memoryFile) ? JSON.parse(fs.readFileSync(memoryFile, "utf8")) : null);
 const known = Object.entries(SOURCES).find(([name]) => plain(name) === plain(brand));
 
 try { await STEPS[step](); } catch (e) {
@@ -85,8 +91,8 @@ async function onSite() {
 
 function reader() { return createReader(file("cache")); }
 
-async function find() {
-  const get = reader(), origin = `https://${known?.[1].host ?? new URL(rest[0]).host}`;
+async function find(get = reader(), pages = rest) {
+  const rest = pages, origin = `https://${known?.[1].host ?? new URL(rest[0]).host}`;
   const robots = await get(`${origin}/robots.txt`).catch(() => null);
   let maps = [...(robots ?? "").matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1]), urls = [];
   if (!maps.length) maps = [`${origin}/sitemap.xml`];
@@ -104,7 +110,7 @@ async function find() {
   const listed = [];
   for (const url of rest) listed.push(...[...((await get(url)) ?? "").replace(/\\+\//g, "/").matchAll(/(?:href=["']|["'\\])((?:https?:\/\/[^"'#\\\s]+)?\/[^"'#\\\s?]+)/g)].map((m) => { try { return new URL(decode(m[1]), url).href; } catch { return null; } }).filter((u) => u && new URL(u).host === new URL(url).host));
   const products = new Set(urls.map(productOf)), shown = listed.filter((u) => products.has(productOf(u)));
-  const found = sortProducts(urls, shown);
+  const found = { ...sortProducts(urls, shown), collections: rest, sitemaps: read.length };
   fs.writeFileSync(file("found.json"), JSON.stringify(found, null, 1));
   console.log(`Read ${read.length} sitemaps with ${new Set(urls).size} addresses:\n${read.map((u) => `  ${u}`).join("\n")}`);
   console.log(`\nPERFUMES, ${found.perfumes.length}. Each needs a profile, or its reason in left-out.json:`);
@@ -203,8 +209,10 @@ function checked() {
 }
 
 function review() {
-  const all = checked(), leftOut = optional("left-out.json", {}), missing = unexplained(optional("found.json", null), all.map((r) => r.p), leftOut).map((s) => s.scent);
-  fs.writeFileSync(file("review.html"), reviewPage(brand, all, { missing, leftOut }));
+  const changes = optional("update.json", null), last = memory(), list = load("profiles.json"), only = changes && last ? new Set(toReview(list, last, changes)) : null;
+  // After an update, only what's new or changed needs a look. `checked` keeps the order of profiles.json.
+  const every = checked(), all = only ? every.filter((_, i) => only.has(list[i])) : every, leftOut = optional("left-out.json", {}), missing = unexplained(optional("found.json", null), every.map((r) => r.p), leftOut).map((s) => s.scent);
+  fs.writeFileSync(file("review.html"), reviewPage(brand, all, { missing, leftOut, changes }));
   for (const r of all) console.log(`${r.blocks.length ? "HELD " : "READY"} ${r.slug}${r.onSite ? " (already on the site)" : ""}${[...r.blocks.map((b) => `\n      needs: ${b}`), ...r.look.map((l) => `\n      look:  ${l}`), ...(r.news?.added ?? []).map((l) => `\n      new:   ${l}`), ...(r.news?.differs ?? []).map((l) => `\n      differs: ${l}`)].join("")}`);
   if (missing.length) console.log(`\nFOUND BUT NOT EXPLAINED, ${missing.length}: ${missing.join(", ")}. Write a profile for each, or its reason in left-out.json.`);
   if (!fs.existsSync(file("found.json"))) console.log("Run find first, so nothing the brand sells is missed.");
@@ -214,17 +222,78 @@ function review() {
 }
 
 function finish() {
-  const all = checked(), wanted = rest[0] === "all" ? null : rest[0]?.split(",").map((s) => s.trim());
-  if (!rest[0]) throw new Error("say which perfumes were approved: their slugs, or all");
+  const all = checked(), wanted = rest[0] === "all" ? null : rest[0] === "none" ? [] : rest[0]?.split(",").map((s) => s.trim());
+  if (!rest[0]) throw new Error("say which perfumes were approved: their slugs, all, or none");
   if (all.some((r) => r.onSite === null)) throw new Error("run on-site first, so nothing already on the site is replaced by accident");
   for (const s of wanted ?? []) if (!all.some((r) => r.slug === s)) throw new Error(`no profile ${s}`);
   // One already on the site only gets what it lacks. --ours, with its name, also takes our facts where the two differ.
   if (process.argv.includes("--ours") && !wanted) throw new Error("--ours needs the perfumes named, not all");
-  const chosen = all.filter((r) => (wanted ? wanted.includes(r.slug) : !r.blocks.length && (!r.onSite || r.news.added.length)));
+  const hide = load("on-site.json").filter((r) => marketStatus(r) === "gone");
+  const chosen = all.filter((r) => marketStatus(r) !== "gone" && (wanted ? wanted.includes(r.slug) : !r.blocks.length && (!r.onSite || r.news.added.length)));
   const held = chosen.filter((r) => r.blocks.length);
   if (held.length) throw new Error(`not ready: ${held.map((r) => `${r.slug} (${r.blocks.join("; ")})`).join(", ")}`);
-  if (!chosen.length) throw new Error("nothing new to load");
-  fs.writeFileSync(file("catalogue.json"), JSON.stringify(chosen.map((r) => r.news?.record ?? r.record()), null, 1));
+  remember();
+  if (!chosen.length && !hide.length) return console.log("Nothing to put on the site.");
+  fs.writeFileSync(file("catalogue.json"), JSON.stringify([...chosen.map((r) => r.news?.record ?? r.record()), ...hide.map(fromSite)], null, 1));
+  if (hide.length) console.log(`${hide.length} to take off the site, unless someone has them on a shelf, liked or reviewed them: ${hide.map((r) => r.name).join(", ")}`);
   console.log(`${chosen.length} perfumes in ${file("catalogue.json")}${chosen.some((r) => r.onSite) ? `, ${chosen.filter((r) => r.onSite).length} of them updates of perfumes on the site` : ""}. To put them on the site, run in your own terminal:\n`);
   console.log(`SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs ${file("catalogue.json")} ${dir}`);
+}
+
+/** Saves what this run learned. Only the facts, the words that prove them, and why something was left out. */
+function remember() {
+  const profiles = load("profiles.json"), found = optional("found.json", {}), marks = {};
+  for (const { sold: { url } } of profiles) { const mark = pageOf(url) && markOf(pageOf(url)); if (mark) marks[url] = mark; }
+  fs.mkdirSync(new URL("./brands/", import.meta.url), { recursive: true });
+  const { brand: name, collections } = memory() ?? {};
+  fs.writeFileSync(memoryFile, `${JSON.stringify({ brand: name ?? brand, last_run: new Date().toISOString().slice(0, 10), collections: found.collections ?? collections ?? [], left_out: optional("left-out.json", {}), house: optional("house.json", {}), marks, profiles }, null, 1)}\n`);
+  fs.rmSync(file("update.json"), { force: true });
+  console.log(`Remembered ${profiles.length} perfumes in ${path.relative(process.cwd(), memoryFile.pathname)}. Commit that file, so the next update can start from it.`);
+}
+
+async function update() {
+  const last = memory();
+  if (!last) { console.error(`${brand} has no earlier run to compare with. Add it in full first.`); process.exit(1); }
+  // Start from the last run, whatever this computer has.
+  for (const [name, value] of [["profiles.json", last.profiles], ["left-out.json", last.left_out], ["house.json", last.house]]) fs.writeFileSync(file(name), JSON.stringify(value, null, 1));
+  fs.rmSync(file("update.json"), { force: true });
+  await onSite();
+  const get = createReader(file("cache"), { maxAgeDays: 0.5 }), browse = inBrowser ? createBrowser(file("cache"), get) : null, pages = new Map();
+  await find(get, last.collections);
+  const cited = new Set();
+  JSON.stringify([last.profiles, last.house], (k, v) => { if ((k === "url" || k === "page") && typeof v === "string" && !/\.(png|jpe?g|webp)(\?|$)|\/assets\//i.test(v)) cited.add(v); return v; });
+  try {
+    for (const url of cited) {
+      if (!mayRead(sourceOf(new URL(url).host) ?? { access: "closed" })) continue;
+      try {
+        const html = (await (browse ? browse(url) : get(url))) ?? null;
+        pages.set(url, html);
+        if (html) fs.writeFileSync(pageFile(url), html);
+      } catch (e) { if (e instanceof Refused) throw e; console.log(`couldn't read ${url}: ${e.message}`); }
+    }
+  } finally { await browse?.close(); }
+  if (!load("found.json").sitemaps) console.log("No sitemap could be read, so new perfumes may be missing.");
+  const changes = whatChanged(last, load("found.json"), pages);
+  fs.writeFileSync(file("update.json"), JSON.stringify(changes, null, 1));
+  const lines = (list, f) => list.map((x) => `  ${f(x)}`).join("\n") || "  none";
+  console.log(`\n===== ${brand} since ${last.last_run}`);
+  console.log(`NEW, ${changes.new.length}. Each needs a profile, or its reason in left-out.json:\n${lines(changes.new, (n) => `${n.scent}${n.sure ? "" : " (unsure)"}   ${n.url}`)}`);
+  console.log(`CHANGED, ${changes.changed.length}. Read the page again and correct the profile:\n${lines(changes.changed, (c) => `${c.name}: ${c.why}   ${c.url}`)}`);
+  console.log(`GONE, ${changes.gone.length}. Ask the person about each, and hide nothing yourself:\n${lines(changes.gone, (g) => `${g.name}: ${g.why}   ${g.url}`)}`);
+  if (changes.suspicious) console.log("So many at once usually means the site changed its addresses. Find the new ones before calling any of them gone.");
+  if (changes.unread.length) console.log(`NOT READ, ${changes.unread.length}, so nothing is known about them:\n${lines(changes.unread, (u) => u.name)}`);
+  console.log(`The same as last time: ${changes.same}`);
+}
+
+/** Only for perfumes the person said to hide. finish then writes them out, and the loader takes them off. */
+function gone() {
+  const slugs = rest[0]?.split(",").map((s) => s.trim()) ?? [], rows = load("on-site.json"), at = new URL("./market.json", import.meta.url), market = JSON.parse(fs.readFileSync(at, "utf8"));
+  if (!slugs.length) throw new Error("say which perfumes to hide: their slugs");
+  for (const s of slugs) if (!rows.some((r) => r.slug === s)) throw new Error(`${s} isn't on the site`);
+  const source = `${slug(brand)}-site`;
+  for (const list of Object.values(market.sold)) for (const s of slugs) if (list.includes(s)) list.splice(list.indexOf(s), 1);
+  market.gone[source] = [...new Set([...(market.gone[source] ?? []), ...slugs])];
+  market.sources[source] = { name: `${brand}'s own site, which no longer has them (${new Date().toISOString().slice(0, 10)})`, url: `https://${known?.[1].host}` };
+  fs.writeFileSync(at, `${JSON.stringify(market, null, 1)}\n`);
+  console.log(`${slugs.length} marked as gone in market.json. Run finish to write the file that takes them off the site.`);
 }

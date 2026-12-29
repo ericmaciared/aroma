@@ -24,7 +24,7 @@ ${blocks.length ? `<ul class="blocks">${blocks.map((b) => `<li>${esc(b)}</li>`).
 </div></article>`;
 }
 
-export const reviewPage = (brand, all, { missing = [], leftOut = {} } = {}) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+export const reviewPage = (brand, all, { missing = [], leftOut = {}, changes = null } = {}) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>${esc(brand)}: check before it goes live</title>
 <style>
 body{color-scheme:light;font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:70rem;padding:0 1rem;color:#222;background:#f6f4f0}
@@ -37,6 +37,6 @@ code,small,.guess,.state{font-size:.85em;color:#555}.guess{margin:.3rem 0}ul{mar
 @media(max-width:30rem){article{grid-template-columns:1fr}img{max-width:10rem}}
 </style>
 <h1>${esc(brand)}</h1><p>${all.filter((r) => !r.blocks.length).length} ready, ${all.filter((r) => r.blocks.length).length} held back. Every fact links to the page it came from; hold the pointer on a note to see that page's own words.</p>
-${missing.length ? `<p><b>Found, but without a profile yet:</b> ${esc(missing.join(", "))}</p>` : ""}${Object.keys(leftOut).length ? `<p><b>Left out:</b> ${esc(Object.entries(leftOut).map(([k, why]) => `${k} (${why})`).join(", "))}</p>` : ""}
+${changes ? `<p><b>Since the last run:</b> ${changes.new.length} new, ${changes.changed.length} changed, ${changes.gone.length} gone, ${changes.same} the same.</p>${[["Changed", changes.changed], ["Gone, for you to decide", changes.gone]].map(([title, list]) => (list.length ? `<p><b>${title}:</b></p><ul>${list.map((c) => `<li><a href="${esc(c.url)}">${esc(c.name)}</a>: ${esc(c.why)}</li>`).join("")}</ul>` : "")).join("")}` : ""}${missing.length ? `<p><b>Found, but without a profile yet:</b> ${esc(missing.join(", "))}</p>` : ""}${Object.keys(leftOut).length ? `<p><b>Left out:</b> ${esc(Object.entries(leftOut).map(([k, why]) => `${k} (${why})`).join(", "))}</p>` : ""}
 <main>${[...all].sort((a, b) => a.blocks.length - b.blocks.length).map(card).join("\n")}</main></html>
 `;

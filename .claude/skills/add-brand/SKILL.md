@@ -1,13 +1,16 @@
 ---
 name: add-brand
 description: Builds perfume profiles for one brand from sources that allow it, for a person to approve before they go on the site.
-argument-hint: <brand name> [its website]
+argument-hint: <brand name> [its website] | <brand name> update
 disable-model-invocation: true
 ---
 
 # Add a brand
 
 Brand to add: $ARGUMENTS
+
+If the last word is "update", follow "Update a brand" at the end instead of the steps below. If `scripts/catalogue/brands/<brand>.json` exists and
+the person didn't say "update", tell them an update is quicker and ask which they want.
 
 Find what the brand sells now, build a full profile of each perfume, and show them to the person who asked. **Never load
 anything into the database yourself, and never ask for the Supabase secret key.** Read [guidelines.md](guidelines.md)
@@ -52,7 +55,8 @@ WebFetch, curl or a browser of your own.
    and why, and each doubt. Wait for their answer, and make the changes they ask for.
 10. **Finish.** `finish "<brand>" <slug,slug or all>` with only what they approved. It prints the command that puts them on the
     site. The person runs it in their own terminal, because it needs the secret key. Afterwards they press **Refresh catalogue
-    cache** on `/dev`, or wait an hour. Offer to commit the new line in `sources.mjs`.
+    cache** on `/dev`, or wait an hour. Offer to commit the new line in `sources.mjs` and
+    the brand's memory in `scripts/catalogue/brands/`, which the next update starts from.
 
 ## Shape of profiles.json
 
@@ -86,3 +90,20 @@ the page doesn't have it. Don't write seasons, gender lean, popularity or accord
 ```json
 { "shops": { "value": 1500, "said": "+1500 boutiques worldwide", "url": "https://…" }, "countries": { "list": ["France", "Japan"], "url": "https://…" } }
 ```
+
+## Update a brand
+
+The last run's memory is in `scripts/catalogue/brands/<brand>.json`: the profiles, what was left out and why, and a mark of each page's text.
+It's in git, so an update works on any computer. No file there? Do the full run above instead.
+
+1. `update "<brand>"`, with `--browser` if the brand needed it. It restores the last run, reads the brand's sitemaps, collection pages and every
+   known page again, and prints what's **new**, **changed** and **gone**. If it prints `STOP`, stop, as in step 1 above.
+2. **New:** steps 4 to 7 above, for these only. Add each profile to `profiles.json`, or its reason to `left-out.json`.
+3. **Changed:** read the page again and correct that profile. For one that moved, change its addresses.
+4. **Gone:** leave its profile as it is. Search once for whether the brand says it's discontinued. A missing page alone doesn't prove it.
+   If many went at once, the site probably changed its addresses, so look for the new ones first.
+5. `pictures "<brand>"`, then `review "<brand>"`. The page shows only what's new or changed, and lists what's gone.
+6. **Ask**, as in step 9: which new ones to add, which changes to take, and for each one gone, whether to hide it. Never decide that yourself.
+7. For those they want hidden: `gone "<brand>" <slug,slug>`. Then `finish "<brand>" <slugs, all or none>`, with `--ours` and the names for changes to take.
+   Hidden perfumes come off the site with the same load, except any that someone has on a shelf, liked or reviewed.
+8. Offer to commit the brand's memory, and `market.json` if something was hidden.
