@@ -44,6 +44,8 @@ export type Perfume = PerfumeCard & {
   description: string | null;
   perfumers: { slug: string; name: string }[];
   notes: { top: NoteRef[]; heart: NoteRef[]; base: NoteRef[]; general: NoteRef[] };
+  /** Nobody publishes its pyramid: each note is in the tier it usually has. */
+  notesEstimated: boolean;
   /** Out of 10, from aggregated community ratings. */
   longevity: number | null;
   sillage: number | null;

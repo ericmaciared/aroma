@@ -133,6 +133,10 @@ map and the globe stay for people who want to see everything.
 Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked split them into top, heart and
 base. Features that need notes or tiers need an answer for the rest.
 
+Asked for by Eric on 29 December 2026: **a perfume page shows a pyramid, not a loose list.** A published one always wins. When we
+find none, each note goes in the tier it usually has, and the page says so. Tested on 1,571 published pyramids, that puts 78% of
+notes in the right tier and 2% at the opposite end. A list that would fill only one tier stays a list.
+
 ## Grades
 
 Decided by Eric on 29 December 2026: **no grades on the site for now**, to be rethought later. The ones we have are

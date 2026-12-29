@@ -6,7 +6,7 @@ import { newPerfumes } from "./add.mjs";
 import { missing, ready } from "./complete.mjs";
 import market from "./market.json";
 import { marketStatus } from "./market.mjs";
-import { consolidate, materialOf, settle, usualTier } from "./notes.mjs";
+import { brandPyramid, consolidate, estimate, likelyTier, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { addPictures } from "./pictures.mjs";
@@ -302,6 +302,26 @@ describe("one list of notes", () => {
     expect(notes).toEqual(list({ top: ["Lemon"], base: ["Vanilla", "Tonka bean"] }));
     expect([placed, left_out]).toEqual([["Tonka bean"], ["Woods", "Matcha", "Bourbon vanilla"]]);
     expect(settle(list({ unstructured: ["Woods", "Iris"] }), usual).notes.unstructured).toEqual(["Woods", "Iris"]);
+  });
+  test("a list nobody gives a pyramid for gets an estimated one, and says so", () => {
+    const likely = likelyTier(pyramids);
+    expect(estimate(list({ unstructured: ["Lavender", "Woods", "Rose oil", "Vanilla sugar", "Petrichor", "Bergamot"] }), likely))
+      .toEqual({ estimated: true, notes: list({ top: ["Lavender", "Bergamot"], heart: ["Rose oil", "Petrichor"], base: ["Vanilla sugar"] }) });
+  });
+  test("a real pyramid is never estimated, and one tier alone stays a list", () => {
+    const likely = likelyTier(pyramids), real = list({ top: ["Tonka bean"], unstructured: ["Rose"] }), short = list({ unstructured: ["Vanilla", "Tonka bean"] });
+    expect(estimate(real, likely)).toEqual({ notes: real, estimated: false });
+    expect(estimate(short, likely)).toEqual({ notes: short, estimated: false });
+  });
+  test("the brand's pyramid counts only when it has every tier", () => {
+    const page = { key_notes: ["Bergamot", "Pear", "Vanilla"], key_tiers: ["top", "heart", "base"] };
+    expect(brandPyramid(page)).toEqual(list({ top: ["Bergamot"], heart: ["Pear"], base: ["Vanilla"] }));
+    expect(brandPyramid({ ...page, key_tiers: ["top", null, "base"] })).toBeNull();
+    expect(brandPyramid(undefined)).toBeNull();
+  });
+  test("Jean Paul Gaultier's page gives its three tiers", () => {
+    const page = { name: "Travel Spray Le Beau", typeOfPerfume: { name: "Eau de Toilette" }, genders: [{ name: "Man" }], notes: [{ title: "TOP NOTES", description: "Bergamot" }, { title: "BASE NOTES", description: "Santal wood" }, { title: "HEART NOTES", description: "Coconut and Fig accord" }] };
+    expect(READERS.gaultier.parse(JSON.stringify(page))).toMatchObject({ name: "Le Beau", concentration: "Eau de Toilette", gender: "men", key_notes: ["Bergamot", "Sandalwood", "Coconut", "Fig"], key_tiers: ["top", "base", "heart", "heart"] });
   });
   test("same material, or not", () => {
     expect(materialOf("Lavandin")).toBe(materialOf("Provençal lavender"));

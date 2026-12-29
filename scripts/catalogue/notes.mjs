@@ -2,7 +2,7 @@
 // a plain list when nobody gives a pyramid, never both, with each material in it once.
 import { noteCore, plain, sameNote } from "./standardize.mjs";
 
-const PYRAMID = ["top", "heart", "base"];
+export const PYRAMID = ["top", "heart", "base"];
 export const TIERS = [...PYRAMID, "unstructured"];
 const entries = (notes) => TIERS.flatMap((tier) => (notes?.[tier] ?? []).map((name) => ({ tier, name })));
 const lists = (all) => Object.fromEntries(TIERS.map((t) => [t, [...new Set(all.filter((n) => n.tier === t).map((n) => n.name))]]));
@@ -11,7 +11,7 @@ const lists = (all) => Object.fromEntries(TIERS.map((t) => [t, [...new Set(all.f
 // Where it grew or how it was extracted. A variety ("Damask rose", "May rose") or a part ("Fig leaf") is more than that.
 const ORIGINS = new Set(("absolute extract essence resin oil orpur organic of from india indian indonesia indonesian java singapore madagascar venezuela venezuelan calabria calabrian italy italian france french haiti haitian " +
   "bourbon australia australian egypt egyptian bulgaria bulgarian turkey turkish morocco moroccan ceylon ceylonese laos laotian siam somalia somali virginia atlas sicily sicilian florence florentine provence " +
-  "provencal grasse spain spanish china chinese brazil brazilian tunisia tunisian japan japanese tahiti tahitian caribbean philippine comorian").split(" "));
+  "provencal grasse spain spanish china chinese brazil brazilian tunisia tunisian japan japanese tahiti tahitian caribbean philippine comorian new caledonian sri lankan madagascan american").split(" "));
 const PHRASES = [[/\b(may rose|rose de mai|rosa centifolia|centifolia rose|rose centifolia)\b/, "mayrose rose"], [/\b(damascena rose|rose damascena|rosa damascena)\b/, "damask rose"], [/\b(cistus labdanum|labdanum cistus)\b/, "labdanum"],
   [/\bjasminum\b|\bjasmin\b/, "jasmine"], [/\blemon vervain\b|\bverbena\b/, "vervain"], [/\bimmortelle\b/, "everlasting flower"], [/\blentisk\b/, "mastic"], [/\banise\b/, "aniseed"], [/\bambro(xide|x)\b/, "ambroxan"], [/\blavandin\b|\btrue lavender\b/, "lavender"],
   [/\bcedarwood\b|\bcedar wood\b/, "cedar"], [/\b(incense|olibanum)\b/, "frankincense"], [/\boud wood\b|\bagarwood\b/, "oud"], [/\borris\b/, "iris"], [/\bmandarin( orange)?\b|\btangerine\b/, "mandarin"], [/\bmusks\b/, "musk"], [/\bmarine\b/, "sea"], [/\bcashmere woods\b/, "cashmere wood"], [/\bkaro karounde flower\b/, "karo karounde"], [/\b(smoky )?lapsang souchong( tea)?\b/, "lapsang souchong"], [/\bambery woods\b/, "amberwood"]];
@@ -69,6 +69,45 @@ export function usualTier(perfumes, { least = 3, share = 0.5 } = {}) {
     return total >= least && c[best] / total >= share ? best : null;
   };
   return (name) => clear(exact.get(materialOf(name))) ?? clear(broad.get(broadKey(name))) ?? (ANCHOR.test(plain(name)) ? "base" : null);
+}
+
+// Materials the catalogue rarely has, by what they are: they last longest on the skin.
+const LASTING = /\b(vanill\w*|gurjun|copaiba|copal|gum|tar|balm|moss\w*|lichen|birch tar|isobutylquinoline|rockrose|suederal)\b/;
+/**
+ * Always answers, for a list with no pyramid at all. Tries the tier a note is usually in, then where it was even once,
+ * then where other notes with a word in common are ("Vanilla cream" follows vanilla). The heart is the last guess: it's never far off.
+ */
+export function likelyTier(perfumes) {
+  const clear = usualTier(perfumes), ever = usualTier(perfumes, { least: 1, share: 0 });
+  const words = new Map();
+  for (const p of perfumes) for (const { tier, name } of entries(p.notes)) if (tier !== "unstructured")
+    for (const w of materialOf(name).split(" ")) { const c = words.get(w) ?? { top: 0, heart: 0, base: 0 }; c[tier]++; words.set(w, c); }
+  const byWords = (name) => {
+    const sum = { top: 0, heart: 0, base: 0 };
+    for (const w of materialOf(name).split(" ")) for (const t of PYRAMID) sum[t] += words.get(w)?.[t] ?? 0;
+    const best = PYRAMID.reduce((a, b) => (sum[b] > sum[a] ? b : a));
+    return sum[best] ? best : null;
+  };
+  return (name) => clear(name) ?? (LASTING.test(plain(name)) ? "base" : null) ?? ever(name) ?? byWords(name) ?? "heart";
+}
+
+/**
+ * A pyramid for a perfume nobody gives one for: each note goes where it most likely is. It's our estimate, so the
+ * answer says so (`estimated`) and the site shows it. A list that would fill a single tier stays a list: "Base: vanilla,
+ * amber, musk" says no more than the names, and moving one up to fill the gap would be made up.
+ */
+export function estimate(notes, likely) {
+  const all = entries(notes);
+  if (!all.length || all.some((n) => n.tier !== "unstructured")) return { notes, estimated: false };
+  const real = all.filter((n) => !UMBRELLA.test(n.name));
+  const placed = (real.length >= 3 ? real : all).map(({ name }) => ({ name, tier: likely(name) }));
+  return new Set(placed.map((n) => n.tier)).size > 1 ? { notes: lists(placed), estimated: true } : { notes, estimated: false };
+}
+
+/** The brand's own pyramid, if its page has one with every tier, in the shape of a perfume's notes. */
+export function brandPyramid(official, noteName = (n) => n) {
+  const notes = lists((official?.key_notes ?? []).map((name, i) => ({ name: noteName(name), tier: official.key_tiers?.[i] })).filter((n) => PYRAMID.includes(n.tier)));
+  return PYRAMID.every((t) => notes[t].length) ? notes : null;
 }
 
 /** A source that repeats a note in several tiers: it stays once, where it usually is or else where it came first. */

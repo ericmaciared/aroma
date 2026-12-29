@@ -97,7 +97,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
-          <Notes notes={p.notes} />
+          <Notes notes={p.notes} estimated={p.notesEstimated} />
 
           {p.description && <p>{p.description}</p>}
 
@@ -153,7 +153,7 @@ function Credit({ url }: { url: string | null }) {
   return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
 }
 
-function Notes({ notes }: { notes: Perfume["notes"] }) {
+function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boolean }) {
   const tiers: [string, NoteRef[]][] = [["Top", notes.top], ["Heart", notes.heart], ["Base", notes.base], ["Notes", notes.general]];
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
@@ -168,6 +168,7 @@ function Notes({ notes }: { notes: Perfume["notes"] }) {
           </div>
         ))}
       </dl>
+      {estimated && <p className="small mute">We found no published pyramid, so each note is where it usually sits.</p>}
     </section>
   );
 }
