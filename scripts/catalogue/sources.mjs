@@ -23,7 +23,7 @@ export const SOURCES = {
   "Jo Malone": { host: "www.jomalone.com", access: "closed", why: "refuses automated visitors" },
   "Maison Francis Kurkdjian": { host: "www.franciskurkdjian.com", access: "closed", why: "refuses automated visitors" },
   "Hermès": { host: "www.hermes.com", access: "closed", why: "refused automated visitors when last tried (2026-12-19)" },
-  "Jean Paul Gaultier": { host: "www.jeanpaulgaultier.com", access: "open", why: "product pages are drawn by scripts; no reader yet" },
+  "Jean Paul Gaultier": { host: "www.jeanpaulgaultier.com", hosts: ["api.jeanpaulgaultier.com"], access: "open", reader: "gaultier" },
   // Shops (shops.mjs).
   "Les Senteurs": { host: "www.lessenteurs.com", access: "open" },
   "Libertine": { host: "www.libertineparfumerie.com.au", access: "personal" },

@@ -15,7 +15,7 @@ import { createBrowser } from "./browser.mjs";
 import { allNotes, mergePerfume } from "./compare.mjs";
 import { createReader, Refused } from "./fetch.mjs";
 import { matchRecords } from "./match.mjs";
-import { settle, usualTier } from "./notes.mjs";
+import { brandPyramid, consolidate, estimate, likelyTier, PYRAMID, settle, usualTier } from "./notes.mjs";
 import { readBrand } from "./official.mjs";
 import { applyReference, readReference, vocabularyOf } from "./reference.mjs";
 import { readShop, SHOPS } from "./shops.mjs";
@@ -104,13 +104,24 @@ for (const { _slug, ...record } of added) merged.push({ ...record, slug: _slug }
 for (const p of merged) delete p._slug;
 
 const usual = usualTier(perfumes);
+// The brand's own pyramid shapes a list that has none; the list's other notes go where they usually are.
+const official_of = new Map([...b.map].map(([p, record]) => [p._slug, record]));
+merged = merged.map((p) => {
+  const page = brandPyramid(official_of.get(p.slug), noteName);
+  if (!page || PYRAMID.some((t) => p.notes[t]?.length)) return p;
+  const { notes, ...how } = consolidate(p.notes, page, { usual, noteName });
+  return { ...p, notes, evidence: { ...p.evidence, notes: { ...p.evidence.notes, pyramid: "official", official: how } } };
+});
 // Last, the reference site: it confirms and completes what we have, then adds the perfumes we lack.
 const ref = applyReference(merged, reference, vocabularyOf(counts, noteName), usual);
 merged = [...ref.perfumes, ...ref.added];
-// Whatever the sources, a perfume ends with one list.
+// Whatever the sources, a perfume ends with one list, and with a pyramid: our estimate where nobody gives one.
+const likely = likelyTier(perfumes);
 for (const p of merged) {
   const { notes, placed, left_out } = settle(p.notes, usual, noteName);
-  p.notes = notes;
+  const guess = estimate(notes, likely);
+  p.notes = guess.notes;
+  if (guess.estimated) { p.notes_estimated = true; p.evidence.notes = { ...p.evidence.notes, pyramid: "estimated" }; }
   if (placed.length || left_out.length) p.evidence.notes = { ...p.evidence.notes, settled: { placed, left_out } };
 }
 assignSlugs(merged);

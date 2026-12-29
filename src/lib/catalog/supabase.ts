@@ -50,12 +50,12 @@ export async function supabaseHasCatalogue() {
 export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   const db = catalogClient()!;
   const row = check(await db.from("perfumes").select(
-    `${CARD}, gender, tagline, description, longevity_score, sillage_score, source_url,
+    `${CARD}, gender, tagline, description, longevity_score, sillage_score, source_url, notes_estimated,
      perfume_perfumers(perfumer:perfumers(slug, name)),
      perfume_notes(position, sort, note:notes(slug, name, family))`,
   ).eq("slug", slug).maybeSingle()) as unknown as (CardRow & {
     gender: Perfume["gender"]; tagline: string | null; description: string | null;
-    longevity_score: number | null; sillage_score: number | null; source_url: string | null;
+    longevity_score: number | null; sillage_score: number | null; source_url: string | null; notes_estimated: boolean;
     perfume_perfumers: { perfumer: { slug: string; name: string } }[];
     perfume_notes: { position: string; sort: number; note: { slug: string; name: string; family: DbFamily | null } }[];
   }) | null;
@@ -66,7 +66,7 @@ export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   return {
     ...toCard(row), gender: row.gender, tagline: row.tagline, description: row.description,
     perfumers: row.perfume_perfumers.map((p) => p.perfumer),
-    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") },
+    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") }, notesEstimated: row.notes_estimated,
     longevity: row.longevity_score === null ? null : Number(row.longevity_score),
     sillage: row.sillage_score === null ? null : Number(row.sillage_score),
     sourceUrl: row.source_url,
@@ -187,7 +187,7 @@ async function everyRow<T>(read: (from: number, to: number) => PromiseLike<{ dat
 /** What each kind of page counts across its perfumes, and nothing else: a popular note is in hundreds of them. */
 const COUNTED = {
   house: "perfume_perfumers(perfumer:perfumers(slug, name))",
-  note: "perfume_accords(family, strength), perfume_notes(position, note:notes(slug, name, family))",
+  note: "notes_estimated, perfume_accords(family, strength), perfume_notes(position, note:notes(slug, name, family))",
   perfumer: "house:houses!inner(slug, name)",
 } as const;
 
@@ -205,6 +205,7 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
   const rows = check(counted) as unknown as {
     launch_year: number | null;
     house?: { slug: string; name: string };
+    notes_estimated?: boolean;
     perfume_accords?: AccordRow[];
     perfume_notes?: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
     perfume_perfumers?: { perfumer: { slug: string; name: string } }[];
@@ -214,7 +215,8 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
     house: r.house,
     accords: r.perfume_accords && accords(r.perfume_accords),
     notes: r.perfume_notes?.map(({ position, note }) => ({
-      position, slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug),
+      // "Where it sits" counts published pyramids only, not our estimates.
+      position: r.notes_estimated ? "general" : position, slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family) : null, art: noteArt(note.slug),
     })),
     perfumers: r.perfume_perfumers?.map((p) => p.perfumer),
   }));

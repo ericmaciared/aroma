@@ -152,6 +152,8 @@ const perfumeRows = perfumes.map((p) => {
     // The export JSON keeps source_url for our own re-scrapes. The exception is a site that asks for
     // a credit and a link where its facts are shown: the page shows the one stored here.
     source_url: p.credit_url ?? null,
+    // Its notes are in the tiers they usually have, because nobody publishes its pyramid.
+    notes_estimated: p.notes_estimated === true,
   };
 });
 const perfumeIds = await upsert("perfumes", perfumeRows, "slug");

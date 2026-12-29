@@ -18,6 +18,8 @@ const SMALL = /^(a|and|at|by|de|du|of|the|to|about)$/;
 /** "THE TRAGEDY OF LORD GEORGE" as "The Tragedy of Lord George". */
 export const titleCase = (s) => s.toLowerCase().split(" ").map((w, i) => (i && SMALL.test(w) ? w : w.replace(/(^|[-'’](?=\p{L}{2}))\p{L}/gu, (c) => c.toUpperCase()))).join(" ");
 const PENHALIGONS_TIERS = { HEAD: "top", HEART: "heart", BASE: "base" };
+const gaultierNote = (s) => s.trim().replace(/ (accord|notes?)$/i, "").replace(/^santal wood$/i, "Sandalwood").replace(/^vanilla pod$/i, "Vanilla").replace(/^rasperry$/i, "Raspberry").replace(/^salty$/i, "Salt").replace(/^./, (c) => c.toUpperCase());
+const GAULTIER_TIERS = { TOP: "top", HEART: "heart", MIDDLE: "heart", BASE: "base" };
 // Names the site abbreviates or misspells.
 const PENHALIGONS_PERFUMERS = {
   "UNKNOWN": [], "M.PICKTHALL": ["Michael Pickthall"], "M.PICKTHALL/MIKE PARROTT (REVISED)": ["Michael Pickthall", "Mike Parrott"], "MARIE SALAGMAGNE": ["Marie Salamagne"],
@@ -116,6 +118,30 @@ export const READERS = {
       return {
         ...b, ...a, concentration: a.concentration ?? b.concentration, perfumers: a.perfumers.length ? a.perfumers : b.perfumers, family: a.family ?? b.family,
         key_notes: [...tiers.keys()], key_tiers: [...tiers.values()], in_stock: a.in_stock || b.in_stock, sizes_ml: [...new Set([...a.sizes_ml, ...b.sizes_ml])],
+      };
+    },
+  },
+
+  // One page per perfume: its bottle sizes repeat the same facts. The pages are drawn by scripts, as at Penhaligon's.
+  gaultier: {
+    browser: (url) => new RegExp(`/products/${url.match(/-(\d{18})$/)?.[1]}\\?`),
+    async pages(read) {
+      const best = new Map();
+      for (const map of ["uk/product-en-gbp", "us/product-en_us-usd"])
+        for (const url of locs(await read(`https://www.jeanpaulgaultier.com/sitemap/${map}.xml`))) {
+          const slug = url.match(/\/p\/[^/]+\/(.+)-\d{18}$/)?.[1];
+          if (slug && /eau-de-|parfum|elixir/.test(slug) && !/gift-set|\brefill|recharge|travel-spray|beauty-to-go|collector|pride|shave/.test(slug) && !best.has(slug)) best.set(slug, url);
+        }
+      return [...best.values()];
+    },
+    parse(json) {
+      const p = JSON.parse(json);
+      const kind = p.typeOfPerfume?.name;
+      if (!p.name || !kind) return null;
+      const notes = (p.notes ?? []).flatMap((n) => list(decode(n.description ?? "").replace(/\s+(and|&)\s+/gi, ", ")).map((name) => ({ name: gaultierNote(name), tier: GAULTIER_TIERS[n.title?.split(" ")[0].toUpperCase()] ?? null })));
+      return {
+        name: decode(p.name).trim().replace(/^travel spray /i, ""), concentration: concentrationOf(kind), gender: genderOf((p.genders ?? []).map((g) => g.name)),
+        key_notes: notes.map((n) => n.name), key_tiers: notes.map((n) => n.tier), sizes_ml: sizes(p.sizing ?? ""),
       };
     },
   },
