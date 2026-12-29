@@ -3,33 +3,38 @@
 // It never writes to the database. Everything for a brand is in catalogue/<brand>/, which git ignores.
 //   bun scripts/catalogue/brand.mjs check    <brand> [https://site] [terms url...]   may we read it? robots.txt and what its terms say
 //   bun scripts/catalogue/brand.mjs on-site  <brand>                   perfumes of this house the site already has
+//   bun scripts/catalogue/brand.mjs find     <brand> [collection url...]   every perfume in its sitemaps, and what was skipped and why
 //   bun scripts/catalogue/brand.mjs links    <brand> <url> [pattern]   the links on a page or in a sitemap
 //   bun scripts/catalogue/brand.mjs read     <brand> <url...> [--browser]   facts, words and pictures of pages
 //   bun scripts/catalogue/brand.mjs pictures <brand>                   downloads and sizes the pictures in profiles.json
 //   bun scripts/catalogue/brand.mjs review   <brand>                   checks profiles.json and writes review.html
-//   bun scripts/catalogue/brand.mjs finish   <brand> <slug,slug|all>   writes catalogue.json with the approved ones
+//   bun scripts/catalogue/brand.mjs finish   <brand> <slug,slug|all> [--ours]   writes catalogue.json with the approved ones
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import crypto from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { createBrowser } from "./browser.mjs";
+import { estimate, houseLevel } from "./estimate.mjs";
+import { addTo, COLUMNS, onSiteAs } from "./existing.mjs";
 import { createReader, Refused, sourceOf, USER_AGENT } from "./fetch.mjs";
+import { pickSitemaps, productOf, sortProducts, unexplained } from "./find.mjs";
 import { decode, first, locs, text } from "./html.mjs";
-import { checkProfile, fameOf, slugOf, toRecord } from "./profile.mjs";
+import { checkProfile, pageSays, slugOf, toRecord } from "./profile.mjs";
 import { reviewPage } from "./review-page.mjs";
 import { slug } from "./slugs.mjs";
 import { mayRead, SOURCES } from "./sources.mjs";
 import { plain } from "./standardize.mjs";
 
-const args = process.argv.slice(2).filter((a) => a !== "--browser"), inBrowser = process.argv.includes("--browser");
+const args = process.argv.slice(2).filter((a) => !["--browser", "--ours"].includes(a)), inBrowser = process.argv.includes("--browser");
 const [step, brand, ...rest] = args;
-const STEPS = { check, "on-site": onSite, links, read, pictures, review, finish };
+const STEPS = { check, "on-site": onSite, find, links, read, pictures, review, finish };
 if (!STEPS[step] || !brand) { console.error(`usage: bun scripts/catalogue/brand.mjs <${Object.keys(STEPS).join("|")}> <brand> ...`); process.exit(1); }
 
 const dir = path.join("catalogue", slug(brand)), file = (name) => path.join(dir, name);
 fs.mkdirSync(file("pages"), { recursive: true });
 const load = (name) => JSON.parse(fs.readFileSync(file(name), "utf8"));
+const optional = (name, other) => (fs.existsSync(file(name)) ? load(name) : other);
 const pageFile = (url) => file(`pages/${crypto.createHash("md5").update(url).digest("hex")}.html`);
 const pageOf = (url) => (url && fs.existsSync(pageFile(url)) ? fs.readFileSync(pageFile(url), "utf8") : null);
 const known = Object.entries(SOURCES).find(([name]) => plain(name) === plain(brand));
@@ -72,13 +77,42 @@ async function onSite() {
   if (!url || !key) { console.error("No NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local, so the site's perfumes can't be compared."); process.exit(1); }
   const get = async (q) => { const r = await fetch(`${url}/rest/v1/${q}`, { headers: { apikey: key } }); if (!r.ok) throw new Error(`${q}: HTTP ${r.status}`); return r.json(); };
   const houses = (await get("houses?select=id,slug,name&limit=1000")).filter((h) => h.slug === slug(brand) || plain(h.name).includes(plain(brand)));
-  const list = houses.length ? await get(`perfumes?select=slug,name,concentration,house_id&house_id=in.(${houses.map((h) => h.id)})&order=name&limit=1000`) : [];
+  const list = houses.length ? await get(`perfumes?select=${COLUMNS}&house_id=in.(${houses.map((h) => h.id)})&order=name&limit=1000`) : [];
   fs.writeFileSync(file("on-site.json"), JSON.stringify(list, null, 1));
   console.log(houses.length ? `The site spells it: ${houses.map((h) => h.name).join(", ")}` : `The site has no house like ${brand}`);
   for (const p of list) console.log(`  ${p.slug}  ${p.name}, ${p.concentration ?? "strength unknown"}`);
 }
 
 function reader() { return createReader(file("cache")); }
+
+async function find() {
+  const get = reader(), origin = `https://${known?.[1].host ?? new URL(rest[0]).host}`;
+  const robots = await get(`${origin}/robots.txt`).catch(() => null);
+  let maps = [...(robots ?? "").matchAll(/^\s*sitemap:\s*(\S+)/gim)].map((m) => m[1]), urls = [];
+  if (!maps.length) maps = [`${origin}/sitemap.xml`];
+  const read = [];
+  for (let depth = 0; maps.length && depth < 3; depth++) {
+    const inside = [];
+    for (const map of pickSitemaps(maps)) {
+      const xml = await get(map).catch((e) => { if (e instanceof Refused) throw e; return null; });
+      if (!xml) { console.log(`couldn't read ${map}`); continue; }
+      read.push(map);
+      if (/<sitemapindex/.test(xml)) inside.push(...locs(xml)); else urls.push(...locs(xml));
+    }
+    maps = inside;
+  }
+  const listed = [];
+  for (const url of rest) listed.push(...[...((await get(url)) ?? "").replace(/\\+\//g, "/").matchAll(/(?:href=["']|["'\\])((?:https?:\/\/[^"'#\\\s]+)?\/[^"'#\\\s?]+)/g)].map((m) => { try { return new URL(decode(m[1]), url).href; } catch { return null; } }).filter((u) => u && new URL(u).host === new URL(url).host));
+  const products = new Set(urls.map(productOf)), shown = listed.filter((u) => products.has(productOf(u)));
+  const found = sortProducts(urls, shown);
+  fs.writeFileSync(file("found.json"), JSON.stringify(found, null, 1));
+  console.log(`Read ${read.length} sitemaps with ${new Set(urls).size} addresses:\n${read.map((u) => `  ${u}`).join("\n")}`);
+  console.log(`\nPERFUMES, ${found.perfumes.length}. Each needs a profile, or its reason in left-out.json:`);
+  for (const s of found.perfumes) console.log(`  ${s.scent}${rest.length && !s.listed ? "   (not on the collection pages, so check for sold out)" : ""}   ${s.urls[0]}`);
+  console.log(`\nUNSURE, ${found.unsure.length}. Their names don't settle it. Each needs a profile or a reason too:\n  ${found.unsure.map((s) => s.scent).join(", ") || "none"}`);
+  console.log(`\nSKIPPED, ${found.skipped.length}. All are in ${file("found.json")}:`);
+  for (const [why, list] of Map.groupBy(found.skipped, (k) => k.why)) console.log(`  ${why}: ${list.length}, such as ${list.slice(0, 4).map((k) => `${k.name} ("${k.word}")`).join(", ")}`);
+}
 
 async function links() {
   const [url, pattern] = rest, body = await reader()(url), rx = pattern ? new RegExp(pattern, "i") : /./;
@@ -140,22 +174,41 @@ async function pictures() {
   console.log(`${list.filter((p) => fs.existsSync(file(`images/webp/${slugOf(p)}.webp`))).length} of ${list.length} bottles ready in ${file("images/webp")}`);
 }
 
+/** The house's size, with only the facts its pages really state. */
+function houseFacts() {
+  const facts = optional("house.json", {});
+  for (const [k, f] of Object.entries(facts)) {
+    const page = pageOf(f.url), says = (words) => !!page && pageSays(page, words);
+    // Either the page states the number, or it lists them and we count: `list` holds the names.
+    if (f.list) f.value = new Set(f.list.filter(says)).size;
+    if (f.list ? f.value : says(f.said) && String(f.said).replace(/\D/g, "").includes(String(f.value))) continue;
+     console.log(`house.json: ${k} isn't on the page it names, so it's not used`); delete facts[k];
+  }
+  return facts;
+}
 function checked() {
-  const list = load("profiles.json"), here = fs.existsSync(file("on-site.json")) ? new Set(load("on-site.json").map((p) => p.slug)) : null;
-  const ids = list.map(slugOf);
+  const list = load("profiles.json"), rows = optional("on-site.json", null), found = optional("found.json", null), house = houseFacts();
+  const mine = list.map((p) => onSiteAs(rows ?? [], slugOf(p), p)), ids = list.map((p, i) => mine[i]?.slug ?? slugOf(p));
   return list.map((p, i) => {
     const result = checkProfile(p, pageOf);
     if (ids.indexOf(ids[i]) !== i) result.blocks.push("another profile has the same address");
     for (const f of [p.sold, p.concentration, p.year, p.gender, ...(p.perfumers ?? []), ...(p.notes ?? [])]) if (f?.url && !mayRead(sourceOf(new URL(f.url).host) ?? { access: "closed" })) result.blocks.push(`${f.url}: not a source we may use`);
     if (p.picture?.url && !fs.existsSync(file(`images/webp/${ids[i]}.webp`))) result.blocks.push("picture: no cut-out");
-    return { p, slug: ids[i], ...result, onSite: here ? here.has(ids[i]) : null, fame: fameOf(p.estimates?.fame) };
+    const context = { house, found: [...(found?.perfumes ?? []), ...(found?.unsure ?? [])].find((s) => s.urls.some((u) => p.sold?.url && productOf(u) === productOf(p.sold.url))) };
+    const record = () => ({ ...toRecord(p, context), slug: ids[i], image: { ...toRecord(p, context).image, webp_720x900: `images/webp/${slugOf(p)}.webp` } });
+    // A gap that only keeps a new perfume off the site, such as a picture, doesn't matter for one that's there already.
+    const news = mine[i] && !result.blocks.length ? addTo(mine[i], record(), { ours: process.argv.includes("--ours") }) : null;
+    return { p, slug: ids[i], ...result, onSite: rows ? !!mine[i] : null, est: estimate(p, context), record, news };
   });
 }
 
 function review() {
-  const all = checked();
-  fs.writeFileSync(file("review.html"), reviewPage(brand, all));
-  for (const r of all) console.log(`${r.blocks.length ? "HELD " : "READY"} ${r.slug}${r.onSite ? " (already on the site)" : ""}${[...r.blocks.map((b) => `\n      needs: ${b}`), ...r.look.map((l) => `\n      look:  ${l}`)].join("")}`);
+  const all = checked(), leftOut = optional("left-out.json", {}), missing = unexplained(optional("found.json", null), all.map((r) => r.p), leftOut).map((s) => s.scent);
+  fs.writeFileSync(file("review.html"), reviewPage(brand, all, { missing, leftOut }));
+  for (const r of all) console.log(`${r.blocks.length ? "HELD " : "READY"} ${r.slug}${r.onSite ? " (already on the site)" : ""}${[...r.blocks.map((b) => `\n      needs: ${b}`), ...r.look.map((l) => `\n      look:  ${l}`), ...(r.news?.added ?? []).map((l) => `\n      new:   ${l}`), ...(r.news?.differs ?? []).map((l) => `\n      differs: ${l}`)].join("")}`);
+  if (missing.length) console.log(`\nFOUND BUT NOT EXPLAINED, ${missing.length}: ${missing.join(", ")}. Write a profile for each, or its reason in left-out.json.`);
+  if (!fs.existsSync(file("found.json"))) console.log("Run find first, so nothing the brand sells is missed.");
+  console.log(`\nHouse size: ${houseLevel(houseFacts())} of 5${fs.existsSync(file("house.json")) ? "" : ". There's no house.json, so popularity is a low guess"}`);
   console.log(`\n${all.filter((r) => !r.blocks.length).length} ready, ${all.filter((r) => r.blocks.length).length} held back. Open ${path.resolve(file("review.html"))}`);
   if (all.some((r) => r.onSite === null)) console.log("Not compared with the site yet: run on-site first.");
 }
@@ -165,12 +218,13 @@ function finish() {
   if (!rest[0]) throw new Error("say which perfumes were approved: their slugs, or all");
   if (all.some((r) => r.onSite === null)) throw new Error("run on-site first, so nothing already on the site is replaced by accident");
   for (const s of wanted ?? []) if (!all.some((r) => r.slug === s)) throw new Error(`no profile ${s}`);
-  // One already on the site is only replaced when it's named, never by "all".
-  const chosen = all.filter((r) => (wanted ? wanted.includes(r.slug) : !r.onSite && !r.blocks.length));
+  // One already on the site only gets what it lacks. --ours, with its name, also takes our facts where the two differ.
+  if (process.argv.includes("--ours") && !wanted) throw new Error("--ours needs the perfumes named, not all");
+  const chosen = all.filter((r) => (wanted ? wanted.includes(r.slug) : !r.blocks.length && (!r.onSite || r.news.added.length)));
   const held = chosen.filter((r) => r.blocks.length);
   if (held.length) throw new Error(`not ready: ${held.map((r) => `${r.slug} (${r.blocks.join("; ")})`).join(", ")}`);
-  if (!chosen.length) throw new Error("no new perfume is ready");
-  fs.writeFileSync(file("catalogue.json"), JSON.stringify(chosen.map((r) => toRecord(r.p)), null, 1));
-  console.log(`${chosen.length} perfumes in ${file("catalogue.json")}${chosen.some((r) => r.onSite) ? `, replacing ${chosen.filter((r) => r.onSite).length} on the site` : ""}. To put them on the site, run in your own terminal:\n`);
+  if (!chosen.length) throw new Error("nothing new to load");
+  fs.writeFileSync(file("catalogue.json"), JSON.stringify(chosen.map((r) => r.news?.record ?? r.record()), null, 1));
+  console.log(`${chosen.length} perfumes in ${file("catalogue.json")}${chosen.some((r) => r.onSite) ? `, ${chosen.filter((r) => r.onSite).length} of them updates of perfumes on the site` : ""}. To put them on the site, run in your own terminal:\n`);
   console.log(`SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs ${file("catalogue.json")} ${dir}`);
 }

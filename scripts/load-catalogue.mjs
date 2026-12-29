@@ -145,7 +145,7 @@ const perfumeRows = perfumes.map((p) => {
   return {
     slug: p._slug, house_id: houseIds.get(slug(p.house)), name: p.name, launch_year: p.year ?? null,
     concentration: p.concentration ?? null, status: marketStatus(p) === "gone" ? "discontinued" : "current",
-    image_path: imagePath.get(p._slug) ?? null, gender: p.gender ?? null,
+    image_path: imagePath.get(p._slug) ?? p.image_path ?? null,   // image_path: a bottle already in the bucket gender: p.gender ?? null,
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
     // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.
@@ -184,7 +184,7 @@ for (const p of perfumes) {
     const family = accordMap.map[word];
     if (!family || families.has(family) || rank >= accordMap.strengthByRank.length) return;
     families.add(family);
-    links.perfume_accords.push({ perfume_id, family, strength: accordMap.strengthByRank[rank] });
+    links.perfume_accords.push({ perfume_id, family, strength: p.accord_strengths?.[rank] ?? accordMap.strengthByRank[rank] });
   });
 }
 for (const [table, rows] of Object.entries(links))

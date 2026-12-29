@@ -2,6 +2,7 @@
 // Change both together. `BAR` is the part to edit to ask for more or less before a perfume may go on the site.
 import fs from "node:fs";
 import { wordFor } from "./add.mjs";
+import { estimate } from "./estimate.mjs";
 import { decode } from "./html.mjs";
 import { materialOf, PYRAMID, UMBRELLA } from "./notes.mjs";
 import { slug } from "./slugs.mjs";
@@ -11,8 +12,6 @@ const json = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url)
 const accordMap = json("../../src/lib/catalog/accord-map.json");
 const KNOWN_NOTES = new Set(Object.keys(json("../../src/lib/catalog/note-art.json")));
 export const FAMILIES = [...new Set(Object.values(accordMap.map))];
-export const SEASONS = ["spring", "summer", "autumn", "winter"];
-export const FAME = ["iconic", "well_known", "niche", "not_sure"];
 export const BAR = { notes: 3, accords: [2, 5], pictureHeight: 800, sharpHeight: 1200 };
 const GENDERS = ["women", "men", "unisex"];
 // Only people can say these, so a profile may not hold them.
@@ -22,12 +21,6 @@ const familyOf = (note) => accordMap.notes.find(([keyword]) => note.toLowerCase(
 const searchable = (html) => ` ${plain(decode(html.replace(/\\u([\da-f]{4})/gi, (_, h) => String.fromCharCode(parseInt(h, 16)))).replace(/<[^>]+>/g, " "))} `;
 /** Whether a page really has these words, whatever their accents, capitals and punctuation. */
 export const pageSays = (html, words) => !!plain(words) && searchable(html).includes(` ${plain(words)} `);
-
-/** The answer most runs gave: three of four must agree, otherwise we're not sure. */
-export function fameOf(runs = []) {
-  const top = FAME.map((level) => [level, runs.filter((r) => r === level).length]).sort((a, b) => b[1] - a[1])[0];
-  return runs.length >= 4 && top[1] / runs.length >= 0.75 ? top[0] : "not_sure";
-}
 
 export const slugOf = (p) => p.slug ?? slug(`${p.house} ${p.name} ${p.concentration?.value ?? ""}`);
 
@@ -55,6 +48,8 @@ export function checkProfile(p, pageOf) {
   if (p.year && !(Number.isInteger(p.year.value) && p.year.value > 1700 && p.year.value <= new Date().getFullYear() + 1)) blocks.push(`year: ${p.year.value}`);
   for (const x of p.perfumers ?? []) proven(`perfumer ${x.value}`, x);
   if (!p.perfumers?.length) look.push("perfumer not stated");
+  if (p.says) proven("the brand's description", p.says);
+  if (p.bestseller) { proven("bestseller", p.bestseller); if (!/best.?sell/i.test(p.bestseller.said ?? "")) blocks.push(`bestseller: "${p.bestseller.said}" doesn't say so`); }
 
   const notes = p.notes ?? [], seen = new Map();
   if (notes.length < BAR.notes) blocks.push(`only ${notes.length} notes`);
@@ -84,11 +79,6 @@ export function checkProfile(p, pageOf) {
   const families = notes.map((n) => familyOf(n.name)).filter(Boolean);
   for (const f of new Set(families)) if (families.filter((x) => x === f).length >= 2 && !accords.some((a) => a.family === f)) look.push(`accords leave out ${f}, which has ${families.filter((x) => x === f).length} notes`);
 
-  const e = p.estimates ?? {};
-  if (!GENDERS.includes(e.gender_lean?.value)) blocks.push("estimate: no gender lean");
-  if (!e.seasons?.value?.length || e.seasons.value.some((s) => !SEASONS.includes(s))) blocks.push("estimate: no seasons");
-  if (!e.fame?.length || e.fame.some((f) => !FAME.includes(f))) blocks.push("estimate: no fame answers");
-
   const pic = p.picture;
   if (!pic?.url) blocks.push("no picture");
   else {
@@ -102,8 +92,9 @@ export function checkProfile(p, pageOf) {
   return { blocks, look };
 }
 
-/** The profile as scripts/load-catalogue.mjs takes it. Estimates of season, gender lean and fame stay in `estimates`: the site has no place for them yet. */
-export function toRecord(p) {
+/** The profile as scripts/load-catalogue.mjs takes it. Seasons, gender lean and popularity stay in `estimates`: the site has no place for them yet. */
+export function toRecord(p, context) {
+  const { accords, ...estimates } = estimate(p, context);
   const notes = { top: [], heart: [], base: [], unstructured: [] };
   for (const n of p.notes) notes[n.tier].push(n.name);
   const urls = [p.sold, p.concentration, p.year, p.gender, ...(p.perfumers ?? []), ...p.notes].map((f) => f?.url).filter(Boolean);
@@ -111,8 +102,8 @@ export function toRecord(p) {
   return {
     source: "profile", source_url: p.sold.url, sold_url: p.sold.url, slug: slugOf(p), name: p.name, house: p.house, year: p.year?.value ?? null,
     concentration: p.concentration ? concentrationOf(p.concentration.value) : null, gender: p.gender?.value ?? null, perfumers: (p.perfumers ?? []).map((x) => x.value),
-    notes, ...(p.pyramid === "estimated" && { notes_estimated: true }), accords: p.accords.map((a) => wordFor(a.family)), ratings: {},
-    estimates: { ...p.estimates, fame: fameOf(p.estimates.fame) }, ...(credit && { credit_url: credit }),
+    notes, ...(p.pyramid === "estimated" && { notes_estimated: true }), accords: accords.map((a) => wordFor(a.family)), accord_strengths: accords.map((a) => a.strength), ratings: {},
+    estimates, ...(credit && { credit_url: credit }),
     image: { origin: "brand_site", page_url: p.picture.page, source_url: p.picture.url, webp_720x900: `images/webp/${slugOf(p)}.webp`, flags: p.picture.issues ?? [] },
   };
 }

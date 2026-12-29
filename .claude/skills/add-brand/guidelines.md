@@ -9,13 +9,13 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 | --- | --- | --- |
 | Still sold | Yes. Sold out counts as sold, unless the brand says it's discontinued | The brand's own page, or a shop's |
 | Notes | At least 3, in a top, heart and base | A source; the tiers may be our labelled estimate |
-| Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes |
+| Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes; the script sets their strength |
 | Picture | Yes, at least 800px high (1,200px or more is better) | The brand's own page |
 | Strength, year, perfumer, who it's for | No. Left empty when nobody states it | A source, never a guess |
-| Gender lean, seasons, how well known | Yes, labelled as AI estimates | AI |
+| Gender lean, seasons, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
 | Rating, how much people like it, sillage, longevity | Always empty | Only our members' votes |
 
-The site has no place for gender lean, seasons and fame yet. They stay in the brand's file and on the review page.
+The site has no place for gender lean, seasons and popularity yet. They stay in the brand's file and on the review page.
 
 ## Sources
 
@@ -50,17 +50,21 @@ refills or limited bottles of the same scent. One profile for each name and stre
 
 - Use only the 14 families: musky, aquatic, green, citrus, gourmand, woody, white_floral, aromatic, fruity, smoky_leather, amber,
   powdery, rose, spicy.
-- Strongest first: the first is what the perfume mostly smells of. The brand's own summary ("a smoky leather") decides the first
-  one. After that, more notes and deeper tiers weigh more: a base note counts more than a top note.
-- The order is all we store. The site turns it into bars of 100, 85, 70, 55 and 40, so a bar shows rank, not a measured share.
+- **Strength, by rule:** a top note gives its family 1 point, a heart note 1.3 and a base note 1.5; a second note in the same family counts
+  half. The family the brand names first counts double. Any other it names, and one in the perfume's own name, counts half as much
+  again. The strongest is 100 and the rest follow: 75 and up is strong, 45 and up medium, below that light. It's an estimate, not a measured share.
 - Name the notes behind each accord. One light top note is rarely an accord. A family with two or more notes should be there.
 
 ## Estimates
 
-- **Gender lean:** women, men or unisex, from how perfumes like it are usually sold. Unsure is unisex.
-- **Seasons:** one or two. Fresh, citrus and green lean warm; amber, leather, gourmand and spice lean cold.
-- **How well known:** iconic, well_known, niche or not_sure. It's fame, not quality. A trial on 60 perfumes gave a steady
-  answer for 47, so "not sure" is normal, especially for new versions of an old name.
+The same facts always give the same answer. No AI is asked, and a change to a rule goes in `estimate.mjs` and here.
+
+- **Gender lean:** what the brand says. If it says nothing, two thirds of the accords' strength must point one way; otherwise unisex.
+- **Seasons:** every accord gives points to the seasons it suits, times its strength. The best season wins, and a second one with at least 65% of its points joins it.
+- **Popularity, 0 to 100:** the house comes first, 10 points for each of 5 sizes. Size goes by its own shops (1, 30, 200, 1,000) or the
+  countries it sells in (5, 15, 50, 100), whichever says more. Then: +20 when the brand calls it a bestseller, +10 when it's in 5 or more
+  of the countries read, +10 when the scent also comes as 3 or more other products, +10 after ten years, -10 in its first year.
+  70 is very popular, 45 popular, 25 known to enthusiasts, less is little known. It's about how known it is, not how good.
 
 ## Pictures
 
