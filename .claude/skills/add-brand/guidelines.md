@@ -7,7 +7,7 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 
 | Field | Needed to go on the site | Where it may come from |
 | --- | --- | --- |
-| Still sold | Yes. Sold out counts as sold | The brand's own page, or a shop's |
+| Still sold | Yes. Sold out counts as sold, unless the brand says it's discontinued | The brand's own page, or a shop's |
 | Notes | At least 3, in a top, heart and base | A source; the tiers may be our labelled estimate |
 | Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes |
 | Picture | Yes, at least 800px high (1,200px or more is better) | The brand's own page |
