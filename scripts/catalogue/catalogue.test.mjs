@@ -8,6 +8,11 @@ import market from "./market.json";
 import { marketStatus } from "./market.mjs";
 import { brandPyramid, consolidate, estimate, likelyTier, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
+import { compare, markOf, toReview, whatChanged } from "./update.mjs";
+import { genderLean, houseLevel, popularity, seasons, strengths } from "./estimate.mjs";
+import { addTo, fromSite, onSiteAs } from "./existing.mjs";
+import { pickSitemaps, scentOf, sortProducts, unexplained } from "./find.mjs";
+import { checkProfile, pageSays, toRecord } from "./profile.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { addPictures } from "./pictures.mjs";
 import picks from "./pictures.json";
@@ -353,5 +358,136 @@ describe("only perfumes still on the market are shown", () => {
     const slugs = groups.flatMap(([, list]) => list);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(groups.filter(([source]) => !market.sources[source]?.name)).toEqual([]);
+  });
+});
+
+describe("brand profiles", () => {
+  const url = "https://hiramgreen.com/products/hyde", fact = (value, said = value) => ({ value, said, url });
+  const page = '<h1>Hyde</h1><p>Eau de parfum</p><p>Opens with p\u00e9pin de citron, a heart of birch tar, a base of labdanum</p><img src="//cdn.shopify.com/Hyde.png?v=1">';
+  const note = (name, tier, said = name) => ({ name, tier, said, url });
+  const profile = (over) => ({
+    house: "Hiram Green", name: "Hyde", sold: { url }, concentration: fact("Eau de Parfum"), year: null, gender: null, perfumers: [], pyramid: "stated",
+    notes: [note("Lemon", "top", "pépin de citron"), note("Birch tar", "heart"), note("Labdanum", "base")],
+    accords: [{ family: "smoky_leather", because: ["Birch tar"] }, { family: "amber", because: ["Labdanum"] }],
+    picture: { page: url, url: "https://cdn.shopify.com/Hyde.png?v=1", ok: true, issues: [], width: 1500, height: 1500 }, ...over,
+  });
+  const blocks = (over) => checkProfile(profile(over), (u) => (u === url ? page : null)).blocks;
+
+  test("a complete profile passes, and what the page leaves out is only pointed at", () => {
+    expect(blocks()).toEqual([]);
+    expect(checkProfile(profile(), () => page).look).toContain("year not stated");
+  });
+  test("a fact its page doesn't state is refused", () => {
+    expect(blocks({ year: fact(2018, "2018") })).toEqual(['year: its page doesn\'t say "2018"']);
+    expect(blocks({ perfumers: [{ value: "A", said: "A", url: "https://elsewhere.com" }] })[0]).toContain("never read");
+    expect(pageSays("<p>Rosewood</p>", "rose")).toBe(false);
+  });
+  test("votes can't be filled in, and accords need a note", () => {
+    expect(blocks({ sillage: 7 })[0]).toContain("only people's votes");
+    expect(blocks({ accords: [{ family: "amber", because: ["Labdanum"] }, { family: "rose", because: ["Rose"] }] })).toEqual(["accord rose: no note in the pyramid supports it"]);
+  });
+  test("half a pyramid, a repeated note and an unchecked or foreign picture are held back", () => {
+    expect(blocks({ notes: [note("Birch tar", "heart"), note("Labdanum", "base"), note("Labdanum", "heart")] })).toEqual(["note Labdanum: the same as Labdanum", "no top notes"]);
+    expect(blocks({ picture: { page: url, url: "https://cdn.shopify.com/Other.png", height: 1500 } }).length).toBe(2);
+  });
+  test("the loader's record counts as sold and carries no ratings", () => {
+    const r = toRecord(profile());
+    expect([r.slug, r.notes.top, r.accords, r.ratings, marketStatus(r), missing(r)]).toEqual(["hiram-green-hyde-eau-de-parfum", ["Lemon"], ["Oriental", "Smoky"], {}, "sold", []]);
+    expect(r.accord_strengths).toEqual([100, 85]);
+  });
+  test("a bestseller must be called one by the page", () => {
+    expect(blocks({ bestseller: fact(true, "a heart of birch tar") })).toEqual(['bestseller: "a heart of birch tar" doesn\'t say so']);
+  });
+});
+
+describe("estimates by fixed rules", () => {
+  const p = { name: "Verve", notes: [{ name: "Lemon", tier: "top" }, { name: "Neroli", tier: "heart" }, { name: "Cedar", tier: "base" }], accords: [{ family: "citrus", because: ["Lemon"] }, { family: "white_floral", because: ["Neroli"] }, { family: "woody", because: ["Cedar"] }] };
+  const bars = (over) => strengths({ ...p, ...over }).map((a) => [a.family, a.strength]);
+  test("a deeper note counts more, unless the brand puts another first or names the perfume after it", () => {
+    expect(bars()).toEqual([["woody", 100], ["white_floral", 85], ["citrus", 65]]);
+    expect(bars({ says: { said: "Fresh fragrance family" } })[0]).toEqual(["citrus", 100]);
+    expect(bars({ name: "Citrus Verve" })[0][1]).toBe(100);
+    expect(bars({ accords: [...p.accords].reverse() })).toEqual(bars());
+  });
+  test("seasons and gender lean follow the accords, and the brand's word on gender wins", () => {
+    expect(seasons([{ family: "aquatic", strength: 100 }])).toEqual(["summer"]);
+    expect(seasons([{ family: "amber", strength: 100 }])).toEqual(["autumn", "winter"]);
+    expect([genderLean("men", [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "musky", strength: 100 }])]).toEqual(["men", "women", "unisex"]);
+  });
+  test("popularity is a place among all perfumes: the house gives the level, and only a best-seller list goes above well known", () => {
+    const big = { shops: { value: 1500 } }, level = (p, house) => popularity(p, { house }).level;
+    expect([houseLevel(big), houseLevel({ countries: { value: 30 } }), houseLevel({ countries: { value: 20 } }), houseLevel({})]).toEqual([5, 3, 2, 1]);
+    expect([level({ house: "Dior", name: "Sauvage" }), level({ house: "Dior", name: "Sauvage Elixir" }), level({ house: "Yves Saint Laurent", name: "Libre" })]).toEqual(["everywhere", "mainstream", "mainstream"]);
+    expect([level({}, big), level({ exclusive: {} }, big), level({}, { countries: { value: 30 } }), level({}, { countries: { value: 20 } }), level({}, {})]).toEqual(["well known", "uncommon", "uncommon", "rare", "not known"]);
+    expect(level({ house: "Someone Else", name: "Sauvage" }, { countries: { value: 5 } })).toBe("rare");
+  });
+  test("small signs order perfumes inside a level and never change it", () => {
+    const big = { shops: { value: 1500 } }, all = { bestseller: {}, year: { value: 1990 } };
+    expect(popularity(all, { house: big, found: { forms: 5 }, year: 2026 })).toMatchObject({ level: "well known", score: 59 });
+    expect(popularity({ year: { value: 2026 } }, { house: { countries: { value: 5 } }, year: 2026 }).score).toBe(5);
+  });
+});
+
+describe("finding a brand's perfumes", () => {
+  const u = (s, l = "en-gb") => `https://x.com/${l}/${s}.html`;
+  const urls = [u("love-whisper-50ml-1120729"), u("love-whisper-50ml-1120729", "de-de"), u("love-whisper-15ml-1120924"), u("travel---leclat-1118800"), u("leclat-1118792"), u("velvet-oudh-body-cream-50ml-1120020"), u("velvet-oudh-candle-1120021"), u("intuitia-1119999"), u("about-us")];
+  test("sizes are one perfume, nothing vanishes, and other products are skipped with the word that did it", () => {
+    const f = sortProducts(urls);
+    expect(f.perfumes.map((s) => [s.scent, s.countries])).toEqual([["love-whisper", 2], ["leclat", 1]]);
+    expect(f.unsure.map((s) => s.scent)).toEqual(["intuitia"]);
+    expect(f.skipped.map((s) => s.word)).toEqual(["body", "candle"]);
+    expect(scentOf(u("velvet-oudh-eau-de-parfum-50ml-1120018"))).toBe("velvet-oudh");
+  });
+  test("a product on the perfume pages, or with a strength in its name, isn't skipped quietly", () => {
+    expect(sortProducts([u("salt-air-1111111")], [u("salt-air-1111111", "de-de")]).unsure.length).toBe(1);
+    expect(sortProducts([u("salt-air-eau-de-parfum-1111111")]).unsure.length).toBe(1);
+  });
+  test("each needs a profile or a reason", () => {
+    const f = sortProducts(urls), profiles = [{ sold: { url: u("love-whisper-15ml-1120924") } }];
+    expect(unexplained(f, profiles).map((s) => s.scent)).toEqual(["leclat", "intuitia"]);
+    expect(unexplained(f, profiles, { "int*": "home", leclat: "discontinued" })).toEqual([]);
+  });
+  test("a shop's product sitemap comes first, and English countries before others", () => {
+    expect(pickSitemaps(["https://x.com/sitemap_pages.xml", "https://x.com/sitemap_products_1.xml"])).toEqual(["https://x.com/sitemap_products_1.xml"]);
+    expect(pickSitemaps(["https://x.com/lv-lv/a.xml", "https://x.com/en-gb/a.xml"], 1)).toEqual(["https://x.com/en-gb/a.xml"]);
+  });
+});
+
+describe("a perfume the site already has", () => {
+  const row = { slug: "h-hyde", name: "Hyde", concentration: null, launch_year: null, gender: "women", image_path: "h/h-hyde.webp", rating: 8, rating_votes: 3, longevity_score: null, sillage_score: null, source_url: "https://osmetheca.be/x", notes_estimated: true, houses: { name: "H" }, perfume_perfumers: [], perfume_accords: [{ family: "citrus", strength: 85 }, { family: "woody", strength: 100 }], perfume_notes: [["Lemon", "top"], ["Rose", "heart"], ["Cedar", "base"]].map(([name, position]) => ({ position, sort: 0, notes: { name } })) };
+  const ours = { year: 2018, concentration: "Eau de Parfum", gender: "men", perfumers: ["A B"], notes: { top: ["Lemon"], heart: ["Rose"], base: ["Cedar", "Musk"] }, accords: ["Woody"], accord_strengths: [100], sold_url: "https://h.com/hyde", image: { webp_720x900: "x" } };
+  test("gaps are filled, a stated pyramid replaces an estimate, and a different fact is only pointed at", () => {
+    const { record, added, differs } = addTo(row, ours);
+    expect([record.year, record.perfumers, record.gender, record.notes.base, record.notes_estimated, added.length, differs.length]).toEqual([2018, ["A B"], "women", ["Cedar", "Musk"], undefined, 4, 1]);
+    expect(addTo(row, ours, { ours: true }).record.gender).toBe("men");
+  });
+  test("a list that would lose notes isn't loaded, and the site's rating, credit, bottle and address stay", () => {
+    const { record, differs } = addTo(row, { ...ours, notes: { top: ["Lemon"], heart: ["Jasmine"], base: ["Cedar"] } });
+    expect(record.notes.heart).toEqual(["Rose"]);
+    expect(differs.some((d) => d.includes("jasmine"))).toBe(true);
+    expect([record.ratings.scent, record.credit_url, record.image_path, record.slug, missing(record)]).toEqual([{ score_out_of_10: 8, votes: 3 }, "https://osmetheca.be/x", "h/h-hyde.webp", "h-hyde", []]);
+    expect(fromSite(row).accord_strengths).toEqual([100, 85]);
+    expect(onSiteAs([row], "h-hyde-eau-de-parfum", { name: "Hyde", concentration: { value: "Eau de Parfum" } })).toBe(row);
+  });
+});
+
+describe("updating a brand", () => {
+  const url = (n) => `https://x.com/en-gb/${n}.html`, page = (name, notes, price = 1) => `<meta name="description" content="${name} smells of ${notes}"><h1>${name}</h1><p>${notes}</p><p>${price}</p>`;
+  const profile = (name, n, note) => ({ name, sold: { url: url(n), said: name }, notes: [{ name: note, tier: "top", said: note, url: url(n) }] });
+  const [hyde, vale] = [profile("Hyde", "hyde-50ml-1000001", "Lemon"), profile("Vale", "vale-50ml-1000002", "Rose")];
+  test("a price is no change, a lost note or a rewritten description is, and a missing page is gone", () => {
+    const old = page("Hyde", "Lemon"), mark = markOf(old);
+    expect(compare(hyde, page("Hyde", "Lemon", 2), mark).state).toBe("same");
+    expect(compare(hyde, page("Hyde", "Pepper"), mark)).toEqual({ state: "changed", why: 'its page doesn\'t say this any more: note Lemon ("Lemon")' });
+    expect(compare(hyde, page("Hyde", "Lemon and pepper"), mark).why).toBe("its description was rewritten");
+    expect([compare(hyde, null).state, compare(hyde, "<h1>All perfumes</h1>").state]).toEqual(["gone", "gone"]);
+  });
+  test("what's new, moved, gone and unread, and only new or changed ones come up for review", () => {
+    const memory = { profiles: [hyde, vale], left_out: { "old-*": "candle" }, marks: {} };
+    const found = sortProducts([url("vale-50ml-2000002"), url("dusk-50ml-1000003"), url("old-one-50ml-1000004")]);
+    const c = whatChanged(memory, found, new Map([[url("vale-50ml-1000002"), null]]));
+    expect([c.new.map((n) => n.scent), c.changed.map((x) => [x.name, x.moved]), c.gone, c.unread.map((x) => x.name)]).toEqual([["dusk"], [["Vale", true]], [], ["Hyde"]]);
+    expect(whatChanged(memory, sortProducts([]), new Map([[hyde.sold.url, null], [vale.sold.url, page("Vale", "Rose")]])).gone.map((g) => g.name)).toEqual(["Hyde"]);
+    expect(toReview([hyde, vale, profile("Dusk", "dusk-50ml-1000003", "Oud")], memory, c).map((p) => p.name)).toEqual(["Vale", "Dusk"]);
   });
 });

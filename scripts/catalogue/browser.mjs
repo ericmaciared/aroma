@@ -18,13 +18,13 @@ async function launch() {
   return { browser, context };
 }
 
-/** browse(url, answer): opens the page and gives the text of the site's own response whose address matches `answer`. */
+/** browse(url, answer): opens the page and gives the text of the site's own response whose address matches `answer`, or without one the drawn page. */
 export function createBrowser(cacheDir, read, { delay = 3000, maxAgeDays = 30 } = {}) {
   let started = null, refused = null, last = 0;
 
   async function browse(url, answer) {
     if (refused) throw new Refused(refused);
-    const file = path.join(cacheDir, crypto.createHash("md5").update(`browser ${url}`).digest("hex") + ".txt");
+    const file = path.join(cacheDir, crypto.createHash("md5").update(`browser ${answer ? "" : "page "}${url}`).digest("hex") + ".txt");
     if (fs.existsSync(file) && Date.now() - fs.statSync(file).mtimeMs < maxAgeDays * 864e5) return fs.readFileSync(file, "utf8");
     await read.check(url);
     const { host } = new URL(url), source = sourceOf(host);
@@ -40,6 +40,16 @@ export function createBrowser(cacheDir, read, { delay = 3000, maxAgeDays = 30 } 
       page.on("response", (r) => {
         if ([401, 403, 429].includes(r.status()) && sourceOf(new URL(r.url()).host) === source) refused = `${host} refused automated reading (${r.status()})`;
       });
+      if (!answer) {
+        const opened = await page.goto(url, { waitUntil: "load", timeout: 40000 });
+        await page.waitForTimeout(3000);
+        if (refused) throw new Refused(refused);
+        if (opened.status() !== 200) throw new Error(`${url}: HTTP ${opened.status()}`);
+        const drawn = await page.content();
+        if (/<title>Just a moment/i.test(drawn.slice(0, 3000))) throw new Refused(refused = `${host} shows a bot check`);
+        fs.writeFileSync(file, drawn);
+        return drawn;
+      }
       const waiting = page.waitForResponse((r) => answer.test(r.url()) && r.request().method() === "GET", { timeout: 40000 });
       waiting.catch(() => {});
       await page.goto(url, { waitUntil: "domcontentloaded", timeout: 40000 });

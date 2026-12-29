@@ -47,11 +47,12 @@ export const sourceOf = (host) => Object.values(SOURCES).find((s) => s.host === 
 export class Refused extends Error {}
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
-export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
+/** `also`: hosts to read that aren't in sources.mjs, as { host: source }. brand.mjs uses it to look at a new brand's rules. */
+export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30, also = {} } = {}) {
   fs.mkdirSync(cacheDir, { recursive: true });
   const robots = new Map(), nextAt = new Map(), stopped = new Map();
 
-  async function request(url, wait) {
+  async function request(url, wait, raw = false) {
     const { host } = new URL(url);
     for (let attempt = 0; ; attempt++) {
       const at = Math.max(Date.now(), nextAt.get(host) ?? 0);
@@ -66,7 +67,7 @@ export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
         continue;
       }
       if (res.status >= 500 && attempt < 2) { await sleep(5000 * (attempt + 1)); continue; }
-      return { status: res.status, url: res.url, body: await res.text() };
+      return { status: res.status, url: res.url, type: res.headers.get("content-type") ?? "", body: raw ? Buffer.from(await res.arrayBuffer()) : await res.text() };
     }
   }
 
@@ -80,7 +81,7 @@ export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
   }
 
   function check(host) {
-    const source = sourceOf(host);
+    const source = sourceOf(host) ?? also[host];
     if (!source) throw new Refused(`${host} is not in sources.mjs`);
     if (!mayRead(source)) throw new Refused(`${host} is closed: ${source.why}`);
     if (stopped.has(host)) throw new Refused(stopped.get(host));
@@ -112,5 +113,16 @@ export function createReader(cacheDir, { delay = 3000, maxAgeDays = 30 } = {}) {
   }
   /** Throws Refused unless this page may be read. For browser.mjs, which opens the page itself. */
   read.check = async (url) => { check(new URL(url).host); await rulesAllow(url); };
+  /** A picture shown on a page we may read. Its host is often a shared image service, so only that host's robots.txt is asked. */
+  read.picture = async (url) => {
+    const { host } = new URL(url);
+    if (stopped.has(host)) throw new Refused(stopped.get(host));
+    if (sourceOf(host)) check(host);
+    const rules = await rulesAllow(url);
+    const res = await request(url, Math.max(delay, rules.delay * 1000), true);
+    if ([401, 403, 429].includes(res.status)) { stopped.set(host, `${host} refused automated reading (${res.status})`); throw new Refused(stopped.get(host)); }
+    if (res.status !== 200 || !res.type.startsWith("image/")) throw new Error(`${url}: no picture (HTTP ${res.status}, ${res.type})`);
+    return res.body;
+  };
   return read;
 }
