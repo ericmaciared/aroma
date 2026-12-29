@@ -36,8 +36,8 @@ export function accordProfile(perfumes: { accords?: Accord[] }[]): Accord[] {
 }
 
 /**
- * The header of a house, note or perfumer page, from its written copy and its perfumes (most rated first).
- * `self` is the entity's own record; for a note, pass its family. `showcase` is its most rated perfumes with a bottle.
+ * The header of a house, note or perfumer page, from its written copy and its perfumes (best known first).
+ * `self` is the entity's own record; for a note, pass its family. `showcase` is its best known perfumes with a bottle.
  */
 export function summarise(
   kind: EntityKind,

@@ -118,7 +118,7 @@ export async function getJourney(slug: string) {
   return p ? journeyOf(p) : null;
 }
 
-/** Every perfume slug, most rated first: for the sitemap. */
+/** Every perfume slug, best known first: for the sitemap. */
 export async function listPerfumeSlugs() {
   "use cache";
   cached();

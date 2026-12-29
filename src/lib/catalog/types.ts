@@ -34,8 +34,7 @@ export type PerfumeCard = {
   image: string | null;
   /** Strongest first. */
   accords: Accord[];
-  /** Out of 10, from aggregated community ratings. */
-  rating: number | null;
+  /** How many people rated it where the data came from. It only sorts "Best known": no grade is shown. */
   votes: number;
 };
 
@@ -69,7 +68,7 @@ export const CONCENTRATIONS = ["Extrait de Parfum", "Parfum", "Eau de Parfum", "
 export type EntityKind = "house" | "note" | "perfumer";
 export type Counted<T> = T & { count: number };
 
-/** An entity page's header: its written copy, plus what its perfumes say about it (most rated first). */
+/** An entity page's header: its written copy, plus what its perfumes say about it (best known first). */
 export type Entity = {
   kind: EntityKind;
   slug: string;
@@ -78,7 +77,7 @@ export type Entity = {
   total: number;
   /** First and latest launch year, or null when no perfume has one. */
   years: [number, number] | null;
-  /** Up to three of its most rated perfumes with a bottle, for the header. */
+  /** Up to three of its best known perfumes with a bottle, for the header. */
   showcase: PerfumeCard[];
   /** Written copy from src/lib/catalog/copy, or null where there is none yet. */
   description: string | null;

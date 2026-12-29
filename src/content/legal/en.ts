@@ -86,7 +86,7 @@ export const en = {
         breaking: section("If someone breaks these rules",
           "We may remove what they added, or suspend or close the account. We’ll tell them what we did and why, unless the law stops us. If you think we got it wrong, write to {email} and a person will look at it again."),
         information: section("The information here",
-          "We try to keep the directory right, but notes, accords, scores and lasting times can be incomplete, out of date or wrong. How a perfume smells and lasts also differs from one person to the next.",
+          "We try to keep the directory right, but notes, accords and lasting times can be incomplete, out of date or wrong. How a perfume smells and lasts also differs from one person to the next.",
           "**Don’t rely on Aroma for allergies.** The notes describe a smell. They are not a list of ingredients. Check the packaging or ask the maker."),
         rights: section("Names, images and rights",
           "Perfume names, logos and bottle images belong to their houses, and we use them to identify the perfumes. Aroma’s own design, code, text and illustrations may not be reused without permission, except where the law allows it.",

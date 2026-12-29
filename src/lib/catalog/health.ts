@@ -8,12 +8,11 @@ import { familyToKey, type DbFamily } from "./types";
  * The catalogue as the dev dashboard sees it: which source the site reads and why, how big it
  * is, every perfume and note with what each is missing. Not cached: always live.
  */
-export type Gap = "bottle" | "accords" | "notes" | "rating" | "tagline" | "description" | "perfumers";
+export type Gap = "bottle" | "accords" | "notes" | "tagline" | "description" | "perfumers";
 export const GAPS: { key: Gap; label: string }[] = [
   { key: "bottle", label: "No bottle image" },
   { key: "accords", label: "No accords" },
   { key: "notes", label: "No notes" },
-  { key: "rating", label: "No rating" },
   { key: "perfumers", label: "No perfumer" },
   { key: "tagline", label: "No tagline" },
   { key: "description", label: "No description" },
@@ -36,7 +35,7 @@ export type CatalogHealth = {
 
 type Facts = {
   slug: string; name: string; house: string; imagePath: string | null; accords: number; notes: number;
-  perfumers: number; rating: boolean; tagline: boolean; description: boolean;
+  perfumers: number; tagline: boolean; description: boolean;
 };
 
 function row(f: Facts, image: (p: string) => string): PerfumeRow {
@@ -44,7 +43,6 @@ function row(f: Facts, image: (p: string) => string): PerfumeRow {
   if (!f.imagePath) gaps.push("bottle");
   if (!f.accords) gaps.push("accords");
   if (!f.notes) gaps.push("notes");
-  if (!f.rating) gaps.push("rating");
   if (!f.perfumers) gaps.push("perfumers");
   if (!f.tagline) gaps.push("tagline");
   if (!f.description) gaps.push("description");
@@ -60,7 +58,7 @@ function fixtureCatalog() {
   const perfumes = data.perfumes.map((p) => row({
     slug: p.slug, name: p.name, house: houses.get(p.house_id) ?? "", imagePath: p.image_path,
     accords: count(data.perfume_accords, p.id), notes: count(data.perfume_notes, p.id), perfumers: count(data.perfume_perfumers, p.id),
-    rating: p.rating !== null, tagline: !!p.tagline, description: !!p.description,
+    tagline: !!p.tagline, description: !!p.description,
   }, (path) => `/bottles/${path}`));
   const notes = data.notes.map((n) => ({
     slug: n.slug, name: n.name, family: n.family ? familyToKey(n.family as DbFamily) : null,
@@ -93,13 +91,13 @@ export async function catalogHealth(): Promise<CatalogHealth> {
 
   const [p, n] = await Promise.all([
     db.from("perfumes")
-      .select("slug, name, image_path, rating, tagline, description, house:houses!inner(name), perfume_accords(count), perfume_notes(count), perfume_perfumers(count)")
+      .select("slug, name, image_path, tagline, description, house:houses!inner(name), perfume_accords(count), perfume_notes(count), perfume_perfumers(count)")
       .order("rating_votes", { ascending: false }).limit(10000),
     db.from("notes").select("slug, name, family, perfume_notes(count)").limit(10000),
   ]);
   if (p.error) throw new Error(`Catalogue health query failed: ${p.error.message}`);
   type P = {
-    slug: string; name: string; image_path: string | null; rating: number | null; tagline: string | null; description: string | null;
+    slug: string; name: string; image_path: string | null; tagline: string | null; description: string | null;
     house: { name: string }; perfume_accords: { count: number }[]; perfume_notes: { count: number }[]; perfume_perfumers: { count: number }[];
   };
   type N = { slug: string; name: string; family: DbFamily | null; perfume_notes: { count: number }[] };
@@ -114,7 +112,7 @@ export async function catalogHealth(): Promise<CatalogHealth> {
     perfumes: (p.data as unknown as P[]).map((r) => row({
       slug: r.slug, name: r.name, house: r.house.name, imagePath: r.image_path,
       accords: r.perfume_accords[0]?.count ?? 0, notes: r.perfume_notes[0]?.count ?? 0, perfumers: r.perfume_perfumers[0]?.count ?? 0,
-      rating: r.rating !== null, tagline: !!r.tagline, description: !!r.description,
+      tagline: !!r.tagline, description: !!r.description,
     }, bottle)),
     notes: ((n.data as N[] | null) ?? []).map((r) => ({
       slug: r.slug, name: r.name, family: r.family ? familyToKey(r.family) : null, uses: r.perfume_notes[0]?.count ?? 0, image: noteArt(r.slug, 512),

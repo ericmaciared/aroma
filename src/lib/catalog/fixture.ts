@@ -20,7 +20,7 @@ function card(p: (typeof data.perfumes)[number]): PerfumeCard {
     image: p.image_path ? `/bottles/${p.image_path}` : null,
     accords: data.perfume_accords.filter((a) => a.perfume_id === p.id).sort((a, b) => b.strength - a.strength)
       .map((a) => ({ key: familyToKey(a.family as DbFamily), strength: a.strength })),
-    rating: p.rating, votes: p.rating_votes,
+    votes: p.rating_votes,
   };
 }
 

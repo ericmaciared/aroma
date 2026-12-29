@@ -29,7 +29,7 @@ async function PerfumesContent({ searchParams }: PageProps<"/dev/perfumes">) {
         <input name="q" defaultValue={q} placeholder="Name, house or slug" aria-label="Search" />
         <button className="button ghost">Filter</button>
       </form>
-      <p className="small mute">{rows.length} of {perfumes.length} perfumes, most rated first.{rows.length > SHOW && ` Showing the first ${SHOW}.`}</p>
+      <p className="small mute">{rows.length} of {perfumes.length} perfumes, best known first.{rows.length > SHOW && ` Showing the first ${SHOW}.`}</p>
       <table className={styles.table}>
         <thead><tr><th>Perfume</th><th>House</th><th>Missing</th></tr></thead>
         <tbody>

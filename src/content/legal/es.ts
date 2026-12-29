@@ -85,7 +85,7 @@ export const es: Translation = {
         breaking: section("Si alguien incumple estas normas",
           "Podemos retirar lo que haya añadido, o suspender o cerrar su cuenta. Le diremos qué hemos hecho y por qué, salvo que la ley lo impida. Si crees que nos hemos equivocado, escribe a {email} y una persona lo revisará."),
         information: section("La información del directorio",
-          "Intentamos que el directorio sea correcto, pero las notas, los acordes, las puntuaciones y la duración pueden estar incompletos, desactualizados o equivocados. Además, un perfume no huele ni dura igual en todas las personas.",
+          "Intentamos que el directorio sea correcto, pero las notas, los acordes y la duración pueden estar incompletos, desactualizados o equivocados. Además, un perfume no huele ni dura igual en todas las personas.",
           "**No te fíes de Aroma si tienes alergias.** Las notas describen un olor. No son una lista de ingredientes. Consulta el envase o pregunta al fabricante."),
         rights: section("Nombres, imágenes y derechos",
           "Los nombres de los perfumes, los logotipos y las imágenes de los frascos pertenecen a sus casas, y los usamos para identificar los perfumes. El diseño, el código, los textos y las ilustraciones propios de Aroma no pueden reutilizarse sin permiso, salvo en los casos que permite la ley.",
