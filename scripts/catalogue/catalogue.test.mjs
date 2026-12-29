@@ -8,6 +8,7 @@ import market from "./market.json";
 import { marketStatus } from "./market.mjs";
 import { brandPyramid, consolidate, estimate, likelyTier, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
+import { checkProfile, fameOf, pageSays, toRecord } from "./profile.mjs";
 import { parseParfumo } from "./parfumo.mjs";
 import { addPictures } from "./pictures.mjs";
 import picks from "./pictures.json";
@@ -353,5 +354,46 @@ describe("only perfumes still on the market are shown", () => {
     const slugs = groups.flatMap(([, list]) => list);
     expect(new Set(slugs).size).toBe(slugs.length);
     expect(groups.filter(([source]) => !market.sources[source]?.name)).toEqual([]);
+  });
+});
+
+describe("brand profiles", () => {
+  const url = "https://hiramgreen.com/products/hyde", fact = (value, said = value) => ({ value, said, url });
+  const page = '<h1>Hyde</h1><p>Eau de parfum</p><p>Opens with p\u00e9pin de citron, a heart of birch tar, a base of labdanum</p><img src="//cdn.shopify.com/Hyde.png?v=1">';
+  const note = (name, tier, said = name) => ({ name, tier, said, url });
+  const profile = (over) => ({
+    house: "Hiram Green", name: "Hyde", sold: { url }, concentration: fact("Eau de Parfum"), year: null, gender: null, perfumers: [], pyramid: "stated",
+    notes: [note("Lemon", "top", "pépin de citron"), note("Birch tar", "heart"), note("Labdanum", "base")],
+    accords: [{ family: "smoky_leather", because: ["Birch tar"] }, { family: "amber", because: ["Labdanum"] }],
+    estimates: { gender_lean: { value: "unisex" }, seasons: { value: ["autumn"] }, fame: ["niche", "niche", "not_sure", "niche"] },
+    picture: { page: url, url: "https://cdn.shopify.com/Hyde.png?v=1", ok: true, issues: [], width: 1500, height: 1500 }, ...over,
+  });
+  const blocks = (over) => checkProfile(profile(over), (u) => (u === url ? page : null)).blocks;
+
+  test("a complete profile passes, and what the page leaves out is only pointed at", () => {
+    expect(blocks()).toEqual([]);
+    expect(checkProfile(profile(), () => page).look).toContain("year not stated");
+  });
+  test("a fact its page doesn't state is refused", () => {
+    expect(blocks({ year: fact(2018, "2018") })).toEqual(['year: its page doesn\'t say "2018"']);
+    expect(blocks({ perfumers: [{ value: "A", said: "A", url: "https://elsewhere.com" }] })[0]).toContain("never read");
+    expect(pageSays("<p>Rosewood</p>", "rose")).toBe(false);
+  });
+  test("votes can't be filled in, and accords need a note", () => {
+    expect(blocks({ sillage: 7 })[0]).toContain("only people's votes");
+    expect(blocks({ accords: [{ family: "amber", because: ["Labdanum"] }, { family: "rose", because: ["Rose"] }] })).toEqual(["accord rose: no note in the pyramid supports it"]);
+  });
+  test("half a pyramid, a repeated note and an unchecked or foreign picture are held back", () => {
+    expect(blocks({ notes: [note("Birch tar", "heart"), note("Labdanum", "base"), note("Labdanum", "heart")] })).toEqual(["note Labdanum: the same as Labdanum", "no top notes"]);
+    expect(blocks({ picture: { page: url, url: "https://cdn.shopify.com/Other.png", height: 1500 } }).length).toBe(2);
+  });
+  test("fame needs three of four answers", () => {
+    expect(fameOf(["niche", "niche", "well_known", "niche"])).toBe("niche");
+    expect(fameOf(["niche", "niche", "well_known", "iconic"])).toBe("not_sure");
+    expect(fameOf(["niche", "niche", "niche"])).toBe("not_sure");
+  });
+  test("the loader's record counts as sold and carries no ratings", () => {
+    const r = toRecord(profile());
+    expect([r.slug, r.notes.top, r.accords, r.ratings, marketStatus(r), missing(r)]).toEqual(["hiram-green-hyde-eau-de-parfum", ["Lemon"], ["Smoky", "Oriental"], {}, "sold", []]);
   });
 });

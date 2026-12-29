@@ -32,7 +32,7 @@ const PARTS = (name) => materialOf(name).split(" ").filter((w) => ANOTHER.has(w)
 const sameMaterial = [(a, b) => materialOf(a) === materialOf(b), (a, b) => PARTS(a) === PARTS(b) && sameNote(a, b), kindOf];
 
 // Whole families, not notes. They say nothing once a list has real materials in it.
-const UMBRELLA = /^((woody|fruity|floral|spicy|citrus|musky|green|balsamic|aromatic|powdery|mineral|earthy|solar|animalic|aquatic|sweet) notes?|woods|spices|resins|herbs|blossoms|white flowers|citrus fruits|flowers|fruits|solar note)$/i;
+export const UMBRELLA = /^((woody|fruity|floral|spicy|citrus|musky|green|balsamic|aromatic|powdery|mineral|earthy|solar|animalic|aquatic|sweet) notes?|woods|spices|resins|herbs|blossoms|white flowers|citrus fruits|flowers|fruits|solar note)$/i;
 
 /** One name for several of the same material: the exact one, or the plain one when they come from different places. */
 function nameFor(names, noteName) {

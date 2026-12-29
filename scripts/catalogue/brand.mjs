@@ -1,0 +1,173 @@
+// The steps behind /add-brand (.claude/skills/add-brand/SKILL.md). Claude does the reading and judging; this does the
+// parts that must be exact: which pages may be read, whether a fact is really on its page, pictures, and the file to load.
+// It never writes to the database. Everything for a brand is in catalogue/<brand>/, which git ignores.
+//   bun scripts/catalogue/brand.mjs check    <brand> [https://site]    may we read it? robots.txt and what its terms say
+//   bun scripts/catalogue/brand.mjs on-site  <brand>                   perfumes of this house the site already has
+//   bun scripts/catalogue/brand.mjs links    <brand> <url> [pattern]   the links on a page or in a sitemap
+//   bun scripts/catalogue/brand.mjs read     <brand> <url...> [--browser]   facts, words and pictures of pages
+//   bun scripts/catalogue/brand.mjs pictures <brand>                   downloads and sizes the pictures in profiles.json
+//   bun scripts/catalogue/brand.mjs review   <brand>                   checks profiles.json and writes review.html
+//   bun scripts/catalogue/brand.mjs finish   <brand> <slug,slug|all>   writes catalogue.json with the approved ones
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import crypto from "node:crypto";
+import { execFileSync } from "node:child_process";
+import { createBrowser } from "./browser.mjs";
+import { createReader, Refused, sourceOf, USER_AGENT } from "./fetch.mjs";
+import { decode, first, locs, text } from "./html.mjs";
+import { checkProfile, fameOf, slugOf, toRecord } from "./profile.mjs";
+import { reviewPage } from "./review-page.mjs";
+import { slug } from "./slugs.mjs";
+import { mayRead, SOURCES } from "./sources.mjs";
+import { plain } from "./standardize.mjs";
+
+const args = process.argv.slice(2).filter((a) => a !== "--browser"), inBrowser = process.argv.includes("--browser");
+const [step, brand, ...rest] = args;
+const STEPS = { check, "on-site": onSite, links, read, pictures, review, finish };
+if (!STEPS[step] || !brand) { console.error(`usage: bun scripts/catalogue/brand.mjs <${Object.keys(STEPS).join("|")}> <brand> ...`); process.exit(1); }
+
+const dir = path.join("catalogue", slug(brand)), file = (name) => path.join(dir, name);
+fs.mkdirSync(file("pages"), { recursive: true });
+const load = (name) => JSON.parse(fs.readFileSync(file(name), "utf8"));
+const pageFile = (url) => file(`pages/${crypto.createHash("md5").update(url).digest("hex")}.html`);
+const pageOf = (url) => (url && fs.existsSync(pageFile(url)) ? fs.readFileSync(pageFile(url), "utf8") : null);
+const known = Object.entries(SOURCES).find(([name]) => plain(name) === plain(brand));
+
+try { await STEPS[step](); } catch (e) {
+  if (!(e instanceof Refused)) throw e;
+  console.error(`STOP: ${e.message}. Don't try another way in.`);
+  process.exit(2);
+}
+
+async function check() {
+  if (known) {
+    const [name, s] = known;
+    console.log(mayRead(s) ? `${name}: ${s.host} may be read (${s.access})` : `STOP: ${name} can't be covered from its own site. ${s.host} is closed: ${s.why}`);
+    if (!mayRead(s)) process.exit(2);
+    return;
+  }
+  if (!rest[0]) return console.log(`${brand} isn't in sources.mjs. Find its own site, then run: check "${brand}" https://site`);
+  const { origin, host } = new URL(rest[0]);
+  const get = createReader(file("cache"), { also: { [host]: { access: "checking" } } });
+  const robots = await fetch(`${origin}/robots.txt`, { headers: { "User-Agent": USER_AGENT } }).then((r) => (r.ok ? r.text() : "")).catch(() => "");
+  // A site that turns AI assistants away means us, whatever name our reader uses.
+  const ai = robots.split(/\n(?=\s*user-agent)/i).filter((g) => /user-agent:\s*(claude|anthropic)/i.test(g) && /^\s*disallow:\s*\/\s*$/im.test(g));
+  if (ai.length) throw new Refused(`${host} turns AI assistants away in robots.txt`);
+  const home = await get(`${origin}/`);
+  const legal = [...new Set([...home.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => decode(m[1])).filter((u) => /terms|legal|condition|mention|cgu|cgv|notice/i.test(u)).map((u) => new URL(u, origin).href))].filter((u) => new URL(u).host === host).slice(0, 6);
+  console.log(`robots.txt: the home page may be read\nTerms pages found: ${legal.length || "none, so look for them yourself"}`);
+  for (const url of legal) {
+    const words = text(((await get(url).catch((e) => { console.log(`${url}: ${e.message}`); return ""; })) ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " "));
+    const about = words.split(/(?<=[.;])\s+/).filter((s) => /robot|scrap|crawl|spider|automat|data.?min|extract|harvest|artificial|machine learning|non.?commercial|personal use|reproduc|usage privé|copie/i.test(s));
+    console.log(`\n${url} (${words.length} characters)\n${about.map((s) => `  - ${s.slice(0, 500)}`).join("\n") || "  nothing about automated reading or copying"}`);
+  }
+  console.log(`\nDecide with guidelines.md, then add ${brand} to scripts/catalogue/sources.mjs as open, personal or closed.`);
+}
+
+async function onSite() {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL ?? process.env.SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key) { console.error("No NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local, so the site's perfumes can't be compared."); process.exit(1); }
+  const get = async (q) => { const r = await fetch(`${url}/rest/v1/${q}`, { headers: { apikey: key } }); if (!r.ok) throw new Error(`${q}: HTTP ${r.status}`); return r.json(); };
+  const houses = (await get("houses?select=id,slug,name&limit=1000")).filter((h) => h.slug === slug(brand) || plain(h.name).includes(plain(brand)));
+  const list = houses.length ? await get(`perfumes?select=slug,name,concentration,house_id&house_id=in.(${houses.map((h) => h.id)})&order=name&limit=1000`) : [];
+  fs.writeFileSync(file("on-site.json"), JSON.stringify(list, null, 1));
+  console.log(houses.length ? `The site spells it: ${houses.map((h) => h.name).join(", ")}` : `The site has no house like ${brand}`);
+  for (const p of list) console.log(`  ${p.slug}  ${p.name}, ${p.concentration ?? "strength unknown"}`);
+}
+
+function reader() { return createReader(file("cache")); }
+
+async function links() {
+  const [url, pattern] = rest, body = await reader()(url), rx = pattern ? new RegExp(pattern, "i") : /./;
+  const found = /<(urlset|sitemapindex)/.test(body ?? "") ? locs(body) : [...(body ?? "").matchAll(/href=["']([^"'#]+)["']/g)].map((m) => { try { return new URL(decode(m[1]), url).href; } catch { return ""; } });
+  console.log([...new Set(found)].filter((u) => u && rx.test(u)).join("\n") || "no links match");
+}
+
+/** The products a page describes for search engines, without the reviews: a buyer's guess at a note isn't a fact. */
+function products(json) {
+  let data; try { data = JSON.parse(json); } catch { return []; }
+  return [data].flat().flatMap((d) => d?.["@graph"] ?? d).filter((d) => /Product/.test(d?.["@type"])).map((d) => {
+    const facts = Object.entries(d).filter(([k]) => k !== "review" && k !== "aggregateRating");
+    return JSON.stringify(Object.fromEntries(facts)).replace(/\s+/g, " ").slice(0, 2500);
+  });
+}
+
+async function read() {
+  const get = reader(), browse = inBrowser ? createBrowser(file("cache"), get) : null;
+  try {
+    for (const url of rest) {
+      const html = await (browse ? browse(url) : get(url));
+      console.log(`\n===== ${url}`);
+      if (!html) { console.log("this page doesn't exist"); continue; }
+      fs.writeFileSync(pageFile(url), html);
+      const data = [...html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => products(m[1]));
+      const start = html.search(/<h1[\s>]/), body = (start < 0 ? html : html.slice(start)).replace(/<(script|style|svg|noscript|header|footer|nav)\b[\s\S]*?<\/\1>/g, " ");
+      const shown = [...decode(html.replace(/\\\//g, "/")).matchAll(/(?:https?:)?\/\/[^\s"'<>\\),]+?\.(?:png|jpe?g|webp)(?:\?[^\s"'<>\\),]*)?/gi)].map((m) => m[0].replace(/^\/\//, "https://"));
+      const byFile = new Map(shown.map((u) => [new URL(u).pathname.split("/").at(-1).replace(/[_-]\d+x\d*(_crop_\w+)?(?=\.\w+$)/, ""), u]));
+      console.log(`title: ${first(/<title[^>]*>([\s\S]*?)<\/title>/, html)}\ndescription: ${decode(html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)?.[1] ?? "")}`);
+      for (const d of data) console.log(`data: ${d}`);
+      console.log(`words: ${text(body).slice(0, 4000)}\npictures:\n${[...byFile.values()].slice(0, 25).map((u) => `  ${u}`).join("\n")}`);
+    }
+  } finally { await browse?.close(); }
+}
+
+async function pictures() {
+  const { default: sharp } = await import("sharp");
+  const list = load("profiles.json"), get = reader();
+  const fresh = fs.mkdtempSync(path.join(os.tmpdir(), "bottles-"));
+  for (const sub of ["images/original", "images/webp"]) fs.mkdirSync(file(sub), { recursive: true });
+  for (const p of list) {
+    if (!p.picture?.url) continue;
+    const id = slugOf(p), original = file(`images/original/${id}.png`), from = `${original}.url`;
+    try {
+      if (!fs.existsSync(original) || !fs.existsSync(from) || fs.readFileSync(from, "utf8") !== p.picture.url) {
+        fs.writeFileSync(original, await sharp(await get.picture(p.picture.url)).png().toBuffer());
+        fs.writeFileSync(from, p.picture.url);
+        fs.rmSync(file(`images/webp/${id}.webp`), { force: true });
+        delete p.picture.ok; delete p.picture.issues;   // a new picture needs a new look
+      }
+      ({ width: p.picture.width, height: p.picture.height } = await sharp(original).metadata());
+      if (!fs.existsSync(file(`images/webp/${id}.webp`))) fs.copyFileSync(original, path.join(fresh, `${id}.png`));
+    } catch (e) { console.error(`${p.name}: ${e.message}`); }
+  }
+  if (fs.readdirSync(fresh).length) execFileSync("python3", [new URL("../normalize-bottles.py", import.meta.url).pathname, fresh, file("images/webp")], { stdio: ["ignore", "ignore", "inherit"] });
+  fs.rmSync(fresh, { recursive: true });
+  fs.writeFileSync(file("profiles.json"), JSON.stringify(list, null, 1));
+  console.log(`${list.filter((p) => fs.existsSync(file(`images/webp/${slugOf(p)}.webp`))).length} of ${list.length} bottles ready in ${file("images/webp")}`);
+}
+
+function checked() {
+  const list = load("profiles.json"), here = fs.existsSync(file("on-site.json")) ? new Set(load("on-site.json").map((p) => p.slug)) : null;
+  const ids = list.map(slugOf);
+  return list.map((p, i) => {
+    const result = checkProfile(p, pageOf);
+    if (ids.indexOf(ids[i]) !== i) result.blocks.push("another profile has the same address");
+    for (const f of [p.sold, p.concentration, p.year, p.gender, ...(p.perfumers ?? []), ...(p.notes ?? [])]) if (f?.url && !mayRead(sourceOf(new URL(f.url).host) ?? { access: "closed" })) result.blocks.push(`${f.url}: not a source we may use`);
+    if (p.picture?.url && !fs.existsSync(file(`images/webp/${ids[i]}.webp`))) result.blocks.push("picture: no cut-out");
+    return { p, slug: ids[i], ...result, onSite: here ? here.has(ids[i]) : null, fame: fameOf(p.estimates?.fame) };
+  });
+}
+
+function review() {
+  const all = checked();
+  fs.writeFileSync(file("review.html"), reviewPage(brand, all));
+  for (const r of all) console.log(`${r.blocks.length ? "HELD " : "READY"} ${r.slug}${r.onSite ? " (already on the site)" : ""}${[...r.blocks.map((b) => `\n      needs: ${b}`), ...r.look.map((l) => `\n      look:  ${l}`)].join("")}`);
+  console.log(`\n${all.filter((r) => !r.blocks.length).length} ready, ${all.filter((r) => r.blocks.length).length} held back. Open ${path.resolve(file("review.html"))}`);
+  if (all.some((r) => r.onSite === null)) console.log("Not compared with the site yet: run on-site first.");
+}
+
+function finish() {
+  const all = checked(), wanted = rest[0] === "all" ? null : rest[0]?.split(",").map((s) => s.trim());
+  if (!rest[0]) throw new Error("say which perfumes were approved: their slugs, or all");
+  if (all.some((r) => r.onSite === null)) throw new Error("run on-site first, so nothing already on the site is replaced by accident");
+  for (const s of wanted ?? []) if (!all.some((r) => r.slug === s)) throw new Error(`no profile ${s}`);
+  // One already on the site is only replaced when it's named, never by "all".
+  const chosen = all.filter((r) => (wanted ? wanted.includes(r.slug) : !r.onSite && !r.blocks.length));
+  const held = chosen.filter((r) => r.blocks.length);
+  if (held.length) throw new Error(`not ready: ${held.map((r) => `${r.slug} (${r.blocks.join("; ")})`).join(", ")}`);
+  if (!chosen.length) throw new Error("no new perfume is ready");
+  fs.writeFileSync(file("catalogue.json"), JSON.stringify(chosen.map((r) => toRecord(r.p)), null, 1));
+  console.log(`${chosen.length} perfumes in ${file("catalogue.json")}${chosen.some((r) => r.onSite) ? `, replacing ${chosen.filter((r) => r.onSite).length} on the site` : ""}. To put them on the site, run in your own terminal:\n`);
+  console.log(`SUPABASE_URL=... SUPABASE_SERVICE_ROLE_KEY=... bun scripts/load-catalogue.mjs ${file("catalogue.json")} ${dir}`);
+}

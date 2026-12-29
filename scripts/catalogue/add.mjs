@@ -7,7 +7,7 @@ const FAMILY_WORDS = { amber: "Oriental", chypre: "Chypre", leather: "Leathery",
 const words = Object.keys(accordMap.map);
 // Several words can mean one accord ("Earthy" and "Woody"); these are the plainest.
 const PLAIN = ["Woody", "Green", "Gourmand", "Smoky", "Herbal"];
-const wordFor = (family) => [...PLAIN, ...words].find((w) => accordMap.map[w] === family);
+export const wordFor = (family) => [...PLAIN, ...words].find((w) => accordMap.map[w] === family);
 
 /** Accords in the export's words: the scent family the brand states, then what its key notes smell of. */
 export function accordsOf(family, notes) {
