@@ -26,7 +26,7 @@ ${blocks.length ? `<ul class="blocks">${blocks.map((b) => `<li>${esc(b)}</li>`).
 export const reviewPage = (brand, all) => `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
 <title>${esc(brand)}: check before it goes live</title>
 <style>
-body{font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:70rem;padding:0 1rem;color:#222;background:#f6f4f0}
+body{color-scheme:light;font:15px/1.5 system-ui,sans-serif;margin:2rem auto;max-width:70rem;padding:0 1rem;color:#222;background:#f6f4f0}
 main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(32rem,100%),1fr));gap:1rem}
 article{display:grid;grid-template-columns:10rem 1fr;gap:1rem;background:#fff;border-radius:10px;padding:1rem;border-top:4px solid #3a7d44}
 article.held{border-color:#b3471d}img{width:100%;background:#f0ece4;border-radius:6px}h2{margin:0;font-size:1.2rem}

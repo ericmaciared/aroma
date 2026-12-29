@@ -1,7 +1,7 @@
 // The steps behind /add-brand (.claude/skills/add-brand/SKILL.md). Claude does the reading and judging; this does the
 // parts that must be exact: which pages may be read, whether a fact is really on its page, pictures, and the file to load.
 // It never writes to the database. Everything for a brand is in catalogue/<brand>/, which git ignores.
-//   bun scripts/catalogue/brand.mjs check    <brand> [https://site]    may we read it? robots.txt and what its terms say
+//   bun scripts/catalogue/brand.mjs check    <brand> [https://site] [terms url...]   may we read it? robots.txt and what its terms say
 //   bun scripts/catalogue/brand.mjs on-site  <brand>                   perfumes of this house the site already has
 //   bun scripts/catalogue/brand.mjs links    <brand> <url> [pattern]   the links on a page or in a sitemap
 //   bun scripts/catalogue/brand.mjs read     <brand> <url...> [--browser]   facts, words and pictures of pages
@@ -55,11 +55,13 @@ async function check() {
   const ai = robots.split(/\n(?=\s*user-agent)/i).filter((g) => /user-agent:\s*(claude|anthropic)/i.test(g) && /^\s*disallow:\s*\/\s*$/im.test(g));
   if (ai.length) throw new Refused(`${host} turns AI assistants away in robots.txt`);
   const home = await get(`${origin}/`);
-  const legal = [...new Set([...home.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => decode(m[1])).filter((u) => /terms|legal|condition|mention|cgu|cgv|notice/i.test(u)).map((u) => new URL(u, origin).href))].filter((u) => new URL(u).host === host).slice(0, 6);
-  console.log(`robots.txt: the home page may be read\nTerms pages found: ${legal.length || "none, so look for them yourself"}`);
+  const legal = [...new Set([...rest.slice(1), ...[...home.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => decode(m[1])).filter((u) => /terms|legal|condition|mention|cgu|cgv|notice/i.test(u)).map((u) => new URL(u, origin).href)])].filter((u) => new URL(u).host === host).slice(0, 6);
+  console.log(`robots.txt: the home page may be read\nTerms pages found: ${legal.length || "none, so search for them and give their address after the site"}`);
   for (const url of legal) {
-    const words = text(((await get(url).catch((e) => { console.log(`${url}: ${e.message}`); return ""; })) ?? "").replace(/<(script|style)[\s\S]*?<\/\1>/g, " "));
-    const about = words.split(/(?<=[.;])\s+/).filter((s) => /robot|scrap|crawl|spider|automat|data.?min|extract|harvest|artificial|machine learning|non.?commercial|personal use|reproduc|usage privé|copie/i.test(s));
+    const html = (await get(url).catch((e) => { console.log(`${url}: ${e.message}`); return ""; })) ?? "";
+    // Some sites keep their terms in the page's scripts, so those are searched too.
+    const words = text(html.replace(/\\+u003c/gi, "<").replace(/\\+u003e/gi, ">").replace(/\\+[nr]/g, " ").replace(/<style[\s\S]*?<\/style>/g, " "));
+    const about = [...new Set(words.split(/(?<=[.;])\s+/))].filter((s) => s.length < 700 && !/[{}]|\\"/.test(s) && /robot|scrap|crawl|spider|automat|data.?min|extract|harvest|artificial|machine learning|non.?commercial|personal use|intellectual property|forbidden|reproduc|usage privé|copie/i.test(s));
     console.log(`\n${url} (${words.length} characters)\n${about.map((s) => `  - ${s.slice(0, 500)}`).join("\n") || "  nothing about automated reading or copying"}`);
   }
   console.log(`\nDecide with guidelines.md, then add ${brand} to scripts/catalogue/sources.mjs as open, personal or closed.`);
@@ -104,7 +106,8 @@ async function read() {
       const data = [...html.matchAll(/<script[^>]*ld\+json[^>]*>([\s\S]*?)<\/script>/g)].flatMap((m) => products(m[1]));
       const start = html.search(/<h1[\s>]/), body = (start < 0 ? html : html.slice(start)).replace(/<(script|style|svg|noscript|header|footer|nav)\b[\s\S]*?<\/\1>/g, " ");
       const shown = [...decode(html.replace(/\\\//g, "/")).matchAll(/(?:https?:)?\/\/[^\s"'<>\\),]+?\.(?:png|jpe?g|webp)(?:\?[^\s"'<>\\),]*)?/gi)].map((m) => m[0].replace(/^\/\//, "https://"));
-      const byFile = new Map(shown.map((u) => [new URL(u).pathname.split("/").at(-1).replace(/[_-]\d+x\d*(_crop_\w+)?(?=\.\w+$)/, ""), u]));
+      for (const d of data) shown.unshift(...[JSON.parse(d.length < 2500 ? d : "{}").image].flat().map((i) => i?.url ?? i).filter((u) => typeof u === "string" && u.startsWith("http")));
+      const byFile = new Map(shown.map((u) => [new URL(u).pathname.replace(/[_-]\d+x\d*(_crop_\w+)?(?=\.\w+$)/, ""), u]));
       console.log(`title: ${first(/<title[^>]*>([\s\S]*?)<\/title>/, html)}\ndescription: ${decode(html.match(/<meta[^>]*name="description"[^>]*content="([^"]*)"/)?.[1] ?? "")}`);
       for (const d of data) console.log(`data: ${d}`);
       console.log(`words: ${text(body).slice(0, 4000)}\npictures:\n${[...byFile.values()].slice(0, 25).map((u) => `  ${u}`).join("\n")}`);

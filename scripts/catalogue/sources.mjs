@@ -25,6 +25,7 @@ export const SOURCES = {
   "Hermès": { host: "www.hermes.com", access: "closed", why: "refused automated visitors when last tried (2026-12-19)" },
   "Jean Paul Gaultier": { host: "www.jeanpaulgaultier.com", hosts: ["api.jeanpaulgaultier.com"], access: "open", reader: "gaultier" },
   "Hiram Green": { host: "hiramgreen.com", access: "personal" },
+  "Rituals": { host: "www.rituals.com", access: "personal" },
   // Shops (shops.mjs).
   "Les Senteurs": { host: "www.lessenteurs.com", access: "open" },
   "Libertine": { host: "www.libertineparfumerie.com.au", access: "personal" },

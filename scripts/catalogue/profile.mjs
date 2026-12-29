@@ -92,8 +92,8 @@ export function checkProfile(p, pageOf) {
   const pic = p.picture;
   if (!pic?.url) blocks.push("no picture");
   else {
-    const page = pageOf(pic.page), file = decodeURIComponent(new URL(pic.url).pathname.split("/").at(-1));
-    if (!page || !decodeURIComponent(decode(page).replace(/%(?![\da-f]{2})/gi, "%25")).includes(file)) blocks.push("picture: not on the page it's said to come from");
+    const page = pageOf(pic.page), file = new URL(pic.url).pathname;
+    if (!page || !decode(page).replace(/\\+\//g, "/").includes(file)) blocks.push("picture: not on the page it's said to come from");
     if (pic.ok !== true) blocks.push(`picture: ${pic.issues?.join(", ") || "not checked yet"}`);
     if (!pic.height) blocks.push("picture: not downloaded yet");
     else if (pic.height < BAR.pictureHeight) blocks.push(`picture: only ${pic.width}x${pic.height}px`);
