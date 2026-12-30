@@ -1,6 +1,5 @@
 import type { NextConfig } from "next";
-
-const supabase = process.env.NEXT_PUBLIC_SUPABASE_URL;
+import bottleSizes from "./src/lib/catalog/bottle-sizes.json";
 
 const nextConfig: NextConfig = {
   cacheComponents: true,
@@ -10,8 +9,11 @@ const nextConfig: NextConfig = {
     return [{ source: "/notes/atlas", destination: "/notes", permanent: true }];
   },
   images: {
-    // Bottle cut-outs live in the public "bottles" storage bucket.
-    remotePatterns: supabase ? [new URL(`${supabase}/storage/v1/object/public/bottles/**`)] : [],
+    // Bottles come in ready-made sizes from the storage bucket, so Vercel never resizes a picture.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    imageSizes: bottleSizes.slice(0, -1),
+    deviceSizes: bottleSizes.slice(-1),
   },
 };
 

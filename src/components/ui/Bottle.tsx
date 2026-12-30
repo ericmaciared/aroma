@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useState, type ComponentProps } from "react";
+import { hasSizes } from "@/lib/image-loader";
 import { rememberedBottle } from "./FieldMemory";
 import styles from "./Bottle.module.css";
 
@@ -45,30 +46,44 @@ export function CardBottle({ src, className }: { src: string; className?: string
   return <img src={src} alt="" aria-hidden className={className} />;
 }
 
+/** A small bottle on its own, with no shape while it loads. Shows its full-size file when its ready-made size is missing. */
+export function PlainBottle({ src, alt, ...props }: Omit<ComponentProps<typeof Image>, "src"> & { src: string }) {
+  const [full, setFull] = useState(!hasSizes(src));
+  return (
+    <Image key={full ? "full" : "sized"} {...props} src={src} alt={alt} unoptimized={full}
+      ref={(img) => { if (img?.complete && !img.naturalWidth) setFull(true); }} onError={() => setFull(true)} />
+  );
+}
+
 type ImageProps = Omit<ComponentProps<typeof Image>, "src"> & { src: string | null; initial?: string; cardOf?: string };
 
 /**
  * A bottle cut-out on its colour field. A breathing bottle shape holds the spot until the image
  * has loaded, then the image fades in over it. With no image, or one that fails, it shows the
  * empty bottle instead. Cached images (already complete on mount) show at once. With `cardOf`, a perfume's
- * slug, the bottle from the card that was clicked holds the spot instead of the shape.
+ * slug, the bottle from the card that was clicked holds the spot instead of the shape. A bottle whose
+ * ready-made size is missing shows its full-size file.
  */
-export function BottleImage({ src, initial, cardOf, className, alt, ...props }: ImageProps) {
+export function BottleImage({ src, initial, cardOf, className, alt, unoptimized, ...props }: ImageProps) {
   const [state, setState] = useState<"loading" | "loaded" | "failed">(src ? "loading" : "failed");
+  const [full, setFull] = useState(unoptimized || !src || !hasSizes(src));
+  const failed = () => (full ? setState("failed") : setFull(true));
   const [card] = useState(() => (cardOf ? rememberedBottle(cardOf) : undefined));
   if (!src || state === "failed") return <BottleSilhouette variant="empty" initial={initial} />;
   return (
     <>
       {card ? state === "loading" && <CardBottle src={card} className={className} /> : <BottleSilhouette variant="ghost" done={state === "loaded"} />}
       <Image
+        key={full ? "full" : "sized"}
         {...props}
+        unoptimized={full}
         src={src}
         alt={alt}
-        ref={(img) => { if (img?.complete) setState(img.naturalWidth ? "loaded" : "failed"); }}
+        ref={(img) => { if (img?.complete) { if (img.naturalWidth) setState("loaded"); else failed(); } }}
         className={[className, card ? styles.swap : "fade-in"].filter(Boolean).join(" ")}
         data-loaded={state === "loaded" || undefined}
         onLoad={() => setState("loaded")}
-        onError={() => setState("failed")}
+        onError={failed}
       />
     </>
   );

@@ -12,10 +12,12 @@
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
 // project in <export-dir>/.uploaded-bottles.json; a bottle with no record yet counts as unchanged when
 // the bucket already holds a file of the same size. --all-images uploads every bottle again.
+// Every loaded bottle also gets its smaller sizes (catalogue/bottle-sizes.mjs), so the site never resizes a picture.
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { createClient } from "@supabase/supabase-js";
+import { syncSizes } from "./catalogue/bottle-sizes.mjs";
 import { ready } from "./catalogue/complete.mjs";
 import { marketStatus } from "./catalogue/market.mjs";
 import { assignSlugs, slug } from "./catalogue/slugs.mjs";
@@ -140,6 +142,9 @@ for (const part of chunks(changed, 8)) {
   saveManifest();
   if (uploaded % 96 === 0) console.log(`  ${uploaded} bottles uploaded`);
 }
+
+// The smaller sizes the pages use: any these houses' bottles lack, and new ones for the bottles that changed.
+await syncSizes(db.storage.from("bottles"), new Set(todo.map((t) => t.key.split("/")[0])), { bodies: new Map(todo.map((t) => [t.key, t.body])), log: console.log });
 
 const perfumeRows = perfumes.map((p) => {
   const r = p.ratings ?? {};

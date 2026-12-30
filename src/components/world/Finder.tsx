@@ -1,6 +1,7 @@
 "use client";
 import Image from "next/image";
 import { useEffect, useState, type CSSProperties } from "react";
+import { PlainBottle } from "@/components/ui";
 import { accordColor } from "@/design/tokens";
 import type { GlobeNote } from "@/lib/catalog";
 import styles from "./NoteGlobe.module.css";
@@ -53,12 +54,12 @@ export function Finder({ notes, onNote, onPerfume, busy = false, error = false, 
       onMouseDown={(e) => { e.preventDefault(); pick(h); }} onMouseEnter={() => setActive(i)}>
       {h.kind === "note" ? (
         <>
-          {h.note.art ? <Image src={h.note.art} alt="" width={28} height={28} className={styles.hitArt} /> : <span className={`${styles.hitArt} ${styles.dot}`} style={{ ["--tint" as string]: accordColor(h.note.accord) } as CSSProperties} aria-hidden>{h.note.name.charAt(0)}</span>}
+          {h.note.art ? <Image src={h.note.art} alt="" width={28} height={28} unoptimized className={styles.hitArt} /> : <span className={`${styles.hitArt} ${styles.dot}`} style={{ ["--tint" as string]: accordColor(h.note.accord) } as CSSProperties} aria-hidden>{h.note.name.charAt(0)}</span>}
           <span><strong>{h.note.name}</strong><span className="mute small"> · {h.note.places.length} {h.note.places.length === 1 ? "place" : "places"}</span></span>
         </>
       ) : (
         <>
-          {h.perfume.image ? <Image src={h.perfume.image} alt="" width={22} height={28} className={styles.hitBottle} /> : <span className={styles.noBottle} />}
+          {h.perfume.image ? <PlainBottle key={h.perfume.image} src={h.perfume.image} alt="" width={22} height={28} className={styles.hitBottle} /> : <span className={styles.noBottle} />}
           <span>{h.perfume.name}<span className="mute"> · {h.perfume.house}{h.perfume.concentration && `, ${h.perfume.concentration}`}</span></span>
         </>
       )}

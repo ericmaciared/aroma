@@ -8,6 +8,9 @@ import market from "./market.json";
 import { marketStatus } from "./market.mjs";
 import { brandPyramid, consolidate, estimate, likelyTier, materialOf, settle, usualTier } from "./notes.mjs";
 import { READERS } from "./official.mjs";
+import sharp from "sharp";
+import imageLoader from "../../src/lib/image-loader.ts";
+import { houseFolders, sizedKey, syncSizes, WIDTHS } from "./bottle-sizes.mjs";
 import { compare, markOf, toReview, whatChanged } from "./update.mjs";
 import { genderLean, houseLevel, popularity, seasons, strengths } from "./estimate.mjs";
 import { addTo, fromSite, onSiteAs } from "./existing.mjs";
@@ -489,5 +492,50 @@ describe("updating a brand", () => {
     expect([c.new.map((n) => n.scent), c.changed.map((x) => [x.name, x.moved]), c.gone, c.unread.map((x) => x.name)]).toEqual([["dusk"], [["Vale", true]], [], ["Hyde"]]);
     expect(whatChanged(memory, sortProducts([]), new Map([[hyde.sold.url, null], [vale.sold.url, page("Vale", "Rose")]])).gone.map((g) => g.name)).toEqual(["Hyde"]);
     expect(toReview([hyde, vale, profile("Dusk", "dusk-50ml-1000003", "Oud")], memory, c).map((p) => p.name)).toEqual(["Vale", "Dusk"]);
+  });
+});
+
+describe("bottle sizes", () => {
+  /** A stand-in for the storage bucket: path to { body, updated_at }. */
+  const bucketOf = (files) => {
+    let clock = Date.parse("2026-12-29T00:00:00Z");
+    return {
+      files,
+      async list(folder) {
+        const prefix = folder ? `${folder}/` : "", names = new Map();
+        for (const [k, f] of files) if (k.startsWith(prefix)) {
+          const [name, ...rest] = k.slice(prefix.length).split("/");
+          names.set(name, rest.length ? { name, id: null } : { name, id: k, updated_at: f.updated_at });
+        }
+        return { data: [...names.values()], error: null };
+      },
+      async download(k) { return { data: new Blob([files.get(k).body]), error: null }; },
+      async upload(k, body) { files.set(k, { body, updated_at: new Date(clock += 1000).toISOString() }); return { error: null }; },
+    };
+  };
+  const picture = () => sharp({ create: { width: 720, height: 900, channels: 4, background: { r: 200, g: 80, b: 60, alpha: 0.5 } } }).webp().toBuffer();
+
+  test("makes every missing size once, leaves the bottle alone, and redoes a replaced one", async () => {
+    const body = await picture();
+    const bucket = bucketOf(new Map([["creed/aventus.webp", { body, updated_at: "2026-12-01T00:00:00Z" }]]));
+    expect(await syncSizes(bucket, await houseFolders(bucket), { dryRun: true })).toBe(WIDTHS.length);
+    expect(bucket.files.size).toBe(1);
+    expect(await syncSizes(bucket, await houseFolders(bucket))).toBe(WIDTHS.length);
+    expect(bucket.files.get("creed/aventus.webp").body).toBe(body);
+    for (const w of WIDTHS) {
+      const meta = await sharp(bucket.files.get(sizedKey("creed/aventus.webp", w)).body).metadata();
+      expect([meta.format, meta.width, meta.hasAlpha]).toEqual(["webp", w, true]);
+    }
+    expect(await houseFolders(bucket)).toEqual(["creed"]);
+    expect(await syncSizes(bucket, ["creed"])).toBe(0);
+    bucket.files.get("creed/aventus.webp").updated_at = "2027-01-01T00:00:00Z";
+    expect(await syncSizes(bucket, ["creed"], { dryRun: true })).toBe(WIDTHS.length);
+  });
+
+  test("the site asks for the files the script makes", () => {
+    const at = "https://x.supabase.co/storage/v1/object/public/bottles/";
+    for (const w of WIDTHS) expect(imageLoader({ src: `${at}creed/aventus.webp`, width: w })).toBe(at + sizedKey("creed/aventus.webp", w));
+    expect(imageLoader({ src: `${at}creed/aventus.webp`, width: 2000 })).toBe(at + sizedKey("creed/aventus.webp", WIDTHS.at(-1)));
+    expect(imageLoader({ src: "/notes/rose.160.webp", width: 192 })).toBe("/notes/rose.160.webp");
   });
 });

@@ -35,7 +35,7 @@ function ChipArt({ src }: { src: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <span className={styles.artSlot} data-loaded={loaded || undefined}>
-      <Image src={src} alt="" width={40} height={40} className={`${styles.art} fade-in`} data-loaded={loaded || undefined}
+      <Image src={src} alt="" width={40} height={40} unoptimized className={`${styles.art} fade-in`} data-loaded={loaded || undefined}
         ref={(img) => { if (img?.complete && img.naturalWidth) setLoaded(true); }} onLoad={() => setLoaded(true)} />
     </span>
   );

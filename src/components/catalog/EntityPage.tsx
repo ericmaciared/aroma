@@ -120,7 +120,7 @@ function NoteHead({ entity: e }: { entity: Entity }) {
             {e.description ? <Prose text={e.description} className={styles.noteLead} /> : <p className={styles.noteLead}>In {e.total.toLocaleString("en")} {e.total === 1 ? "perfume" : "perfumes"}.</p>}
           </div>
           <div className={styles.noteArt}>
-            {e.art ? <Image src={e.art} alt="" width={512} height={512} priority /> : <span className={styles.initial} aria-hidden>{e.name.charAt(0)}</span>}
+            {e.art ? <Image src={e.art} alt="" width={512} height={512} unoptimized priority /> : <span className={styles.initial} aria-hidden>{e.name.charAt(0)}</span>}
           </div>
         </div>
       </ScentField>

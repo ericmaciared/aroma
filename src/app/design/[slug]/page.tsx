@@ -26,7 +26,7 @@ export default async function SamplePerfume({ params }: PageProps<"/design/[slug
     <main className={styles.page}>
       <ViewTransition name={`field-${p.seed}`} share="morph" default="none">
         <ScentField {...p} drift className={styles.field}>
-          <Image className={styles.bottle} src={p.image} alt={`${p.name} by ${p.house}`} width={720} height={900} priority sizes="(max-width: 800px) 90vw, 45vw" />
+          <Image className={styles.bottle} src={p.image} alt={`${p.name} by ${p.house}`} width={720} height={900} unoptimized priority sizes="(max-width: 800px) 90vw, 45vw" />
         </ScentField>
       </ViewTransition>
       <div className={`${styles.info} reveal`}>

@@ -129,7 +129,7 @@ export default function DesignPage() {
         <div className={styles.motion}>
           <ScentField {...SAMPLES[1]} drift className={styles.motionField}><span className="label">Drift: the field breathes</span></ScentField>
           <div className={`${styles.panel} ${styles.liftDemo} lift press`}><span className="label">Lift and press: hover, then hold</span></div>
-          <ScentField {...SAMPLES[6]} className={styles.motionField}><span className={`${styles.floatBottle} float`}><Image src={SAMPLES[6].image} alt="" width={720} height={900} /></span></ScentField>
+          <ScentField {...SAMPLES[6]} className={styles.motionField}><span className={`${styles.floatBottle} float`}><Image src={SAMPLES[6].image} alt="" width={720} height={900} unoptimized /></span></ScentField>
         </div>
       </div></section>
     </main>
