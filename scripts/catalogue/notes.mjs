@@ -15,6 +15,8 @@ const ORIGINS = new Set(("absolute extract essence resin oil orpur organic of fr
 const PHRASES = [[/\b(may rose|rose de mai|rosa centifolia|centifolia rose|rose centifolia)\b/, "mayrose rose"], [/\b(damascena rose|rose damascena|rosa damascena)\b/, "damask rose"], [/\b(cistus labdanum|labdanum cistus)\b/, "labdanum"],
   [/\bjasminum\b|\bjasmin\b/, "jasmine"], [/\blemon vervain\b|\bverbena\b/, "vervain"], [/\bimmortelle\b/, "everlasting flower"], [/\blentisk\b/, "mastic"], [/\banise\b/, "aniseed"], [/\bambro(xide|x)\b/, "ambroxan"], [/\blavandin\b|\btrue lavender\b/, "lavender"],
   [/\bcedarwood\b|\bcedar wood\b/, "cedar"], [/\b(incense|olibanum)\b/, "frankincense"], [/\boud wood\b|\bagarwood\b/, "oud"], [/\borris\b/, "iris"], [/\bmandarin( orange)?\b|\btangerine\b/, "mandarin"], [/\bmusks\b/, "musk"], [/\bmarine\b/, "sea"], [/\bcashmere woods\b/, "cashmere wood"], [/\bkaro karounde flower\b/, "karo karounde"], [/\b(smoky )?lapsang souchong( tea)?\b/, "lapsang souchong"], [/\bambery woods\b/, "amberwood"]];
+/** Whether a name says where the material grew or how it was extracted: "Calabrian bergamot". */
+export const saysOrigin = (name) => plain(name).split(" ").some((w) => ORIGINS.has(w));
 /** The material a name stands for: "Brazilian tonka bean" and "Venezuelan tonka bean" are both "bean tonka". */
 export function materialOf(name) {
   const words = PHRASES.reduce((n, [rx, to]) => n.replace(rx, to), plain(name)).split(" ");

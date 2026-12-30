@@ -35,6 +35,8 @@ export const SOURCES = {
   "Nose": { host: "noseparis.com", access: "closed", why: "terms ask for written permission to extract content" },
   // A perfume reference site (reference.mjs). It allows reuse with a visible credit and a link to the page, and no commercial use without consent.
   "Osmetheca": { host: "osmetheca.be", access: "personal", credit: true },
+  // A decant shop. Its site is closed to us, but it publishes its perfume facts as a file under CC BY 4.0, which scento.mjs reads.
+  "Scento": { host: "www.scento.com", access: "closed", why: "terms ban crawling and rebuilding its catalogue; use its open dataset (scento.mjs)", credit: true },
   // Community sites. Fragrantica only ever comes in as a file (--import), never by reading its pages.
   "parfumo": { host: "www.parfumo.com", access: "personal" },
   "fragrantica": { host: "www.fragrantica.com", access: "closed", why: "terms ban scraping, datasets and competing products without a licence" },

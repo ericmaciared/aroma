@@ -21,6 +21,7 @@ import { addPictures } from "./pictures.mjs";
 import picks from "./pictures.json";
 import { candidates, pyramid, SHOPS } from "./shops.mjs";
 import { applyReference, notesIn, parsePerfume, reinforce, vocabularyOf } from "./reference.mjs";
+import { addScento } from "./scento.mjs";
 import { assignSlugs } from "./slugs.mjs";
 import { cleanPerfumers, concentrationOf, noteNames, sameNote } from "./standardize.mjs";
 
@@ -268,6 +269,28 @@ describe("Osmetheca", () => {
   test("a perfumer keeps the spelling we have", () => {
     const { added } = applyReference([perfume({ perfumers: ["Pierre Négrin"] })], [{ ...record, name: "Other" }], (n) => n);
     expect(added[0].perfumers).toEqual(["Pierre Négrin"]);
+  });
+});
+
+describe("Scento's dataset", () => {
+  const row = (over) => ({ name: "Flora", house: "Gucci", year: null, perfumers: [], concentration: "eau-de-parfum", top_notes: ["Mandarin"], heart_notes: ["Rose"], base_notes: ["Vanilla", "Musk"], notes: ["Mandarin", "Rose", "Vanilla", "Musk"], url: "https://www.scento.com/perfumes/flora", ...over });
+  const ours = perfume({ slug: "creed-aventus", notes: { top: ["Mandarin orange"], heart: ["Rose"], base: ["Musk"], unstructured: [] } });
+
+  test("a new perfume is credited, uses our note names, and is held back until it has a photo", () => {
+    const { added } = addScento([ours], [row()]);
+    expect(added[0]).toMatchObject({ slug: "gucci-flora-eau-de-parfum", credit_url: "https://www.scento.com/perfumes/flora", concentration: "Eau de Parfum", notes: { top: ["Mandarin orange"], heart: ["Rose"], base: ["Vanilla", "Musk"] } });
+    expect(added[0].accords.length).toBe(added[0].accord_strengths.length);
+    expect(missing(added[0])).toEqual(["picture", "proof it's still sold"]);
+    expect(missing({ ...added[0], image: { origin: "brand_site", webp_720x900: "x.webp" } })).toEqual([]);
+  });
+  test("what we have never changes, and a likely double is left out", () => {
+    const libre = perfume({ slug: "ysl-libre", house: "Yves Saint Laurent", name: "Libre", concentration: "Eau de Parfum Intense" });
+    const { perfumes, added, matched, ambiguous } = addScento([ours, libre], [row({ house: "Creed", name: "Aventus", concentration: "" }), row({ house: "Yves Saint Laurent", name: "Libre Intense" })]);
+    expect([perfumes, added.length, matched.length, ambiguous.length]).toEqual([[ours, libre], 0, 1, 1]);
+  });
+  test("no pyramid: an estimate that says so", () => {
+    const { added } = addScento([ours], [row({ top_notes: [], heart_notes: [], base_notes: [] })]);
+    expect(added[0].notes_estimated).toBe(true);
   });
 });
 

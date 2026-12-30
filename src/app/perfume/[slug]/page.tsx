@@ -145,12 +145,22 @@ function summary(p: Perfume) {
 }
 
 /** Reference sites that let us use their facts if we name them and link to the page. */
-const CREDITED: Record<string, string> = { "osmetheca.be": "Osmetheca" };
+const CREDITED: Record<string, { name: string; licence?: { name: string; url: string } }> = {
+  "osmetheca.be": { name: "Osmetheca" },
+  // Its licence also asks us to link to it and to say that we changed something.
+  "www.scento.com": { name: "Scento", licence: { name: "CC BY 4.0", url: "https://creativecommons.org/licenses/by/4.0/" } },
+};
 
 function Credit({ url }: { url: string | null }) {
-  const name = url && CREDITED[new URL(url).host];
-  if (!name) return null;
-  return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
+  const source = url && CREDITED[new URL(url).host];
+  if (!source) return null;
+  const { name, licence } = source;
+  return (
+    <p className="small mute">
+      Some details from <a href={url} rel="noopener" target="_blank">{name}</a>
+      {licence && <>, adapted under <a href={licence.url} rel="noopener license" target="_blank">{licence.name}</a></>}
+    </p>
+  );
 }
 
 function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boolean }) {

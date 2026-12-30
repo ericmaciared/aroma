@@ -30,8 +30,10 @@ if (!catalogPath || !exportDir) throw new Error("usage: bun scripts/load-catalog
 
 const accordMap = JSON.parse(fs.readFileSync("src/lib/catalog/accord-map.json", "utf8"));
 
-// Big fashion and beauty houses are "designer"; the rest of the first brand list is niche.
-const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-laurent", "giorgio-armani", "hermes", "jean-paul-gaultier"]);
+// Big fashion and beauty houses are "designer"; the rest are niche.
+const DESIGNER = new Set(["chanel", "dior", "guerlain", "tom-ford", "yves-saint-laurent", "giorgio-armani", "hermes", "jean-paul-gaultier",
+  // Houses that came with Scento's dataset, by the type it gives them.
+  "abercrombie-and-fitch", "ariana-grande", "azzaro", "balmain", "bentley", "beyonce", "billie-eilish", "boucheron", "burberry", "bvlgari", "cacharel", "calvin-klein", "carolina-herrera", "cartier", "chloe", "clinique", "coach", "davidoff", "dolce-and-gabbana", "dsquared2", "elie-saab", "elizabeth-arden", "estee-lauder", "etro", "givenchy", "gucci", "guess", "hollister", "hugo-boss", "issey-miyake", "jaguar", "jimmy-choo", "jennifer-lopez", "joop", "juicy-couture", "kayali", "kenneth-cole", "kenzo", "lacoste", "lancome", "loewe", "marc-jacobs", "mercedes-benz", "michael-kors", "miu-miu", "montblanc", "moschino", "mugler", "narciso-rodriguez", "nautica", "nina-ricci", "prada", "rabanne", "ralph-lauren", "rihanna", "roberto-cavalli", "salvatore-ferragamo", "sisley", "sol-de-janeiro", "taylor-swift", "tommy-hilfiger", "trussardi", "valentino", "van-cleef-and-arpels", "versace", "zadig-and-voltaire"]);
 
 const all = JSON.parse(fs.readFileSync(catalogPath, "utf8"));
 const known = all.filter((p) => p.product_kind !== "ancillary" && p.name && p.house);
