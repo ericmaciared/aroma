@@ -66,7 +66,10 @@ async function check() {
   const ai = robots.split(/\n(?=\s*user-agent)/i).filter((g) => /user-agent:\s*(claude|anthropic)/i.test(g) && /^\s*disallow:\s*\/\s*$/im.test(g));
   if (ai.length) throw new Refused(`${host} turns AI assistants away in robots.txt`);
   const home = await get(`${origin}/`);
-  const legal = [...new Set([...rest.slice(1), ...[...home.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => decode(m[1])).filter((u) => /terms|legal|condition|mention|cgu|cgv|notice/i.test(u)).map((u) => new URL(u, origin).href)])].filter((u) => new URL(u).host === host).slice(0, 6);
+  const legal = [...new Set([...rest.slice(1),
+    // Shopify shops keep their terms here, even when the page they link to draws its own with scripts.
+    ...(/cdn\.shopify\.com|\/cdn\/shop\//.test(home) ? [`${origin}/policies/terms-of-service`] : []),
+    ...[...home.matchAll(/href=["']([^"'#]+)["']/g)].map((m) => decode(m[1])).filter((u) => /terms|legal|condition(?!er)|mention|cgu|cgv|notice/i.test(u)).map((u) => new URL(u, origin).href)])].filter((u) => new URL(u).host === host).slice(0, 6);
   console.log(`robots.txt: the home page may be read\nTerms pages found: ${legal.length || "none, so search for them and give their address after the site"}`);
   for (const url of legal) {
     const html = (await get(url).catch((e) => { console.log(`${url}: ${e.message}`); return ""; })) ?? "";

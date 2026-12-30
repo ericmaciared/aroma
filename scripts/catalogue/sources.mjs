@@ -26,6 +26,7 @@ export const SOURCES = {
   "Jean Paul Gaultier": { host: "www.jeanpaulgaultier.com", hosts: ["api.jeanpaulgaultier.com"], access: "open", reader: "gaultier" },
   "Hiram Green": { host: "hiramgreen.com", access: "personal" },
   "Rituals": { host: "www.rituals.com", access: "personal" },
+  "Sol de Janeiro": { host: "soldejaneiro.com", access: "closed", why: "terms forbid crawling and scraping" },
   // Shops (shops.mjs).
   "Les Senteurs": { host: "www.lessenteurs.com", access: "open" },
   "Libertine": { host: "www.libertineparfumerie.com.au", access: "personal" },
