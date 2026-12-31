@@ -11,12 +11,12 @@ test("an origin, an extraction or a variety is the same ingredient", () => {
 });
 
 test("well-known synthetics and scents that differ keep their names", () => {
-  const same = ["Ambroxan", "Cashmeran", "ISO-E-Super", "Coumarin", "Aldehydes", "Sclarene", "White musk", "Pink pepper", "Violet leaf", "Indian cress", "Russian leather", "Bourbon", "Bulgarian rose honey", "Orange blossom"];
+  const same = ["Ambroxan", "Cashmeran", "ISO-E-Super", "Coumarin", "Aldehydes", "White musk", "Pink pepper", "Violet leaf", "Indian cress", "Russian leather", "Bourbon", "Bulgarian rose honey", "Orange blossom"];
   expect(same.map(named)).toEqual(same);
 });
 
 test("a rare synthetic goes by what it smells of, and says what it is", () => {
-  expect(["Habanolide®", "Ambrettolide", "Akigalawood", "Hedione", "Orcanox"].map(named)).toEqual(["Musk", "Musk", "Patchouli", "Jasmine", "Ambroxan"]);
+  expect(["Habanolide®", "Ambrettolide", "Akigalawood", "Hedione", "Orcanox", "Sclarene", "Cachalox"].map(named)).toEqual(["Musk", "Musk", "Patchouli", "Jasmine", "Ambroxan", "Metallic notes", "Ambergris"]);
   const [musk] = toIngredients([{ slug: "habanolide", name: "Habanolide" }, { slug: "musk", name: "Musk" }]);
   expect([musk.name, musk.variants.map((v) => v.name), syntheticAbout("habanolide")]).toEqual(["Musk", ["Habanolide"], "a synthetic musk"]);
   expect(syntheticAbout("musk")).toBe(null);

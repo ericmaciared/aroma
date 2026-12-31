@@ -43,7 +43,8 @@ refills or limited bottles of the same scent. One profile for each name and stre
 - One material, one note, once: split "Rose and jasmine", and join "Vetiver" with "Vetiver absolute".
 - Keep the origin in the name when the source gives it: "Sumatran benzoin". The site shows "Benzoin" and the full name on hover
   (`src/lib/catalog/ingredients.ts`). Add a new origin word there if it is missing.
-- Keep a synthetic's own name too: "Habanolide", not "Musk". The site does the grouping.
+- Keep a synthetic's own name too: "Habanolide", not "Musk". The site does the grouping. If `ingredients.ts`
+  doesn't know it, look up a published description of its smell and add it there.
 - Drop marketing words ("Pure elegance", "Mystery"). Drop families ("Resins", "Spices") once there are three real notes, unless
   dropping one would leave a tier empty.
 - Take the notes the brand lists. The long ingredients list (linalool, limonene) is for allergies, not notes.
