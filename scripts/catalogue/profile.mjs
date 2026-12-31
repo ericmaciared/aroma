@@ -31,7 +31,10 @@ export const slugOf = (p) => p.slug ?? slug(`${p.house} ${p.name} ${p.concentrat
 export function checkProfile(p, pageOf) {
   const blocks = [], look = (p.doubts ?? []).map((d) => `doubt: ${d}`);
   /** A fact must quote its page: `said` are the page's own words. */
+  const byHand = [];
   const proven = (what, fact) => {
+    // Collected by hand by the person who asked, so there's no page of ours to look at. It never claims one.
+    if (fact?.by_hand) return void (fact.said && !fact.url ? byHand.push(what) : blocks.push(`${what}: collected by hand, so it needs the file's words and no address`));
     const page = fact?.url && pageOf(fact.url);
     if (!fact?.url || !fact.said) return void blocks.push(`${what}: no source`);
     if (!page) return void blocks.push(`${what}: ${fact.url} was never read`);
@@ -90,6 +93,7 @@ export function checkProfile(p, pageOf) {
     else if (pic.height < BAR.pictureHeight) blocks.push(`picture: only ${pic.width}x${pic.height}px`);
     else if (pic.height < BAR.sharpHeight) look.push(`picture: ${pic.width}x${pic.height}px, smaller than we'd like`);
   }
+  if (byHand.length) look.push(`from the file collected by hand, not checked on a page: ${byHand.join(", ")}`);
   return { blocks, look };
 }
 

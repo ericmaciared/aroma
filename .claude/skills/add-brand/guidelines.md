@@ -26,6 +26,8 @@ The site has no place for gender lean, seasons and popularity yet. They stay in 
 - **Mark it `closed`** when its terms or robots.txt ban robots, scraping, data mining, automated access or AI tools, or when it
   answers with a refusal or a bot check. If you can't find or read its terms, ask the person before reading on.
 - **Never use Parfumo or Fragrantica:** both ban automated use. Don't fill a gap from memory or from search snippets either.
+- **Collected by hand.** When the person who asked sends a file they collected themselves and says to use it, its facts count. Write `"by_hand": true` and the
+  file's words in `said`, without a `url`. The brand's own page still wins, and ratings and votes still stay out.
 - **Facts only.** Don't copy descriptions. Buyers' reviews on a page are not a source, even for a note.
 - Using any fact from Osmetheca adds its credit and link to the perfume's page, which its terms ask for.
 
