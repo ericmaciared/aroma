@@ -1,0 +1,1944 @@
+{
+ "brand": "Matière Première",
+ "last_run": "2026-12-31",
+ "collections": [
+  "https://matiere-premiere.com/en/collections/eau-de-parfum",
+  "https://matiere-premiere.com/en/collections/extrait-de-parfum"
+ ],
+ "left_out": {
+  "cologne-cedrat-1": "body care",
+  "cologne-cedrat-2": "body care",
+  "copy": "discovery set",
+  "vanilla-powder-lait-hydratant-mains-et-corps": "body care",
+  "encens-suave-lait-hydratant-mains-et-corps": "body care",
+  "santal-austral-lait-hydratant-mains-et-corps": "body care",
+  "bois-debene": "the French address of a perfume that has a profile",
+  "vanilla-powder-extrait": "the French address of a perfume that has a profile",
+  "copie": "discovery set",
+  "neroli-oranger-1": "body care",
+  "ebony-wood": "body care",
+  "neroli-oranger-2": "body care",
+  "ebony-wood-1": "body care",
+  "oman-frankincense": "candle",
+  "may-rose": "candle",
+  "saffron-kozani": "candle",
+  "santal-australia": "candle",
+  "tuberose-grasse": "candle",
+  "brume-cheveux-crystal-saffron": "hair mist",
+  "brume-cheveux-parisian-musc": "hair mist",
+  "brume-cheveux": "hair mist",
+  "brume-cheveux-falcon-leather": "hair mist",
+  "lait-hydratant-mains-et-corps-radical-rose": "body care",
+  "lait-hydratant-mains-et-corps-french-flower": "body care",
+  "lait-hydratant-mains-et-corps-crystal-saffron": "body care",
+  "lait-hydratant-mains-et-corps-parisian-musc": "body care",
+  "vanilla-powder-brume-cheveux": "hair mist",
+  "bois-debene-1": "body care",
+  "carte-cadeau-1": "gift card",
+  "encens-oman": "candle",
+  "rose-de-mai": "candle",
+  "tubereuse-grasse": "candle",
+  "falcon-leather-lait-hydratant": "body care"
+ },
+ "house": {
+  "shops": {
+   "list": [
+    "RUE DU BAC PARIS",
+    "SHANGHAI",
+    "LONDON",
+    "BERLIN"
+   ],
+   "url": "https://matiere-premiere.com/en/blogs/news"
+  }
+ },
+ "marks": {
+  "https://matiere-premiere.com/en/products/neroli-oranger": "e93535d2afda",
+  "https://matiere-premiere.com/en/products/parisian-musc": "e46c20ea6757",
+  "https://matiere-premiere.com/en/products/encens-suave": "3c17ef478eda",
+  "https://matiere-premiere.com/en/products/cologne-cedrat": "23aaee89c761",
+  "https://matiere-premiere.com/en/products/bois-ebene": "15586c353b01",
+  "https://matiere-premiere.com/en/products/santal-austral": "300be13f8d74",
+  "https://matiere-premiere.com/en/products/radical-rose-2": "c4d3072b5985",
+  "https://matiere-premiere.com/en/products/falcon-leather-2": "74a46b279365",
+  "https://matiere-premiere.com/en/products/french-flower-3": "a5c21dcdaa8b",
+  "https://matiere-premiere.com/en/products/crystal-saffron-2": "ede60ce3f6fc",
+  "https://matiere-premiere.com/en/products/vanilla-powder": "16b47e06f1e1",
+  "https://matiere-premiere.com/en/products/oud-seven": "ed2cc1630668",
+  "https://matiere-premiere.com/en/products/metal-lavender": "903e5bdd5337",
+  "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum": "485ba49e90d7",
+  "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum": "ab34c23bdbb7",
+  "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum": "18c66e45798a",
+  "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum": "c34bff1cbf8c",
+  "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum": "06e5369e4251",
+  "https://matiere-premiere.com/en/products/vanilla-powder-extract": "db02c5deb04a"
+ },
+ "profiles": [
+  {
+   "house": "Matière Première",
+   "name": "Neroli Oranger",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/neroli-oranger",
+    "said": "Neroli Oranger"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Tunisian neroli",
+     "tier": "top",
+     "said": "Neroli Oil",
+     "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+    },
+    {
+     "name": "Italian bergamot",
+     "tier": "top",
+     "said": "Bergamot Oil",
+     "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+    },
+    {
+     "name": "Tunisian orange blossom",
+     "tier": "heart",
+     "said": "Orange Flower Absolute",
+     "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "Floral Musks",
+     "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+    },
+    {
+     "name": "Comorian ylang-ylang",
+     "tier": "base",
+     "said": "Ylang-Ylang Oil",
+     "url": "https://matiere-premiere.com/en/products/neroli-oranger"
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Tunisian neroli",
+      "Tunisian orange blossom",
+      "Comorian ylang-ylang"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Musk"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Italian bergamot"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/neroli-oranger",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Neroli_Oranger_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The file has neroli from Tunisia and Lebanon. The brand names only Tunisia."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Parisian Musc",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/parisian-musc",
+    "said": "Parisian Musc"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/parisian-musc"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/parisian-musc"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Virginia cedar",
+     "tier": "top",
+     "said": "Cedar Oil",
+     "url": "https://matiere-premiere.com/en/products/parisian-musc"
+    },
+    {
+     "name": "Peruvian ambrette seed",
+     "tier": "heart",
+     "said": "Ambrette Seed",
+     "url": "https://matiere-premiere.com/en/products/parisian-musc"
+    },
+    {
+     "name": "Fig leaf",
+     "tier": "heart",
+     "said": "Fig Leaf",
+     "url": "https://matiere-premiere.com/en/products/parisian-musc"
+    },
+    {
+     "name": "Musk",
+     "tier": "base",
+     "said": "Musk",
+     "by_hand": true
+    },
+    {
+     "name": "Ambrettolide",
+     "tier": "base",
+     "said": "Ambrettolide",
+     "url": "https://matiere-premiere.com/en/products/parisian-musc"
+    },
+    {
+     "name": "Ambroxan",
+     "tier": "base",
+     "said": "Ambroxan",
+     "url": "https://matiere-premiere.com/en/products/parisian-musc"
+    }
+   ],
+   "accords": [
+    {
+     "family": "musky",
+     "because": [
+      "Peruvian ambrette seed",
+      "Musk",
+      "Ambrettolide",
+      "Ambroxan"
+     ]
+    },
+    {
+     "family": "green",
+     "because": [
+      "Fig leaf"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Virginia cedar"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/parisian-musc",
+    "url": "https://matiere-premiere.com/cdn/shop/files/PM_100ML_Packshot.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Encens Suave",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/encens-suave",
+    "said": "Encens Suave"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/encens-suave"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/encens-suave"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Venezuelan coffee",
+     "tier": "top",
+     "said": "Coffee Extraction",
+     "url": "https://matiere-premiere.com/en/products/encens-suave"
+    },
+    {
+     "name": "Omani frankincense",
+     "tier": "heart",
+     "said": "Incense Oil",
+     "url": "https://matiere-premiere.com/en/products/encens-suave"
+    },
+    {
+     "name": "Bourbon vanilla",
+     "tier": "heart",
+     "said": "Vanilla Absolute",
+     "url": "https://matiere-premiere.com/en/products/encens-suave"
+    },
+    {
+     "name": "Sumatran benzoin",
+     "tier": "base",
+     "said": "Benzoin Absolute",
+     "url": "https://matiere-premiere.com/en/products/encens-suave"
+    },
+    {
+     "name": "Andalusian labdanum",
+     "tier": "base",
+     "said": "Labdanum Absolute",
+     "url": "https://matiere-premiere.com/en/products/encens-suave"
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Omani frankincense",
+      "Sumatran benzoin",
+      "Andalusian labdanum"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Venezuelan coffee",
+      "Bourbon vanilla"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/encens-suave",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Encens_Suave_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The file has incense from Oman and Somalia, and benzoin from Sumatra and Siam. The brand names Oman and Sumatra."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Cologne Cédrat",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/cologne-cedrat",
+    "said": "Cologne Cédrat"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Italian citron",
+     "tier": "top",
+     "said": "Citron Oil",
+     "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+    },
+    {
+     "name": "Italian bergamot",
+     "tier": "top",
+     "said": "Bergamot Oil",
+     "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+    },
+    {
+     "name": "Argentinian pink pepper",
+     "tier": "heart",
+     "said": "Pink Pepper Oil",
+     "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+    },
+    {
+     "name": "Madagascan black pepper",
+     "tier": "heart",
+     "said": "Black Pepper Oil",
+     "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+    },
+    {
+     "name": "Paraguayan maté",
+     "tier": "base",
+     "said": "Mate Absolute",
+     "url": "https://matiere-premiere.com/en/products/cologne-cedrat"
+    }
+   ],
+   "accords": [
+    {
+     "family": "spicy",
+     "because": [
+      "Argentinian pink pepper",
+      "Madagascan black pepper"
+     ]
+    },
+    {
+     "family": "citrus",
+     "because": [
+      "Italian citron",
+      "Italian bergamot"
+     ]
+    },
+    {
+     "family": "green",
+     "because": [
+      "Paraguayan maté"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/cologne-cedrat",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Cologne_Cedrat_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The file places citron in the heart by guess. It's a citrus, so it's on top here."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Bois d'Ébène",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/bois-ebene",
+    "said": "Bois d'Ébène"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/bois-ebene"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/bois-ebene"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Juniper berry",
+     "tier": "top",
+     "said": "Juniper Berry",
+     "url": "https://matiere-premiere.com/en/products/bois-ebene"
+    },
+    {
+     "name": "Brazilian cabreuva",
+     "tier": "heart",
+     "said": "Cabreuva Oil",
+     "url": "https://matiere-premiere.com/en/products/bois-ebene"
+    },
+    {
+     "name": "Paraguayan gaiac wood",
+     "tier": "heart",
+     "said": "Paraguayan Guaiac Wood",
+     "by_hand": true
+    },
+    {
+     "name": "Indonesian patchouli",
+     "tier": "base",
+     "said": "Patchouli Oil",
+     "url": "https://matiere-premiere.com/en/products/bois-ebene"
+    },
+    {
+     "name": "Indian cypriol",
+     "tier": "base",
+     "said": "Cypriol Oil",
+     "url": "https://matiere-premiere.com/en/products/bois-ebene"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Brazilian cabreuva",
+      "Paraguayan gaiac wood",
+      "Indonesian patchouli",
+      "Indian cypriol"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "Juniper berry"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/bois-ebene",
+    "url": "https://matiere-premiere.com/cdn/shop/files/1Bois_Ebene_EDP_100ml_Website1.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Santal Austral",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/santal-austral",
+    "said": "Santal Austral"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/santal-austral"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/santal-austral"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Florentine iris",
+     "tier": "top",
+     "said": "Iris Absolute",
+     "url": "https://matiere-premiere.com/en/products/santal-austral"
+    },
+    {
+     "name": "Australian sandalwood",
+     "tier": "heart",
+     "said": "Organic Sandalwood Oil",
+     "url": "https://matiere-premiere.com/en/products/santal-austral"
+    },
+    {
+     "name": "Almond milk",
+     "tier": "heart",
+     "said": "almond milk",
+     "url": "https://matiere-premiere.com/en/products/santal-austral"
+    },
+    {
+     "name": "Venezuelan tonka bean",
+     "tier": "base",
+     "said": "Tonka Bean Absolute",
+     "url": "https://matiere-premiere.com/en/products/santal-austral"
+    },
+    {
+     "name": "Sumatran benzoin",
+     "tier": "base",
+     "said": "Benzoin Absolute",
+     "url": "https://matiere-premiere.com/en/products/santal-austral"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Almond milk",
+      "Venezuelan tonka bean"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Sumatran benzoin"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Australian sandalwood"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Florentine iris"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/santal-austral",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Santal_Austral_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The file has benzoin from Sumatra and Siam. The brand names only Sumatra."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Radical Rose",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/radical-rose-2",
+    "said": "Radical Rose"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+   },
+   "year": {
+    "value": 2020,
+    "said": "2020",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "Saffron",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+    },
+    {
+     "name": "Jamaican pimento",
+     "tier": "top",
+     "said": "Pepper Berries Essence",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+    },
+    {
+     "name": "Grasse centifolia rose",
+     "tier": "heart",
+     "said": "Rose Centifolia Absolute",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+    },
+    {
+     "name": "Indonesian patchouli",
+     "tier": "base",
+     "said": "Patchouli Essence",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+    },
+    {
+     "name": "Andalusian labdanum",
+     "tier": "base",
+     "said": "Labdanum Absolute",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+    }
+   ],
+   "accords": [
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron",
+      "Jamaican pimento"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Indonesian patchouli"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Andalusian labdanum"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Grasse centifolia rose"
+     ]
+    }
+   ],
+   "says": {
+    "said": "floral, woody, spicy family",
+    "url": "https://matiere-premiere.com/en/products/radical-rose-2"
+   },
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/radical-rose-2",
+    "url": "https://matiere-premiere.com/cdn/shop/files/1Radical_Rose_EDP_100ml_Website1.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The page says pepper berries from Jamaica, which we read as pimento (allspice)."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Falcon Leather",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-2",
+    "said": "Falcon Leather"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+   },
+   "year": {
+    "value": 2019,
+    "said": "2019",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "Saffron",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+    },
+    {
+     "name": "Andalusian labdanum",
+     "tier": "top",
+     "said": "Ciste Labdanum",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+    },
+    {
+     "name": "Finnish birch tar",
+     "tier": "heart",
+     "said": "Birch Tar Oil",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+    },
+    {
+     "name": "Sumatran benzoin",
+     "tier": "base",
+     "said": "Benzoin Absolute",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Andalusian labdanum",
+      "Sumatran benzoin"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Finnish birch tar"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron"
+     ]
+    }
+   ],
+   "says": {
+    "said": "A leathery fragrance",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-2"
+   },
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/falcon-leather-2",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Falcon_Leather_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "The file says Siam benzoin, but the brand says Sumatra.",
+    "The file also lists oud, but neither its brand nor its Parfumo line does, and the brand makes oud the Extrait's special ingredient. So it's left out here."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "French Flower",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/french-flower-3",
+    "said": "French Flower"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/french-flower-3"
+   },
+   "year": {
+    "value": 2022,
+    "said": "2022",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/french-flower-3"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Green pear",
+     "tier": "top",
+     "said": "Green Pear",
+     "url": "https://matiere-premiere.com/en/products/french-flower-3"
+    },
+    {
+     "name": "Nigerian ginger",
+     "tier": "top",
+     "said": "Ginger",
+     "url": "https://matiere-premiere.com/en/products/french-flower-3"
+    },
+    {
+     "name": "Grasse tuberose",
+     "tier": "heart",
+     "said": "Tuberose",
+     "url": "https://matiere-premiere.com/en/products/french-flower-3"
+    },
+    {
+     "name": "Orange blossom",
+     "tier": "heart",
+     "said": "Orange Blossom",
+     "by_hand": true
+    },
+    {
+     "name": "Chinese tea",
+     "tier": "heart",
+     "said": "Chinese Tea Leaf Essence",
+     "url": "https://matiere-premiere.com/en/products/french-flower-3"
+    },
+    {
+     "name": "Ambroxan",
+     "tier": "base",
+     "said": "Ambroxan",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "white_floral",
+     "because": [
+      "Grasse tuberose",
+      "Orange blossom"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Ambroxan"
+     ]
+    },
+    {
+     "family": "green",
+     "because": [
+      "Chinese tea"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/french-flower-3",
+    "url": "https://matiere-premiere.com/cdn/shop/files/1French_Flower_EDP_100ml_Website1.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Crystal Saffron",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-2",
+    "said": "Crystal Saffron"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-2"
+   },
+   "year": {
+    "value": 2022,
+    "said": "2022",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-2"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Habanolide",
+     "tier": "top",
+     "said": "Habanolide®",
+     "by_hand": true
+    },
+    {
+     "name": "Greek saffron",
+     "tier": "heart",
+     "said": "Saffron Oil",
+     "url": "https://matiere-premiere.com/en/products/crystal-saffron-2"
+    },
+    {
+     "name": "Ambroxan",
+     "tier": "base",
+     "said": "Ambroxan",
+     "by_hand": true
+    },
+    {
+     "name": "Somali frankincense",
+     "tier": "base",
+     "said": "Somali Frankincense",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "musky",
+     "because": [
+      "Habanolide",
+      "Ambroxan"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Somali frankincense"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Greek saffron"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/crystal-saffron-2",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Eau_de_Parfum_Crystal_Saffron_Matiere_Premiere_100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Vanilla Powder",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder",
+    "said": "Vanilla Powder"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+   },
+   "year": {
+    "value": 2023,
+    "said": "2023",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Coconut",
+     "tier": "top",
+     "said": "Coconut powder dominates the top notes",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+    },
+    {
+     "name": "Heliotrope",
+     "tier": "top",
+     "said": "heliotrope",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+    },
+    {
+     "name": "Bourbon vanilla",
+     "tier": "heart",
+     "said": "At the heart of this eau de parfum lies Vanilla Absolute",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+    },
+    {
+     "name": "Ecuadorian palo santo",
+     "tier": "base",
+     "said": "Palo Santo Oil",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+    },
+    {
+     "name": "White musk",
+     "tier": "base",
+     "said": "White Musks",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Coconut",
+      "Bourbon vanilla"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Ecuadorian palo santo"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "White musk"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Heliotrope"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/vanilla-powder",
+    "url": "https://matiere-premiere.com/cdn/shop/files/1Vanilla_Powder_EDP_100ml_Website1.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1429,
+    "height": 1786
+   },
+   "doubts": [
+    "Left out \"Lactones\", and the second vanilla, coconut and musk."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Oud Seven",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/oud-seven",
+    "said": "Oud Seven"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/oud-seven"
+   },
+   "year": {
+    "value": 2021,
+    "said": "Created in 2021",
+    "url": "https://matiere-premiere.com/en/products/oud-seven"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/oud-seven"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "estimated",
+   "notes": [
+    {
+     "name": "Egyptian violet leaf",
+     "tier": "top",
+     "said": "Egyptian Violet Leaf Absolute",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Bangladeshi oud",
+     "tier": "heart",
+     "said": "Oud Assam",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Haitian vetiver",
+     "tier": "base",
+     "said": "Haitian Vetiver",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Indonesian patchouli",
+     "tier": "base",
+     "said": "Indonesian Patchouli",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Indian cypriol",
+     "tier": "base",
+     "said": "Indian Cypriol",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Balkan tobacco",
+     "tier": "base",
+     "said": "Balkan Tobacco Leaf Absolute",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Andalusian labdanum",
+     "tier": "base",
+     "said": "Andalusian Cistus Absolute",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    },
+    {
+     "name": "Amber",
+     "tier": "base",
+     "said": "Amber",
+     "url": "https://matiere-premiere.com/en/products/oud-seven"
+    }
+   ],
+   "accords": [
+    {
+     "family": "woody",
+     "because": [
+      "Haitian vetiver",
+      "Indonesian patchouli",
+      "Indian cypriol"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Andalusian labdanum",
+      "Amber"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Bangladeshi oud",
+      "Balkan tobacco"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/oud-seven",
+    "url": "https://matiere-premiere.com/cdn/shop/files/01_OUDSEVEN_EDP_100ml_BottlePackshot1_MATIEREPREMIERE_4x5-website.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1680,
+    "height": 2100
+   },
+   "doubts": [
+    "The file has no level for patchouli, cypriol, tobacco and cistus, so we placed them in the base."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Metal Lavender",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/metal-lavender",
+    "said": "Metal Lavender"
+   },
+   "concentration": {
+    "value": "Eau de Parfum",
+    "said": "Eau de Parfum",
+    "url": "https://matiere-premiere.com/en/products/metal-lavender"
+   },
+   "year": {
+    "value": 2026,
+    "said": "New creation Metal Lavender",
+    "url": "https://matiere-premiere.com/en/blogs/news"
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/metal-lavender"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "French lavender",
+     "tier": "top",
+     "said": "organic lavender",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    },
+    {
+     "name": "Musk",
+     "tier": "heart",
+     "said": "Musks",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    },
+    {
+     "name": "Cashmeran",
+     "tier": "base",
+     "said": "Cashmeran",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "accords": [
+    {
+     "family": "musky",
+     "because": [
+      "Musk",
+      "Cashmeran"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "French lavender"
+     ]
+    }
+   ],
+   "says": {
+    "said": "floral-musky scent profile",
+    "url": "https://matiere-premiere.com/en/products/metal-lavender"
+   },
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/metal-lavender",
+    "url": "https://matiere-premiere.com/cdn/shop/files/01_METALLAVENDER_EDP_100ml_Bottle_Packshot1_MATIEREPREMIERE_4x5_1bce8fd7-8040-4800-a06f-0fc283897f1b.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1680,
+    "height": 2100
+   },
+   "doubts": [
+    "Grasse lavandin and Provence lavender count as one note, so they're together as French lavender."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Falcon Leather",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum",
+    "said": "Falcon Leather"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum"
+   },
+   "year": {
+    "value": 2024,
+    "said": "2024",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "Saffron",
+     "by_hand": true
+    },
+    {
+     "name": "Finnish birch tar",
+     "tier": "heart",
+     "said": "Birch Tar",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum"
+    },
+    {
+     "name": "Bangladeshi oud",
+     "tier": "base",
+     "said": "Oud Assafi Oil",
+     "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum"
+    },
+    {
+     "name": "Andalusian labdanum",
+     "tier": "base",
+     "said": "Andalusian Labdanum",
+     "by_hand": true
+    },
+    {
+     "name": "Siam benzoin",
+     "tier": "base",
+     "said": "Siam Benzoin",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Andalusian labdanum",
+      "Siam benzoin"
+     ]
+    },
+    {
+     "family": "smoky_leather",
+     "because": [
+      "Finnish birch tar",
+      "Bangladeshi oud"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron"
+     ]
+    }
+   ],
+   "says": {
+    "said": "A leathery fragrance",
+    "url": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum"
+   },
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/falcon-leather-extrait-de-parfum",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Extrait_de_parfum_Falcon_Leather_Matiere_Premiere_100ML.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": [
+    "The file places oud in the heart by guess. It's in the base here."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Encens Suave",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum",
+    "said": "Encens Suave"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+   },
+   "year": {
+    "value": 2024,
+    "said": "2024",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Venezuelan coffee",
+     "tier": "top",
+     "said": "Coffee",
+     "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+    },
+    {
+     "name": "Omani frankincense",
+     "tier": "heart",
+     "said": "Incense Oil",
+     "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+    },
+    {
+     "name": "Bourbon vanilla",
+     "tier": "heart",
+     "said": "Vanilla",
+     "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+    },
+    {
+     "name": "Siam benzoin",
+     "tier": "base",
+     "said": "Siam Benzoin",
+     "by_hand": true
+    },
+    {
+     "name": "Spanish labdanum",
+     "tier": "base",
+     "said": "Spanish Labdanum",
+     "by_hand": true
+    },
+    {
+     "name": "Amber",
+     "tier": "base",
+     "said": "Amber",
+     "url": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum"
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Omani frankincense",
+      "Siam benzoin",
+      "Spanish labdanum",
+      "Amber"
+     ]
+    },
+    {
+     "family": "gourmand",
+     "because": [
+      "Venezuelan coffee",
+      "Bourbon vanilla"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/encens-suave-extrait-de-parfum",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Extrait_de_parfum_Encens_Suave_Matiere_Premiere_100ML.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": [
+    "The brand names incense from both Oman and Somalia. It's one note here, as the main one, Oman."
+   ]
+  },
+  {
+   "house": "Matière Première",
+   "name": "Crystal Saffron",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum",
+    "said": "Crystal Saffron"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum"
+   },
+   "year": {
+    "value": 2024,
+    "said": "2024",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Habanolide",
+     "tier": "top",
+     "said": "Habanolide®",
+     "by_hand": true
+    },
+    {
+     "name": "Greek saffron",
+     "tier": "heart",
+     "said": "Saffron Oil",
+     "url": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum"
+    },
+    {
+     "name": "Somali myrrh",
+     "tier": "base",
+     "said": "Myrrh Oil",
+     "url": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum"
+    },
+    {
+     "name": "Ambroxan",
+     "tier": "base",
+     "said": "Ambroxan",
+     "by_hand": true
+    },
+    {
+     "name": "Somali frankincense",
+     "tier": "base",
+     "said": "Somali Frankincense",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "amber",
+     "because": [
+      "Somali myrrh",
+      "Somali frankincense"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "Habanolide",
+      "Ambroxan"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Greek saffron"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/crystal-saffron-extrait-de-parfum",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Extrait_de_parfum_Crystal_Saffron_Matiere_Premiere_100ML.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Radical Rose",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum",
+    "said": "Radical Rose"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum"
+   },
+   "year": {
+    "value": 2024,
+    "said": "2024",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Saffron",
+     "tier": "top",
+     "said": "Saffron",
+     "by_hand": true
+    },
+    {
+     "name": "Pimento",
+     "tier": "top",
+     "said": "Pimento",
+     "by_hand": true
+    },
+    {
+     "name": "Grasse centifolia rose",
+     "tier": "heart",
+     "said": "Rose Centifolia Absolute",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum"
+    },
+    {
+     "name": "Croatian immortelle",
+     "tier": "heart",
+     "said": "Immortelle Absolute",
+     "url": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum"
+    },
+    {
+     "name": "Indonesian patchouli",
+     "tier": "base",
+     "said": "Indonesian Patchouli",
+     "by_hand": true
+    },
+    {
+     "name": "Spanish labdanum",
+     "tier": "base",
+     "said": "Spanish Labdanum",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "spicy",
+     "because": [
+      "Saffron",
+      "Pimento"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Indonesian patchouli"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Spanish labdanum"
+     ]
+    },
+    {
+     "family": "rose",
+     "because": [
+      "Grasse centifolia rose"
+     ]
+    },
+    {
+     "family": "aromatic",
+     "because": [
+      "Croatian immortelle"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/radical-rose-extrait-de-parfum",
+    "url": "https://matiere-premiere.com/cdn/shop/files/ExtraitdeparfumRadicalRoseMatierePremiere100ML.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Santal Austral",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum",
+    "said": "Santal Austral"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum"
+   },
+   "year": {
+    "value": 2024,
+    "said": "2024",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Florentine iris",
+     "tier": "top",
+     "said": "Florentine Iris",
+     "by_hand": true
+    },
+    {
+     "name": "Almond milk",
+     "tier": "top",
+     "said": "Almond Milk",
+     "by_hand": true
+    },
+    {
+     "name": "Australian sandalwood",
+     "tier": "heart",
+     "said": "Organic Sandalwood Oil",
+     "url": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum"
+    },
+    {
+     "name": "Nepalese black cardamom",
+     "tier": "base",
+     "said": "Black Cardamom Absolute",
+     "url": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum"
+    },
+    {
+     "name": "Venezuelan tonka bean",
+     "tier": "base",
+     "said": "Venezuelan Tonka Bean",
+     "by_hand": true
+    },
+    {
+     "name": "Siam benzoin",
+     "tier": "base",
+     "said": "Siam Benzoin",
+     "by_hand": true
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Almond milk",
+      "Venezuelan tonka bean"
+     ]
+    },
+    {
+     "family": "spicy",
+     "because": [
+      "Nepalese black cardamom"
+     ]
+    },
+    {
+     "family": "amber",
+     "because": [
+      "Siam benzoin"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Australian sandalwood"
+     ]
+    },
+    {
+     "family": "powdery",
+     "because": [
+      "Florentine iris"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/santal-austral-extrait-de-parfum",
+    "url": "https://matiere-premiere.com/cdn/shop/files/Extrait_de_parfum_Santal_Austral_Matiere_Premiere_100ML.jpg",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": []
+  },
+  {
+   "house": "Matière Première",
+   "name": "Vanilla Powder",
+   "sold": {
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder-extract",
+    "said": "Vanilla Powder"
+   },
+   "concentration": {
+    "value": "Extrait de Parfum",
+    "said": "Extrait de Parfum",
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder-extract"
+   },
+   "year": {
+    "value": 2025,
+    "said": "2025",
+    "by_hand": true
+   },
+   "gender": {
+    "value": "unisex",
+    "said": "gender neutral",
+    "url": "https://matiere-premiere.com/en/products/vanilla-powder-extract"
+   },
+   "perfumers": [
+    {
+     "value": "Aurélien Guichard",
+     "said": "Aurélien Guichard creates every fragrance himself",
+     "url": "https://matiere-premiere.com/en/products/metal-lavender"
+    }
+   ],
+   "pyramid": "stated",
+   "notes": [
+    {
+     "name": "Coconut",
+     "tier": "top",
+     "said": "Coconut Powder",
+     "by_hand": true
+    },
+    {
+     "name": "Bourbon vanilla",
+     "tier": "heart",
+     "said": "Vanilla Absolute",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder-extract"
+    },
+    {
+     "name": "Palo santo",
+     "tier": "base",
+     "said": "Palo Santo",
+     "by_hand": true
+    },
+    {
+     "name": "White musk",
+     "tier": "base",
+     "said": "White Musk",
+     "by_hand": true
+    },
+    {
+     "name": "Venezuelan tonka bean",
+     "tier": "base",
+     "said": "Tonka Bean Absolute",
+     "url": "https://matiere-premiere.com/en/products/vanilla-powder-extract"
+    }
+   ],
+   "accords": [
+    {
+     "family": "gourmand",
+     "because": [
+      "Coconut",
+      "Bourbon vanilla",
+      "Venezuelan tonka bean"
+     ]
+    },
+    {
+     "family": "woody",
+     "because": [
+      "Palo santo"
+     ]
+    },
+    {
+     "family": "musky",
+     "because": [
+      "White musk"
+     ]
+    }
+   ],
+   "picture": {
+    "page": "https://matiere-premiere.com/en/products/vanilla-powder-extract",
+    "url": "https://matiere-premiere.com/cdn/shop/files/ExtraitdeparfumVanillaPowderMatierePremiere100ML.webp",
+    "ok": true,
+    "issues": [],
+    "width": 1080,
+    "height": 1350
+   },
+   "doubts": [
+    "Left out \"White Powders\", which isn't a material."
+   ]
+  }
+ ]
+}
