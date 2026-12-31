@@ -47,6 +47,13 @@ export function originOf(slug: string): { note: string; places: Place[] } | null
   return pinned.length ? { note, places: pinned } : null;
 }
 
+/** Where an exact name such as "Sumatran benzoin" says it comes from, or null when it names no one place. */
+export function placeOf(slug: string): string | null {
+  const [, place] = (W.aliases[slug] ?? "").split("@");
+  const p = place && originOf(slug)?.places[0];
+  return p ? (p.name === p.country ? p.name : `${p.name}, ${p.country}`) : null;
+}
+
 const EARTH_KM = 6371;
 export const distanceKm = (a: [number, number], b: [number, number]) => Math.round(geoDistance(a, b) * EARTH_KM);
 
@@ -71,7 +78,8 @@ export function journeyOf(p: Perfume): Journey {
   const home = house.city && house.at ? { city: house.city, country: house.country ?? "", at: house.at } : PARIS;
   const legs: Leg[] = [], lab: string[] = [], seen = new Set<string>();
   for (const tier of ["top", "heart", "base", "general"] as const) {
-    for (const n of p.notes[tier]) {
+    // The exact names say where: "Sumatran benzoin" starts in Sumatra, not where benzoin usually comes from.
+    for (const n of p.notes[tier].flatMap((x) => (x.variants?.length ? x.variants.map((v) => ({ slug: v.slug, name: x.name })) : [x]))) {
       const o = originOf(n.slug);
       if (!o) { if (!lab.includes(n.name)) lab.push(n.name); continue; }
       const place = o.places[0];

@@ -1,5 +1,6 @@
 import { ACCORDS } from "@/design/tokens";
 import data from "./fixture.json";
+import { ingredientName, ingredientSlug, toIngredients } from "./ingredients";
 import { noteArt } from "./note-art";
 import { familyToKey, FEATURED, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { SHOWCASE, summarise, type EntityRow } from "./entity";
@@ -32,10 +33,8 @@ export function fixturePerfume(slug: string): Perfume | null {
   const p = data.perfumes.find((x) => x.slug === slug);
   if (!p) return null;
   const pn = data.perfume_notes.filter((n) => n.perfume_id === p.id).sort((a, b) => a.sort - b.sort);
-  const at = (pos: string) => pn.filter((n) => n.position === pos).map((n) => {
-    const note = notes.get(n.note_id)!;
-    return { slug: note.slug, name: note.name, family: note.family ? familyToKey(note.family as DbFamily) : null, art: noteArt(note.slug) };
-  });
+  const at = (pos: string) => toIngredients(pn.filter((n) => n.position === pos).map((n) => notes.get(n.note_id)!))
+    .map((n) => ({ slug: n.slug, name: n.name, family: n.family ? familyToKey(n.family as DbFamily) : null, art: noteArt(n.slug), variants: n.variants }));
   return {
     ...card(p),
     gender: p.gender as Perfume["gender"], tagline: p.tagline, description: p.description,
@@ -88,7 +87,8 @@ export const fixtureScents = (): ScentRow[] => data.perfumes.map((p, i) => ({
 
 const noteRef = (id: number) => {
   const n = notes.get(id)!;
-  return { slug: n.slug, name: n.name, family: n.family ? familyToKey(n.family as DbFamily) : null, art: noteArt(n.slug) };
+  const slug = ingredientSlug(n.slug);
+  return { slug, name: ingredientName(n.slug, n.name), family: n.family ? familyToKey(n.family as DbFamily) : null, art: noteArt(slug) };
 };
 type Row = Required<EntityRow> & { card: PerfumeCard };
 const rows: Row[] = data.perfumes.map((p, i) => ({
@@ -97,7 +97,9 @@ const rows: Row[] = data.perfumes.map((p, i) => ({
   perfumers: data.perfume_perfumers.filter((x) => x.perfume_id === p.id).map((x) => perfumers.get(x.perfumer_id)!).map(({ slug, name }) => ({ slug, name })),
 }));
 
-const TABLES = { house: data.houses, note: data.notes, perfumer: data.perfumers };
+/** One of each ingredient, whatever names the sample gives it. */
+const ingredients = [...new Map(data.notes.map((n) => [ingredientSlug(n.slug), { ...n, slug: ingredientSlug(n.slug), name: ingredientName(n.slug, n.name) }])).values()];
+const TABLES = { house: data.houses, note: ingredients, perfumer: data.perfumers };
 const matches = (kind: EntityKind, slug: string) => (r: Row) =>
   kind === "house" ? r.card.house.slug === slug
   : kind === "note" ? r.notes.some((n) => n.slug === slug)

@@ -1,0 +1,114 @@
+import art from "./note-art.json";
+import world from "./copy/note-world.json";
+
+/*
+ * Sources name the same ingredient in many ways: "Sumatran benzoin", "Siam benzoin", "Benzoin absolute". The catalogue keeps
+ * each name as its source gives it. The site shows one plain ingredient, "Benzoin", with one page, and the exact name on hover.
+ *
+ * Origins and extraction words come off by rule, but only when what is left is an ingredient we know, so "Indian cress" and
+ * "Russian leather" stay whole. The tables hold spellings, varieties of one plant and second names. Synthetics and scents that differ
+ * ("Pink pepper", "White musk", "Black cardamom") keep their own names.
+ */
+
+const ORIGINS = ("african alaska alaskan american andalusian argentinian atlas australian balkan bangladeshi bourbon brazilian bulgarian calabrian californian " +
+  "cambodian caribbean ceylon ceylonese chinese colombian comorian comoros corsican croatian ecuadorian egyptian english ethiopian finnish florentine french grasse greek " +
+  "guatemala guatemalan haitian himalayan honduran indian indonesian iranian isparta italian jamaican japanese java javanese kampot laotian lozere madagascan " +
+  "madagascar matale mayotte mediterranean mexican moroccan mysore namibian nepalese new-caledonian nigerian north-african oceanian omani organic papua-new-guinean " +
+  "paraguayan persian peruvian philippine provencal sao-tome siam siberian sicilian singapore somali somalian south-african spanish sri-lankan sumatran tahitian " +
+  "texas tonkin tunisian turk turkish tuscan ugandan venezuelan vietnam vietnamese virginia virginian yemenite zanzibar").split(" ");
+const PROCESS = "absolute co2 concrete essence extract oil orpur resinoid tears".split(" ");
+
+const table = (rows: Record<string, string>): Record<string, string> => Object.fromEntries(Object.entries(rows).flatMap(([slug, others]) => others.split(" ").map((o) => [o, slug])));
+
+/** Another way to write the same name. Hovering wouldn't tell anyone more, so these aren't kept as variants. */
+const SPELLINGS = table({
+  "absinthe": "absinth absinthe-wormwood",
+  "ambrette": "ambrette-seed",
+  "aniseed": "anise",
+  "black-tea": "black-tea-leaves",
+  "blackcurrant": "black-currant cassis",
+  "cashmere-wood": "cashmerwood",
+  "cedar": "cedarwood cedar-wood",
+  "clove": "clove-bud",
+  "cocoa": "cacao cocoa-bean",
+  "copaiba-balsam": "copaiba copaiba-balm",
+  "coriander": "coriander-seed",
+  "daffodil": "daffodils",
+  "elemi-resin": "elemi",
+  "fir-balsam": "fir-balm balsam-fir",
+  "frankincense": "frankincense-resin",
+  "gaiac-wood": "guaiac-wood",
+  "gurjun": "gurjun-balm gurjun-balsam",
+  "liquorice": "licorice",
+  "mandarin-orange": "mandarin",
+  "oak-wood": "oakwood",
+  "orange": "sweet-orange",
+  "passion-fruit": "passionfruit",
+  "pink-pepper": "pink-peppercorn",
+  "rose": "roses",
+  "tiare": "tiare-flower",
+  "tolu-balm": "tolu-balsam",
+  "vervain": "verbena",
+});
+/** Varieties, parts and second names, which hovering shows. */
+const VARIETIES = table({
+  "angelica": "angelica-root angelica-seed",
+  "cypriol": "nagarmotha",
+  "frankincense": "loban olibanum",
+  "iris": "iris-pallida iris-pallida-root iris-rhizome iris-tingitana",
+  "jasmine": "jasmine-sambac jasminum-auriculatum jasminum-grandiflorum",
+  "lavender": "true-lavender diva-lavender",
+  "liquorice": "liquorice-root",
+  "mastic": "lentisk",
+  "orris": "orris-butter orris-root",
+  "oud": "agarwood",
+  "pimento": "jamaican-pepper",
+  "rose": "centifolia-rose damascena-rose damask-rose gallic-rose may-rose rosa-centifolia rosa-damascena rose-centifolia rose-damascena rose-de-mai",
+  "tonka-bean": "roasted-tonka-bean roasted-venezuelan-tonka-bean",
+  "vanilla": "vanilla-orchid",
+});
+const ALIASES: Record<string, string> = { ...SPELLINGS, ...VARIETIES };
+
+const KNOWN = new Set([
+  ...Object.values(art), ...Object.keys(world.notes), ...Object.keys(ALIASES), ...Object.values(ALIASES),
+  ..."birch-tar black-cardamom cabreuva chocolate incense pepper pine pistachio poppy styrax".split(" "),
+]);
+
+/** Names that aren't just their slug with a capital. */
+const NAMES: Record<string, string> = { "elemi-resin": "Elemi", mate: "Maté", tiare: "Tiaré", "ylang-ylang": "Ylang-ylang" };
+
+/** The ingredient a note slug is: "sumatran-benzoin" is "benzoin". Its own slug when it is one already. */
+export function ingredientSlug(slug: string): string {
+  let s = ALIASES[slug] ?? slug;
+  for (let next = s; next; ) {
+    const origin = ORIGINS.find((o) => next.startsWith(`${o}-`)), process = PROCESS.find((p) => next.endsWith(`-${p}`));
+    next = origin ? next.slice(origin.length + 1) : process ? next.slice(0, -process.length - 1) : "";
+    if (next && KNOWN.has(next)) s = ALIASES[next] ?? next;
+  }
+  return s;
+}
+
+/** An ingredient's plain name; `name` is what the catalogue calls the note with this slug. */
+export function ingredientName(slug: string, name: string): string {
+  const base = ingredientSlug(slug), words = base.replace(/-/g, " ");
+  return NAMES[base] ?? (base === slug ? name : words.charAt(0).toUpperCase() + words.slice(1));
+}
+
+type Named = { slug: string; name: string };
+/** The exact names a source gives an ingredient, when they say more than its plain name. */
+export type Variant = Named;
+
+/**
+ * A perfume's notes as ingredients, in the same order. Two names for one ingredient in the same tier become one, which
+ * keeps both as `variants`.
+ */
+export function toIngredients<T extends Named & { position?: string }>(notes: T[]): (T & { variants: Variant[] })[] {
+  const out = new Map<string, T & { variants: Variant[] }>();
+  for (const n of notes) {
+    const slug = ingredientSlug(n.slug), name = ingredientName(n.slug, n.name), key = `${n.position ?? ""}/${slug}`;
+    const seen = out.get(key) ?? { ...n, slug, name, variants: [] };
+    if (n.slug !== slug && !(n.slug in SPELLINGS)) seen.variants.push({ slug: n.slug, name: n.name });
+    out.set(key, seen);
+  }
+  return [...out.values()];
+}

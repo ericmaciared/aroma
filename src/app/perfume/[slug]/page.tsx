@@ -7,7 +7,7 @@ import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
-import { entityHref, getPerfume, getRelated, listPerfumeSlugs, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { entityHref, getPerfume, getRelated, listPerfumeSlugs, placeOf, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AddToCollection } from "@/components/shelf";
 import { CountUsage } from "@/components/site";
@@ -153,6 +153,15 @@ function Credit({ url }: { url: string | null }) {
   return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
 }
 
+/** What hovering a note adds: the exact ingredient its source names, and where that comes from. */
+function exactly({ variants }: NoteRef) {
+  if (!variants?.length) return undefined;
+  return variants.map((v) => {
+    const place = placeOf(v.slug);
+    return <span key={v.slug}><b>{v.name}</b>{place && <> from {place}</>}</span>;
+  });
+}
+
 function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boolean }) {
   const tiers: [string, NoteRef[]][] = [["Top", notes.top], ["Heart", notes.heart], ["Base", notes.base], ["Notes", notes.general]];
   const shown = tiers.filter(([, list]) => list.length > 0);
@@ -164,7 +173,7 @@ function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boole
         {shown.map(([label, list]) => (
           <div key={label}>
             {(shown.length > 1 || label !== "Notes") && <dt className="label mute">{label}</dt>}
-            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)}>{n.name}</Chip>)}</dd>
+            <dd>{list.map((n) => <Chip key={n.slug} accord={n.family ?? undefined} art={n.art} href={entityHref("note", n.slug)} detail={exactly(n)}>{n.name}</Chip>)}</dd>
           </div>
         ))}
       </dl>

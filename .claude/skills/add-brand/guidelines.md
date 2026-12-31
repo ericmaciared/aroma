@@ -41,6 +41,8 @@ refills or limited bottles of the same scent. One profile for each name and stre
 - Names are plain English, singular where natural, first letter capital: "Grapefruit", not "Pamplemousse"; "Orange blossom",
   not "orange flower". Use the spelling already in `src/lib/catalog/note-art.json` when there is one.
 - One material, one note, once: split "Rose and jasmine", and join "Vetiver" with "Vetiver absolute".
+- Keep the origin in the name when the source gives it: "Sumatran benzoin". The site shows "Benzoin" and the full name on hover
+  (`src/lib/catalog/ingredients.ts`). Add a new origin word there if it is missing.
 - Drop marketing words ("Pure elegance", "Mystery"). Drop families ("Resins", "Spices") once there are three real notes, unless
   dropping one would leave a tier empty.
 - Take the notes the brand lists. The long ingredients list (linalool, limonene) is for allergies, not notes.

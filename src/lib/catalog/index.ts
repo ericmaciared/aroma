@@ -8,7 +8,7 @@ export * from "./types";
 export { noteArt } from "./note-art";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
-export { globeNotes, originOf, type GlobeNote, type Journey, type Leg } from "./world";
+export { globeNotes, originOf, placeOf, type GlobeNote, type Journey, type Leg } from "./world";
 import { journeyOf } from "./world";
 export type { Branch, Similar, Suggestion } from "./similar";
 import { similarity, type ScentRow, type Similar } from "./similar";

@@ -84,6 +84,8 @@ its rules are in `src/lib/catalog/similar.ts` and its page in `src/components/si
 
 1. Someone opens a perfume and sees everything about it: wear, accords, notes, perfumer, more from the house.
    Pressing a note opens the list of perfumes with that note.
+   Notes go by their plain ingredient ("Benzoin"), with one page each. The exact one ("Sumatran benzoin") shows on hover.
+   Synthetics keep their own names. The rules are in `src/lib/catalog/ingredients.ts`.
 2. They press "Find similar perfumes" and get one map. Their perfume stays in place, and labelled branches lead to a
    list that scrolls. Each branch says how its perfumes differ: "Sweeter", "More for the office", "A twist of rose".
 3. Opening one goes to its own perfume page, where they can look for similar perfumes again.
