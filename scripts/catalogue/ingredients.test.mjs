@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { ingredientName, ingredientSlug, toIngredients } from "../../src/lib/catalog/ingredients.ts";
+import { ingredientName, ingredientSlug, syntheticAbout, toIngredients } from "../../src/lib/catalog/ingredients.ts";
 import { placeOf } from "../../src/lib/catalog/world.ts";
 import { slug } from "./slugs.mjs";
 
@@ -10,9 +10,16 @@ test("an origin, an extraction or a variety is the same ingredient", () => {
     .toEqual(["Benzoin", "Benzoin", "Rose", "Rose", "Mimosa", "Sandalwood", "Maté", "Birch tar"]);
 });
 
-test("synthetics and scents that differ keep their names", () => {
-  const same = ["Ambroxan", "Habanolide", "Cashmeran", "White musk", "Pink pepper", "Violet leaf", "Indian cress", "Russian leather", "Bourbon", "Bulgarian rose honey", "Orange blossom"];
+test("well-known synthetics and scents that differ keep their names", () => {
+  const same = ["Ambroxan", "Cashmeran", "ISO-E-Super", "Coumarin", "Aldehydes", "Sclarene", "White musk", "Pink pepper", "Violet leaf", "Indian cress", "Russian leather", "Bourbon", "Bulgarian rose honey", "Orange blossom"];
   expect(same.map(named)).toEqual(same);
+});
+
+test("a rare synthetic goes by what it smells of, and says what it is", () => {
+  expect(["Habanolide®", "Ambrettolide", "Akigalawood", "Hedione", "Orcanox"].map(named)).toEqual(["Musk", "Musk", "Patchouli", "Jasmine", "Ambroxan"]);
+  const [musk] = toIngredients([{ slug: "habanolide", name: "Habanolide" }, { slug: "musk", name: "Musk" }]);
+  expect([musk.name, musk.variants.map((v) => v.name), syntheticAbout("habanolide")]).toEqual(["Musk", ["Habanolide"], "a synthetic musk"]);
+  expect(syntheticAbout("musk")).toBe(null);
 });
 
 test("an ingredient's own slug never moves again", () => {

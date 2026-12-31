@@ -6,8 +6,11 @@ import world from "./copy/note-world.json";
  * each name as its source gives it. The site shows one plain ingredient, "Benzoin", with one page, and the exact name on hover.
  *
  * Origins and extraction words come off by rule, but only when what is left is an ingredient we know, so "Indian cress" and
- * "Russian leather" stay whole. The tables hold spellings, varieties of one plant and second names. Synthetics and scents that differ
+ * "Russian leather" stay whole. The tables hold spellings, varieties of one plant and second names. Scents that differ
  * ("Pink pepper", "White musk", "Black cardamom") keep their own names.
+ *
+ * Rare synthetics go by what they smell of: "Habanolide" is Musk, and hovering says it is Habanolide. The few that people know by
+ * name and that smell like no one ingredient (Ambroxan, Cashmeran, Iso E Super) stay, and so does one we aren't sure about.
  */
 
 const ORIGINS = ("african alaska alaskan american andalusian argentinian atlas australian balkan bangladeshi bourbon brazilian bulgarian calabrian californian " +
@@ -67,7 +70,33 @@ const VARIETIES = table({
   "tonka-bean": "roasted-tonka-bean roasted-venezuelan-tonka-bean",
   "vanilla": "vanilla-orchid",
 });
-const ALIASES: Record<string, string> = { ...SPELLINGS, ...VARIETIES };
+/** Rare synthetics: the ingredient each smells of, then the words that follow its name on hover. */
+const SYNTHETICS: Record<string, [slug: string, about: string]> = Object.fromEntries(([
+  ["musk", "a synthetic musk", "ambrettolide cosmone ethylene-brassylate exaltolide galaxolide habanolide helvetolide muscenone romandolide velvione"],
+  ["ambroxan", "another name for this molecule", "ambrofix ambrox orcanox"],
+  ["ambroxan", "a close relative of Ambroxan", "cetalox"],
+  ["ambergris", "a synthetic ambergris", "grisalva"],
+  ["amberwood", "a synthetic woody amber", "amber-xtreme ambrocenide karanal norlimbanol operanide"],
+  ["woody-notes", "a synthetic wood", "georgywood"],
+  ["patchouli", "a spicy, woody material made from patchouli", "akigalawood"],
+  ["patchouli", "a clean, lab-made patchouli", "clearwood"],
+  ["sandalwood", "a synthetic sandalwood", "bacdanol dreamwood ebanol javanol polysantol"],
+  ["jasmine", "a synthetic with an airy jasmine scent", "hedione paradisone"],
+  ["marine-notes", "a synthetic that smells of sea air", "calone cascalone"],
+  ["peony", "a synthetic peony", "petalia"],
+  ["rose", "a molecule found in rose", "rose-oxide"],
+  ["iris", "a synthetic iris", "iris-aldehyde"],
+  ["heliotrope", "the molecule behind heliotrope's scent", "heliotropin"],
+  ["saffron", "a synthetic saffron", "safraleine"],
+  ["leather", "a synthetic leather", "isobutyl-quinoline isobutylquinoline"],
+  ["suede", "a synthetic suede", "suederal"],
+  ["oakmoss", "a synthetic oakmoss", "evernyl veramoss"],
+  ["vanilla", "a synthetic vanilla", "ethyl-vanillin ultravanil vanillin"],
+  ["caramel", "a synthetic that smells of candy floss", "ethyl-maltol"],
+  ["peach", "a synthetic peach", "peach-lactone"],
+] as [string, string, string][]).flatMap(([slug, about, names]) => names.split(" ").map((n): [string, [string, string]] => [n, [slug, about]])));
+
+const ALIASES: Record<string, string> = { ...SPELLINGS, ...VARIETIES, ...Object.fromEntries(Object.entries(SYNTHETICS).map(([n, [slug]]) => [n, slug])) };
 
 const KNOWN = new Set([
   ...Object.values(art), ...Object.keys(world.notes), ...Object.keys(ALIASES), ...Object.values(ALIASES),
@@ -93,6 +122,9 @@ export function ingredientName(slug: string, name: string): string {
   const base = ingredientSlug(slug), words = base.replace(/-/g, " ");
   return NAMES[base] ?? (base === slug ? name : words.charAt(0).toUpperCase() + words.slice(1));
 }
+
+/** What a rare synthetic is, in a few words that follow its name, or null for anything else. */
+export const syntheticAbout = (slug: string): string | null => SYNTHETICS[slug]?.[1] ?? null;
 
 type Named = { slug: string; name: string };
 /** The exact names a source gives an ingredient, when they say more than its plain name. */

@@ -6,6 +6,7 @@ import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
 export { noteArt } from "./note-art";
+export { syntheticAbout } from "./ingredients";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
 export { globeNotes, originOf, placeOf, type GlobeNote, type Journey, type Leg } from "./world";

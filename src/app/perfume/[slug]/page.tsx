@@ -7,7 +7,7 @@ import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
-import { entityHref, getPerfume, getRelated, listPerfumeSlugs, placeOf, searchHref, type NoteRef, type Perfume } from "@/lib/catalog";
+import { entityHref, getPerfume, getRelated, listPerfumeSlugs, placeOf, searchHref, syntheticAbout, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AddToCollection } from "@/components/shelf";
 import { CountUsage } from "@/components/site";
@@ -153,12 +153,12 @@ function Credit({ url }: { url: string | null }) {
   return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
 }
 
-/** What hovering a note adds: the exact ingredient its source names, and where that comes from. */
+/** What hovering a note adds: the exact ingredient its source names, and where that comes from or, for a synthetic, what it is. */
 function exactly({ variants }: NoteRef) {
   if (!variants?.length) return undefined;
   return variants.map((v) => {
-    const place = placeOf(v.slug);
-    return <span key={v.slug}><b>{v.name}</b>{place && <> from {place}</>}</span>;
+    const place = placeOf(v.slug), about = syntheticAbout(v.slug);
+    return <span key={v.slug}><b>{v.name}</b>{place && <> from {place}</>}{about && <>, {about}</>}</span>;
   });
 }
 
