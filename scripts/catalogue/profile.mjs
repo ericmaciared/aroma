@@ -97,7 +97,7 @@ export function checkProfile(p, pageOf) {
   return { blocks, look };
 }
 
-/** The profile as scripts/load-catalogue.mjs takes it. Seasons, gender lean and popularity stay in `estimates`: the site has no place for them yet. */
+/** The profile as scripts/load-catalogue.mjs takes it. Seasons, gender lean and popularity stay in `estimates`: the site works out its own, and shows no gender lean yet. */
 export function toRecord(p, context) {
   const { accords, ...estimates } = estimate(p, context);
   const notes = { top: [], heart: [], base: [], unstructured: [] };

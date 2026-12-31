@@ -146,11 +146,12 @@ averages from one other community. 8 in 10 fall between 7.2 and 8.3, so they har
 789 have none. They stay in the database, unshown and unused. How long a perfume lasts and carries is still shown, and
 the number of voters still sorts "Best known".
 
-## Popularity and price
+## Season, occasion, popularity and price
 
-Asked for by Eric on 31 December 2026: every perfume page shows **popularity and price as our own estimates**, and says so. Popularity is how
-widely worn a perfume is, from rare to everywhere, not how good it is. Price is a wide band for 100 ml, left out
-when we have no figure for the house. Neither uses grades or votes.
+Asked for by Eric on 31 December 2026: every perfume page shows **season, occasion, popularity and price as our own estimates**, below the notes, and says so.
+Season and occasion are worked out from the accords. Popularity is how
+widely worn a perfume is, from rare to everywhere, not how good it is. Price is one figure for 100 ml, rounded up to the next ten euros, left out
+when we have no figure for the house. None of them uses grades or votes.
 The figures and their sources are in `src/lib/catalog/house-facts.json`, and the rules in `.claude/skills/add-brand/guidelines.md`.
 "Best known" still sorts by the number of voters.
 

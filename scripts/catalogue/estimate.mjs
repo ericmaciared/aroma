@@ -2,7 +2,9 @@
 // The rules in words are in .claude/skills/add-brand/guidelines.md. Change both together.
 import { plain } from "./standardize.mjs";
 import { popularity } from "../../src/lib/catalog/popularity.mjs";
-// The site works out popularity too, so its rule is kept with the site's code.
+import { seasons } from "../../src/lib/catalog/wear.mjs";
+// The site works out popularity and seasons too, so their rules are kept with the site's code.
+export { seasons };
 export { charted, houseLevel, LEVELS, popularity } from "../../src/lib/catalog/popularity.mjs";
 
 // How much a note says about the whole perfume: a base note lasts longest.
@@ -36,18 +38,6 @@ export function strengths(p) {
     .map((a) => ({ family: a.family, because: a.because, strength: Math.max(20, Math.round((a.score / most) * 20) * 5) }));
 }
 export const strengthWord = (n) => (n >= 75 ? "strong" : n >= 45 ? "medium" : "light");
-
-// Points for spring, summer, autumn and winter.
-const SEASON = {
-  citrus: [2, 3, 0, 0], aquatic: [1, 3, 0, 0], green: [3, 2, 0, 0], white_floral: [3, 2, 0, 0], rose: [3, 1, 1, 0], fruity: [2, 2, 1, 0], aromatic: [2, 2, 1, 0], powdery: [2, 0, 2, 1], musky: [1, 1, 1, 1],
-  woody: [0, 0, 3, 2], spicy: [0, 0, 3, 3], gourmand: [0, 0, 2, 3], amber: [0, 0, 2, 3], smoky_leather: [0, 0, 2, 3],
-};
-/** One season, or two when the second has at least 65% of its points. */
-export function seasons(accords) {
-  const sum = ["spring", "summer", "autumn", "winter"].map((name, i) => ({ name, points: accords.reduce((t, a) => t + (SEASON[a.family]?.[i] ?? 0) * a.strength, 0) }));
-  const [one, two] = [...sum].sort((a, b) => b.points - a.points);
-  return sum.filter((s) => s === one || (s === two && two.points >= one.points * 0.65)).map((s) => s.name);
-}
 
 const WOMEN = new Set(["rose", "white_floral", "fruity", "powdery", "gourmand"]), MEN = new Set(["aromatic", "woody", "smoky_leather", "spicy"]);
 /** What the brand says wins. Otherwise two thirds of the accords must point one way. */

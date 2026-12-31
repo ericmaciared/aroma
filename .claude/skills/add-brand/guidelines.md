@@ -12,11 +12,11 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 | Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes; the script sets their strength |
 | Picture | Yes, at least 800px high (1,200px or more is better) | The brand's own page |
 | Strength, year, perfumer, who it's for | No. Left empty when nobody states it | A source, never a guess |
-| Gender lean, seasons, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
+| Gender lean, seasons, occasion, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
 | Rating, how much people like it, sillage, longevity | Always empty | Only our members' votes |
 
-The site has no place for gender lean and seasons yet. They stay in the brand's file and on the review page. Popularity and price show on
-the perfume page, worked out from `src/lib/catalog/house-facts.json`: **add a new brand there too**, or its pages show neither.
+The site has no place for gender lean yet. It stays in the brand's file and on the review page. Season, occasion, popularity and price show on
+the perfume page. The first two follow from the accords, the others from `src/lib/catalog/house-facts.json`: **add a new brand there too**, or its pages show no popularity or price.
 
 ## Sources
 
@@ -64,10 +64,14 @@ refills or limited bottles of the same scent. One profile for each name and stre
 
 ## Estimates
 
-The same facts always give the same answer. No AI is asked, and a change to a rule goes in `estimate.mjs` (popularity: `src/lib/catalog/popularity.mjs`) and here.
+The same facts always give the same answer. No AI is asked, and a change to a rule goes in `estimate.mjs` (popularity: `src/lib/catalog/popularity.mjs`; season and occasion: `src/lib/catalog/wear.mjs`) and here.
 
 - **Gender lean:** what the brand says. If it says nothing, two thirds of the accords' strength must point one way; otherwise unisex.
 - **Seasons:** every accord gives points to the seasons it suits, times its strength. The best season wins, and a second one with at least 65% of its points joins it.
+  When even the last season has 65%, it suits all year.
+- **Occasion:** fresh accords (citrus, aquatic, green, aromatic) count as light, amber, smoky, sweet and spicy ones as rich, flowers, fruit, musk and powder as half
+  light, and wood as neither. Weighed by strength, light perfumes are for work and daytime, rich ones for evenings out, the rest for day or evening. An extrait counts as a little richer.
+  Never from the season and occasion votes on perfume sites.
 - **Popularity:** how widely worn a perfume is among all perfumes in the world, not within its brand. It's for finding rare or
   mainstream scents, and says nothing about how good one is. Five levels:
 
@@ -87,7 +91,7 @@ The same facts always give the same answer. No AI is asked, and a change to a ru
 - **Best-seller lists** are in `scripts/catalogue/best-sellers.json`, with the source's own words. Add one only from sales figures or
   a company's results. Not from blogs, social posts, a shop's advertising, or votes on perfume sites, which show what collectors like.
 
-- **Price:** what 100 ml costs new in Europe, tax included, in four bands: under €100, €100 to €180, €180 to €280, over €280. One figure per house,
+- **Price:** what 100 ml costs new in Europe, tax included, shown rounded up to the next ten euros. The bar has four steps, ending at €100, €180 and €280. One figure per house,
   with its own for a dearer line (Les Exclusifs) or strength (extrait). Use the brand's own price for its largest common bottle, scaled to
   100 ml; a shop's when the brand's can't be read. Turn £ into € at 1.15 and add tax when the page leaves it out. No figure, no price.
 
