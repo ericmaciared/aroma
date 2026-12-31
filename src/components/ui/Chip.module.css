@@ -13,3 +13,12 @@
 .artSlot::before { content: ""; position: absolute; width: 22px; height: 22px; border-radius: 50%; background: rgb(255 255 255 / 0.55); transition: opacity var(--dur-liquid) var(--ease-liquid); }
 .artSlot[data-loaded]::before { opacity: 0; }
 .art { position: relative; width: 40px; height: 40px; flex: none; object-fit: contain; filter: drop-shadow(0 1px 1px rgb(29 28 26 / 0.18)); }
+/* More about a chip, above it on hover or keyboard focus. Touch screens go straight to the note's page. */
+.more { text-decoration: underline dotted 1px; text-underline-offset: 4px; }
+.withTip { position: relative; display: inline-flex; }
+.tip { position: absolute; z-index: 5; bottom: calc(100% + 6px); left: 0; display: none; gap: 2px; width: max-content; max-width: min(260px, 70vw); padding: 8px 12px; border-radius: var(--radius-sm); background: var(--color-ink); color: var(--color-paper); font-size: 13px; line-height: 1.4; pointer-events: none; animation: tip-in var(--dur-snap) var(--ease-snap); }
+.withTip[data-from-end] .tip { left: auto; right: 0; }
+@keyframes tip-in { from { opacity: 0; transform: translateY(4px); } }
+.withTip:has(a:focus-visible) .tip { display: grid; }
+@media (hover: hover) { .withTip:hover .tip { display: grid; } }
+@media (prefers-reduced-motion: reduce) { .tip { animation: none; } }

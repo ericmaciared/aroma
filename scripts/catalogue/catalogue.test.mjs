@@ -385,6 +385,11 @@ describe("brand profiles", () => {
     expect(blocks({ perfumers: [{ value: "A", said: "A", url: "https://elsewhere.com" }] })[0]).toContain("never read");
     expect(pageSays("<p>Rosewood</p>", "rose")).toBe(false);
   });
+  test("a fact the person collected by hand counts, says so, and can't claim a page", () => {
+    const year = { value: 2018, said: "2018", by_hand: true };
+    expect(checkProfile(profile({ year }), () => page)).toMatchObject({ blocks: [], look: expect.arrayContaining(["from the file collected by hand, not checked on a page: year"]) });
+    expect(blocks({ year: { ...year, url } })[0]).toContain("no address");
+  });
   test("votes can't be filled in, and accords need a note", () => {
     expect(blocks({ sillage: 7 })[0]).toContain("only people's votes");
     expect(blocks({ accords: [{ family: "amber", because: ["Labdanum"] }, { family: "rose", because: ["Rose"] }] })).toEqual(["accord rose: no note in the pyramid supports it"]);

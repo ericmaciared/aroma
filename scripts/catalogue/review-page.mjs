@@ -1,10 +1,17 @@
 // The page Eric looks at before a brand goes on the site. One file, opened from disk, with pictures beside it.
 import { strengthWord } from "./estimate.mjs";
 import { PYRAMID } from "./notes.mjs";
+import { slug as slugOf } from "./slugs.mjs";
+import { ingredientName } from "../../src/lib/catalog/ingredients.ts";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const words = (s) => esc(s).replace(/_/g, " ");
-const fact = (f) => (f ? `<a href="${esc(f.url)}">${esc(f.value)}</a>` : `<i>not stated</i>`);
+/** A note as the site shows it. The exact name, when it says more, is what hovering shows first. */
+const plain = (name) => ingredientName(slugOf(name), name);
+const exact = (n) => (plain(n.name) === n.name ? "" : `${esc(n.name)}. `);
+/** Two names for one ingredient in a tier are one note on the site: this keeps the one that says more. */
+const asShown = (notes) => [...Map.groupBy(notes, (n) => plain(n.name)).values()].map((same) => same.find(exact) ?? same[0]);
+const fact = (f) => (f?.by_hand ? `<span title="The file says: ${esc(f.said)}">${esc(f.value)}</span>` : f ? `<a href="${esc(f.url)}">${esc(f.value)}</a>` : `<i>not stated</i>`);
 
 function card({ p, slug, blocks, look, onSite, est, news }) {
   return `<article class="${blocks.length ? "held" : "ready"}">
@@ -12,9 +19,9 @@ function card({ p, slug, blocks, look, onSite, est, news }) {
 <div><h2>${esc(p.name)}</h2><p class="state">${blocks.length ? "Held back" : "Ready"}${onSite ? ", already on the site" : ""} · <code>${esc(slug)}</code></p>
 ${news ? `<p class="news"><b>${news.added.length ? "New for the site:" : "Nothing new for the site."}</b> ${esc(news.added.join("; "))}${news.differs.length ? `<br><b>Differs, for you to decide:</b> ${esc(news.differs.join("; "))}` : ""}</p>` : ""}
 <dl>
-${PYRAMID.map((t) => `<dt>${t}</dt><dd>${(p.notes ?? []).filter((n) => n.tier === t).map((n) => `<a href="${esc(n.url)}" title="The page says: ${esc(n.said)}">${esc(n.name)}</a>`).join(", ") || "<i>none</i>"}</dd>`).join("\n")}
+${PYRAMID.map((t) => `<dt>${t}</dt><dd>${asShown((p.notes ?? []).filter((n) => n.tier === t)).map((n) => (n.by_hand ? `<span title="${exact(n)}The file says: ${esc(n.said)}">${esc(plain(n.name))}</span>` : `<a href="${esc(n.url)}" title="${exact(n)}The page says: ${esc(n.said)}">${esc(plain(n.name))}</a>`)).join(", ") || "<i>none</i>"}</dd>`).join("\n")}
 <dt>pyramid</dt><dd>${p.pyramid === "stated" ? "given by the source" : "<b>our estimate</b>"}</dd>
-<dt>accords</dt><dd>${est.accords.map((a) => `<span class="bar"><i style="width:${a.strength}%"></i></span>${words(a.family)} <small>${strengthWord(a.strength)}, ${a.strength} (${esc(a.because?.join(", "))})</small>`).join("<br>")}</dd>
+<dt>accords</dt><dd>${est.accords.map((a) => `<span class="bar"><i style="width:${a.strength}%"></i></span>${words(a.family)} <small>${strengthWord(a.strength)}, ${a.strength} (${esc([...new Set(a.because?.map(plain))].join(", "))})</small>`).join("<br>")}</dd>
 <dt>strength</dt><dd>${fact(p.concentration)}</dd><dt>year</dt><dd>${fact(p.year)}</dd><dt>for</dt><dd>${fact(p.gender)}</dd>
 <dt>perfumer</dt><dd>${(p.perfumers ?? []).map(fact).join(", ") || "<i>not stated</i>"}</dd>
 </dl>

@@ -15,7 +15,7 @@ const slug = (s) =>
     .replace(/&/g, " and ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
 // Origins and processing words don't change the illustration: "Calabrian bergamot" is bergamot.
-const ORIGIN = /^(calabrian|italian|sicilian|bourbon|madagascan|madagascar|indonesian|turkish|bulgarian|damask|haitian|provençal|provencal|egyptian|indian|tunisian|moroccan|french|grasse|virginia|virginian|atlas|somalian|laotian|cambodian|mysore|australian|guatemalan|sri lankan|tahitian|mexican|spanish|siam|javanese|java|centifolia|may|sambac|tuscan|florentine|chinese|japanese|brazilian|paraguayan|ceylon|zanzibar|nepalese|corsican|omani|ugandan|ethiopian|new caledonian|tonkin|haiti|bulgaria)\s+/;
+const ORIGIN = /^(calabrian|italian|sicilian|bourbon|madagascan|madagascar|indonesian|turkish|bulgarian|damask|haitian|provençal|provencal|egyptian|indian|tunisian|moroccan|french|grasse|virginia|virginian|atlas|somalian|laotian|cambodian|mysore|australian|guatemalan|sri lankan|tahitian|mexican|spanish|siam|javanese|java|centifolia|may|sambac|tuscan|florentine|chinese|japanese|brazilian|paraguayan|ceylon|zanzibar|nepalese|corsican|omani|ugandan|ethiopian|new caledonian|tonkin|haiti|bulgaria|comorian|peruvian|venezuelan|sumatran|andalusian|argentinian|jamaican|nigerian|bangladeshi|balkan|greek|somali|finnish|croatian|ecuadorian)\s+/;
 const SUFFIX = /\b(absolute|essence|essential oil|oil|accord|orpur|co2|extract|infusion|tincture|resinoid|heart)\b/g;
 const MERGE = {
   cedarwood: "cedar", woods: "woody notes", "citrus fruits": "citrus notes", "orris root": "orris", mandarin: "mandarin orange",
@@ -26,7 +26,7 @@ const MERGE = {
   "aquatic notes": "marine notes", "praliné": "praline", "white blossoms": "white flowers", "damask rose": "rose",
   "bulgarian damask rose": "rose", "turkish damask rose": "rose", "jasminum grandiflorum": "jasmine", "orris butter": "orris",
   "true lavender": "lavender", blossoms: "white flowers", "venezuelan tonka bean": "tonka bean", "iris pallida": "iris",
-  "black leather": "leather", tangerine: "mandarin orange",
+  "black leather": "leather", tangerine: "mandarin orange", "green pear": "pear",
 };
 const canon = (raw) => {
   let s = raw.replace(/[®™]/g, "").toLowerCase().trim().replace(SUFFIX, "").replace(/\s+/g, " ").replace(/^[\s,-]+|[\s,-]+$/g, "");

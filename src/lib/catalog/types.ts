@@ -21,7 +21,11 @@ export const keyToFamily = (k: AccordKey) => (toDb[k] ?? k) as DbFamily;
 export type Accord = { key: AccordKey; strength: number };
 export type HouseRef = { slug: string; name: string };
 /** art: the note's illustration (160 px), or null when it has none yet. */
-export type NoteRef = { slug: string; name: string; family: AccordKey | null; art: string | null };
+export type NoteRef = {
+  slug: string; name: string; family: AccordKey | null; art: string | null;
+  /** The exact names the source gives this ingredient, such as "Sumatran benzoin" for Benzoin, when they say more than its plain name. */
+  variants?: { slug: string; name: string }[];
+};
 
 /** A perfume in a grid. */
 export type PerfumeCard = {
