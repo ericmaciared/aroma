@@ -7,6 +7,7 @@ import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
+import { estimates, PRICE_LEVELS, type Estimates } from "@/lib/catalog/estimates";
 import { entityHref, getPerfume, getRelated, listPerfumeSlugs, placeOf, searchHref, syntheticAbout, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AddToCollection } from "@/components/shelf";
@@ -97,6 +98,8 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
+          <Estimated {...estimates(p)} />
+
           <Notes notes={p.notes} estimated={p.notesEstimated} />
 
           {p.description && <p>{p.description}</p>}
@@ -131,6 +134,30 @@ function Meter({ label, value, words }: { label: string; value: number | null; w
       <span className={styles.meterWord}>{band(value, words)}</span>
       <span className={styles.meterBar} role="meter" aria-valuemin={0} aria-valuemax={10} aria-valuenow={value} aria-label={`${label} ${value} out of 10`}>
         {Array.from({ length: 10 }, (_, i) => <i key={i} data-on={i < Math.round(value) || undefined} />)}
+      </span>
+    </div>
+  );
+}
+
+/** Popularity and price, worked out by our own rules. Either is left out when we don't know enough about the house. */
+function Estimated({ popularity, price }: Estimates) {
+  if (!popularity && !price) return null;
+  return (
+    <section className={styles.estimates} aria-label="Popularity and price">
+      {popularity && <Steps label="Popularity" word={popularity.word} level={popularity.level} of={5} />}
+      {price && <Steps label="Price" word={price.word} level={price.level} of={PRICE_LEVELS} />}
+      <p className="small mute">Our estimate{price && ". Price is for 100 ml, new"}.</p>
+    </section>
+  );
+}
+
+function Steps({ label, word, level, of }: { label: string; word: string; level: number; of: number }) {
+  return (
+    <div className={styles.meter}>
+      <span className="label mute">{label}</span>
+      <span className={styles.meterWord}>{word}</span>
+      <span className={styles.meterBar} style={{ gridTemplateColumns: `repeat(${of}, 1fr)` }} aria-hidden="true">
+        {Array.from({ length: of }, (_, i) => <i key={i} data-on={i < level || undefined} />)}
       </span>
     </div>
   );

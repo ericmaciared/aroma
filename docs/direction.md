@@ -52,7 +52,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Know where to start as a beginner | Missing |
 | Choose between two or three | Missing |
 | Keep a list to try | Missing |
-| Know roughly what it costs | Missing |
+| Know roughly what it costs | Partly |
 | Add the bottles I own | Works |
 | See my taste and what's missing | Partly |
 | Remember what I thought of a scent | Missing |
@@ -145,6 +145,14 @@ Decided by Eric on 29 December 2026: **no grades on the site for now**, to be re
 averages from one other community. 8 in 10 fall between 7.2 and 8.3, so they hardly tell perfumes apart, and 293 of the
 789 have none. They stay in the database, unshown and unused. How long a perfume lasts and carries is still shown, and
 the number of voters still sorts "Best known".
+
+## Popularity and price
+
+Asked for by Eric on 31 December 2026: every perfume page shows **popularity and price as our own estimates**, and says so. Popularity is how
+widely worn a perfume is, from rare to everywhere, not how good it is. Price is a wide band for 100 ml, left out
+when we have no figure for the house. Neither uses grades or votes.
+The figures and their sources are in `src/lib/catalog/house-facts.json`, and the rules in `.claude/skills/add-brand/guidelines.md`.
+"Best known" still sorts by the number of voters.
 
 ## Statistics
 
