@@ -34,8 +34,8 @@ export const SOURCES = {
   "Aedes": { host: "aedes.com", access: "closed", why: "terms ban scraping" },
   "Escentual": { host: "escentual.com", access: "closed", why: "terms ban robots" },
   "Nose": { host: "noseparis.com", access: "closed", why: "terms ask for written permission to extract content" },
-  // A perfume reference site (reference.mjs). It allows reuse with a visible credit and a link to the page, and no commercial use without consent.
-  "Osmetheca": { host: "osmetheca.be", access: "personal", credit: true },
+  // Eric chose on 2027-01-01 to use nothing from it: its terms want a credit on every page, and consent for commercial use.
+  "Osmetheca": { host: "osmetheca.be", access: "closed", why: "we use none of its data" },
   // Community sites. Fragrantica only ever comes in as a file (--import), never by reading its pages.
   "parfumo": { host: "www.parfumo.com", access: "personal" },
   "fragrantica": { host: "www.fragrantica.com", access: "closed", why: "terms ban scraping, datasets and competing products without a licence" },

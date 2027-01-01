@@ -23,7 +23,7 @@ WebFetch, curl or a browser of your own.
 1. **May we read it?** `check "<brand>" https://site`. Find the brand's own site by searching the web if it wasn't given.
    Decide with "Sources" in the guidelines, then add the brand to `scripts/catalogue/sources.mjs`, with `why` if it's closed.
    If the answer is no, or any step later prints `STOP`, stop reading that site. Say plainly that the brand can't be
-   covered from its own site and why, and what's left: Osmetheca or an open shop for facts, or details and pictures the person
+   covered from its own site and why, and what's left: an open shop for facts, or details and pictures the person
    gets themselves. Don't look for a way around.
 2. **What does the site have?** `on-site "<brand>"`. Use the house name as the site spells it. Profile these perfumes too, unless the
    person says to skip them: a new look may fill a gap. `review` then says what's new and what differs from the site.

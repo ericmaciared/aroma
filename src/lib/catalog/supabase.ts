@@ -51,12 +51,12 @@ export async function supabaseHasCatalogue() {
 export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   const db = catalogClient()!;
   const row = check(await db.from("perfumes").select(
-    `${CARD}, gender, tagline, description, longevity_score, sillage_score, source_url,
+    `${CARD}, gender, tagline, description, longevity_score, sillage_score,
      perfume_perfumers(perfumer:perfumers(slug, name)),
      perfume_notes(position, sort, note:notes(slug, name, family))`,
   ).eq("slug", slug).maybeSingle()) as unknown as (CardRow & {
     gender: Perfume["gender"]; tagline: string | null; description: string | null;
-    longevity_score: number | null; sillage_score: number | null; source_url: string | null;
+    longevity_score: number | null; sillage_score: number | null;
     perfume_perfumers: { perfumer: { slug: string; name: string } }[];
     perfume_notes: { position: string; sort: number; note: { slug: string; name: string; family: DbFamily | null } }[];
   }) | null;
@@ -70,7 +70,6 @@ export async function supabasePerfume(slug: string): Promise<Perfume | null> {
     notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") },
     longevity: row.longevity_score === null ? null : Number(row.longevity_score),
     sillage: row.sillage_score === null ? null : Number(row.sillage_score),
-    sourceUrl: row.source_url,
   };
 }
 

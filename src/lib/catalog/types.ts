@@ -51,8 +51,6 @@ export type Perfume = PerfumeCard & {
   /** Out of 10, from aggregated community ratings. */
   longevity: number | null;
   sillage: number | null;
-  /** The page to credit, for facts from a site that asks for it. */
-  sourceUrl: string | null;
 };
 
 export type Sort = "popular" | "newest" | "name";

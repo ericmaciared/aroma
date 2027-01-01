@@ -20,7 +20,7 @@ the perfume page. The first two follow from the accords, the others from `src/li
 
 ## Sources
 
-- **In order of trust:** the brand's own page, then Osmetheca, then a shop marked open in `sources.mjs`. When they
+- **In order of trust:** the brand's own page, then a shop marked open in `sources.mjs`. When they
   disagree, take the first and put the difference in `doubts`.
 - **Mark a site `open`** when neither robots.txt nor its terms say anything against automated reading, and **`personal`** when
   its terms limit copies to personal or non-commercial use. The site is private and non-commercial, so both may be read.
@@ -30,7 +30,7 @@ the perfume page. The first two follow from the accords, the others from `src/li
 - **Collected by hand.** When the person who asked sends a file they collected themselves and says to use it, its facts count. Write `"by_hand": true` and the
   file's words in `said`, without a `url`. The brand's own page still wins, and ratings and votes still stay out.
 - **Facts only.** Don't copy descriptions. Buyers' reviews on a page are not a source, even for a note.
-- Using any fact from Osmetheca adds its credit and link to the perfume's page, which its terms ask for.
+- **Never use Osmetheca.** Its terms want a credit on every page that uses it, and the site names no sources.
 
 ## What counts
 
