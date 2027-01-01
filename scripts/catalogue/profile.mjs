@@ -97,18 +97,16 @@ export function checkProfile(p, pageOf) {
   return { blocks, look };
 }
 
-/** The profile as scripts/load-catalogue.mjs takes it. Seasons, gender lean and popularity stay in `estimates`: the site has no place for them yet. */
+/** The profile as scripts/load-catalogue.mjs takes it. Seasons, gender lean and popularity stay in `estimates`: the site works out its own, and shows no gender lean yet. */
 export function toRecord(p, context) {
   const { accords, ...estimates } = estimate(p, context);
   const notes = { top: [], heart: [], base: [], unstructured: [] };
   for (const n of p.notes) notes[n.tier].push(n.name);
-  const urls = [p.sold, p.concentration, p.year, p.gender, ...(p.perfumers ?? []), ...p.notes].map((f) => f?.url).filter(Boolean);
-  const credit = urls.find((u) => new URL(u).host === "osmetheca.be");
   return {
     source: "profile", source_url: p.sold.url, sold_url: p.sold.url, slug: slugOf(p), name: p.name, house: p.house, year: p.year?.value ?? null,
     concentration: p.concentration ? concentrationOf(p.concentration.value) : null, gender: p.gender?.value ?? null, perfumers: (p.perfumers ?? []).map((x) => x.value),
     notes, ...(p.pyramid === "estimated" && { notes_estimated: true }), accords: accords.map((a) => wordFor(a.family)), accord_strengths: accords.map((a) => a.strength), ratings: {},
-    estimates, ...(credit && { credit_url: credit }),
+    estimates,
     image: { origin: "brand_site", page_url: p.picture.page, source_url: p.picture.url, webp_720x900: `images/webp/${slugOf(p)}.webp`, flags: p.picture.issues ?? [] },
   };
 }

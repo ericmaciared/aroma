@@ -3,6 +3,7 @@ import { ACCORDS } from "@/design/tokens";
 import { familyFromName, familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { ingredientName, ingredientSlug, toIngredients } from "./ingredients";
 import { noteArt } from "./note-art";
+import { bestKnown } from "./best-known";
 import { SHOWCASE, summarise, type EntityRow } from "./entity";
 import type { ScentRow } from "./similar";
 
@@ -51,12 +52,12 @@ export async function supabaseHasCatalogue() {
 export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   const db = catalogClient()!;
   const row = check(await db.from("perfumes").select(
-    `${CARD}, gender, tagline, description, longevity_score, sillage_score, source_url, notes_estimated,
+    `${CARD}, gender, tagline, description, longevity_score, sillage_score,
      perfume_perfumers(perfumer:perfumers(slug, name)),
      perfume_notes(position, sort, note:notes(slug, name, family))`,
   ).eq("slug", slug).maybeSingle()) as unknown as (CardRow & {
     gender: Perfume["gender"]; tagline: string | null; description: string | null;
-    longevity_score: number | null; sillage_score: number | null; source_url: string | null; notes_estimated: boolean;
+    longevity_score: number | null; sillage_score: number | null;
     perfume_perfumers: { perfumer: { slug: string; name: string } }[];
     perfume_notes: { position: string; sort: number; note: { slug: string; name: string; family: DbFamily | null } }[];
   }) | null;
@@ -67,10 +68,9 @@ export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   return {
     ...toCard(row), gender: row.gender, tagline: row.tagline, description: row.description,
     perfumers: row.perfume_perfumers.map((p) => p.perfumer),
-    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") }, notesEstimated: row.notes_estimated,
+    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") },
     longevity: row.longevity_score === null ? null : Number(row.longevity_score),
     sillage: row.sillage_score === null ? null : Number(row.sillage_score),
-    sourceUrl: row.source_url,
   };
 }
 
@@ -101,8 +101,10 @@ export async function supabaseHome(): Promise<Home> {
     db.from("perfumes").select("id", { count: "exact", head: true }),
     ...ACCORDS.map((k) => db.from("perfume_accords").select("perfume_id", { count: "exact", head: true }).eq("family", keyToFamily(k)).gte("strength", 70)),
   ]);
+  const top = (check(featured) as unknown as CardRow[]).map(toCard);
   return {
-    featured: (check(featured) as unknown as CardRow[]).map(toCard),
+    // Votes give the order. When too few perfumes have any, our own popularity estimate fills the rest.
+    featured: top.length === FEATURED && top.every((c) => c.votes > 0) ? top : bestKnown(await supabaseAll(), FEATURED),
     houses: (check(houses) as { slug: string; name: string; perfumes: { count: number }[] }[])
       .map((h) => ({ slug: h.slug, name: h.name, count: h.perfumes[0]?.count ?? 0 })).filter((h) => h.count > 0),
     accords: ACCORDS.map((key, i) => ({ key, count: families[i].count ?? 0 })).filter((a) => a.count > 0),
