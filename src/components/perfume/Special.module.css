@@ -7,6 +7,13 @@
 .sides { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr)); color: var(--color-on-field); }
 .sides > div { display: grid; gap: var(--space-4); align-content: start; }
 .sides p { max-width: 26em; }
+/* The colours reach the screen's edges; the words keep to the page's column, like every other section. */
+.sides > div { padding-inline: max(var(--layout-gutter), calc((100% - var(--layout-max)) / 2)); }
+@media (min-width: 800px) {
+  .sides { grid-template-columns: 1fr 1fr; }
+  .sides > div { padding-inline: max(var(--layout-gutter), calc(100% - var(--layout-max) / 2)) var(--space-6); }
+  .sides > div + div { padding-inline: var(--space-6) max(var(--layout-gutter), calc(100% - var(--layout-max) / 2)); }
+}
 .voices, .tiles, .levels, .notes, .pair { list-style: none; margin: 0; padding: 0; }
 .voices li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-1) var(--space-6); padding: 20px 0; border-top: 1px solid var(--color-line); }
 .voices li > span:first-child { font-family: var(--font-display); font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; letter-spacing: -0.02em; }
