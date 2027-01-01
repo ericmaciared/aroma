@@ -246,6 +246,9 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
     perfume_notes?: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
     perfume_perfumers?: { perfumer: { slug: string; name: string } }[];
   }[];
+  let top = (check(best) as unknown as CardRow[]).map(toCard);
+  if (top.some((c) => !c.votes))
+    top = bestKnown((check(await mine(CARD).not("image_path", "is", null).limit(SUMMARY_ROWS)) as unknown as CardRow[]).map(toCard), SHOWCASE);
   const entityRows: EntityRow[] = rows.map((r) => ({
     year: r.launch_year,
     house: r.house,
@@ -256,7 +259,7 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
     perfumers: r.perfume_perfumers?.map((p) => p.perfumer),
   }));
   return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family) : null },
-    entityRows, (check(best) as unknown as CardRow[]).map(toCard), counted.count ?? rows.length);
+    entityRows, top, counted.count ?? rows.length);
 }
 
 /** One page of an entity's perfumes. */
