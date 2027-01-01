@@ -4,9 +4,11 @@ import { notFound } from "next/navigation";
 import { Suspense, ViewTransition } from "react";
 import { accordLabel } from "@/design/tokens";
 import { AccordBars, BottleImage, Button, Chip, ScentField } from "@/components/ui";
+import { Estimated } from "./Estimated";
 import { GhostField, SkeletonField } from "./SkeletonField";
 import { PerfumeGrid, PerfumeGridSkeleton } from "@/components/catalog";
 import { DevPerfume } from "@/components/dev";
+import { estimates } from "@/lib/catalog/estimates";
 import { entityHref, getPerfume, getRelated, listPerfumeSlugs, placeOf, searchHref, syntheticAbout, type NoteRef, type Perfume } from "@/lib/catalog";
 import { ContentIn, PageTransition, SkeletonOut } from "@/components/motion";
 import { AddToCollection } from "@/components/shelf";
@@ -97,15 +99,15 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
-          <Notes notes={p.notes} estimated={p.notesEstimated} />
+          <Notes notes={p.notes} />
+
+          <Estimated {...estimates(p)} />
 
           {p.description && <p>{p.description}</p>}
 
           {p.perfumers.length > 0 && (
             <p className="small"><span className="mute">Perfumer{p.perfumers.length > 1 ? "s" : ""} </span>{p.perfumers.map((x, i) => <span key={x.slug}>{i > 0 && ", "}<Link href={entityHref("perfumer", x.slug)}>{x.name}</Link></span>)}</p>
           )}
-
-          <Credit url={p.sourceUrl} />
 
           <AddToCollection slug={p.slug} name={p.name} />
         </div>
@@ -144,15 +146,6 @@ function summary(p: Perfume) {
   return `${article} ${a} perfume${b ? ` with ${c ? `${b} and ${c}` : b} facets` : ""}.`;
 }
 
-/** Reference sites that let us use their facts if we name them and link to the page. */
-const CREDITED: Record<string, string> = { "osmetheca.be": "Osmetheca" };
-
-function Credit({ url }: { url: string | null }) {
-  const name = url && CREDITED[new URL(url).host];
-  if (!name) return null;
-  return <p className="small mute">Some details from <a href={url} rel="noopener" target="_blank">{name}</a></p>;
-}
-
 /** What hovering a note adds: the exact ingredient its source names, and where that comes from or, for a synthetic, what it is. */
 function exactly({ variants }: NoteRef) {
   if (!variants?.length) return undefined;
@@ -162,7 +155,7 @@ function exactly({ variants }: NoteRef) {
   });
 }
 
-function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boolean }) {
+function Notes({ notes }: { notes: Perfume["notes"] }) {
   const tiers: [string, NoteRef[]][] = [["Top", notes.top], ["Heart", notes.heart], ["Base", notes.base], ["Notes", notes.general]];
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
@@ -177,7 +170,6 @@ function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boole
           </div>
         ))}
       </dl>
-      {estimated && <p className="small mute">We found no published pyramid, so each note is where it usually sits.</p>}
     </section>
   );
 }

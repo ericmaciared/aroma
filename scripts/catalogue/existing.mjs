@@ -4,7 +4,7 @@ import { wordFor } from "./add.mjs";
 import { materialOf, PYRAMID, TIERS } from "./notes.mjs";
 import { plain } from "./standardize.mjs";
 
-export const COLUMNS = "slug,name,concentration,launch_year,gender,status,image_path,rating,rating_votes,longevity_score,sillage_score,source_url,notes_estimated,houses(name),perfume_perfumers(perfumers(name)),perfume_accords(family,strength),perfume_notes(position,sort,notes(name))";
+export const COLUMNS = "slug,name,concentration,launch_year,gender,status,image_path,rating,rating_votes,longevity_score,sillage_score,notes_estimated,houses(name),perfume_perfumers(perfumers(name)),perfume_accords(family,strength),perfume_notes(position,sort,notes(name))";
 
 /** The site's row as the loader takes it, with everything the loader would otherwise empty. */
 export function fromSite(row) {
@@ -15,7 +15,7 @@ export function fromSite(row) {
     perfumers: row.perfume_perfumers.map((x) => x.perfumers.name), notes: Object.fromEntries(TIERS.map((t) => [t, tier(t)])), ...(row.notes_estimated && { notes_estimated: true }),
     accords: accords.map((a) => wordFor(a.family)), accord_strengths: accords.map((a) => a.strength),
     ratings: { ...(row.rating != null && { scent: { score_out_of_10: row.rating, votes: row.rating_votes } }), ...(row.longevity_score != null && { longevity: score(row.longevity_score) }), ...(row.sillage_score != null && { sillage: score(row.sillage_score) }) },
-    ...(row.source_url && { credit_url: row.source_url }), image_path: row.image_path, ...(row.image_path && { image: { webp_720x900: "kept on the site" } }),
+    image_path: row.image_path, ...(row.image_path && { image: { webp_720x900: "kept on the site" } }),
   };
 }
 

@@ -12,14 +12,15 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 | Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes; the script sets their strength |
 | Picture | Yes, at least 750px high (1,200px or more is better) | The brand's own page |
 | Strength, year, perfumer, who it's for | No. Left empty when nobody states it | A source, never a guess |
-| Gender lean, seasons, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
+| Gender lean, seasons, occasion, popularity | Yes, as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
 | Rating, how much people like it, sillage, longevity | Always empty | Only our members' votes |
 
-The site has no place for gender lean, seasons and popularity yet. They stay in the brand's file and on the review page.
+The site has no place for gender lean yet. It stays in the brand's file and on the review page. Season, occasion, popularity and price show on
+the perfume page. The first two follow from the accords, the others from `src/lib/catalog/house-facts.json`: **add a new brand there too**, or its pages show no popularity or price.
 
 ## Sources
 
-- **In order of trust:** the brand's own page, then Osmetheca, then a shop marked open in `sources.mjs`. When they
+- **In order of trust:** the brand's own page, then a shop marked open in `sources.mjs`. When they
   disagree, take the first and put the difference in `doubts`.
 - **Mark a site `open`** when neither robots.txt nor its terms say anything against automated reading, and **`personal`** when
   its terms limit copies to personal or non-commercial use. The site is private and non-commercial, so both may be read.
@@ -29,7 +30,7 @@ The site has no place for gender lean, seasons and popularity yet. They stay in 
 - **Collected by hand.** When the person who asked sends a file they collected themselves and says to use it, its facts count. Write `"by_hand": true` and the
   file's words in `said`, without a `url`. Put the product's address in `sold.page`, and mark a picture they saved `"by_hand": true` too. The brand's own page still wins, and ratings and votes still stay out.
 - **Facts only.** Don't copy descriptions. Buyers' reviews on a page are not a source, even for a note.
-- Using any fact from Osmetheca adds its credit and link to the perfume's page, which its terms ask for.
+- **Never use Osmetheca.** Its terms want a credit on every page that uses it, and the site names no sources.
 
 ## What counts
 
@@ -63,10 +64,14 @@ refills or limited bottles of the same scent. One profile for each name and stre
 
 ## Estimates
 
-The same facts always give the same answer. No AI is asked, and a change to a rule goes in `estimate.mjs` and here.
+The same facts always give the same answer. No AI is asked, and a change to a rule goes in `estimate.mjs` (popularity: `src/lib/catalog/popularity.mjs`; season and occasion: `src/lib/catalog/wear.mjs`) and here.
 
 - **Gender lean:** what the brand says. If it says nothing, two thirds of the accords' strength must point one way; otherwise unisex.
 - **Seasons:** every accord gives points to the seasons it suits, times its strength. The best season wins, and a second one with at least 65% of its points joins it.
+  When even the last season has 65%, it suits all year.
+- **Occasion:** fresh accords (citrus, aquatic, green, aromatic) count as light, amber, smoky, sweet and spicy ones as rich, flowers, fruit, musk and powder as half
+  light, and wood as neither. Weighed by strength, light perfumes are for work and daytime, rich ones for evenings out, the rest for day or evening. An extrait counts as a little richer.
+  Never from the season and occasion votes on perfume sites.
 - **Popularity:** how widely worn a perfume is among all perfumes in the world, not within its brand. It's for finding rare or
   mainstream scents, and says nothing about how good one is. Five levels:
 
@@ -78,11 +83,17 @@ The same facts always give the same answer. No AI is asked, and a change to a ru
   | Uncommon | 20 to 39 | A middle-sized house (size 3) |
   | Rare | 0 to 19 | A small house (size 1 or 2) |
 
-  House size goes by its own shops (1, 30, 200, 1,000) or the countries it sells in (10, 25, 60, 100), whichever says more. A perfume the brand
+  House size goes by its own shops (1, 30, 200, 1,000) or the countries it sells in (10, 25, 60, 100), whichever says more. When we know how many places sell it
+  (50, 300, 1,000, 10,000), that replaces the countries, because a small house can be in many countries with a few shops in each. When no figure is
+  published, a person can set the size by hand and say why. A perfume the brand
   sells only in a few places goes down one level. With no list and no house size, popularity is "not known", never a guess. Inside a level: +5 when the brand calls it a bestseller, +2 when the scent comes as 3 or more
   other products, +2 after ten years, -5 in its first year. These never change the level.
 - **Best-seller lists** are in `scripts/catalogue/best-sellers.json`, with the source's own words. Add one only from sales figures or
   a company's results. Not from blogs, social posts, a shop's advertising, or votes on perfume sites, which show what collectors like.
+
+- **Price:** what 100 ml costs new in Europe, tax included, shown rounded up to the next ten euros. One figure per house,
+  with its own for a dearer line (Les Exclusifs) or strength (extrait). Use the brand's own price for its largest common bottle, scaled to
+  100 ml; a shop's when the brand's can't be read. Turn £ into € at 1.15 and add tax when the page leaves it out. No figure, no price.
 
 ## Pictures
 

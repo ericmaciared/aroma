@@ -12,6 +12,9 @@ import sharp from "sharp";
 import imageLoader from "../../src/lib/image-loader.ts";
 import { houseFolders, sizedKey, syncSizes, WIDTHS } from "./bottle-sizes.mjs";
 import { compare, markOf, toReview, whatChanged } from "./update.mjs";
+import houseFacts from "../../src/lib/catalog/house-facts.json";
+import { occasion } from "../../src/lib/catalog/wear.mjs";
+import { estimates, roundedPrice } from "../../src/lib/catalog/estimates.ts";
 import { genderLean, houseLevel, popularity, seasons, strengths } from "./estimate.mjs";
 import { addTo, fromSite, onSiteAs } from "./existing.mjs";
 import { pickSitemaps, scentOf, sortProducts, unexplained } from "./find.mjs";
@@ -20,7 +23,6 @@ import { parseParfumo } from "./parfumo.mjs";
 import { addPictures } from "./pictures.mjs";
 import picks from "./pictures.json";
 import { candidates, pyramid, SHOPS } from "./shops.mjs";
-import { applyReference, notesIn, parsePerfume, reinforce, vocabularyOf } from "./reference.mjs";
 import { assignSlugs } from "./slugs.mjs";
 import { cleanPerfumers, concentrationOf, noteNames, sameNote } from "./standardize.mjs";
 
@@ -228,49 +230,6 @@ test("a house we don't have is added, one we have isn't", () => {
   expect(p.accords.slice(0, 2)).toEqual(["Leathery", "Rose"]);
 });
 
-describe("Osmetheca", () => {
-  const html = `<h1>Black Orchid</h1><div class="hero-meta"><div><span>Year</span> &middot; 2006</div><div><span>House</span> &middot; Tom Ford</div><div><span>Family</span> &middot; Amber</div></div>
-    <div class="signature-cell-label">Perfumer</div><div class="signature-cell-content"><a href="/en/perfumers/a.html">Pierre Negrin</a>, under the creative direction of <a href="/en/perfumers/b.html">Tom Ford</a></div>
-    <div class="signature-cell-label">Audience</div><div class="signature-cell-content">Historically marketed to women.</div>
-    <div class="signature-cell-label">Concentration</div><div class="signature-cell-content">Eau de parfum, also offered as an extrait</div>
-    <div class="pyramid-row-label">Top</div><span class="pyramid-row-note-name">Bergamot, lemon</span><div class="pyramid-row-label">Palette</div><span class="pyramid-row-note-name">Fruity facets &middot; Black truffle</span></section>`;
-  test("one page", () => {
-    expect(parsePerfume(html, "u")).toEqual({ house: "Tom Ford", name: "Black Orchid", year: 2006, concentration: "Eau de Parfum", perfumers: ["Pierre Negrin"], gender: "women", family: "Amber",
-      notes: { top: ["Bergamot", "Lemon"], heart: [], base: [], unstructured: ["Black truffle"] }, url: "u" });
-  });
-  test("other names for the tiers", () => {
-    const page = html.replace(">Top<", ">Head<").replace(">Palette<", ">Soul<");
-    expect(parsePerfume(page, "u").notes).toEqual({ top: ["Bergamot", "Lemon"], heart: [], base: ["Black truffle"], unstructured: [] });
-  });
-  test("impressions aren't notes", () => expect(notesIn("Luminous citrus &middot; Balsamic warmth · Bitter orange (bigarade) and gin-and-tonic")).toEqual(["Citrus", "Bitter orange", "Gin-and-tonic"]));
-  test("notes take the names we use", () => {
-    const name = vocabularyOf(new Map([["Juniper berry", 9], ["Musk", 50], ["Green notes", 3]]), (n) => n);
-    expect(["Juniper berries", "Musks", "Green notes", "Woody", "Sansho"].map(name)).toEqual(["Juniper berry", "Musk", "Green notes", null, "Sansho"]);
-  });
-  const record = { ...parsePerfume(html, "u"), house: "Creed", name: "Aventus", concentration: "Eau de Parfum" };
-  test("what we have stays, gaps are filled, and the page is credited", () => {
-    const p = reinforce(perfume({ source: "parfumo", year: 2010, notes: { top: [], heart: [], base: [], unstructured: ["Bergamot", "Birch"] } }), record);
-    expect(p).toMatchObject({ year: 2010, perfumers: ["Pierre Negrin"], credit_url: "u", notes: { top: ["Bergamot", "Lemon"], unstructured: [] }, evidence: { notes: { osmetheca: { left_out: ["Birch"] } } } });
-    expect(p.evidence.year.differ.osmetheca).toBe(2006);
-  });
-  test("the brand wins, then the page, then Parfumo", () => {
-    const base = perfume({ source: "parfumo", gender: "men", perfumers: ["Someone Else"], notes: { top: [], heart: [], base: ["Bergamot"], unstructured: [] } });
-    const p = reinforce(base, record);
-    expect(p).toMatchObject({ gender: "women", perfumers: ["Pierre Negrin"], notes: { top: ["Bergamot", "Lemon"], base: [] } });
-    expect(p.evidence.gender).toMatchObject({ from: "osmetheca", differ: { parfumo: "men" } });
-    expect(reinforce({ ...base, evidence: { perfumers: { from: "official", agree: [] } } }, record).perfumers).toEqual(["Someone Else"]);
-    expect(reinforce({ ...base, perfumers: ["Pierre Negrin", "David Apel"] }, record).perfumers).toEqual(["Pierre Negrin", "David Apel"]);
-  });
-  test("perfumes we lack are added", () => {
-    const { perfumes, added } = applyReference([perfume({ concentration: "Eau de Parfum" })], [record, { ...record, name: "Other" }], (n) => n);
-    expect([perfumes.length, added.map((p) => [p.name, p.credit_url, p.accords[0]])]).toEqual([1, [["Other", "u", "Oriental"]]]);
-  });
-  test("a perfumer keeps the spelling we have", () => {
-    const { added } = applyReference([perfume({ perfumers: ["Pierre Négrin"] })], [{ ...record, name: "Other" }], (n) => n);
-    expect(added[0].perfumers).toEqual(["Pierre Négrin"]);
-  });
-});
-
 describe("picked pictures", () => {
   const pick = (slug, flags = []) => ({ slug, page: `https://brand.test/${slug}`, picture: `https://brand.test/${slug}.png`, flags });
   test("each perfume gets its picture and what could be better about it", () => {
@@ -427,12 +386,42 @@ describe("estimates by fixed rules", () => {
     expect(seasons([{ family: "amber", strength: 100 }])).toEqual(["autumn", "winter"]);
     expect([genderLean("men", [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "rose", strength: 100 }]), genderLean(null, [{ family: "musky", strength: 100 }])]).toEqual(["men", "women", "unisex"]);
   });
+  test("a perfume that suits every season says so, and light perfumes are for the day, rich ones for the evening", () => {
+    const one = (family) => [{ family, strength: 100 }];
+    expect(seasons(one("musky"))).toHaveLength(4);
+    expect([one("citrus"), one("woody"), one("amber"), []].map((a) => occasion(a))).toEqual(["day", "both", "evening", null]);
+    expect([occasion(one("white_floral")), occasion(one("white_floral"), "Extrait de Parfum")]).toEqual(["day", "both"]);
+  });
+  test("the page shows the season and occasion in words, and the price rounded up to ten euros", () => {
+    const e = estimates({ house: { slug: "creed", name: "Creed" }, name: "Viking", concentration: null, accords: [{ key: "smoky", strength: 100 }] });
+    expect([e.season, e.occasion]).toEqual([{ on: [false, false, true, true], word: "Autumn and winter" }, { on: [false, true], word: "Evenings out" }]);
+    expect([roundedPrice(161), roundedPrice(280)]).toEqual([170, 280]);
+  });
   test("popularity is a place among all perfumes: the house gives the level, and only a best-seller list goes above well known", () => {
     const big = { shops: { value: 1500 } }, level = (p, house) => popularity(p, { house }).level;
     expect([houseLevel(big), houseLevel({ countries: { value: 30 } }), houseLevel({ countries: { value: 20 } }), houseLevel({})]).toEqual([5, 3, 2, 1]);
-    expect([level({ house: "Dior", name: "Sauvage" }), level({ house: "Dior", name: "Sauvage Elixir" }), level({ house: "Yves Saint Laurent", name: "Libre" })]).toEqual(["everywhere", "mainstream", "mainstream"]);
+    expect([level({ house: "Dior", name: "Sauvage" }), level({ house: "Dior", name: "Sauvage Elixir" }), level({ house: "Prada", name: "Paradoxe" })]).toEqual(["everywhere", "mainstream", "mainstream"]);
     expect([level({}, big), level({ exclusive: {} }, big), level({}, { countries: { value: 30 } }), level({}, { countries: { value: 20 } }), level({}, {})]).toEqual(["well known", "uncommon", "uncommon", "rare", "not known"]);
     expect(level({ house: "Someone Else", name: "Sauvage" }, { countries: { value: 5 } })).toBe("rare");
+  });
+  test("places that sell a house say more than its countries, and a size set by hand wins", () => {
+    expect([houseLevel({ countries: { value: 67 } }), houseLevel({ countries: { value: 67 }, places: { value: 822 } }), houseLevel({ places: { value: 1400 }, shops: { value: 36 } }), houseLevel({ size: { value: 2 }, shops: { value: 1500 } })]).toEqual([4, 3, 4, 2]);
+  });
+  test("the site's estimates: a house, its lines, a strength with its own price, and nothing when we don't know", () => {
+    const of = (house, name, concentration = null) => { const e = estimates({ house, name, concentration, accords: [] }); return [e.popularity?.word, e.price ?? undefined]; };
+    const chanel = { slug: "chanel", name: "Chanel" }, mp = { slug: "matiere-premiere", name: "Matière Première" };
+    expect([of(chanel, "Allure"), of(chanel, "Sycomore"), of(chanel, "N°5"), of(chanel, "N°5 L'Eau")]).toEqual([["Well known", 170], ["Uncommon", 360], ["Mainstream", 170], ["Well known", 170]]);
+    expect([of(mp, "Falcon Leather", "Eau de Parfum"), of(mp, "Falcon Leather", "Extrait de Parfum")]).toEqual([["Rare", 250], ["Rare", 360]]);
+    expect(of({ slug: "giorgio-armani", name: "Giorgio Armani" }, "Armani Privé - Oud Royal")).toEqual(["Uncommon", 300]);
+    expect([of({ slug: "serge-lutens", name: "Serge Lutens" }, "Chergui"), of({ slug: "new", name: "New" }, "One")]).toEqual([["Uncommon", undefined], [undefined, undefined]]);
+  });
+  test("every house fact says where it comes from, and no perfume is in two lines", () => {
+    const facts = houseFacts;
+    for (const [slug, h] of Object.entries(facts)) {
+      const named = (h.lines ?? []).flatMap((l) => l.names ?? []);
+      expect(new Set(named).size, slug).toBe(named.length);
+      for (const f of [h.size, h.shops, h.places, h.countries, h.price, ...(h.lines ?? []).map((l) => l.price)].filter(Boolean)) expect(!!f.said && (!!f.url || f.by_hand === true), slug).toBe(true);
+    }
   });
   test("small signs order perfumes inside a level and never change it", () => {
     const big = { shops: { value: 1500 } }, all = { bestseller: {}, year: { value: 1990 } };
@@ -467,18 +456,18 @@ describe("finding a brand's perfumes", () => {
 });
 
 describe("a perfume the site already has", () => {
-  const row = { slug: "h-hyde", name: "Hyde", concentration: null, launch_year: null, gender: "women", image_path: "h/h-hyde.webp", rating: 8, rating_votes: 3, longevity_score: null, sillage_score: null, source_url: "https://osmetheca.be/x", notes_estimated: true, houses: { name: "H" }, perfume_perfumers: [], perfume_accords: [{ family: "citrus", strength: 85 }, { family: "woody", strength: 100 }], perfume_notes: [["Lemon", "top"], ["Rose", "heart"], ["Cedar", "base"]].map(([name, position]) => ({ position, sort: 0, notes: { name } })) };
+  const row = { slug: "h-hyde", name: "Hyde", concentration: null, launch_year: null, gender: "women", image_path: "h/h-hyde.webp", rating: 8, rating_votes: 3, longevity_score: null, sillage_score: null, notes_estimated: true, houses: { name: "H" }, perfume_perfumers: [], perfume_accords: [{ family: "citrus", strength: 85 }, { family: "woody", strength: 100 }], perfume_notes: [["Lemon", "top"], ["Rose", "heart"], ["Cedar", "base"]].map(([name, position]) => ({ position, sort: 0, notes: { name } })) };
   const ours = { year: 2018, concentration: "Eau de Parfum", gender: "men", perfumers: ["A B"], notes: { top: ["Lemon"], heart: ["Rose"], base: ["Cedar", "Musk"] }, accords: ["Woody"], accord_strengths: [100], sold_url: "https://h.com/hyde", image: { webp_720x900: "x" } };
   test("gaps are filled, a stated pyramid replaces an estimate, and a different fact is only pointed at", () => {
     const { record, added, differs } = addTo(row, ours);
     expect([record.year, record.perfumers, record.gender, record.notes.base, record.notes_estimated, added.length, differs.length]).toEqual([2018, ["A B"], "women", ["Cedar", "Musk"], undefined, 4, 1]);
     expect(addTo(row, ours, { ours: true }).record.gender).toBe("men");
   });
-  test("a list that would lose notes isn't loaded, and the site's rating, credit, bottle and address stay", () => {
+  test("a list that would lose notes isn't loaded, and the site's rating, bottle and address stay", () => {
     const { record, differs } = addTo(row, { ...ours, notes: { top: ["Lemon"], heart: ["Jasmine"], base: ["Cedar"] } });
     expect(record.notes.heart).toEqual(["Rose"]);
     expect(differs.some((d) => d.includes("jasmine"))).toBe(true);
-    expect([record.ratings.scent, record.credit_url, record.image_path, record.slug, missing(record)]).toEqual([{ score_out_of_10: 8, votes: 3 }, "https://osmetheca.be/x", "h/h-hyde.webp", "h-hyde", []]);
+    expect([record.ratings.scent, record.image_path, record.slug, missing(record)]).toEqual([{ score_out_of_10: 8, votes: 3 }, "h/h-hyde.webp", "h-hyde", []]);
     expect(fromSite(row).accord_strengths).toEqual([100, 85]);
     expect(onSiteAs([row], "h-hyde-eau-de-parfum", { name: "Hyde", concentration: { value: "Eau de Parfum" } })).toBe(row);
   });
@@ -548,4 +537,17 @@ describe("bottle sizes", () => {
     expect(imageLoader({ src: `${at}creed/aventus.webp`, width: 2000 })).toBe(at + sizedKey("creed/aventus.webp", WIDTHS.at(-1)));
     expect(imageLoader({ src: "/notes/rose.160.webp", width: 192 })).toBe("/notes/rose.160.webp");
   });
+});
+
+test("best known: votes first, then what each house is known for, three a house and one strength each", async () => {
+  const { bestKnown } = await import("../../src/lib/catalog/best-known.ts");
+  const card = (slug, house, name, votes = 0, year = 2020) => ({ slug, name, house: { slug: house, name: house }, year, votes, accords: [], image: null, concentration: null });
+  const cards = [
+    card("a", "rituals", "Acqua Verve"), card("b", "rituals", "Fleurs de l'Himalaya"), card("c", "xerjoff", "Elle"), card("d", "xerjoff", "Naxos"),
+    card("e", "xerjoff", "Erba Pura"), card("f", "xerjoff", "Torino21"), card("g", "matiere-premiere", "Radical Rose", 0, 2019),
+    card("h", "matiere-premiere", "Radical Rose", 0, 2024), card("i", "dior", "Sauvage", 90), card("j", "chanel", "N°5", 100),
+  ];
+  const order = (list, n) => bestKnown(list, n).map((c) => c.slug).join("");
+  expect(order(cards, 2)).toBe("ji");
+  expect(order(cards, 10)).toBe("jibdefgach");
 });

@@ -27,7 +27,7 @@ export default async function Home() {
           <p className="label">A perfume atlas</p>
           <Words as="h1" className="hero-type" text="Every perfume," emphasis="in one open room." />
           <p className={styles.heroLead}>
-            {total.toLocaleString("en")} perfumes from {houses.length} {houses.length === 1 ? "house" : "houses"}, each with its notes, accords and how long it lasts.
+            {total.toLocaleString("en")} perfumes from {houses.length} {houses.length === 1 ? "house" : "houses"}, each with its notes, its accords and when to wear it.
           </p>
           <Form action="/search" role="search" className={styles.search}>
             <SearchField />

@@ -5,8 +5,7 @@
 // Safe to re-run: houses, perfumers, notes and perfumes are upserted by slug, and each loaded
 // perfume's notes, accords and perfumers are replaced. After-shaves, body and hair products
 // (product_kind "ancillary") are skipped. Slugs and bottle paths come
-// from house, name and concentration, never from a source. source_url is set only when a source asks for a
-// credit (credit_url), and the perfume's page then shows it. Run `revalidateTag("catalog")` or redeploy afterwards.
+// from house, name and concentration, never from a source. source_url stays empty. Run `revalidateTag("catalog")` or redeploy afterwards.
 // Only complete perfumes still on the market go on the site (catalogue/complete.mjs says what that means). One that isn't is taken off
 // if an earlier load put it there, unless someone has it on a shelf, liked or reviewed it, or chose it as their signature.
 // Bottles: only new or changed images are uploaded. Each upload's MD5 is remembered per Supabase
@@ -156,9 +155,8 @@ const perfumeRows = perfumes.map((p) => {
     rating: r.scent?.score_out_of_10 ?? null, rating_votes: r.scent?.votes ?? 0,
     longevity_score: r.longevity?.score_out_of_10 ?? null, sillage_score: r.sillage?.score_out_of_10 ?? null,
     // The source site stays internal: perfumes is publicly readable, so its URL is not stored here.
-    // The export JSON keeps source_url for our own re-scrapes. The exception is a site that asks for
-    // a credit and a link where its facts are shown: the page shows the one stored here.
-    source_url: p.credit_url ?? null,
+    // The export JSON keeps source_url for our own re-scrapes.
+    source_url: null,
     // Its notes are in the tiers they usually have, because nobody publishes its pyramid.
     notes_estimated: p.notes_estimated === true,
   };

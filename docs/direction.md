@@ -52,7 +52,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Know where to start as a beginner | Missing |
 | Choose between two or three | Missing |
 | Keep a list to try | Missing |
-| Know roughly what it costs | Missing |
+| Know roughly what it costs | Partly |
 | Add the bottles I own | Works |
 | See my taste and what's missing | Partly |
 | Remember what I thought of a scent | Missing |
@@ -136,7 +136,7 @@ Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked
 base. Features that need notes or tiers need an answer for the rest.
 
 Asked for by Eric on 29 December 2026: **a perfume page shows a pyramid, not a loose list.** A published one always wins. When we
-find none, each note goes in the tier it usually has, and the page says so. Tested on 1,571 published pyramids, that puts 78% of
+find none, each note goes in the tier it usually has. The page doesn't say so (Eric, 1 January 2027). Tested on 1,571 published pyramids, that puts 78% of
 notes in the right tier and 2% at the opposite end. A list that would fill only one tier stays a list.
 
 ## Grades
@@ -145,6 +145,18 @@ Decided by Eric on 29 December 2026: **no grades on the site for now**, to be re
 averages from one other community. 8 in 10 fall between 7.2 and 8.3, so they hardly tell perfumes apart, and 293 of the
 789 have none. They stay in the database, unshown and unused. How long a perfume lasts and carries is still shown, and
 the number of voters still sorts "Best known".
+
+## Season, occasion, popularity and price
+
+Asked for by Eric on 31 December 2026: every perfume page shows **season, occasion, popularity and price as our own estimates**, below the notes. "We'd wear it" is all
+that says whose view it is: no line under it (Eric, 1 January 2027).
+Season and occasion are worked out from the accords. Popularity is how
+widely worn a perfume is, from rare to everywhere, not how good it is. Price is one figure for 100 ml, rounded up to the next ten euros, left out
+when we have no figure for the house. None of them uses grades or votes.
+The figures and their sources are in `src/lib/catalog/house-facts.json`, and the rules in `.claude/skills/add-brand/guidelines.md`.
+Other sites count votes for these. Ours is an opinion, so it's said as one: "We'd wear it in autumn and winter, for evenings out." Below the
+sentence, the seasons of a year and the light of a day are in colour where the perfume belongs. No bars or scores: they look like votes.
+"Best known" still sorts by the number of voters.
 
 ## Statistics
 
