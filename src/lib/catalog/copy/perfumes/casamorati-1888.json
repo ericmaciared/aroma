@@ -1,0 +1,254 @@
+{
+  "casamorati-1888-lira-eau-de-parfum": {
+    "tagline": "Blood orange, cinnamon and caramel.",
+    "critics": 2,
+    "owners": 3,
+    "hero": [
+      "#fbe3cf",
+      "#f6bd92",
+      "#e39a6c",
+      "#c98a5c"
+    ],
+    "story": [
+      "The opening is blood orange with something baked under it. One person smelled lemon pound cake and another chocolate orange. A third didn’t think it was cake at all.",
+      "Cinnamon comes next, then caramel, and the orange fades. By evening it’s vanilla and clean musk, close to the skin. It’s quiet for something this sweet. Some people love that, and others wanted more for the money.",
+      "Casamorati made soap in Bologna in the nineteenth century. The house was gone for decades until Xerjoff brought the name back."
+    ],
+    "accords": {
+      "gourmand": "Caramel, vanilla",
+      "citrus": "Blood orange, bergamot",
+      "musky": "Musk",
+      "white": "Jasmine",
+      "spicy": "Cinnamon"
+    },
+    "day": {
+      "title": "Orange, cinnamon, caramel",
+      "colors": [
+        "#f4b27a",
+        "#ec9f74",
+        "#dfa77c",
+        "#dcc0a4"
+      ],
+      "steps": [
+        {
+          "when": "The first half hour",
+          "line": "Blood orange and something baked"
+        },
+        {
+          "when": "After that",
+          "line": "Cinnamon and a little rose"
+        },
+        {
+          "when": "For the rest of it",
+          "line": "Caramel, vanilla and clean musk"
+        }
+      ],
+      "note": "One person put it on at seven in the evening and still had it at nine the next morning. Another thought it faded too soon."
+    },
+    "special": {
+      "type": "pair",
+      "title": "Lira or Naxos?",
+      "intro": "They’re both sweet and have cinnamon, lavender and vanilla in common, so you may only need one.",
+      "items": [
+        {
+          "slug": "casamorati-1888-lira-eau-de-parfum",
+          "line": "Lira is orange and caramel. It stays close to the skin."
+        },
+        {
+          "slug": "xerjoff-naxos-eau-de-parfum",
+          "line": "Naxos is honey and tobacco. It gets drier as the day goes on."
+        }
+      ],
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.24,
+      "leanWhy": "Sold for women. One men’s magazine reviewed it and told men to try it.",
+      "common": "uncommon",
+      "lasts": null,
+      "loudness": "quiet"
+    },
+    "price": {
+      "eur": 270,
+      "ml": 100,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Warm orange and caramel that stays close",
+      "putOff": "Some wanted it stronger for the price",
+      "disagree": "Whether it smells of cake, and how long it lasts"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-naxos-eau-de-parfum",
+        "line": "Honey and tobacco instead of caramel."
+      },
+      {
+        "slug": "casamorati-1888-levar-del-sole-eau-de-parfum",
+        "line": "Caramel again, with apple, lily and more citrus."
+      },
+      {
+        "slug": "xerjoff-nero70-eau-de-parfum",
+        "line": "Keeps the citrus, lavender and vanilla, skips the caramel."
+      },
+      {
+        "slug": "xerjoff-symphonium-parfum",
+        "line": "Orange and vanilla again, with chocolate and oud."
+      },
+      {
+        "slug": "hiram-green-shangri-la-eau-de-parfum",
+        "line": "Cinnamon, jasmine and rose again, with peach and moss. Less sweet."
+      },
+      {
+        "slug": "xerjoff-erba-pura-eau-de-parfum",
+        "line": "Orange and vanilla again, with a lot more fruit. Much louder."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Boss Hunting",
+        "url": "https://bosshunting.com.au/style/grooming/casamorati-lira/"
+      },
+      {
+        "name": "The Scent of Man",
+        "url": "https://thescentofman.wordpress.com/2016/02/22/casamorati-1888-2013/"
+      },
+      {
+        "name": "one wearer on Parfumo",
+        "url": "https://www.parfumo.com/Perfumes/Xerjoff/Lira/reviews/305003"
+      },
+      {
+        "name": "another",
+        "url": "https://www.parfumo.com/Perfumes/Xerjoff/Lira/reviews/476131"
+      },
+      {
+        "name": "and a third",
+        "url": "https://www.parfumo.com/Perfumes/Xerjoff/Lira/reviews/172702"
+      }
+    ]
+  },
+  "casamorati-1888-1888-eau-de-parfum": {
+    "tagline": "Spiced and sweet, a little like root beer.",
+    "critics": 3,
+    "owners": 0,
+    "hero": [
+      "#f6dfc4",
+      "#e2a673",
+      "#b8693a",
+      "#8c4a2a"
+    ],
+    "story": [
+      "All three reviews we read compare 1888 to a soft drink: two say root beer, one says cola. That sounds odd, but it fits. Clove, coriander and sweet amber are close to the spices in an old cola recipe.",
+      "Under the spice there’s ylang ylang, a heavy yellow flower, and a creamy sandalwood that gets stronger through the day. By the end it’s mostly sandalwood and amber.",
+      "It’s sweet and a bit old-fashioned, and the reviewers all like it. One gave it 9.8 out of 10."
+    ],
+    "accords": {
+      "woody": "Sandalwood, patchouli",
+      "amber": "Amber",
+      "white": "Ylang ylang"
+    },
+    "day": {
+      "title": "Spice, flower, wood",
+      "colors": [
+        "#e7b184",
+        "#eec98c",
+        "#d9a673",
+        "#c08658"
+      ],
+      "steps": [
+        {
+          "when": "On opening",
+          "line": "Clove, coriander, green pepper"
+        },
+        {
+          "when": "When it settles",
+          "line": "Ylang ylang"
+        },
+        {
+          "when": "To the end",
+          "line": "Creamy sandalwood, sweet amber"
+        }
+      ],
+      "note": "Around eight hours from a single dab, in one review."
+    },
+    "special": {
+      "type": "pair",
+      "title": "Try it with Lira",
+      "intro": "One reviewer wore it together with Lira, called it a root beer float, and raised the score to ten.",
+      "items": [
+        {
+          "slug": "casamorati-1888-1888-eau-de-parfum",
+          "line": "1888 is the spice and the sandalwood."
+        },
+        {
+          "slug": "casamorati-1888-lira-eau-de-parfum",
+          "line": "Lira adds caramel and vanilla."
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.52,
+      "leanWhy": "Sold as unisex. One critic calls it gender fluid, another recommends it to men who like their perfume very sweet.",
+      "common": "uncommon",
+      "lasts": "4 to 8 hours",
+      "loudness": "moderate"
+    },
+    "price": {
+      "eur": 270,
+      "ml": 100,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Warm spice and a creamy end",
+      "putOff": null
+    },
+    "next": [
+      {
+        "slug": "xerjoff-ouverture-eau-de-parfum",
+        "line": "Ylang ylang and sandalwood, with orange and cinnamon."
+      },
+      {
+        "slug": "xerjoff-damarose-parfum",
+        "line": "Sandalwood with roses, iris and red berries."
+      },
+      {
+        "slug": "xerjoff-oesel-parfum",
+        "line": "Patchouli and amber again, under bright orange blossom."
+      },
+      {
+        "slug": "hiram-green-arcadia-eau-de-parfum",
+        "line": "Patchouli and sandalwood again, with lavender in place of clove."
+      },
+      {
+        "slug": "hiram-green-shangri-la-eau-de-parfum",
+        "line": "Spice and flowers again, with peach and moss."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/xerjoff-casamorati-1888-review-classic-vintage-elegance-draw/"
+      },
+      {
+        "name": "The Scent of Man",
+        "url": "https://thescentofman.wordpress.com/2016/02/22/casamorati-1888-2013/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/1888-casamorati/"
+      }
+    ]
+  }
+}

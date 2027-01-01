@@ -55,7 +55,8 @@ WebFetch, curl or a browser of your own.
    and why, and each doubt. Wait for their answer, and make the changes they ask for.
 10. **Finish.** `finish "<brand>" <slug,slug or all>` with only what they approved. It prints the command that puts them on the
     site. The person runs it in their own terminal, because it needs the secret key. Afterwards they press **Refresh catalogue
-    cache** on `/dev`, or wait an hour. Offer to commit the new line in `sources.mjs` and
+    cache** on `/dev`, or wait an hour. **They stay hidden until each has a card**, so say
+    that, and offer to write them as "Cards" in the guidelines says. Offer to commit the new line in `sources.mjs` and
     the brand's memory in `scripts/catalogue/brands/`, which the next update starts from.
 
 ## Shape of profiles.json

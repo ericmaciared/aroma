@@ -1,7 +1,7 @@
 import type { AccordKey } from "@/design/tokens";
 import type { PerfumeCard } from "@/lib/catalog/types";
 
-const ADJECTIVE: Record<AccordKey, string> = {
+export const ADJECTIVE: Record<AccordKey, string> = {
   aquatic: "airy", green: "green", aromatic: "herbal", citrus: "bright", white: "floral", musky: "musky", powdery: "powdery",
   rose: "rosy", fruity: "juicy", spicy: "spicy", amber: "warm", gourmand: "sweet", woody: "woody", smoky: "smoky",
 };

@@ -1,14 +1,16 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { ACCORDS, type AccordKey } from "@/design/tokens";
-import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureRelated, fixtureScents, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
-import { catalogClient, supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseRelated, supabaseScents, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
+import { fixtureAll, fixtureEntity, fixtureEntityPerfumes, fixtureHome, fixtureIndex, fixturePerfume, fixtureScents, fixtureSearch, fixtureShelf, fixtureSlugs } from "./fixture";
+import { catalogClient, supabaseAll, supabaseEntity, supabaseEntityPerfumes, supabaseHasCatalogue, supabaseHome, supabaseIndex, supabasePerfume, supabaseScents, supabaseSearch, supabaseShelf, supabaseSlugs } from "./supabase";
 import type { EntityKind, PerfumeCard, SearchQuery, Sort } from "./types";
 
 export * from "./types";
 export { noteArt } from "./note-art";
 export { syntheticAbout } from "./ingredients";
+import { ingredientName, ingredientSlug } from "./ingredients";
 export { WHEEL, anchor, blendAt, placePerfumes, type MapPoint } from "./map";
 import { placePerfumes } from "./map";
+import { cardOf, isShown } from "./cards";
 export { globeNotes, originOf, placeOf, type GlobeNote, type Journey, type Leg } from "./world";
 import { journeyOf } from "./world";
 export type { Branch, Similar, Suggestion } from "./similar";
@@ -65,24 +67,19 @@ export async function getHome() {
   return (await fromSupabase()) ? supabaseHome() : fixtureHome();
 }
 
-export async function getRelated(p: PerfumeCard, limit = 4) {
-  "use cache";
-  cached();
-  return (await fromSupabase()) ? supabaseRelated(p, limit) : fixtureRelated(p, limit);
-}
-
 /*
  * "Find similar" compares a perfume with the whole catalogue, which takes several queries to read. Each server keeps
  * it in memory for a while, so building many maps in a row reads it once.
  */
 const SCENTS_MS = 10 * 60 * 1000;
-type Scents = { rows: Map<string, ScentRow>; branches: ReturnType<typeof similarity>["branches"] };
+type Scents = { rows: Map<string, ScentRow> } & ReturnType<typeof similarity>;
 let scents: { at: number; ready: Promise<Scents> } | null = null;
 function allScents() {
   if (scents && Date.now() - scents.at < SCENTS_MS) return scents.ready;
   const ready = (async () => {
-    const rows = (await fromSupabase()) ? await supabaseScents() : fixtureScents();
-    return { rows: new Map(rows.map((r) => [r.slug, r])), branches: similarity(rows).branches };
+    const real = await fromSupabase();
+    const rows = real ? await supabaseScents() : fixtureScents();
+    return { rows: new Map(rows.map((r) => [r.slug, r])), ...similarity(rows, real ? isShown : undefined) };
   })();
   const entry = { at: Date.now(), ready };
   scents = entry;
@@ -97,6 +94,46 @@ export async function getSimilar(slug: string): Promise<Similar | null> {
   const { rows, branches } = await allScents();
   const p = rows.get(slug);
   return p ? { perfume: { slug: p.slug, name: p.name, house: p.house, image: p.image, accords: p.accords }, branches: branches(p) } : null;
+}
+
+export type Next = { perfume: PerfumeCard; line: string; alike: number };
+/** The perfumes a page sends people on to: the first ones its card names that are on the site, and how alike they are. */
+export async function getNext(slug: string, limit = 3): Promise<Next[]> {
+  "use cache";
+  cached();
+  const named = (cardOf(slug)?.next ?? []).filter((n) => isShown(n.slug)).slice(0, limit);
+  if (!named.length) return [];
+  const [{ rows, alike }, cards] = await Promise.all([allScents(), getShelfPerfumes(named.map((n) => n.slug))]);
+  const from = rows.get(slug);
+  return named.flatMap((n) => {
+    const perfume = cards.find((c) => c.slug === n.slug), to = rows.get(n.slug);
+    return perfume && from && to ? [{ perfume, line: n.line, alike: alike(from, to) }] : [];
+  }).sort((a, b) => b.alike - a.alike);
+}
+
+/** A perfume's card in a grid, by slug, for the ones a page names. */
+export async function getCards(slugs: string[]) {
+  "use cache";
+  cached();
+  const cards = await getShelfPerfumes(slugs);
+  return slugs.flatMap((s) => cards.find((c) => c.slug === s) ?? []);
+}
+
+export type OwnedMatch = { slug: string; name: string; alike: number; shared: string[] };
+export type Against = { closest: OwnedMatch[]; /** Notes of this perfume that nothing owned has. */ fresh: string[] };
+/** How a perfume compares with what someone owns. Not cached: every shelf is different, and the catalogue is already in memory. */
+export async function compareWithShelf(slug: string, owned: string[]): Promise<Against | null> {
+  const { rows, alike } = await allScents();
+  const p = rows.get(slug);
+  if (!p) return null;
+  const names = (r: ScentRow) => new Map(r.notes.map((n) => [ingredientSlug(n.slug), ingredientName(n.slug, n.name)]));
+  const mine = names(p), others = owned.filter((s) => s !== slug).flatMap((s) => rows.get(s) ?? []);
+  const had = new Set(others.flatMap((r) => [...names(r).keys()]));
+  return {
+    closest: others.map((r) => { const theirs = names(r); return { slug: r.slug, name: r.name, alike: alike(p, r), shared: [...mine].filter(([k]) => theirs.has(k)).map(([, n]) => n) }; })
+      .sort((a, b) => b.alike - a.alike || a.slug.localeCompare(b.slug)).slice(0, 3),
+    fresh: [...mine].filter(([k]) => !had.has(k)).map(([, n]) => n),
+  };
 }
 
 /** The perfumes on someone's shelf. Not cached: every shelf is a different list, and it's one query. */

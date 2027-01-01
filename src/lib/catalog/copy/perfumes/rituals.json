@@ -1,0 +1,109 @@
+{
+  "rituals-roi-d-orient-eau-de-parfum": {
+    "tagline": "White pepper, warm amber and musk.",
+    "critics": 0,
+    "owners": 2,
+    "hero": [
+      "#e9e4de",
+      "#c9cfd3",
+      "#d3b99f",
+      "#e3a877"
+    ],
+    "story": [
+      "It starts sharp and sweet, with more pepper than you might expect from a shop known for shower foam and candles. Then it gets creamy and powdery, and the musk keeps it dry.",
+      "It lasts about four hours on skin. One owner could still smell it on clothes after three days, so try it on a jacket or a scarf."
+    ],
+    "accords": {
+      "musky": "Musk",
+      "amber": "Amber",
+      "spicy": "White pepper"
+    },
+    "day": {
+      "title": "Pepper, amber, musk",
+      "colors": [
+        "#eab292",
+        "#e9b779",
+        "#e6cfb6",
+        "#e6d6c8"
+      ],
+      "steps": [
+        {
+          "when": "First minutes",
+          "line": "Sharp white pepper"
+        },
+        {
+          "when": "Until lunch",
+          "line": "Creamy, powdery amber"
+        },
+        {
+          "when": "After that",
+          "line": "Musk, mostly on your clothes"
+        }
+      ]
+    },
+    "special": {
+      "type": "notes",
+      "title": "Only three notes",
+      "intro": "Most of the perfumes whose notes we have list about nine.",
+      "after": "story"
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.78,
+      "leanWhy": "Rituals sells it to men. One owner says the musk makes it masculine.",
+      "common": "well known",
+      "lasts": "4 to 8 hours",
+      "loudness": null
+    },
+    "price": {
+      "eur": 50,
+      "ml": 50,
+      "from": "the house’s site",
+      "year": 2026
+    },
+    "people": {
+      "like": "Warm and simple, at a lower price than most",
+      "putOff": "It doesn’t last long on skin"
+    },
+    "next": [
+      {
+        "slug": "matiere-premiere-crystal-saffron-eau-de-parfum",
+        "line": "Musk and spice again, with saffron and frankincense."
+      },
+      {
+        "slug": "xerjoff-40-noeuds-parfum",
+        "line": "Musk and amber, with plenty of orange on top."
+      },
+      {
+        "slug": "rituals-suave-musk-eau-de-parfum",
+        "line": "Same house. Saffron in place of pepper, and orange blossom."
+      },
+      {
+        "slug": "xerjoff-erba-pura-eau-de-parfum",
+        "line": "Musk and amber again, under a lot of sweet fruit."
+      },
+      {
+        "slug": "hiram-green-philtre-eau-de-parfum",
+        "line": "Pepper and warmth again, with carnation and clove."
+      },
+      {
+        "slug": "casamorati-1888-lira-eau-de-parfum",
+        "line": "Musk again, with caramel, orange and cinnamon."
+      }
+    ],
+    "sources": [
+      {
+        "name": "one owner on Parfumo",
+        "url": "https://www.parfumo.com/Perfumes/Rituals/Oriental_Essences__Roi_d_Orient/reviews/320119"
+      },
+      {
+        "name": "another",
+        "url": "https://www.parfumo.com/Perfumes/Rituals/Oriental_Essences__Roi_d_Orient/reviews/150565"
+      }
+    ]
+  }
+}

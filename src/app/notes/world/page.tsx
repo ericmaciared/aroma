@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { MapButton, NoteGlobe } from "@/components/world";
 import { PageTransition } from "@/components/motion";
-import { globeNotes } from "@/lib/catalog";
+import { getIndex, globeNotes } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Where perfume grows",
@@ -9,11 +9,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "/notes/world" },
 };
 
-export default function Page() {
+export default async function Page() {
+  const used = new Set((await getIndex("note")).map((n) => n.slug));
   return (
     <PageTransition>
       <main>
-        <NoteGlobe notes={globeNotes()} />
+        <NoteGlobe notes={globeNotes(used)} />
         <MapButton to="list" />
       </main>
     </PageTransition>

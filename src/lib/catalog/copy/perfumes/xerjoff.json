@@ -1,0 +1,739 @@
+{
+  "xerjoff-naxos-eau-de-parfum": {
+    "tagline": "Lavender, honey and sweet tobacco.",
+    "critics": 3,
+    "owners": 0,
+    "hero": [
+      "#f9efc6",
+      "#f4dc86",
+      "#e8b973",
+      "#cf9a68"
+    ],
+    "story": [
+      "Lavender and tonka bean are the base of a classic barbershop scent. Naxos starts there, with lemon on top, then adds a lot of honey. Sweet tobacco follows, and a little cinnamon.",
+      "The first few hours are very sweet, and one blogger who wore it all day found them too much. Later the sugar fades into dry wood, and what’s left at night is soft tobacco and vanilla.",
+      "It’s one of the easiest niche perfumes to like, so it’s a good first one from a small house. It’s named after a bay in Sicily where Greek settlers landed in 734 BC."
+    ],
+    "accords": {
+      "gourmand": "Honey, vanilla, tonka bean",
+      "citrus": "Lemon, bergamot",
+      "smoky": "Tobacco",
+      "white": "Jasmine",
+      "spicy": "Cinnamon"
+    },
+    "day": {
+      "title": "Fresh, sweet, then dry",
+      "colors": [
+        "#f2d55c",
+        "#eebd62",
+        "#dcae7d",
+        "#b88f6b"
+      ],
+      "steps": [
+        {
+          "when": "First minutes",
+          "line": "Lemon and lavender"
+        },
+        {
+          "when": "The next hours",
+          "line": "Honey and tobacco"
+        },
+        {
+          "when": "That night",
+          "line": "Soft tobacco and vanilla"
+        }
+      ],
+      "note": "One reviewer could still smell it after twenty hours. Another found it quiet after five."
+    },
+    "special": {
+      "type": "line",
+      "text": "We have the notes of 224 perfumes. Only this one has honey, tobacco and lavender together.",
+      "colors": [
+        "#efdbc5",
+        "#dcae7d",
+        "#cbb15b"
+      ],
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.6,
+      "leanWhy": "Sold as unisex. Some find it more masculine once the sugar fades.",
+      "common": "uncommon",
+      "lasts": null,
+      "loudness": null
+    },
+    "price": {
+      "eur": 245,
+      "ml": 100,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Honey and tobacco that’s easy to like",
+      "putOff": "The first hours are very sweet. Two reviewers also say it’s close to Mugler’s Pure Havane",
+      "disagree": "How long it lasts"
+    },
+    "next": [
+      {
+        "slug": "casamorati-1888-lira-eau-de-parfum",
+        "line": "Caramel instead of tobacco, softer and muskier."
+      },
+      {
+        "slug": "xerjoff-400-eau-de-parfum",
+        "line": "Honey and tobacco again, with a lot more wood."
+      },
+      {
+        "slug": "xerjoff-symphonium-parfum",
+        "line": "Chocolate and oud in place of the honey."
+      },
+      {
+        "slug": "xerjoff-mamluk-parfum",
+        "line": "Honey and vanilla again, with caramel and a gentle oud."
+      },
+      {
+        "slug": "hiram-green-slowdive-eau-de-parfum",
+        "line": "Honey and tobacco again, with orange blossom and no lemon."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/2016/08/12/xerjoff-xj-1861-naxos/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/?p=199778"
+      },
+      {
+        "name": "The Fandomentals",
+        "url": "https://thefandomentals.com/xerjoffs-naxos-luxury-or-bourgeois-bust"
+      }
+    ]
+  },
+  "xerjoff-erba-pura-eau-de-parfum": {
+    "tagline": "Sweet ripe fruit, vanilla and musk.",
+    "critics": 0,
+    "owners": 26,
+    "hero": [
+      "#fdf1b8",
+      "#fbdc6a",
+      "#f8bb5c",
+      "#f39a6b"
+    ],
+    "story": [
+      "It’s very strong. One person found that a single spray filled their home office, and it was still there the next day.",
+      "The smell is fruit, but it’s hard to say which. Lemon and orange are clear for a few minutes, then it turns into something ripe and sweet, closer to fruit gum than to fresh fruit. Vanilla and white musk sit underneath. The name means “pure grass”, though there’s no grass in the notes."
+    ],
+    "accords": {
+      "citrus": "Lemon, orange, bergamot",
+      "gourmand": "Vanilla",
+      "amber": "Amber",
+      "musky": "White musk",
+      "fruity": "Fruits"
+    },
+    "day": {
+      "title": "Fruit, then vanilla",
+      "colors": [
+        "#f9e07a",
+        "#f8bd62",
+        "#f5a27c",
+        "#f0cfa6"
+      ],
+      "steps": [
+        {
+          "when": "A few minutes",
+          "line": "Lemon and orange, very bright"
+        },
+        {
+          "when": "Most of the day",
+          "line": "Ripe, sweet fruit"
+        },
+        {
+          "when": "The next day",
+          "line": "Vanilla and white musk"
+        }
+      ]
+    },
+    "special": {
+      "type": "sides",
+      "items": [
+        {
+          "title": "The strength is why people love it",
+          "text": "It’s big, sweet and cheerful, and you won’t need to put more on during the day.",
+          "color": "#fbdc6a"
+        },
+        {
+          "title": "It’s also why people don’t",
+          "text": "It’s easy to put on too much, and not everyone around you will want to smell it all day.",
+          "color": "#7cc4cf"
+        }
+      ],
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.42,
+      "leanWhy": "Sold as unisex. One man didn’t like it on himself and loved it on his wife.",
+      "common": "uncommon",
+      "lasts": "over 12 hours",
+      "loudness": "loud",
+      "note": "One spray is enough."
+    },
+    "price": {
+      "eur": 245,
+      "ml": 100,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Cheerful, sweet and very long-lasting",
+      "putOff": "Some find it artificial, and compare it to shampoo"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-nero70-eau-de-parfum",
+        "line": "Citrus, vanilla and musk, without the fruit."
+      },
+      {
+        "slug": "casamorati-1888-la-tosca-eau-de-parfum",
+        "line": "Lemon and vanilla, cooled with eucalyptus."
+      },
+      {
+        "slug": "xerjoff-erba-gold-eau-de-parfum",
+        "line": "Fruit you can name: pear, apple, melon."
+      },
+      {
+        "slug": "casamorati-1888-lira-eau-de-parfum",
+        "line": "Orange and vanilla again, with cinnamon and caramel. Much quieter."
+      },
+      {
+        "slug": "xerjoff-mamluk-parfum",
+        "line": "Sweet and warm again, with honey, caramel and oud."
+      },
+      {
+        "slug": "rituals-roi-d-orient-eau-de-parfum",
+        "line": "Musk and amber again, with white pepper instead of fruit."
+      }
+    ],
+    "sources": [
+      {
+        "name": "a wearer on Parfumo",
+        "url": "https://www.parfumo.com/Perfumes/Xerjoff/Erba_Pura/reviews/306746"
+      },
+      {
+        "name": "a summary of 25 buyers’ reviews",
+        "url": "https://looria.com/review/xerjoff-erba-pura"
+      }
+    ]
+  },
+  "xerjoff-oesel-parfum": {
+    "tagline": "Bright orange blossom, dry instead of sweet.",
+    "critics": 4,
+    "owners": 0,
+    "year": 2009,
+    "hero": [
+      "#fdf5d3",
+      "#fbe79a",
+      "#f6cf72",
+      "#e0b878"
+    ],
+    "story": [
+      "Oesel is mostly orange blossom: bright, warm and creamy, but not very sweet. A bitter green note from the leaves of the orange tree keeps it dry.",
+      "Rose, jasmine and mimosa are in there too, blended so closely that one reviewer couldn’t separate them. Another thought mimosa was the main flower, with so much pollen it nearly made them sneeze.",
+      "Later some dry wood and a little earth come through. One reviewer bought a bottle the day after trying it."
+    ],
+    "accords": {
+      "woody": "Cedar, patchouli",
+      "white": "Orange blossom, jasmine, acacia",
+      "citrus": "Lemon, petitgrain",
+      "amber": "Amber",
+      "smoky": "Tobacco blossom"
+    },
+    "day": {
+      "title": "Flowers first, wood later",
+      "colors": [
+        "#fbeeb0",
+        "#f9dd83",
+        "#efc47a",
+        "#d3aa78"
+      ],
+      "steps": [
+        {
+          "when": "The opening",
+          "line": "Orange blossom and bitter leaves"
+        },
+        {
+          "when": "Once it settles",
+          "line": "Mimosa, jasmine and rose together"
+        },
+        {
+          "when": "Later on",
+          "line": "Dry wood and a little earth"
+        }
+      ],
+      "note": "One critic got five or six hours out of it."
+    },
+    "special": {
+      "type": "line",
+      "text": "It’s named after a meteorite that fell on an Estonian island in 1855. The boxes came with a piece of a different one.",
+      "colors": [
+        "#2b2f45",
+        "#565a78",
+        "#8a7f8c"
+      ],
+      "dark": true
+    },
+    "wear": {
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "time": "both",
+      "lean": 0.36,
+      "leanWhy": "The house sold it to men. Two critics smelled a women’s perfume. A third says a woman could easily wear it.",
+      "common": "uncommon",
+      "lasts": "4 to 8 hours",
+      "loudness": "moderate",
+      "note": "It has a lot of wood in it, but the people who wore it talk about sunshine, a spring wedding and a summer porch."
+    },
+    "price": {
+      "eur": 240,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Bright and sunny without being sweet",
+      "putOff": "The price",
+      "disagree": "Whether orange blossom or mimosa is the main flower"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-begum-parfum",
+        "line": "Jasmine and lily of the valley, then a thread of oud."
+      },
+      {
+        "slug": "xerjoff-sixth-floor-eau-de-parfum",
+        "line": "Blood orange and tuberose, with chocolate at the bottom."
+      },
+      {
+        "slug": "xerjoff-400-eau-de-parfum",
+        "line": "Orange blossom with honey and tobacco."
+      },
+      {
+        "slug": "casamorati-1888-1888-eau-de-parfum",
+        "line": "Amber and patchouli again, with clove and sandalwood. Sweeter."
+      },
+      {
+        "slug": "hiram-green-shangri-la-eau-de-parfum",
+        "line": "Citrus, rose and jasmine again, with peach and moss."
+      },
+      {
+        "slug": "hiram-green-arcadia-eau-de-parfum",
+        "line": "Flowers over patchouli again, with lavender on top."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2010/05/24/xerjoff-ibitira-and-oesel-fragrance-review/"
+      },
+      {
+        "name": "Perfume-Smellin’ Things",
+        "url": "https://perfumesmellinthings.blogspot.com/2011/01/xerjoff-oesel.html"
+      },
+      {
+        "name": "The Scented Hound",
+        "url": "https://thescentedhound.com/2017/04/17/xerjoff-oesel/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/xerjoff-oroville-and-xerjoff-oesel-reach-for-a-star/"
+      },
+      {
+        "name": "Wikipedia, for the meteorite",
+        "url": "https://en.wikipedia.org/wiki/Oesel_meteorite"
+      }
+    ]
+  },
+  "xerjoff-richwood-parfum": {
+    "tagline": "Sandalwood, patchouli and red fruit.",
+    "critics": 4,
+    "owners": 0,
+    "hero": [
+      "#ecd9c6",
+      "#c99a76",
+      "#94543f",
+      "#6f3a35"
+    ],
+    "story": [
+      "It smells of red fruit, brandy and old wood, a bit like a wine cellar. The fruit is blackcurrant and the rose stays in the background.",
+      "There’s smoke in the first hours, too much of it for one critic. After four or five hours it fades, and what’s left is smooth, buttery wood with amber and patchouli.",
+      "The critic who described it in most detail wasn’t sure it was worth the price. Try a sample more than once before you decide."
+    ],
+    "accords": {
+      "amber": "Amber, labdanum",
+      "gourmand": "Vanilla, coumarin",
+      "woody": "Sandalwood, patchouli",
+      "rose": "Rose, geranium",
+      "citrus": "Grapefruit, mandarin"
+    },
+    "day": {
+      "title": "Smoke, fruit, wood",
+      "colors": [
+        "#ecd08f",
+        "#d79a87",
+        "#c98d71",
+        "#ba8765"
+      ],
+      "steps": [
+        {
+          "when": "The opening",
+          "line": "Citrus, and a whiff of smoke"
+        },
+        {
+          "when": "After an hour or so",
+          "line": "Red fruit and a little rose"
+        },
+        {
+          "when": "Hours later",
+          "line": "Buttery wood and patchouli"
+        }
+      ],
+      "note": "One critic timed it at ten hours. Another found it on a sweater the next day."
+    },
+    "special": {
+      "type": "sides",
+      "items": [
+        {
+          "title": "It’s a sandalwood",
+          "text": "The name says wood and the house says sandalwood. One reviewer calls it among the best they’ve smelled, clean and fresh.",
+          "color": "#d9b48f"
+        },
+        {
+          "title": "It’s a patchouli",
+          "text": "Another says patchouli dominates, and compares it to very dark chocolate. Two of them compare it to Chanel’s Coromandel, which is a patchouli.",
+          "color": "#b98468"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.54,
+      "leanWhy": "Sold as unisex. None of the four reviewers gives it a gender.",
+      "common": "uncommon",
+      "lasts": "8 to 12 hours",
+      "loudness": "moderate"
+    },
+    "price": {
+      "eur": 500,
+      "ml": 100,
+      "from": "a review",
+      "year": 2014
+    },
+    "people": {
+      "like": "Smooth, buttery wood",
+      "putOff": "The smoke at the start, and the price",
+      "disagree": "Whether it’s a sandalwood or a patchouli"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-amphorae-48",
+        "line": "Grapefruit, rose and patchouli, with benzoin instead of smoke."
+      },
+      {
+        "slug": "xerjoff-uden-parfum",
+        "line": "Grapefruit and sandalwood, with rum and coffee."
+      },
+      {
+        "slug": "casamorati-1888-la-tosca-eau-de-parfum",
+        "line": "Patchouli under lemon and eucalyptus. Much fresher."
+      },
+      {
+        "slug": "matiere-premiere-radical-rose-eau-de-parfum",
+        "line": "Rose, patchouli and labdanum again, with saffron instead of fruit."
+      },
+      {
+        "slug": "xerjoff-oesel-parfum",
+        "line": "Patchouli and amber again, under bright orange blossom."
+      },
+      {
+        "slug": "hiram-green-hyde-eau-de-parfum",
+        "line": "Labdanum and vanilla again, with a lot more smoke."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/2014/09/12/xerjoff-richwood-smoky-sandalwood/"
+      },
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2010/12/20/xerjoff-irisss-and-richwood-fragrance-review/"
+      },
+      {
+        "name": "Perfume-Smellin’ Things",
+        "url": "https://perfumesmellinthings.blogspot.com/2011/06/delicious-earth-xerjoff-richwood.html"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/richwood-xerjoff/"
+      }
+    ]
+  },
+  "xerjoff-mamluk-parfum": {
+    "tagline": "Honey, salted caramel and a gentle oud.",
+    "critics": 3,
+    "owners": 0,
+    "perfumerInDoubt": true,
+    "hero": [
+      "#fbe8bd",
+      "#f0bd6a",
+      "#c77f3d",
+      "#7d4a2e"
+    ],
+    "story": [
+      "If you’ve tried oud and found it too animal, Mamluk may change your mind. The oud is real but quiet, and it’s covered in honey and caramel.",
+      "It opens very sweet, with honey and lemon. One critic had a few sour minutes at the start, which passed. Then comes salted caramel, with a peachy flower called osmanthus behind it. The oud only becomes clear after about four hours.",
+      "Critics don’t agree on it. One found it pretty but repetitive, and overpriced. Another found leather, dust and a metallic note at the end, and liked that contrast best."
+    ],
+    "accords": {
+      "gourmand": "Honey, caramel, vanilla",
+      "amber": "Amber, benzoin",
+      "smoky": "Oud",
+      "white": "Jasmine",
+      "fruity": "Osmanthus"
+    },
+    "day": {
+      "title": "Sweet first, oud last",
+      "colors": [
+        "#f8dc97",
+        "#efb76a",
+        "#cf8c4f",
+        "#a3694a"
+      ],
+      "steps": [
+        {
+          "when": "The opening",
+          "line": "Honey and lemon, very sweet"
+        },
+        {
+          "when": "After half an hour",
+          "line": "Salted caramel, a peachy flower"
+        },
+        {
+          "when": "From the fourth hour",
+          "line": "Oud, still sweet"
+        }
+      ],
+      "note": "About eleven hours for the critic who counted."
+    },
+    "special": {
+      "type": "line",
+      "text": "Forty-seven of the 224 perfumes whose notes we have use oud. Only this one has honey and caramel too.",
+      "colors": [
+        "#f3d08c",
+        "#e0a055",
+        "#c98549"
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.5,
+      "leanWhy": "Sold as unisex, and the critic who wore it longest agrees. The only warning is for men who want their oud raw.",
+      "common": "uncommon",
+      "lasts": "8 to 12 hours",
+      "loudness": "moderate"
+    },
+    "price": {
+      "eur": 275,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "An oud that’s easy to like",
+      "putOff": "It’s repetitive, and honey can turn sour on some skin",
+      "disagree": "Whether it stays sweet or ends wild"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-al-khatt-parfum",
+        "line": "Oud with jasmine and vanilla, without the honey."
+      },
+      {
+        "slug": "xerjoff-la-capitale-parfum",
+        "line": "Caramel and peach again, plus strawberry and leather."
+      },
+      {
+        "slug": "hiram-green-slowdive-eau-de-parfum",
+        "line": "All of the honey, none of the oud."
+      },
+      {
+        "slug": "xerjoff-naxos-eau-de-parfum",
+        "line": "Honey and vanilla again, with tobacco and lavender instead of oud."
+      },
+      {
+        "slug": "casamorati-1888-lira-eau-de-parfum",
+        "line": "Caramel and vanilla again, with blood orange and cinnamon."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/2013/07/28/perfume-review-xerjoff-mamluk-oud-stars-collection/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/xerjoff-mamluk-review-chris-maurice-2012-the-but-and-draw/"
+      },
+      {
+        "name": "Perfume-Smellin’ Things",
+        "url": "https://perfumesmellinthings.blogspot.com/2012/04/oud-stars-by-xerjoff.html"
+      }
+    ]
+  },
+  "xerjoff-more-than-words-eau-de-parfum": {
+    "tagline": "Ripe fruit, rose and oud, and very loud.",
+    "critics": 3,
+    "owners": 0,
+    "perfumerInDoubt": true,
+    "hero": [
+      "#e4dbe6",
+      "#b9a3c9",
+      "#7a6bab",
+      "#4a4684"
+    ],
+    "story": [
+      "More Than Words is a fruity rose and oud, and it’s loud. The fruit is very ripe, close to jam, and the oud, incense and resin start almost straight away.",
+      "Reviewers are split. One loves how excessive it is and keeps it for days when they want to be noticed. Another says that, whatever the press release claims, it’s simply an oud with berries and rose.",
+      "A third loved the juicy opening, then found that it dries down to a sweet rose and oud like many others. So wait for the end before you buy it."
+    ],
+    "accords": {
+      "amber": "Labdanum, ambergris, frankincense",
+      "smoky": "Oud",
+      "rose": "Rose"
+    },
+    "day": {
+      "title": "Fruit, rose, oud",
+      "colors": [
+        "#d3a3bb",
+        "#dba1a9",
+        "#b79bb9",
+        "#9186b8"
+      ],
+      "steps": [
+        {
+          "when": "The opening",
+          "line": "Plums, berries and grapes"
+        },
+        {
+          "when": "The middle",
+          "line": "Jammy rose"
+        },
+        {
+          "when": "The rest of the day",
+          "line": "Oud, incense, sticky resin"
+        }
+      ],
+      "note": "One small dab lasted a critic until bedtime."
+    },
+    "special": {
+      "type": "voices",
+      "title": "Three opinions",
+      "intro": "In our words.",
+      "items": [
+        {
+          "said": "Excessive, in a good way",
+          "by": "ÇaFleureBon"
+        },
+        {
+          "said": "A good introduction to rose and oud",
+          "by": "ScentAdvice"
+        },
+        {
+          "said": "Simply an oud, with berries and rose",
+          "by": "Now Smell This"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.53,
+      "leanWhy": "Sold as unisex. The fruit and rose pull one way, the oud and smoke pull back.",
+      "common": "uncommon",
+      "lasts": "over 12 hours",
+      "loudness": "loud"
+    },
+    "price": {
+      "eur": 180,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "It’s bold and lasts all day",
+      "putOff": "The end is like many other rose ouds",
+      "disagree": "Whether it’s exceptional or ordinary"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-golden-dallah-parfum",
+        "line": "Rose and oud again, this time with coffee and cocoa."
+      },
+      {
+        "slug": "hiram-green-hyde-eau-de-parfum",
+        "line": "Birch tar in place of the fruit and rose."
+      },
+      {
+        "slug": "xerjoff-golden-moka-parfum",
+        "line": "Oud and incense again, with orange and coffee."
+      },
+      {
+        "slug": "matiere-premiere-falcon-leather-eau-de-parfum",
+        "line": "Smoke and labdanum again, from birch tar. No fruit."
+      },
+      {
+        "slug": "hiram-green-philtre-eau-de-parfum",
+        "line": "Rose again, with carnation and clove."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/xerjoff-more-than-words-review-chris-maurice-the-truth-is-in-the-pavo-draw/"
+      },
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2014/02/10/xerjoff-join-the-club-fragrance-mini-reviews/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/more-than-words-xerjoff/"
+      }
+    ]
+  }
+}

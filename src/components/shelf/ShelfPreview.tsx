@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { inWords } from "@/lib/shelf/analyse";
 import { useCollection } from "@/lib/shelf/store";
+import { ToPage } from "./ToPage";
 import { Standing } from "./Standing";
 import styles from "./ShelfPreview.module.css";
 
@@ -33,11 +34,11 @@ export function ShelfPreview() {
       <ul className={styles.row}>
         {perfumes.slice(0, FIT).map((p, i) => (
           <li key={p.slug} style={{ ["--i" as string]: i }}>
-            <Link href={`/perfume/${p.slug}`}>
+            <ToPage {...p}>
               <span className={styles.bottle}><Standing perfume={p} sizes="280px" /></span>
               <span className={styles.brand}>{p.house.name}</span>
               <span className={styles.name}>{p.name}</span>
-            </Link>
+            </ToPage>
           </li>
         ))}
       </ul>

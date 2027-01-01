@@ -40,6 +40,8 @@ export type PerfumeCard = {
   accords: Accord[];
   /** How many people rated it where the data came from. It only sorts "Best known": no grade is shown. */
   votes: number;
+  /** Only on someone's own shelf: we haven't researched it yet, so it has no page to link to. */
+  hidden?: true;
 };
 
 export type Perfume = PerfumeCard & {

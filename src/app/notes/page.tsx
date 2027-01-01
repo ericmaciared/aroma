@@ -7,12 +7,13 @@ export const metadata: Metadata = { title: "Notes", description: "Every perfume 
 
 export default async function Page() {
   const origins: Origins = {};
-  for (const n of await getIndex("note")) {
+  const index = await getIndex("note");
+  for (const n of index) {
     const o = originOf(n.slug);
     if (o) origins[n.slug] = [o.note, o.places.map((p) => p.name)];
   }
   return (
-    <NotesView notes={globeNotes()} origins={origins}>
+    <NotesView notes={globeNotes(new Set(index.map((n) => n.slug)))} origins={origins}>
       <EntityIndex kind="note" />
     </NotesView>
   );

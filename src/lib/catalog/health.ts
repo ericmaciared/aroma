@@ -1,4 +1,5 @@
 import type { AccordKey } from "@/design/tokens";
+import { isShown } from "./cards";
 import data from "./fixture.json";
 import { noteArt } from "./note-art";
 import { catalogClient } from "./supabase";
@@ -8,8 +9,9 @@ import { familyToKey, type DbFamily } from "./types";
  * The catalogue as the dev dashboard sees it: which source the site reads and why, how big it
  * is, every perfume and note with what each is missing. Not cached: always live.
  */
-export type Gap = "bottle" | "accords" | "notes" | "tagline" | "description" | "perfumers";
+export type Gap = "research" | "bottle" | "accords" | "notes" | "tagline" | "description" | "perfumers";
 export const GAPS: { key: Gap; label: string }[] = [
+  { key: "research", label: "No research (hidden)" },
   { key: "bottle", label: "No bottle image" },
   { key: "accords", label: "No accords" },
   { key: "notes", label: "No notes" },
@@ -39,7 +41,7 @@ type Facts = {
 };
 
 function row(f: Facts, image: (p: string) => string): PerfumeRow {
-  const gaps: Gap[] = [];
+  const gaps: Gap[] = isShown(f.slug) ? [] : ["research"];
   if (!f.imagePath) gaps.push("bottle");
   if (!f.accords) gaps.push("accords");
   if (!f.notes) gaps.push("notes");

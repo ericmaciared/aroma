@@ -98,8 +98,8 @@ function lineOf(p: ScentRow) {
   return `${p.house.slug}/${words.find((w) => !OPENERS.has(w)) ?? words[0] ?? p.slug}`;
 }
 
-/** Prepares the catalogue once, then answers for any perfume in it. */
-export function similarity(rows: ScentRow[]) {
+/** Prepares the catalogue once, then answers for any perfume in it. Only perfumes that are `shown` are suggested. */
+export function similarity(rows: ScentRow[], shown: (slug: string) => boolean = () => true) {
   const kinds = new Map(rows.map((r) => [r.slug, [...new Set(r.notes.map((n) => noteKind(n.slug)))]]));
   const lines = new Map(rows.map((r) => [r.slug, lineOf(r)]));
   const listed = new Map<string, number>();
@@ -122,7 +122,7 @@ export function similarity(rows: ScentRow[]) {
     );
   }
 
-  const candidates = rows.filter((r) => r.image && r.accords.length > 0 && r.notes.length > 0);
+  const candidates = rows.filter((r) => shown(r.slug) && r.image && r.accords.length > 0 && r.notes.length > 0);
 
   type Scored = { row: ScentRow; score: number };
   function suggestion(p: ScentRow, { row, score }: Scored, twist?: string): Suggestion {

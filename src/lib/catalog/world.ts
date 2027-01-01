@@ -26,14 +26,16 @@ export type GlobeNote = {
   origin: string | null;
   extraction: string | null;
   places: Place[];
+  /** Whether a perfume on the site uses it, so it has a page. */
+  used: boolean;
 };
 
-export function globeNotes(): GlobeNote[] {
+export function globeNotes(used: Set<string>): GlobeNote[] {
   return Object.entries(W.notes).map(([slug, { name, accord }]) => {
     const copy = entityCopy("note", slug);
     return {
       slug, name, accord, art: noteArt(slug), artLarge: noteArt(slug, 512),
-      origin: copy.origin ?? null, extraction: copy.extraction ?? null, places: copy.places ?? [],
+      origin: copy.origin ?? null, extraction: copy.extraction ?? null, places: copy.places ?? [], used: used.has(slug),
     };
   }).filter((n) => n.places.length > 0).sort((a, b) => a.name.localeCompare(b.name));
 }

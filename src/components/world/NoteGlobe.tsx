@@ -363,7 +363,7 @@ function NoteCard({ note, place, onPlace }: { note: GlobeNote; place: number; on
         ))}
       </ol>
       {note.extraction && <p className={`${styles.cardText} mute small`}>{note.extraction}</p>}
-      <Link href={`/note/${note.slug}`} className={styles.more}>Perfumes with {note.name.toLowerCase()} →</Link>
+      {note.used && <Link href={`/note/${note.slug}`} className={styles.more}>Perfumes with {note.name.toLowerCase()} →</Link>}
     </div>
   );
 }

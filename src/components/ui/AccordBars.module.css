@@ -3,3 +3,9 @@
 .bar i { display: block; height: 8px; width: var(--w); border-radius: 4px; transform-origin: left; }
 @media (prefers-reduced-motion: no-preference) { .bar i { animation: grow var(--dur-liquid) var(--ease-liquid) both; } }
 @keyframes grow { from { transform: scaleX(0); } }
+.bars[data-wide] { gap: var(--space-4); }
+.bars[data-wide] .bar { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.bars[data-wide] .bar i { height: 12px; border-radius: 6px; }
+.name { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--space-4); font-size: var(--type-small-size); color: var(--color-mute); }
+.name a { font-size: 16px; font-weight: 600; color: var(--color-ink); text-decoration: none; }
+@media (hover: hover) { .name a:hover { text-decoration: underline; text-underline-offset: 3px; } }
