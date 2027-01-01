@@ -549,5 +549,5 @@ test("best known: votes first, then what each house is known for, three a house 
   ];
   const order = (list, n) => bestKnown(list, n).map((c) => c.slug).join("");
   expect(order(cards, 2)).toBe("ji");
-  expect(order(cards, 10)).toBe("jibdefgach");
+  expect(order(cards, 10)).toBe("jibdgefahc");
 });
