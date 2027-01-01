@@ -74,6 +74,9 @@ export async function supabasePerfume(slug: string): Promise<Perfume | null> {
   };
 }
 
+const pageOf = (cards: PerfumeCard[], page: number): SearchResult =>
+  ({ items: cards.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE), total: cards.length, page, pageSize: PAGE_SIZE });
+
 export async function supabaseSearch({ q, accord, house, concentration, sort = "popular", page = 1 }: SearchQuery): Promise<SearchResult> {
   const db = catalogClient()!;
   const rows = check(await db.rpc("search_perfumes", {
@@ -83,6 +86,13 @@ export async function supabaseSearch({ q, accord, house, concentration, sort = "
     slug: string; name: string; house_slug: string; house_name: string; launch_year: number | null; concentration: string | null;
     image_path: string | null; rating_votes: number; accords: AccordRow[]; total: number;
   }[];
+  // The query orders by votes. Perfumes without any are put in order here instead.
+  if (sort === "popular" && !q?.trim() && rows.some((r) => !r.rating_votes)) {
+    const cards = (await everyRow<CardRow>((from, to) => db.from("perfumes").select(CARD).order("slug").range(from, to) as unknown as RowPage<CardRow>)).map(toCard)
+      .filter((c) => (!house || c.house.slug === house) && (!concentration || c.concentration === concentration)
+        && (!accord || c.accords.slice(0, 3).some((a) => a.key === accord)));
+    return pageOf(bestKnown(cards), page);
+  }
   return {
     items: rows.map((r) => ({
       slug: r.slug, name: r.name, house: { slug: r.house_slug, name: r.house_name }, year: r.launch_year, concentration: r.concentration,
@@ -198,7 +208,8 @@ export async function supabaseHasSlug(kind: "perfume" | EntityKind, slug: string
 }
 
 /** Every row of a table, read 1000 at a time (the Data API's page limit). */
-async function everyRow<T>(read: (from: number, to: number) => PromiseLike<{ data: T[] | null; error: { message: string } | null }>) {
+type RowPage<T> = PromiseLike<{ data: T[] | null; error: { message: string } | null }>;
+async function everyRow<T>(read: (from: number, to: number) => RowPage<T>) {
   const rows: T[] = [];
   for (let from = 0; ; from += 1000) {
     const page = check(await read(from, from + 999));
@@ -235,6 +246,9 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
     perfume_notes?: { position: string; note: { slug: string; name: string; family: DbFamily | null } }[];
     perfume_perfumers?: { perfumer: { slug: string; name: string } }[];
   }[];
+  let top = (check(best) as unknown as CardRow[]).map(toCard);
+  if (top.some((c) => !c.votes))
+    top = bestKnown((check(await mine(CARD).not("image_path", "is", null).limit(SUMMARY_ROWS)) as unknown as CardRow[]).map(toCard), SHOWCASE);
   const entityRows: EntityRow[] = rows.map((r) => ({
     year: r.launch_year,
     house: r.house,
@@ -245,20 +259,24 @@ export async function supabaseEntity(kind: EntityKind, slug: string): Promise<En
     perfumers: r.perfume_perfumers?.map((p) => p.perfumer),
   }));
   return summarise(kind, { slug: self.slug, name: self.name, family: self.family ? familyToKey(self.family) : null },
-    entityRows, (check(best) as unknown as CardRow[]).map(toCard), counted.count ?? rows.length);
+    entityRows, top, counted.count ?? rows.length);
 }
 
 /** One page of an entity's perfumes. */
 export async function supabaseEntityPerfumes(kind: EntityKind, slug: string, sort: Sort, page: number): Promise<SearchResult> {
   if (kind === "house") return supabaseSearch({ house: slug, sort, page });
   const db = catalogClient()!;
-  let q = db.from("perfumes").select(`${CARD}, ${MATCH[kind]}`, { count: "exact" })
-    .in(MATCH_SLUG[kind], kind === "note" ? (await namesOf(slug)).map((n) => n.slug) : [slug]);
-  q = sort === "name" ? q.order("name")
-    : sort === "newest" ? q.order("launch_year", { ascending: false, nullsFirst: false }).order("name")
-    : q.order("rating_votes", { ascending: false }).order("name");
+  const slugs = kind === "note" ? (await namesOf(slug)).map((n) => n.slug) : [slug];
+  const mine = (count?: "exact") => db.from("perfumes").select(`${CARD}, ${MATCH[kind]}`, { count }).in(MATCH_SLUG[kind], slugs);
+  const all = mine("exact");
+  const q = sort === "name" ? all.order("name")
+    : sort === "newest" ? all.order("launch_year", { ascending: false, nullsFirst: false }).order("name")
+    : all.order("rating_votes", { ascending: false }).order("name");
   const res = await q.range((page - 1) * PAGE_SIZE, page * PAGE_SIZE - 1);
-  return { items: (check(res) as unknown as CardRow[]).map(toCard), total: res.count ?? 0, page, pageSize: PAGE_SIZE };
+  const items = (check(res) as unknown as CardRow[]).map(toCard);
+  if (sort === "popular" && items.some((c) => !c.votes))
+    return pageOf(bestKnown((await everyRow<CardRow>((from, to) => mine().order("slug").range(from, to) as unknown as RowPage<CardRow>)).map(toCard)), page);
+  return { items, total: res.count ?? 0, page, pageSize: PAGE_SIZE };
 }
 
 /** Every ingredient with at least one perfume, A to Z. A perfume that names it twice counts once. */
