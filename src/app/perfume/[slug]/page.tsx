@@ -101,7 +101,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
 
           <Notes notes={p.notes} estimated={p.notesEstimated} />
 
-          <Estimated {...estimates(p)} accords={p.accords} />
+          <Estimated {...estimates(p)} />
 
           {p.description && <p>{p.description}</p>}
 

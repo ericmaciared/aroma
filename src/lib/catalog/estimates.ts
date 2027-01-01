@@ -16,8 +16,6 @@ type Price = { per100: number; said: string; url?: string; by_hand?: boolean; by
 type Line = { name: string; names?: string[]; starts?: string; price: Price; exclusive?: boolean };
 type HouseFacts = { size?: Fact; shops?: Fact; places?: Fact; countries?: Fact; price?: Price; lines?: Line[] };
 
-export const POPULARITY_LEVELS = LEVELS.length;
-
 export type Estimate = { level: number; word: string };
 /** `on`: which ones it suits, spring to winter, or day and evening. */
 export type Wear = { on: boolean[]; word: string };
