@@ -27,6 +27,7 @@ export const SOURCES = {
   "Hiram Green": { host: "hiramgreen.com", access: "personal" },
   "Rituals": { host: "www.rituals.com", access: "personal" },
   "Matière Première": { host: "matiere-premiere.com", access: "open" },
+  "Xerjoff": { host: "www.xerjoff.com", access: "closed", why: "terms ban storing or reusing its contents without written authorization" },
   // Shops (shops.mjs).
   "Les Senteurs": { host: "www.lessenteurs.com", access: "open" },
   "Libertine": { host: "www.libertineparfumerie.com.au", access: "personal" },

@@ -243,7 +243,7 @@ function finish() {
 /** Saves what this run learned. Only the facts, the words that prove them, and why something was left out. */
 function remember() {
   const profiles = load("profiles.json"), found = optional("found.json", {}), marks = {};
-  for (const { sold: { url } } of profiles) { const mark = pageOf(url) && markOf(pageOf(url)); if (mark) marks[url] = mark; }
+  for (const { sold } of profiles) { const url = sold?.url, mark = pageOf(url) && markOf(pageOf(url)); if (mark) marks[url] = mark; }
   fs.mkdirSync(new URL("./brands/", import.meta.url), { recursive: true });
   const { brand: name, collections } = memory() ?? {};
   fs.writeFileSync(memoryFile, `${JSON.stringify({ brand: name ?? brand, last_run: new Date().toISOString().slice(0, 10), collections: found.collections ?? collections ?? [], left_out: optional("left-out.json", {}), house: optional("house.json", {}), marks, profiles }, null, 1)}\n`);
