@@ -30,7 +30,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Get the right version (eau de parfum, extrait) | Partly | One perfume with a switch between versions |
 | Look one up on my phone, in a shop | Partly | Search is one thumb tap away, with the answer on the first screen |
 | Know what it smells like without smelling it | Partly | The whole page takes on the scent: colours, painted notes, movement |
-| See how it changes through the day | Missing | "Wear it": move from the first spray to what's left at night |
+| See how it changes through the day | Partly | "Wear it": move from the first spray to what's left at night |
 | Know how long it lasts and how far it carries | Works | Hours on a clock; distance as arm's length or a whole room |
 | Find something like one I love | Missing | "Find similar", below |
 | Get back in when I forget my password | Missing | Standard and quick |
@@ -44,7 +44,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Arrive from Google or a friend's link | Works |
 | Browse a house | Works |
 | Ask for a perfume that isn't here | Missing |
-| Know when to wear it | Missing |
+| Know when to wear it | Works |
 | See what other people think | Partly |
 | Learn about a note I don't know | Works |
 | Start from a note or accord | Works |
@@ -52,7 +52,7 @@ kind starts once they have: a perfume is a place you're in, and you move on from
 | Know where to start as a beginner | Missing |
 | Choose between two or three | Missing |
 | Keep a list to try | Missing |
-| Know roughly what it costs | Partly |
+| Know roughly what it costs | Works |
 | Add the bottles I own | Works |
 | See my taste and what's missing | Partly |
 | Remember what I thought of a scent | Missing |
@@ -79,10 +79,10 @@ The lists of all accords and houses move from the home page to search.
 
 ## The perfume page and "Find similar"
 
-These are two separate journeys, and the perfume page stays a directory page. The map is at `/perfume/<slug>/similar`;
+These are two separate journeys. The map is at `/perfume/<slug>/similar`;
 its rules are in `src/lib/catalog/similar.ts` and its page in `src/components/similar`.
 
-1. Someone opens a perfume and sees everything about it: wear, accords, notes, perfumer, more from the house.
+1. Someone opens a perfume and reads what it smells like, from its card (below), with its accords and notes.
    Pressing a note opens the list of perfumes with that note.
    Notes go by their plain ingredient ("Benzoin"), with one page each. The exact one ("Sumatran benzoin") shows on hover.
    Rare synthetics do the same: Habanolide shows as Musk. Ambroxan, Cashmeran and Iso E Super keep their names. The rules are in `src/lib/catalog/ingredients.ts`.
@@ -146,17 +146,26 @@ averages from one other community. 8 in 10 fall between 7.2 and 8.3, so they har
 789 have none. They stay in the database, unshown and unused. How long a perfume lasts and carries is still shown, and
 the number of voters still sorts "Best known".
 
-## Season, occasion, popularity and price
+## The perfume page's card
 
-Asked for by Eric on 31 December 2026: every perfume page shows **season, occasion, popularity and price as our own estimates**, below the notes. "We'd wear it" is all
-that says whose view it is: no line under it (Eric, 1 January 2027).
-Season and occasion are worked out from the accords. Popularity is how
-widely worn a perfume is, from rare to everywhere, not how good it is. Price is one figure for 100 ml, rounded up to the next ten euros, left out
-when we have no figure for the house. None of them uses grades or votes.
-The figures and their sources are in `src/lib/catalog/house-facts.json`, and the rules in `.claude/skills/add-brand/guidelines.md`.
-Other sites count votes for these. Ours is an opinion, so it's said as one: "We'd wear it in autumn and winter, for evenings out." Below the
-sentence, the seasons of a year and the light of a day are in colour where the perfume belongs. No bars or scores: they look like votes.
-"Best known" still sorts by the number of voters.
+Agreed with Eric on 1 January 2027. The page is **between an editorial journal and a directory**: it talks to you about the perfume, and you can
+still find the facts at a glance. Each one rests on research, so it doesn't read like a template.
+
+- **A perfume nobody has researched yet is hidden** everywhere on the site. Someone who owns one keeps it on their shelf.
+- Every page is built from the same card (`src/lib/catalog/cards.ts`). **Needed for any page:** name, house, strength, bottle picture, notes in a pyramid, accords,
+  seasons, time of day, lean, how common it is, a price, and three similar perfumes with how each differs.
+- **Also for a full page:** a tagline, what the top, heart and base are like, how long it lasts and how loud it is, why it leans that way, what people like, what puts
+  them off, a story of three or four short paragraphs, one section only this perfume has, and at least two people read, a critic among them. With less,
+  the story is two paragraphs at most, and the page says when no critic has reviewed it.
+- **Only if we find it:** the year, the perfumer, and where reviewers disagree. Nothing is guessed: what we don't know isn't said.
+- **Plain words.** No jokes, no forced images, nothing about a perfume as if it were a person. The tagline says what it smells of.
+- Reviews are summed up in our own words and linked. We never say we smelled it.
+- The lean is said in words. Pointing at them shows it on a scale from feminine to masculine.
+- "On your shelf" only says what follows from the accords and notes of what the person owns.
+
+Season, time of day and lean come from what reviewers say first, and from the accords (`src/lib/catalog/wear.mjs`) when they don't. The price is one real bottle's, tax included,
+with the year we saw it. None of them uses grades or votes. Said as an opinion: "We'd wear it in autumn and winter, for evenings out." No scores: they look like votes.
+"Best known" still sorts by the number of voters, and by our popularity estimate when there are none.
 
 ## Statistics
 

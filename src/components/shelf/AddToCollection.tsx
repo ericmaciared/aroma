@@ -12,8 +12,9 @@ function Fold({ open, children }: { open: boolean; children: ReactNode }) {
 /**
  * One small button. The first press adds the perfume; after that the button says it's in the collection,
  * and pressing it opens what else can be done. Signed out, it opens a link to sign in.
+ * `solid` fills it in until the perfume is in the collection.
  */
-export function AddToCollection({ slug, name }: { slug: string; name: string }) {
+export function AddToCollection({ slug, name, solid }: { slug: string; name: string; solid?: boolean }) {
   const { user, ready, items, error } = useShelf();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null), button = useRef<HTMLButtonElement>(null);
@@ -41,7 +42,7 @@ export function AddToCollection({ slug, name }: { slug: string; name: string }) 
 
   return (
     <div ref={root} className={styles.add}>
-      <div className={styles.pill} data-open={open || undefined}>
+      <div className={styles.pill} data-open={open || undefined} data-solid={solid ? (owned || open ? "done" : "") : undefined}>
         <button ref={button} type="button" className={styles.main} onClick={press} disabled={!(ready || user === null)}
           aria-expanded={owned || user === null ? open : undefined} aria-label={owned ? `${name} is in your collection` : `Add ${name} to your collection`}>
           <svg viewBox="0 0 20 20" data-on={owned || undefined} aria-hidden><path d="M10 4v12" /><path d="M4 10h12" /><path d="M4.5 10.5 8.5 14.5 15.5 6" pathLength={1} /></svg>

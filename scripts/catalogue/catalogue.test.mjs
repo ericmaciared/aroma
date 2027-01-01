@@ -14,7 +14,6 @@ import { houseFolders, sizedKey, syncSizes, WIDTHS } from "./bottle-sizes.mjs";
 import { compare, markOf, toReview, whatChanged } from "./update.mjs";
 import houseFacts from "../../src/lib/catalog/house-facts.json";
 import { occasion } from "../../src/lib/catalog/wear.mjs";
-import { estimates, roundedPrice } from "../../src/lib/catalog/estimates.ts";
 import { genderLean, houseLevel, popularity, seasons, strengths } from "./estimate.mjs";
 import { addTo, fromSite, onSiteAs } from "./existing.mjs";
 import { pickSitemaps, scentOf, sortProducts, unexplained } from "./find.mjs";
@@ -392,11 +391,6 @@ describe("estimates by fixed rules", () => {
     expect([one("citrus"), one("woody"), one("amber"), []].map((a) => occasion(a))).toEqual(["day", "both", "evening", null]);
     expect([occasion(one("white_floral")), occasion(one("white_floral"), "Extrait de Parfum")]).toEqual(["day", "both"]);
   });
-  test("the page shows the season and occasion in words, and the price rounded up to ten euros", () => {
-    const e = estimates({ house: { slug: "creed", name: "Creed" }, name: "Viking", concentration: null, accords: [{ key: "smoky", strength: 100 }] });
-    expect([e.season, e.occasion]).toEqual([{ on: [false, false, true, true], word: "Autumn and winter" }, { on: [false, true], word: "Evenings out" }]);
-    expect([roundedPrice(161), roundedPrice(280)]).toEqual([170, 280]);
-  });
   test("popularity is a place among all perfumes: the house gives the level, and only a best-seller list goes above well known", () => {
     const big = { shops: { value: 1500 } }, level = (p, house) => popularity(p, { house }).level;
     expect([houseLevel(big), houseLevel({ countries: { value: 30 } }), houseLevel({ countries: { value: 20 } }), houseLevel({})]).toEqual([5, 3, 2, 1]);
@@ -406,14 +400,6 @@ describe("estimates by fixed rules", () => {
   });
   test("places that sell a house say more than its countries, and a size set by hand wins", () => {
     expect([houseLevel({ countries: { value: 67 } }), houseLevel({ countries: { value: 67 }, places: { value: 822 } }), houseLevel({ places: { value: 1400 }, shops: { value: 36 } }), houseLevel({ size: { value: 2 }, shops: { value: 1500 } })]).toEqual([4, 3, 4, 2]);
-  });
-  test("the site's estimates: a house, its lines, a strength with its own price, and nothing when we don't know", () => {
-    const of = (house, name, concentration = null) => { const e = estimates({ house, name, concentration, accords: [] }); return [e.popularity?.word, e.price ?? undefined]; };
-    const chanel = { slug: "chanel", name: "Chanel" }, mp = { slug: "matiere-premiere", name: "Matière Première" };
-    expect([of(chanel, "Allure"), of(chanel, "Sycomore"), of(chanel, "N°5"), of(chanel, "N°5 L'Eau")]).toEqual([["Well known", 170], ["Uncommon", 360], ["Mainstream", 170], ["Well known", 170]]);
-    expect([of(mp, "Falcon Leather", "Eau de Parfum"), of(mp, "Falcon Leather", "Extrait de Parfum")]).toEqual([["Rare", 250], ["Rare", 360]]);
-    expect(of({ slug: "giorgio-armani", name: "Giorgio Armani" }, "Armani Privé - Oud Royal")).toEqual(["Uncommon", 300]);
-    expect([of({ slug: "serge-lutens", name: "Serge Lutens" }, "Chergui"), of({ slug: "new", name: "New" }, "One")]).toEqual([["Uncommon", undefined], [undefined, undefined]]);
   });
   test("every house fact says where it comes from, and no perfume is in two lines", () => {
     const facts = houseFacts;

@@ -8,7 +8,7 @@ import type { ScentRow } from "./similar";
 
 /**
  * The catalogue read from src/lib/catalog/fixture.json: the same table rows Supabase holds,
- * joined in memory. Used until the Supabase catalogue has perfumes.
+ * joined in memory. Used until the Supabase catalogue has perfumes. Sample data, so it all shows, with no cards.
  */
 const houses = new Map(data.houses.map((h) => [h.id, h]));
 const notes = new Map(data.notes.map((n) => [n.id, n]));
@@ -71,10 +71,6 @@ export function fixtureHome(): Home {
 
 export const fixtureShelf = (slugs: string[]) => cards.filter((c) => slugs.includes(c.slug));
 export const fixtureSlugs = () => data.perfumes.map((p) => p.slug);
-
-export function fixtureRelated(p: PerfumeCard, limit: number): PerfumeCard[] {
-  return cards.filter((c) => c.house.slug === p.house.slug && c.slug !== p.slug).sort(byPopular).slice(0, limit);
-}
 
 export const fixtureAll = (): PerfumeCard[] => cards.filter((c) => c.image);
 

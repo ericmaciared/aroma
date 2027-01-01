@@ -1,5 +1,6 @@
 .card { display: grid; gap: var(--space-3); align-content: start; text-decoration: none; border-radius: var(--radius-md); }
 .field { aspect-ratio: 4 / 5; transition: transform var(--dur-move) var(--ease-liquid), box-shadow var(--dur-move) var(--ease-liquid); }
+.stand { position: absolute; inset: 0; }
 .bottle { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; filter: drop-shadow(var(--shadow-bottle)); transition: transform var(--dur-move) var(--ease-liquid), opacity var(--dur-liquid) var(--ease-liquid); }
 /* Only the field lifts; the name below stays put so the grid's rhythm holds. */
 @media (hover: hover) {

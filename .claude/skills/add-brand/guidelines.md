@@ -26,7 +26,8 @@ the perfume page. The first two follow from the accords, the others from `src/li
   its terms limit copies to personal or non-commercial use. The site is private and non-commercial, so both may be read.
 - **Mark it `closed`** when its terms or robots.txt ban robots, scraping, data mining, automated access or AI tools, or when it
   answers with a refusal or a bot check. If you can't find or read its terms, ask the person before reading on.
-- **Never use Parfumo or Fragrantica:** both ban automated use. Don't fill a gap from memory or from search snippets either.
+- **Never take a profile's facts from Parfumo or Fragrantica.** Don't fill a gap from memory or from search snippets either. For a card (below), a few Parfumo
+  reviews may be read and linked as a reference, as Eric decided on 1 January 2027: no collecting, and no copied text, ratings or votes. Never open Fragrantica.
 - **Collected by hand.** When the person who asked sends a file they collected themselves and says to use it, its facts count. Write `"by_hand": true` and the
   file's words in `said`, without a `url`. Put the product's address in `sold.page`, and mark a picture they saved `"by_hand": true` too. The brand's own page still wins, and ratings and votes still stay out.
 - **Facts only.** Don't copy descriptions. Buyers' reviews on a page are not a source, even for a note.
@@ -91,9 +92,20 @@ The same facts always give the same answer. No AI is asked, and a change to a ru
 - **Best-seller lists** are in `scripts/catalogue/best-sellers.json`, with the source's own words. Add one only from sales figures or
   a company's results. Not from blogs, social posts, a shop's advertising, or votes on perfume sites, which show what collectors like.
 
-- **Price:** what 100 ml costs new in Europe, tax included, shown rounded up to the next ten euros. One figure per house,
-  with its own for a dearer line (Les Exclusifs) or strength (extrait). Use the brand's own price for its largest common bottle, scaled to
-  100 ml; a shop's when the brand's can't be read. Turn £ into € at 1.15 and add tax when the page leaves it out. No figure, no price.
+- **Price:** the figures in `house-facts.json` are one per house, for 100 ml. The site shows the price on the perfume's card instead, so they only help check it.
+
+## Cards
+
+A perfume shows on the site only once it has a card in `src/lib/catalog/copy/perfumes/<house>.json`. What a card needs and its tone are in
+`docs/direction.md`, its shape in `src/lib/catalog/cards.ts`. Run `bun test scripts/cards.test.mjs` after writing one.
+
+- **Read people who wore it:** two or more, a critic among them, on sites whose terms and robots.txt allow it. Link each one. Sum up in your own words, and never
+  say we smelled it. Count critics and owners honestly: with fewer, write a short page.
+- **Nothing is guessed.** How long it lasts and how loud it is are `null` when nobody says, or when they don't agree. Say that in the day's note.
+- **Season, time and lean:** what reviewers say first, then the rules above.
+- **Price:** one real bottle, tax included, from the brand or a shop, with the year. Shops often show a price before tax to visitors from abroad, so check two.
+- **Similar perfumes:** the closest first, each with how it differs. Name hidden ones too: they show once they have a card. Three must be on the site already.
+- **Its own section:** something true of this perfume only. Don't reuse a line from another card.
 
 ## Pictures
 

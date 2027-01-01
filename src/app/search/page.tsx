@@ -108,7 +108,7 @@ async function Grid({ query, filtered }: { query: SearchQuery; filtered: boolean
       ) : (
         <div className={`${styles.empty} ${styles.results}`}>
           <h2>Nothing matches yet.</h2>
-          <p className="mute">Try fewer filters, or another spelling.</p>
+          <p className="mute">Try fewer filters, or another spelling. We add perfumes as we research them, so it may not be here yet.</p>
           <div className="row"><Button href="/search" variant="ghost">Clear search</Button></div>
         </div>
       )}

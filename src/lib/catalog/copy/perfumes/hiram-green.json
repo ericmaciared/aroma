@@ -1,0 +1,774 @@
+{
+  "hiram-green-slowdive-eau-de-parfum": {
+    "tagline": "Thick honey and orange blossom.",
+    "critics": 3,
+    "owners": 0,
+    "year": 2017,
+    "hero": [
+      "#faf3e4",
+      "#f3e4c4",
+      "#eeca8c",
+      "#e0a955"
+    ],
+    "story": [
+      "For the first few hours this is honey, thick and golden, with orange blossom on top. Tobacco comes in later. One blogger waited four and a half hours for it, and others noticed it sooner.",
+      "It’s the flower and the green leaf of tobacco, not the smoke. Then the perfume gets darker and more resinous, and ends close to the burnt sugar on a crème brûlée.",
+      "It has one main idea and changes slowly. If you love honey, this is one to try. If you like a perfume that keeps changing, you may get bored of it.",
+      "Hiram Green uses only natural materials. He picked the name because it sounded romantic. It’s also the name of a British band."
+    ],
+    "accords": {
+      "white": "Orange blossom, neroli, tuberose",
+      "gourmand": "Honey, dried fruits",
+      "amber": "Resins"
+    },
+    "day": {
+      "title": "Honey, all day",
+      "colors": [
+        "#f8eed8",
+        "#f3d9a0",
+        "#e9b45e",
+        "#cf8b3c"
+      ],
+      "steps": [
+        {
+          "when": "First minutes",
+          "line": "Orange blossom and neroli"
+        },
+        {
+          "when": "Most of the day",
+          "line": "Honey, then tobacco leaf"
+        },
+        {
+          "when": "The end",
+          "line": "Dark resin and burnt sugar"
+        }
+      ],
+      "note": "One reviewer counted about fourteen hours, the second half close to the skin."
+    },
+    "special": {
+      "type": "pair",
+      "title": "Honey, two ways",
+      "intro": "Only four of the 224 perfumes whose notes we have use both honey and tobacco. These are two of them.",
+      "items": [
+        {
+          "slug": "hiram-green-slowdive-eau-de-parfum",
+          "line": "Slowdive is mostly honey."
+        },
+        {
+          "slug": "xerjoff-naxos-eau-de-parfum",
+          "line": "Naxos adds lemon, lavender and cinnamon."
+        }
+      ],
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.36,
+      "leanWhy": "That’s the white flowers and honey. One critic calls it unisex.",
+      "common": "few people",
+      "lasts": "over 12 hours",
+      "loudness": null
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "A full, natural honey that lasts",
+      "putOff": "It changes very little",
+      "disagree": "When the tobacco shows up"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-mamluk-parfum",
+        "line": "Honey again, darker, with caramel and oud."
+      },
+      {
+        "slug": "xerjoff-p-13-parfum",
+        "line": "Orange blossom and tobacco, without the honey. Greener."
+      },
+      {
+        "slug": "casamorati-1888-gran-ballo-eau-de-parfum",
+        "line": "The flowers stay, the honey turns to caramel."
+      },
+      {
+        "slug": "hiram-green-moon-bloom-eau-de-parfum",
+        "line": "Same house. Tuberose again, green and creamy, without the honey."
+      },
+      {
+        "slug": "xerjoff-naxos-eau-de-parfum",
+        "line": "Honey and tobacco again, with lemon, lavender and cinnamon."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/2018/01/16/hiram-green-slowdive/"
+      },
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2018/01/23/hiram-green-slowdive-fragrance-review/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/hiram-green-slowdive-perfume-review-2017-solstice-draw/"
+      }
+    ]
+  },
+  "hiram-green-moon-bloom-eau-de-parfum": {
+    "tagline": "Creamy tuberose with a green, cold start.",
+    "critics": 3,
+    "owners": 0,
+    "year": 2013,
+    "hero": [
+      "#eef1e0",
+      "#d9e4bd",
+      "#c6d39b",
+      "#dccf9f"
+    ],
+    "story": [
+      "The first minutes smell like a cut flower stem: green and cold, with a little menthol and rubber. It’s a strange start, and it’s gone in about ten minutes.",
+      "After that it’s creamy. Jasmine and ylang ylang join the tuberose, and the coconut is closer to milk than to sun lotion. By the afternoon it’s one soft flower, close to the skin.",
+      "Tuberose is often very loud, and this one isn’t. One critic, who likes big florals, called it fine for the office and didn’t entirely mean it as praise.",
+      "It was Hiram Green’s first perfume. He makes them in small batches from natural materials, in Gouda in the Netherlands."
+    ],
+    "accords": {
+      "white": "Tuberose, jasmine, ylang ylang",
+      "gourmand": "Coconut",
+      "green": "Green leaves"
+    },
+    "day": {
+      "title": "Green first, creamy later",
+      "colors": [
+        "#c3d99d",
+        "#e3e6c0",
+        "#f3e9cf",
+        "#ecdcba"
+      ],
+      "steps": [
+        {
+          "when": "First minutes",
+          "line": "Cold green stems"
+        },
+        {
+          "when": "Morning to afternoon",
+          "line": "Tuberose, jasmine, ylang ylang"
+        },
+        {
+          "when": "Late",
+          "line": "Soft flowers and coconut milk"
+        }
+      ],
+      "note": "Between six and eleven hours, depending on who wore it and how much they sprayed."
+    },
+    "special": {
+      "type": "levels",
+      "title": "How loud do you like your tuberose?",
+      "items": [
+        {
+          "name": "Moon Bloom",
+          "text": "Creamy, and it stays near you.",
+          "level": 30,
+          "color": "#d9e4bd"
+        },
+        {
+          "name": "Carnal Flower",
+          "text": "By Frédéric Malle. Greener and sharper.",
+          "level": 62,
+          "color": "#a9cf86"
+        },
+        {
+          "name": "Fracas",
+          "text": "By Robert Piguet. The most famous one, and the loudest.",
+          "level": 100,
+          "color": "#eeb1c0"
+        }
+      ],
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "spring",
+        "summer"
+      ],
+      "time": "both",
+      "lean": 0.2,
+      "leanWhy": "One critic says more feminine than unisex. A guest on the same site says men wear white flowers very well.",
+      "common": "few people",
+      "lasts": null,
+      "loudness": "quiet"
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "A creamy tuberose that doesn’t take over",
+      "putOff": "The opening smells of menthol and rubber"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-p-13-parfum",
+        "line": "Tuberose again, darker, with tobacco, clove and oakmoss."
+      },
+      {
+        "slug": "hiram-green-slowdive-eau-de-parfum",
+        "line": "Same house. Tuberose again, under a lot of honey."
+      },
+      {
+        "slug": "matiere-premiere-french-flower-eau-de-parfum",
+        "line": "Tuberose with green pear, ginger and tea."
+      },
+      {
+        "slug": "xerjoff-oesel-parfum",
+        "line": "Jasmine again, with bright orange blossom and dry wood."
+      },
+      {
+        "slug": "casamorati-1888-1888-eau-de-parfum",
+        "line": "Ylang ylang again, with clove and creamy sandalwood."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/tag/moon-bloom-perfume-review/"
+      },
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2014/05/27/hiram-green-moon-bloom-perfume-review/"
+      },
+      {
+        "name": "Perfume-Smellin’ Things",
+        "url": "https://perfumesmellinthings.blogspot.com/2013/07/moon-bloom-by-hiram-green-perfumes.html"
+      }
+    ]
+  },
+  "hiram-green-hyde-eau-de-parfum": {
+    "tagline": "Smoke and raw leather. One spray is enough.",
+    "critics": 4,
+    "owners": 0,
+    "year": 2018,
+    "hero": [
+      "#e6dbc9",
+      "#b79a72",
+      "#7d5d43",
+      "#a8713f"
+    ],
+    "story": [
+      "Hyde is a leather perfume, and a hard one. The lemon and bergamot are gone in about a minute. Then comes birch tar: black, smoky, almost medicinal. Even a critic who loves it says this part tested their limits.",
+      "Over a few hours the tar softens into raw hide, then into worn leather with vanilla and resin underneath. By the next day it’s closer to incense.",
+      "It does last until the next day. Reviewers counted fifteen, twenty and twenty-four hours, which is rare for a perfume made only with natural materials. One of them thought a 5 ml bottle would be plenty.",
+      "The name has nothing to do with Jekyll and Hyde. It’s “hide”, as in animal skin, spelled with a y."
+    ],
+    "accords": {
+      "amber": "Labdanum, vanilla",
+      "smoky": "Birch tar",
+      "citrus": "Lemon, bergamot. Briefly."
+    },
+    "day": {
+      "title": "Tar, hide, leather",
+      "colors": [
+        "#ead98a",
+        "#bfa27b",
+        "#ab8c6a",
+        "#c8935c"
+      ],
+      "steps": [
+        {
+          "when": "For about a minute",
+          "line": "Lemon and bergamot"
+        },
+        {
+          "when": "Several hours",
+          "line": "Birch tar, then raw hide"
+        },
+        {
+          "when": "Until tomorrow",
+          "line": "Worn leather, vanilla, incense"
+        }
+      ]
+    },
+    "special": {
+      "type": "voices",
+      "title": "What four reviewers smelled",
+      "intro": "In our words. They’re all describing the same perfume.",
+      "items": [
+        {
+          "said": "Tortillas on a hot pan",
+          "by": "Now Smell This"
+        },
+        {
+          "said": "Saddles by a campfire",
+          "by": "ÇaFleureBon"
+        },
+        {
+          "said": "Tyres burning in a dry forest",
+          "by": "ScentAdvice"
+        },
+        {
+          "said": "Tar first, leather later",
+          "by": "Colognoisseur"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.74,
+      "leanWhy": "Sold as unisex. It’s all smoke and hide, though one critic calls it unisex too.",
+      "common": "few people",
+      "lasts": "over 12 hours",
+      "loudness": "loud"
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Natural leather that lasts a whole day",
+      "putOff": "The harsh, medicinal first hours",
+      "disagree": "What the tar smells of"
+    },
+    "next": [
+      {
+        "slug": "matiere-premiere-falcon-leather-eau-de-parfum",
+        "line": "Birch tar again, with saffron instead of lemon."
+      },
+      {
+        "slug": "xerjoff-golden-moka-parfum",
+        "line": "Smoke and citrus with black coffee in the middle."
+      },
+      {
+        "slug": "xerjoff-cruz-del-sur-i-parfum",
+        "line": "Leather again, softened with rum and cinnamon."
+      },
+      {
+        "slug": "xerjoff-more-than-words-eau-de-parfum",
+        "line": "Labdanum again, with ripe fruit, rose and oud."
+      },
+      {
+        "slug": "xerjoff-richwood-parfum",
+        "line": "Labdanum and vanilla again, with red fruit and sandalwood."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Now Smell This",
+        "url": "https://nstperfume.com/2019/01/02/hiram-green-hyde-fragrance-review/"
+      },
+      {
+        "name": "Colognoisseur",
+        "url": "https://colognoisseur.com/new-perfume-review-hiram-green-hyde-i-instead-of-y/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/hiram-green-hyde-review-noble-beast-perfume-draw/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/hyde-hiram-green/"
+      }
+    ]
+  },
+  "hiram-green-shangri-la-eau-de-parfum": {
+    "tagline": "Peach, cinnamon and moss.",
+    "critics": 3,
+    "owners": 0,
+    "hero": [
+      "#f8ebc0",
+      "#f2cf8f",
+      "#dba374",
+      "#8f9461"
+    ],
+    "story": [
+      "The first minutes are sour: lemon, orange and a peach that isn’t ripe yet. Cinnamon and clove warm it up quickly, and the peach starts to smell baked.",
+      "Underneath is oakmoss, which is damp, green and a little bitter. Moss under fruit and flowers makes this a chypre, an old style of perfume that includes Mitsouko and Femme. All three reviewers mention one of those two.",
+      "It was discontinued in 2018 and came back in 2022, lighter and with more flowers. One reviewer who knew the original prefers it, and remembers more peach."
+    ],
+    "accords": {
+      "woody": "Oakmoss, vetiver",
+      "citrus": "Lemon, orange, bergamot",
+      "white": "Jasmine",
+      "fruity": "Peach",
+      "spicy": "Cinnamon"
+    },
+    "day": {
+      "title": "Fruit, spice, moss",
+      "colors": [
+        "#f3dd84",
+        "#f0b98a",
+        "#c9a877",
+        "#98a06c"
+      ],
+      "steps": [
+        {
+          "when": "To begin",
+          "line": "Sour citrus and unripe peach"
+        },
+        {
+          "when": "Then",
+          "line": "Baked peach, cinnamon, rose"
+        },
+        {
+          "when": "And underneath",
+          "line": "Oakmoss and smoky vetiver"
+        }
+      ]
+    },
+    "special": {
+      "type": "tiles",
+      "title": "It changes with your skin",
+      "intro": "One reviewer sprayed the original on both arms and got a different perfume in each place. Try it on more than one spot.",
+      "items": [
+        {
+          "where": "One arm",
+          "line": "Roses",
+          "color": "#f0bfca"
+        },
+        {
+          "where": "The other arm",
+          "line": "Peach",
+          "color": "#f4b48f"
+        },
+        {
+          "where": "A wrist",
+          "line": "Pure cinnamon",
+          "color": "#dd9a6a"
+        },
+        {
+          "where": "Inside the elbow",
+          "line": "Moss",
+          "color": "#b3bf8a"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.47,
+      "leanWhy": "One reviewer recommends it to men who wear women’s perfumes and to women who wear men’s.",
+      "common": "few people",
+      "lasts": null,
+      "loudness": "loud",
+      "note": "It’s best when the weather gets cold."
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "Rich fruit that isn’t sticky",
+      "putOff": "It’s lighter than the 2014 original",
+      "disagree": "Whether peach, rose, spice or moss leads"
+    },
+    "next": [
+      {
+        "slug": "xerjoff-xxy-parfum",
+        "line": "Peach again, over vanilla and musk."
+      },
+      {
+        "slug": "xerjoff-p-13-parfum",
+        "line": "Oakmoss again, with tuberose and tobacco."
+      },
+      {
+        "slug": "xerjoff-amabile-eau-de-parfum",
+        "line": "Swaps the peach for green apple and adds cardamom."
+      },
+      {
+        "slug": "xerjoff-oesel-parfum",
+        "line": "Citrus, rose and jasmine again, with orange blossom and no peach."
+      },
+      {
+        "slug": "casamorati-1888-lira-eau-de-parfum",
+        "line": "Orange, cinnamon and rose again, with caramel. Much sweeter."
+      },
+      {
+        "slug": "hiram-green-arcadia-eau-de-parfum",
+        "line": "Same house. Rose and jasmine again, with lavender in place of peach."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Now Smell This, on the 2014 version",
+        "url": "https://nstperfume.com/2015/01/14/hiram-green-shangri-la-fragrance-review/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/hiram-green-shangri-la-2022-hiram-green-plus-paradise-regained-giveaway/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/shangri-la-2022-hiram-green/"
+      }
+    ]
+  },
+  "hiram-green-arcadia-eau-de-parfum": {
+    "tagline": "Cool lavender that turns warm and creamy.",
+    "critics": 3,
+    "owners": 0,
+    "year": 2022,
+    "hero": [
+      "#e3e4ea",
+      "#c9c8dc",
+      "#c8bfa9",
+      "#c08d55"
+    ],
+    "story": [
+      "This is a lavender for people who don’t like lavender. One critic had avoided the note for years and was won over by this one.",
+      "It opens cool, herbal and airy. Within the hour tonka bean makes it creamy and sweet, and a few hours later it’s mostly patchouli and warm resin. The sharp, soapy side of lavender never really takes over.",
+      "Perfumers call this family fougère, French for fern. Ferns have almost no smell, so the whole style is an invention, usually built on lavender and tonka bean."
+    ],
+    "accords": {
+      "woody": "Patchouli, sandalwood",
+      "aromatic": "Lavender",
+      "white": "Jasmine",
+      "rose": "Rose"
+    },
+    "day": {
+      "title": "From cool to warm",
+      "colors": [
+        "#cfcfe2",
+        "#c9cdb2",
+        "#cdb68e",
+        "#c4925c"
+      ],
+      "steps": [
+        {
+          "when": "At first",
+          "line": "Lavender and cold, clean air"
+        },
+        {
+          "when": "In the middle",
+          "line": "Creamy, sweet lavender with rose"
+        },
+        {
+          "when": "By the evening",
+          "line": "Patchouli, tonka bean, amber"
+        }
+      ]
+    },
+    "special": {
+      "type": "tiles",
+      "title": "Sixteen hours, in four stops",
+      "intro": "One critic timed it over two wears. It will vary on you.",
+      "items": [
+        {
+          "where": "20 minutes",
+          "line": "The herbs fade, an almond turns up",
+          "color": "#d5d4e6"
+        },
+        {
+          "where": "2 hours",
+          "line": "Creamy, sweet lavender",
+          "color": "#e6dcc6"
+        },
+        {
+          "where": "7 hours",
+          "line": "Patchouli and amber",
+          "color": "#d2ab78"
+        },
+        {
+          "where": "16 hours",
+          "line": "Gone",
+          "color": "#e9e7e0"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "spring",
+        "summer",
+        "autumn"
+      ],
+      "time": "day",
+      "lean": 0.58,
+      "leanWhy": "The house doesn’t say who it’s for. Lavender and tonka is the barbershop recipe, and here rose softens it.",
+      "common": "few people",
+      "lasts": "over 12 hours",
+      "loudness": "moderate",
+      "note": "One reviewer wore it through a humid day in Washington and liked it even more."
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "A lavender that wins over people who avoid it",
+      "putOff": "It isn’t for those who want a sharp, classic lavender",
+      "disagree": "How green or how creamy it is"
+    },
+    "next": [
+      {
+        "slug": "casamorati-1888-casafutura-eau-de-parfum",
+        "line": "Lavender, rose and patchouli once more, with eucalyptus and rosemary."
+      },
+      {
+        "slug": "xerjoff-accento-overdose-eau-de-parfum",
+        "line": "Cooler and greener: eucalyptus, pine, lily of the valley."
+      },
+      {
+        "slug": "xerjoff-naxos-eau-de-parfum",
+        "line": "The same lavender and tonka bean, with honey and tobacco."
+      },
+      {
+        "slug": "casamorati-1888-1888-eau-de-parfum",
+        "line": "Patchouli and sandalwood again, with clove and ylang ylang."
+      },
+      {
+        "slug": "hiram-green-shangri-la-eau-de-parfum",
+        "line": "Same house. Jasmine and rose again, with peach and moss."
+      }
+    ],
+    "sources": [
+      {
+        "name": "Kafkaesque",
+        "url": "https://kafkaesqueblog.com/2022/07/29/hiram-green-arcadia/"
+      },
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/hiram-green-arcadia-review-hiram-green-2022-paradise-regained-giveaway/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/arcadia-hiram-green/"
+      }
+    ]
+  },
+  "hiram-green-philtre-eau-de-parfum": {
+    "tagline": "Carnation and clove, warm and old-fashioned.",
+    "critics": 3,
+    "owners": 0,
+    "year": 2024,
+    "hero": [
+      "#f9dcd0",
+      "#ef9f8d",
+      "#d8604f",
+      "#b5533d"
+    ],
+    "story": [
+      "Philtre is about carnation, a flower that smells of pepper and clove. You don’t find it often. Only four of the 224 perfumes whose notes we have use it, and here it leads.",
+      "The opening can smell slightly medicinal, because clove oil was long used for toothache. That passes quickly. Then it turns to rose, honeyed warmth and a little gingerbread.",
+      "It smells vintage on purpose. It reminded one reviewer of their grandmother’s house in the nineties, and another found it playful. Neither would call it a safe choice, but both think it’s very well made."
+    ],
+    "accords": {
+      "spicy": "Carnation, clove, black pepper",
+      "amber": "Vanilla",
+      "rose": "Rose"
+    },
+    "day": {
+      "title": "Spice first, then flowers",
+      "colors": [
+        "#f3b79f",
+        "#ea8b78",
+        "#dd8a6c",
+        "#dba878"
+      ],
+      "steps": [
+        {
+          "when": "When you put it on",
+          "line": "Black pepper and green stems"
+        },
+        {
+          "when": "Once it warms up",
+          "line": "Carnation, clove, rose"
+        },
+        {
+          "when": "What stays",
+          "line": "Vanilla and something like gingerbread"
+        }
+      ],
+      "note": "It doesn’t last as long as some would like, according to one critic."
+    },
+    "special": {
+      "type": "line",
+      "text": "In the old language of flowers, a red carnation means “alas for my poor heart”.",
+      "colors": [
+        "#f3b5a6",
+        "#e27a68",
+        "#c85a48"
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.4,
+      "leanWhy": "The house doesn’t say who it’s for. One critic calls it genderless.",
+      "common": "few people",
+      "lasts": null,
+      "loudness": null,
+      "note": "Try a sample first. Even the critic who adored it says so."
+    },
+    "price": {
+      "eur": 220,
+      "ml": 50,
+      "from": "a shop, tax included",
+      "year": 2026
+    },
+    "people": {
+      "like": "A rare carnation, very well made",
+      "putOff": "It’s medicinal at first, and some find it dated",
+      "disagree": "Whether it feels retro or playful"
+    },
+    "next": [
+      {
+        "slug": "matiere-premiere-radical-rose-eau-de-parfum",
+        "line": "More rose, with pimento instead of clove."
+      },
+      {
+        "slug": "xerjoff-star-musk-parfum",
+        "line": "Carnation and clove again, wrapped in musk and vanilla."
+      },
+      {
+        "slug": "xerjoff-starlight-parfum",
+        "line": "Cinnamon and cardamom, no flowers at all."
+      },
+      {
+        "slug": "xerjoff-more-than-words-eau-de-parfum",
+        "line": "Rose again, with ripe fruit and oud. Much louder."
+      },
+      {
+        "slug": "rituals-roi-d-orient-eau-de-parfum",
+        "line": "Pepper again, with amber and musk. No flowers."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/hiram-green-philtre-hiram-green-2024-plus-seductive-potion-giveaway/"
+      },
+      {
+        "name": "Persolaise",
+        "url": "https://persolaise.com/2024/04/hiram-green-philtre-puente-virescence-parfums-de-marly-perseus-and-other-reviews-2024.html"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/philtre-2024-hiram-green/"
+      }
+    ]
+  }
+}

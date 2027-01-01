@@ -1,0 +1,28 @@
+.wear { display: grid; gap: var(--space-5); }
+.sentence { font-family: var(--font-display); position: relative; z-index: 2; max-width: 25em; font-size: clamp(28px, 2.8vw, 40px); line-height: 1.14; letter-spacing: -0.02em; color: var(--color-mute); text-wrap: pretty; }
+.sentence em { color: var(--color-ink); }
+.bands { display: grid; gap: var(--space-3); }
+.band { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; height: 68px; border-radius: var(--radius-lg); overflow: hidden; background: color-mix(in srgb, var(--color-line) 42%, transparent); }
+.band i { position: absolute; inset: 0; }
+.band span { position: relative; align-self: end; padding: 0 0 10px var(--space-4); font-family: var(--font-display); font-size: 21px; line-height: 1; letter-spacing: -0.02em; color: var(--color-mute); }
+.band span::first-letter { text-transform: uppercase; }
+.band span[data-on] { color: var(--color-on-field); }
+/* Blossom, sun, fallen leaves, frost. */
+.year i { background: linear-gradient(90deg, #b9d79a 0%, #f0c3cd 20%, #f4dc7a 33%, #f2c95c 46%, #e79a63 58%, #b9714d 72%, #b7c3d8 82%, #dfe8f0 100%); }
+/* Sunrise, open sky, dusk, night. */
+.day i { background: linear-gradient(90deg, #f6d9b8 0%, #cfe3ea 22%, #a8d0e2 40%, #eeb08c 46%, #9c6280 55%, #4a3f6b 72%, #1f2038 100%); }
+.day span[data-on]:last-child { color: #f6f1e6; }
+@media (max-width: 800px) { .band span { font-size: 19px; padding-left: var(--space-3); } }
+.note { max-width: 44em; }
+
+/* The lean: dotted words, with a card above them. */
+.lean { position: relative; display: inline-block; }
+.lean button { padding: 0; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: help; text-decoration: underline dotted var(--color-mute) 2px; text-underline-offset: 6px; }
+.pop { position: absolute; bottom: 100%; left: 50%; width: min(360px, calc(100vw - 32px)); margin-left: calc(min(360px, 100vw - 32px) / -2 + var(--shift, 0px)); display: none; gap: var(--space-3); padding: var(--space-4); border: 1px solid var(--color-line); border-radius: var(--radius-lg); background: var(--color-paper); box-shadow: var(--shadow-lift); animation: pop var(--dur-snap) var(--ease-snap); }
+@keyframes pop { from { opacity: 0; transform: translateY(6px); } }
+.lean:focus-within .pop { display: grid; }
+@media (hover: hover) { .lean:hover .pop { display: grid; } }
+.scale { position: relative; display: flex; justify-content: space-between; align-items: flex-end; height: 68px; padding: 0 12px 10px; border-radius: var(--radius-md); background: linear-gradient(90deg, #e79bb5 0%, #e6b8cd 26%, #c6bde2 50%, #8fabdd 66%, #5579bf 80%, #2c4f96 100%); font-size: 19px; line-height: 1; color: var(--color-on-field); }
+.scale span:last-child { color: #ffffff; }
+.scale i { position: absolute; top: 10px; width: 18px; height: 18px; margin-left: -9px; border-radius: 50%; background: #ffffff; border: 4px solid var(--color-on-field); }
+.why { font-family: var(--font-sans); font-size: var(--type-small-size); line-height: 1.45; letter-spacing: 0; color: var(--color-ink); text-wrap: wrap; }

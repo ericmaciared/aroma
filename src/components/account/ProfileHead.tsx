@@ -72,7 +72,7 @@ export function ProfileHead({ fields, email, signature: saved, known, dev }: Pro
           {signature !== undefined && (
             <div className={styles.stage}>
               {signature
-                ? <Link key={signature.slug} href={`/perfume/${signature.slug}`} aria-label={`${signature.name} by ${signature.house.name}`} className={styles.stand}>
+                ? <Link key={signature.slug} href={signature.hidden ? "/account/shelf" : `/perfume/${signature.slug}`} aria-label={`${signature.name} by ${signature.house.name}`} className={styles.stand}>
                     <span className={styles.bottle}><BottleImage src={signature.image} initial={signature.house.name.charAt(0)} alt="" width={720} height={900} sizes="(max-width: 760px) 400px, 580px" preload /></span>
                   </Link>
                 : <Outline />}

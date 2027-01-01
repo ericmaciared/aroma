@@ -1,0 +1,233 @@
+{
+  "matiere-premiere-falcon-leather-eau-de-parfum": {
+    "tagline": "Smoky leather that softens into suede.",
+    "critics": 2,
+    "owners": 0,
+    "hero": [
+      "#ddd3cc",
+      "#b3a298",
+      "#b98a70",
+      "#d99a63"
+    ],
+    "story": [
+      "The idea is a falconer’s glove, rough on one side and soft on the other. The perfume goes in that order.",
+      "The rough part is birch tar, which is smoky and nearly medicinal. People used to tan hides with birch oil, which is why it smells of leather to us. There’s no leather in the bottle, and there hardly ever is in leather perfumes.",
+      "The soft part takes a while. Saffron makes it warmer and resin makes it sweeter, until it smells like suede. One reviewer also found tobacco and dark chocolate."
+    ],
+    "accords": {
+      "smoky": "Birch tar",
+      "amber": "Labdanum, benzoin",
+      "spicy": "Saffron"
+    },
+    "day": {
+      "title": "Rough, then soft",
+      "colors": [
+        "#c9a38c",
+        "#a68f84",
+        "#b99178",
+        "#dba873"
+      ],
+      "steps": [
+        {
+          "when": "When you spray it",
+          "line": "Smoke and saffron"
+        },
+        {
+          "when": "Once it settles",
+          "line": "Birch tar and leather"
+        },
+        {
+          "when": "At the end",
+          "line": "Suede and sweet resin"
+        }
+      ]
+    },
+    "special": {
+      "type": "line",
+      "text": "Of the 224 perfumes whose notes we have, three use birch tar. Two of them are Falcon Leather.",
+      "colors": [
+        "#3a2f2b",
+        "#5d4a42",
+        "#a8714f"
+      ],
+      "dark": true,
+      "after": "wear"
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "evening",
+      "lean": 0.76,
+      "leanWhy": "Sold as unisex. One reviewer, a woman, called it virile and loved wearing it.",
+      "common": "few people",
+      "lasts": null,
+      "loudness": null
+    },
+    "price": {
+      "eur": 250,
+      "ml": 100,
+      "from": "the house’s site",
+      "year": 2026
+    },
+    "people": {
+      "like": "A smoky leather that ends up soft",
+      "putOff": "It’s almost medicinal at first"
+    },
+    "next": [
+      {
+        "slug": "matiere-premiere-falcon-leather-extrait-de-parfum",
+        "line": "The stronger version: same idea, thicker, with oud."
+      },
+      {
+        "slug": "xerjoff-luxor-parfum",
+        "line": "Leather again, with cardamom, cinnamon and tobacco."
+      },
+      {
+        "slug": "hiram-green-hyde-eau-de-parfum",
+        "line": "Birch tar again, with lemon on top and vanilla underneath."
+      },
+      {
+        "slug": "xerjoff-more-than-words-eau-de-parfum",
+        "line": "Smoke and resin again, with rose, dried fruit and oud."
+      },
+      {
+        "slug": "matiere-premiere-radical-rose-eau-de-parfum",
+        "line": "Same house. Saffron and labdanum again, around a red rose."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/matiere-premiere-falcon-leather-review-aurelien-guichard-a-daring-adventure-draw/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/falcon-leather-matiere-premiere"
+      }
+    ]
+  },
+  "matiere-premiere-radical-rose-eau-de-parfum": {
+    "tagline": "A dark, peppery rose with patchouli.",
+    "critics": 2,
+    "owners": 0,
+    "hero": [
+      "#f8dbe0",
+      "#ea9fb2",
+      "#c85672",
+      "#8f4a45"
+    ],
+    "story": [
+      "Almost half of the perfumes whose notes we have use rose, usually in a supporting part. Here it’s the whole idea.",
+      "It’s a red, jammy, peppery rose, made with roses the house grows itself. Saffron and pimento add heat at the start. Later patchouli makes it darker and earthier, with a little smoke.",
+      "Neither review describes it as soapy or powdery, so it’s worth trying even if other roses have put you off. One reviewer warns that their bottle got sweeter after two years."
+    ],
+    "accords": {
+      "rose": "Centifolia rose",
+      "spicy": "Saffron, pimento",
+      "woody": "Patchouli",
+      "amber": "Labdanum"
+    },
+    "day": {
+      "title": "Spice, rose, earth",
+      "colors": [
+        "#f0b08f",
+        "#ea9db0",
+        "#cf8490",
+        "#b08a72"
+      ],
+      "steps": [
+        {
+          "when": "Straight away",
+          "line": "Saffron and pimento"
+        },
+        {
+          "when": "From then on",
+          "line": "Jammy red rose"
+        },
+        {
+          "when": "Later on",
+          "line": "Damp earth and a little smoke"
+        }
+      ]
+    },
+    "special": {
+      "type": "voices",
+      "title": "Where it sits among famous roses",
+      "intro": "All three comparisons come from one reviewer. None of these is on Aroma yet.",
+      "items": [
+        {
+          "said": "Redder than Portrait of a Lady",
+          "by": "Frédéric Malle"
+        },
+        {
+          "said": "Lighter than Oud Ispahan",
+          "by": "Dior"
+        },
+        {
+          "said": "Less sweet than Oud Satin Mood",
+          "by": "Maison Francis Kurkdjian"
+        }
+      ]
+    },
+    "wear": {
+      "seasons": [
+        "autumn",
+        "winter"
+      ],
+      "time": "both",
+      "lean": 0.38,
+      "leanWhy": "Sold as unisex. One reviewer recommends it to anyone who wants a sweet rose, whatever their gender.",
+      "common": "few people",
+      "lasts": null,
+      "loudness": "loud"
+    },
+    "price": {
+      "eur": 250,
+      "ml": 100,
+      "from": "the house’s site",
+      "year": 2026
+    },
+    "people": {
+      "like": "A natural, full rose",
+      "putOff": "It’s very sweet, and gets sweeter with age"
+    },
+    "next": [
+      {
+        "slug": "matiere-premiere-radical-rose-extrait-de-parfum",
+        "line": "The stronger version of this one, with immortelle added."
+      },
+      {
+        "slug": "xerjoff-rose-gold-parfum",
+        "line": "Rose and patchouli again, with musk and amber."
+      },
+      {
+        "slug": "rituals-rose-veil-eau-de-parfum",
+        "line": "Rose with black tea and sandalwood."
+      },
+      {
+        "slug": "hiram-green-philtre-eau-de-parfum",
+        "line": "Spice around a rose again, with carnation and clove."
+      },
+      {
+        "slug": "xerjoff-richwood-parfum",
+        "line": "Rose and patchouli again, with red fruit and sandalwood."
+      },
+      {
+        "slug": "xerjoff-more-than-words-eau-de-parfum",
+        "line": "Rose again, with ripe fruit and oud."
+      }
+    ],
+    "sources": [
+      {
+        "name": "ÇaFleureBon",
+        "url": "https://cafleurebon.com/matiere-premiere-radical-rose-aurelienreview-guichard-2022-plus-a-bold-giveaway/"
+      },
+      {
+        "name": "ScentAdvice",
+        "url": "https://scentadvice.com/radical-rose-matiere-premiere/"
+      }
+    ]
+  }
+}

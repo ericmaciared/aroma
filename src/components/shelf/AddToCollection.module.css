@@ -2,6 +2,8 @@
 .pill { display: flex; align-items: center; max-width: 100%; margin-left: calc(var(--space-3) * -1); border: 1px solid transparent; border-radius: var(--radius-pill); color: var(--color-mute); font-size: var(--type-small-size); white-space: nowrap; transition: border-color var(--dur-move) var(--ease-move), color var(--dur-snap) var(--ease-snap); }
 .pill[data-open] { border-color: var(--color-line); color: var(--color-ink); }
 @media (hover: hover) { .pill:hover { color: var(--color-ink); } }
+.pill[data-solid] { margin-left: 0; border-color: var(--color-ink); background: var(--color-ink); color: var(--color-stone); font-size: inherit; font-weight: 500; }
+.pill[data-solid="done"] { background: var(--color-stone); color: var(--color-ink); }
 .pill button, .pill a { display: flex; align-items: center; min-height: var(--layout-tap); padding: 0 var(--space-3); border: 0; border-radius: var(--radius-pill); background: none; color: inherit; font: inherit; text-decoration: none; cursor: pointer; }
 .pill .main:disabled { cursor: default; }
 .fold a:hover, .fold button:hover { text-decoration: underline; text-underline-offset: 3px; }

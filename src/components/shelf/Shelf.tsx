@@ -5,6 +5,7 @@ import type { PerfumeCard } from "@/lib/catalog/types";
 import { analyse, type Catalogue } from "@/lib/shelf/analyse";
 import { useCollection } from "@/lib/shelf/store";
 import type { ShelfLabel } from "@/lib/shelf/types";
+import { ToPage } from "./ToPage";
 import { Profile } from "./Profile";
 import { Standing } from "./Standing";
 import styles from "./Shelf.module.css";
@@ -71,14 +72,14 @@ export function Shelf({ perfumes, catalogue, loading = false, labels, signedOut 
       <ul className={styles.bottles} data-one={!shown || undefined}>
         {shown ? shown.map((p) => (
           <li key={p.slug}>
-            <Link href={`/perfume/${p.slug}`}>
+            <ToPage slug={p.slug} hidden={bottles.get(p.slug)?.hidden}>
               <span className={styles.bottle}><Standing perfume={loading ? undefined : bottles.get(p.slug)} sizes="240px" /></span>
               <span className={styles.caption}>
                 <span className={styles.brand}>{p.house.name}</span>
                 <span className={styles.name}>{p.name}</span>
                 {p.concentration && twins.has(twinKey(p)) && <span className={styles.brand}>{p.concentration}</span>}
               </span>
-            </Link>
+            </ToPage>
           </li>
         )) : Array.from({ length: ONE_LEDGE }, (_, i) => (
           <li key={i} aria-hidden>

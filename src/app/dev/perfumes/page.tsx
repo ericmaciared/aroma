@@ -35,7 +35,7 @@ async function PerfumesContent({ searchParams }: PageProps<"/dev/perfumes">) {
         <tbody>
           {rows.slice(0, SHOW).map((p) => (
             <tr key={p.slug}>
-              <td><Link href={`/perfume/${p.slug}`}>{p.name}</Link></td>
+              <td>{p.gaps.includes("research") ? p.name : <Link href={`/perfume/${p.slug}`}>{p.name}</Link>}</td>
               <td className="mute">{p.house}</td>
               <td><span className={styles.chips}>{p.gaps.map((g) => <span key={g} className={styles.chip}>{LABEL[g]}</span>)}</span></td>
             </tr>
