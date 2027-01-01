@@ -70,23 +70,24 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       <CountUsage event="view" subject={p.slug} />
       <main>
-        <ViewTransition name={`field-${p.slug}`} share="morph" default="none">
-          <header className={styles.hero} style={{ background: heroField(p, card) }}>
-            <p className="label">
-              <Link href={entityHref("house", p.house.slug)}>{p.house.name}</Link>
-              {[p.concentration, year].filter(Boolean).map((x) => `, ${x}`)}
-            </p>
-            <h1 style={nameSize(p.name)}>{p.name}</h1>
-            <p className={styles.tagline}>{lineOf(p)}</p>
+        <header className={styles.hero}>
+          <ViewTransition name={`field-${p.slug}`} share="morph-field" default="none"><div className={styles.field} style={{ background: heroField(p, card) }} aria-hidden /></ViewTransition>
+          <p className="label">
+            <Link href={entityHref("house", p.house.slug)}>{p.house.name}</Link>
+            {[p.concentration, year].filter(Boolean).map((x) => `, ${x}`)}
+          </p>
+          <h1 style={nameSize(p.name)}>{p.name}</h1>
+          <p className={styles.tagline}>{lineOf(p)}</p>
+          <ViewTransition name={`bottle-${p.slug}`} share="morph-bottle" default="none">
             <div className={styles.stand}>
               <BottleImage key={p.image ?? "none"} cardOf={p.slug} unoptimized className={styles.bottle} src={p.image} initial={p.house.name.charAt(0)} alt={`${p.name} by ${p.house.name}`} width={720} height={900} priority />
             </div>
-            <div className={styles.actions}>
-              <AddToCollection slug={p.slug} name={p.name} solid />
-              {p.accords.length > 0 && <Button href={`/perfume/${p.slug}/similar`} variant="ghost" className={styles.similar} prefetch>Find similar perfumes</Button>}
-            </div>
-          </header>
-        </ViewTransition>
+          </ViewTransition>
+          <div className={styles.actions}>
+            <AddToCollection slug={p.slug} name={p.name} solid />
+            {p.accords.length > 0 && <Button href={`/perfume/${p.slug}/similar`} variant="ghost" className={styles.similar} prefetch>Find similar perfumes</Button>}
+          </div>
+        </header>
 
         <section className="band">
           <div className={`wrap ${styles.read}`}>

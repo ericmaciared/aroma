@@ -1,5 +1,6 @@
 /* The top of the page is light in both themes, so everything on it keeps its light look. */
-.hero { --color-ink: var(--color-on-field); --color-mute: #4f4c45; --color-stone: #f3f2ee; --color-line: rgb(29 28 26 / 0.25); color-scheme: light; color: var(--color-ink); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--layout-gutter) clamp(40px, 5vw, 64px); text-align: center; }
+.hero { position: relative; isolation: isolate; --color-ink: var(--color-on-field); --color-mute: #4f4c45; --color-stone: #f3f2ee; --color-line: rgb(29 28 26 / 0.25); color-scheme: light; color: var(--color-ink); display: flex; flex-direction: column; align-items: center; gap: var(--space-4); padding: var(--space-5) var(--layout-gutter) clamp(40px, 5vw, 64px); text-align: center; }
+.field { position: absolute; inset: 0; z-index: -1; }
 .hero h1 { max-width: 100%; font-size: clamp(56px, calc(var(--size) * 1vw), calc(var(--size) * 13.3px)); line-height: 0.95; text-wrap: balance; }
 .hero > p:first-child { color: var(--color-mute); }
 .hero > p:first-child a { text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); text-underline-offset: 3px; }

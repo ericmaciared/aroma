@@ -26,7 +26,14 @@
 @keyframes aroma-reveal { from { opacity: 0; transform: translateY(12px); } }
 
 /* Card-to-page morph (React <ViewTransition share="morph">): liquid timing. */
-::view-transition-group(.morph) { animation-duration: var(--dur-liquid); animation-timing-function: var(--ease-liquid); }
+::view-transition-group(.morph), ::view-transition-group(.morph-field), ::view-transition-group(.morph-bottle) { animation-duration: var(--dur-liquid); animation-timing-function: var(--ease-liquid); }
+/* A card becomes the top of its perfume page in two parts. Its field grows behind the arriving page and its bottle
+   moves over it, so the page's text never stretches with the card. The two have different shapes: the field's
+   pictures fill the growing box, and the bottle's keep their proportions. */
+::view-transition-group(root) { z-index: -2; }
+::view-transition-group(.morph-field) { z-index: -1; }
+::view-transition-old(.morph-field), ::view-transition-new(.morph-field) { block-size: 100%; object-fit: fill; animation-duration: var(--dur-liquid); }
+::view-transition-old(.morph-bottle), ::view-transition-new(.morph-bottle) { block-size: 100%; object-fit: contain; animation-duration: var(--dur-liquid); }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: var(--dur-move); animation-timing-function: var(--ease-snap); }
 
 /* Loading placeholders: a slow breathe, steady with reduced motion. */
