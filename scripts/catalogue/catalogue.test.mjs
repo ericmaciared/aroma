@@ -390,6 +390,11 @@ describe("brand profiles", () => {
     expect(checkProfile(profile({ year }), () => page)).toMatchObject({ blocks: [], look: expect.arrayContaining(["from the file collected by hand, not checked on a page: year"]) });
     expect(blocks({ year: { ...year, url } })[0]).toContain("no address");
   });
+  test("a picture and product page collected by hand need no page of ours, and the record still links to the product", () => {
+    const p = profile({ sold: { said: "Hyde", by_hand: true, page: "https://h.com/hyde" }, picture: { ...profile().picture, by_hand: true } });
+    expect(checkProfile(p, (u) => (u === url ? page : null)).blocks).toEqual([]);
+    expect(toRecord(p).sold_url).toBe("https://h.com/hyde");
+  });
   test("votes can't be filled in, and accords need a note", () => {
     expect(blocks({ sillage: 7 })[0]).toContain("only people's votes");
     expect(blocks({ accords: [{ family: "amber", because: ["Labdanum"] }, { family: "rose", because: ["Rose"] }] })).toEqual(["accord rose: no note in the pyramid supports it"]);

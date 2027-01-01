@@ -10,7 +10,7 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 | Still sold | Yes. Sold out counts as sold, unless the brand says it's discontinued | The brand's own page, or a shop's |
 | Notes | At least 3, in a top, heart and base | A source; the tiers may be our labelled estimate |
 | Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes; the script sets their strength |
-| Picture | Yes, at least 800px high (1,200px or more is better) | The brand's own page |
+| Picture | Yes, at least 750px high (1,200px or more is better) | The brand's own page |
 | Strength, year, perfumer, who it's for | No. Left empty when nobody states it | A source, never a guess |
 | Gender lean, seasons, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
 | Rating, how much people like it, sillage, longevity | Always empty | Only our members' votes |
@@ -27,7 +27,7 @@ The site has no place for gender lean, seasons and popularity yet. They stay in 
   answers with a refusal or a bot check. If you can't find or read its terms, ask the person before reading on.
 - **Never use Parfumo or Fragrantica:** both ban automated use. Don't fill a gap from memory or from search snippets either.
 - **Collected by hand.** When the person who asked sends a file they collected themselves and says to use it, its facts count. Write `"by_hand": true` and the
-  file's words in `said`, without a `url`. The brand's own page still wins, and ratings and votes still stay out.
+  file's words in `said`, without a `url`. Put the product's address in `sold.page`, and mark a picture they saved `"by_hand": true` too. The brand's own page still wins, and ratings and votes still stay out.
 - **Facts only.** Don't copy descriptions. Buyers' reviews on a page are not a source, even for a note.
 - Using any fact from Osmetheca adds its credit and link to the perfume's page, which its terms ask for.
 

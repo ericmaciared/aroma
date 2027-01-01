@@ -14,19 +14,19 @@ import world from "./copy/note-world.json";
  * Each match comes from a published description, not from memory: look one up before adding it.
  */
 
-const ORIGINS = ("african alaska alaskan american andalusian argentinian atlas australian balkan bangladeshi bourbon brazilian bulgarian calabrian californian " +
+const ORIGINS = ("african alaska alaskan amalfi american andalusian argentinian assam atlas australian balkan bangladeshi belgian bornean bourbon brazilian bulgarian burmese calabrian californian " +
   "cambodian caribbean ceylon ceylonese chinese colombian comorian comoros corsican croatian ecuadorian egyptian english ethiopian finnish florentine french grasse greek " +
   "guatemala guatemalan haitian himalayan honduran indian indonesian iranian isparta italian jamaican japanese java javanese kampot laotian lozere madagascan " +
-  "madagascar matale mayotte mediterranean mexican moroccan mysore namibian nepalese new-caledonian nigerian north-african oceanian omani organic papua-new-guinean " +
-  "paraguayan persian peruvian philippine provencal sao-tome siam siberian sicilian singapore somali somalian south-african spanish sri-lankan sumatran tahitian " +
-  "texas tonkin tunisian turk turkish tuscan ugandan venezuelan vietnam vietnamese virginia virginian yemenite zanzibar").split(" ");
+  "madagascar malaysian matale mayotte mediterranean mexican moroccan mysore namibian nepalese new-caledonian nigerian north-african oceanian omani organic papua-new-guinean " +
+  "paraguayan persian peruvian philippine provencal sao-tome siam siberian sicilian singapore singaporean somali somalian south-african spanish sri-lankan sumatran tahitian tarakan " +
+  "texas thai tonkin tunisian turk turkish tuscan ugandan venezuelan vietnam vietnamese virginia virginian yemenite zanzibar zanzibari").split(" ");
 const PROCESS = "absolute co2 concrete essence extract oil orpur resinoid tears".split(" ");
 
 const table = (rows: Record<string, string>): Record<string, string> => Object.fromEntries(Object.entries(rows).flatMap(([slug, others]) => others.split(" ").map((o) => [o, slug])));
 
 /** Another way to write the same name. Hovering wouldn't tell anyone more, so these aren't kept as variants. */
 const SPELLINGS = table({
-  "absinthe": "absinth absinthe-wormwood",
+  "absinthe": "absinth absinthe-wormwood wormwood",
   "ambrette": "ambrette-seed",
   "animalic-notes": "animal",
   "aniseed": "anise",
@@ -46,7 +46,7 @@ const SPELLINGS = table({
   "fir-balsam": "fir-balm balsam-fir",
   "frankincense": "frankincense-resin",
   "gaiac-wood": "guaiac-wood",
-  "gurjun": "gurjun-balm gurjun-balsam",
+  "gurjun": "gurjan-balsam gurjum-balsam gurjun-balm gurjun-balsam",
   "liquorice": "licorice",
   "mahogany": "mahogany-wood",
   "mandarin-orange": "mandarin",
@@ -78,6 +78,7 @@ const VARIETIES = table({
   "grapefruit": "grapefruit-zest pink-grapefruit",
   "hyraceum": "african-stone",
   "immortelle": "everlasting-flower helichrysum mediterranean-helichrysum purple-elichrysum wild-immortelle",
+  "cherry": "marasca-cherry morello-cherry",
   "iris": "iris-pallida iris-pallida-root iris-rhizome iris-tingitana iris-materials iris-powder",
   "jasmine": "jasmine-sambac jasminum-auriculatum jasminum-grandiflorum",
   "labdanum": "gum-rockrose labdanum-ambrain",
@@ -92,13 +93,13 @@ const VARIETIES = table({
   "neroli": "seville-orange-neroli",
   "orange": "orange-peel orange-zest",
   "orris": "orris-butter orris-root",
-  "oud": "agarwood",
+  "oud": "agarwood buaya-oud",
   "passion-fruit": "maracuja",
   "patchouli": "aged-patchouli earthy-patchouli",
-  "peach": "ripe-peach",
+  "peach": "ripe-peach white-peach",
   "pear": "crisp-pear williams-pear",
   "pimento": "jamaican-pepper",
-  "rose": "centifolia-rose damascena-rose damask-rose gallic-rose may-rose rosa-centifolia rosa-damascena rose-centifolia rose-damascena rose-de-mai rose-alba",
+  "rose": "centifolia-rose damascena-rose damask-rose gallic-rose may-rose rosa-centifolia rosa-damascena rose-centifolia rose-damascena rose-de-mai rose-alba damascus-rose",
   "sandalwood": "velvety-sandalwood",
   "timut-pepper": "timur-berry",
   "tobacco": "blond-tobacco",
@@ -120,6 +121,9 @@ const SYNTHETICS: Record<string, [slug: string, about: string]> = Object.fromEnt
   ["marine-notes", "a synthetic that smells of sea air", "calone cascalone"],
   ["rose", "a synthetic rose with a touch of lychee", "petalia"],
   ["rose", "a molecule found in rose", "rose-oxide"],
+  ["rose", "a fruity synthetic rose with hints of apple and plum", "pomarose"],
+  ["lily-of-the-valley", "a green synthetic lily of the valley", "mahonial"],
+  ["tarragon", "a molecule found in tarragon, with a hint of anise", "estragole"],
   ["iris", "a synthetic iris", "iris-aldehyde"],
   ["heliotrope", "a synthetic that smells of heliotrope", "heliotropin"],
   ["saffron", "a synthetic saffron", "safraleine"],
@@ -142,7 +146,7 @@ const ALIASES: Record<string, string> = { ...SPELLINGS, ...VARIETIES, ...Object.
 
 const KNOWN = new Set([
   ...Object.values(art), ...Object.keys(world.notes), ...Object.keys(ALIASES), ...Object.values(ALIASES),
-  ..."birch-tar black-cardamom cabreuva chocolate incense pepper pine pistachio poppy styrax".split(" "),
+  ..."birch-tar black-cardamom cabreuva chocolate incense kumquat pepper pine pistachio poppy styrax".split(" "),
 ]);
 
 /** Names that aren't just their slug with a capital. */

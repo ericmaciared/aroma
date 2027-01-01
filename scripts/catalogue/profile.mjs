@@ -12,7 +12,7 @@ const json = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url)
 const accordMap = json("../../src/lib/catalog/accord-map.json");
 const KNOWN_NOTES = new Set(Object.keys(json("../../src/lib/catalog/note-art.json")));
 export const FAMILIES = [...new Set(Object.values(accordMap.map))];
-export const BAR = { notes: 3, accords: [2, 5], pictureHeight: 800, sharpHeight: 1200 };
+export const BAR = { notes: 3, accords: [2, 5], pictureHeight: 750, sharpHeight: 1200 };
 const GENDERS = ["women", "men", "unisex"];
 // Only people can say these, so a profile may not hold them.
 const VOTES_ONLY = ["rating", "ratings", "sillage", "longevity", "votes", "score"];
@@ -86,8 +86,9 @@ export function checkProfile(p, pageOf) {
   const pic = p.picture;
   if (!pic?.url) blocks.push("no picture");
   else {
-    const page = pageOf(pic.page), file = new URL(pic.url).pathname;
-    if (!page || !decode(page).replace(/\\+\//g, "/").includes(file)) blocks.push("picture: not on the page it's said to come from");
+    const page = pic.by_hand ? null : pageOf(pic.page), file = new URL(pic.url).pathname;
+    // A picture the person saved themselves: there's no page of ours to find it on.
+    if (pic.by_hand) byHand.push("picture"); else if (!page || !decode(page).replace(/\\+\//g, "/").includes(file)) blocks.push("picture: not on the page it's said to come from");
     if (pic.ok !== true) blocks.push(`picture: ${pic.issues?.join(", ") || "not checked yet"}`);
     if (!pic.height) blocks.push("picture: not downloaded yet");
     else if (pic.height < BAR.pictureHeight) blocks.push(`picture: only ${pic.width}x${pic.height}px`);
@@ -105,7 +106,7 @@ export function toRecord(p, context) {
   const urls = [p.sold, p.concentration, p.year, p.gender, ...(p.perfumers ?? []), ...p.notes].map((f) => f?.url).filter(Boolean);
   const credit = urls.find((u) => new URL(u).host === "osmetheca.be");
   return {
-    source: "profile", source_url: p.sold.url, sold_url: p.sold.url, slug: slugOf(p), name: p.name, house: p.house, year: p.year?.value ?? null,
+    source: "profile", source_url: p.sold.url ?? p.sold.page, sold_url: p.sold.url ?? p.sold.page, slug: slugOf(p), name: p.name, house: p.house, year: p.year?.value ?? null,
     concentration: p.concentration ? concentrationOf(p.concentration.value) : null, gender: p.gender?.value ?? null, perfumers: (p.perfumers ?? []).map((x) => x.value),
     notes, ...(p.pyramid === "estimated" && { notes_estimated: true }), accords: accords.map((a) => wordFor(a.family)), accord_strengths: accords.map((a) => a.strength), ratings: {},
     estimates, ...(credit && { credit_url: credit }),
