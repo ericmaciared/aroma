@@ -91,7 +91,7 @@ The same facts always give the same answer. No AI is asked, and a change to a ru
 - **Best-seller lists** are in `scripts/catalogue/best-sellers.json`, with the source's own words. Add one only from sales figures or
   a company's results. Not from blogs, social posts, a shop's advertising, or votes on perfume sites, which show what collectors like.
 
-- **Price:** what 100 ml costs new in Europe, tax included, shown rounded up to the next ten euros. The bar has four steps, ending at €100, €180 and €280. One figure per house,
+- **Price:** what 100 ml costs new in Europe, tax included, shown rounded up to the next ten euros. One figure per house,
   with its own for a dearer line (Les Exclusifs) or strength (extrait). Use the brand's own price for its largest common bottle, scaled to
   100 ml; a shop's when the brand's can't be read. Turn £ into € at 1.15 and add tax when the page leaves it out. No figure, no price.
 

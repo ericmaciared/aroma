@@ -153,6 +153,8 @@ Season and occasion are worked out from the accords. Popularity is how
 widely worn a perfume is, from rare to everywhere, not how good it is. Price is one figure for 100 ml, rounded up to the next ten euros, left out
 when we have no figure for the house. None of them uses grades or votes.
 The figures and their sources are in `src/lib/catalog/house-facts.json`, and the rules in `.claude/skills/add-brand/guidelines.md`.
+Each has a shape that means what it says, in the perfume's own colours: a petal per season, the sun or the moon, a crowd, and the price as a
+large figure. Bars are for strengths and scores only, because they make a season look like a grade.
 "Best known" still sorts by the number of voters.
 
 ## Statistics

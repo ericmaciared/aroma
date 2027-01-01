@@ -1,0 +1,9 @@
+.estimates { display: grid; gap: var(--space-5); margin-top: var(--space-4); padding-top: var(--space-6); border-top: 1px solid var(--color-line); }
+.facts { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-6) var(--space-4); margin: 0; }
+/* The shape is part of the value but stands above its label. */
+.fact { display: grid; grid-template-rows: auto 1fr; gap: var(--space-1); padding-top: 92px; position: relative; }
+.fact dd { margin: 0; font-weight: 500; line-height: 1.3; }
+.shape { position: absolute; top: 0; left: 0; height: 76px; width: 76px; overflow: visible; display: flex; align-items: center; }
+.off { fill: none; stroke: color-mix(in srgb, var(--color-line) 80%, var(--color-mute)); stroke-width: 1.5; }
+.price { font-family: var(--font-display); font-weight: 400; font-size: 58px; line-height: 1; letter-spacing: -0.04em; }
+@media (max-width: 1100px) { .facts { grid-template-columns: 1fr 1fr; } }

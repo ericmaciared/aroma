@@ -16,23 +16,18 @@ type Price = { per100: number; said: string; url?: string; by_hand?: boolean; by
 type Line = { name: string; names?: string[]; starts?: string; price: Price; exclusive?: boolean };
 type HouseFacts = { size?: Fact; shops?: Fact; places?: Fact; countries?: Fact; price?: Price; lines?: Line[] };
 
-/** Euros for 100 ml, for the four steps under the figure. Each band ends where the next begins; the last has no end. */
-const BANDS = [100, 180, 280];
-export const PRICE_LEVELS = BANDS.length + 1;
+export const POPULARITY_LEVELS = LEVELS.length;
 
 export type Estimate = { level: number; word: string };
-/** `on`: which parts of the bar are lit, spring to winter, or day and evening. */
+/** `on`: which ones it suits, spring to winter, or day and evening. */
 export type Wear = { on: boolean[]; word: string };
-export type Estimates = { season: Wear | null; occasion: Wear | null; popularity: Estimate | null; price: Estimate | null };
+export type Estimates = { season: Wear | null; occasion: Wear | null; popularity: Estimate | null; /** Euros for 100 ml. */ price: number | null };
 
 const OCCASIONS = { day: { on: [true, false], word: "Work and daytime" }, both: { on: [true, true], word: "Day or evening" }, evening: { on: [false, true], word: "Evenings out" } };
 const capital = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** Shown as one figure, rounded up to the next ten euros. The level is the band that figure falls in. */
-export function roundedPrice(per100: number): Estimate {
-  const euros = Math.ceil(per100 / 10) * 10;
-  return { level: BANDS.filter((b) => euros >= b).length + 1, word: `About €${euros}` };
-}
+/** Up to the next ten euros: one figure that looks as rough as it is. */
+export const roundedPrice = (per100: number) => Math.ceil(per100 / 10) * 10;
 
 export function estimates(p: { name: string; house: { slug: string; name: string }; concentration: string | null; accords: Accord[] }): Estimates {
   const accords = p.accords.map((a) => ({ family: keyToFamily(a.key), strength: a.strength }));
