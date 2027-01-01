@@ -7,7 +7,7 @@ export const en = {
   language: "English",
   labels: {
     updated: "Last updated",
-    draft: "This is a draft and isn’t in force yet. Anything highlighted is still to be filled in.",
+    draft: "This is a draft and isn’t in force yet. It may still change.",
     pages: "Legal pages",
     email: "contact email", taxId: "Tax number", address: "Address",
   },

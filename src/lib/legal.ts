@@ -2,7 +2,7 @@
  * Who runs Aroma, for the legal pages (/privacy, /terms, /legal). The text itself is in src/content/legal, one file per language.
  *
  * Until `published` is true the pages are drafts: they open by their address, say they are drafts, stay out of
- * search engines, and nothing on the site links to them. To publish, fill in `email`, have the text checked,
+ * search engines, and nothing on the site links to them. To publish, have the text checked,
  * set `updated` to that day and `published` to true.
  */
 export const LEGAL = {
@@ -16,7 +16,7 @@ export const LEGAL = {
   /** That country's data protection authority. */
   authority: { name: "Agencia Española de Protección de Datos", url: "https://www.aepd.es" },
   /** Where people write about their data, corrections and rights. */
-  email: null as string | null,
+  email: "ericmaciared@gmail.com" as string | null,
   /** Only in the legal notice, and only shown once set. Spain asks for them when a site is an economic activity (LSSI, article 10): add them before Aroma earns anything. */
   address: null as string | null,
   taxId: null as string | null,
