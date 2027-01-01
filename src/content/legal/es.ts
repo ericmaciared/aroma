@@ -6,7 +6,7 @@ export const es: Translation = {
   language: "Español",
   labels: {
     updated: "Última actualización:",
-    draft: "Esto es un borrador y todavía no está en vigor. Lo que aparece resaltado está por completar.",
+    draft: "Esto es un borrador y todavía no está en vigor. Puede cambiar.",
     pages: "Páginas legales",
     email: "correo de contacto", taxId: "NIF", address: "Domicilio",
   },
