@@ -15,7 +15,7 @@ const instrument = Instrument_Serif({ variable: "--font-instrument", weight: "40
 export const metadata: Metadata = {
   metadataBase: SITE_URL,
   title: { default: "Aroma: every perfume, in one open room", template: "%s · Aroma" },
-  description: "An open, visual atlas of perfumes: notes, accords, how long each one lasts, and what it feels like to wear.",
+  description: "An open, visual atlas of perfumes: notes, accords, when to wear each one, and what it feels like to wear.",
   openGraph: { siteName: "Aroma", type: "website" },
   twitter: { card: "summary_large_image" },
 };

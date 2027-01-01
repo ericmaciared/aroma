@@ -3,6 +3,7 @@ import { ACCORDS } from "@/design/tokens";
 import { familyFromName, familyToKey, FEATURED, keyToFamily, PAGE_SIZE, type DbFamily, type Entity, type EntityKind, type EntitySummary, type Home, type NoteRef, type Perfume, type PerfumeCard, type SearchQuery, type SearchResult, type Sort } from "./types";
 import { ingredientName, ingredientSlug, toIngredients } from "./ingredients";
 import { noteArt } from "./note-art";
+import { bestKnown } from "./best-known";
 import { SHOWCASE, summarise, type EntityRow } from "./entity";
 import type { ScentRow } from "./similar";
 
@@ -100,8 +101,10 @@ export async function supabaseHome(): Promise<Home> {
     db.from("perfumes").select("id", { count: "exact", head: true }),
     ...ACCORDS.map((k) => db.from("perfume_accords").select("perfume_id", { count: "exact", head: true }).eq("family", keyToFamily(k)).gte("strength", 70)),
   ]);
+  const top = (check(featured) as unknown as CardRow[]).map(toCard);
   return {
-    featured: (check(featured) as unknown as CardRow[]).map(toCard),
+    // Votes give the order. When too few perfumes have any, our own popularity estimate fills the rest.
+    featured: top.length === FEATURED && top.every((c) => c.votes > 0) ? top : bestKnown(await supabaseAll(), FEATURED),
     houses: (check(houses) as { slug: string; name: string; perfumes: { count: number }[] }[])
       .map((h) => ({ slug: h.slug, name: h.name, count: h.perfumes[0]?.count ?? 0 })).filter((h) => h.count > 0),
     accords: ACCORDS.map((key, i) => ({ key, count: families[i].count ?? 0 })).filter((a) => a.count > 0),

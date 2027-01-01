@@ -533,3 +533,16 @@ describe("bottle sizes", () => {
     expect(imageLoader({ src: "/notes/rose.160.webp", width: 192 })).toBe("/notes/rose.160.webp");
   });
 });
+
+test("best known: votes first, then what each house is known for, three a house and one strength each", async () => {
+  const { bestKnown } = await import("../../src/lib/catalog/best-known.ts");
+  const card = (slug, house, name, votes = 0, year = 2020) => ({ slug, name, house: { slug: house, name: house }, year, votes, accords: [], image: null, concentration: null });
+  const cards = [
+    card("a", "rituals", "Acqua Verve"), card("b", "rituals", "Fleurs de l'Himalaya"), card("c", "xerjoff", "Elle"), card("d", "xerjoff", "Naxos"),
+    card("e", "xerjoff", "Erba Pura"), card("f", "xerjoff", "Torino21"), card("g", "matiere-premiere", "Radical Rose", 0, 2019),
+    card("h", "matiere-premiere", "Radical Rose", 0, 2024), card("i", "dior", "Sauvage", 90), card("j", "chanel", "N°5", 100),
+  ];
+  const order = (list, n) => bestKnown(list, n).map((c) => c.slug).join("");
+  expect(order(cards, 2)).toBe("ji");
+  expect(order(cards, 10)).toBe("jibdefgach");
+});
