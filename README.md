@@ -62,7 +62,7 @@ The pages read the catalogue through `src/lib/catalog` (`getHome`, `searchPerfum
 - **Loading rules** (the Supabase loader must match them):
   - Slug: `slug("<house> <name> <concentration>")`, as in `scripts/fixture.mjs`, e.g. `chanel-bleu-de-chanel-eau-de-parfum`.
   - Accords: the source's accord words map onto the 14 families with `src/lib/catalog/accord-map.json`, strength by rank (100, 85, 70, 55, 40). A family that repeats keeps its first rank.
-  - Notes without tiers use the `general` position. When the tiers are our estimate, `perfumes.notes_estimated` is true: the page says so, and note pages leave them out of "Where it sits".
+  - Notes without tiers use the `general` position. When the tiers are our estimate, `perfumes.notes_estimated` is true: the perfume page doesn't say so, and note pages leave them out of "Where it sits".
   - Bottles go in the public `bottles` storage bucket at `<house-slug>/<perfume-slug>.webp`, saved in `perfumes.image_path`.
   - Community scores out of 10 go in `rating`, `rating_votes`, `longevity_score` and `sillage_score`. The site doesn't show or use `rating` for now (see `docs/direction.md`); `rating_votes` only sorts "Best known".
 - **Building the catalogue** (`scripts/catalogue/`): brand sites, shops, Osmetheca, Parfumo and Fragrantica are read or imported, matched, compared field by field, cleaned up and written to one file for the loader:

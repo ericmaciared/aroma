@@ -12,7 +12,7 @@ check; change both together. **The bar below is a draft for Eric to edit.**
 | Accords | 2 to 5, each supported by notes in the pyramid | Worked out from the notes; the script sets their strength |
 | Picture | Yes, at least 800px high (1,200px or more is better) | The brand's own page |
 | Strength, year, perfumer, who it's for | No. Left empty when nobody states it | A source, never a guess |
-| Gender lean, seasons, occasion, popularity | Yes, labelled as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
+| Gender lean, seasons, occasion, popularity | Yes, as our estimates | Fixed rules in `scripts/catalogue/estimate.mjs` |
 | Rating, how much people like it, sillage, longevity | Always empty | Only our members' votes |
 
 The site has no place for gender lean yet. It stays in the brand's file and on the review page. Season, occasion, popularity and price show on

@@ -39,7 +39,7 @@ export function fixturePerfume(slug: string): Perfume | null {
     ...card(p),
     gender: p.gender as Perfume["gender"], tagline: p.tagline, description: p.description,
     perfumers: data.perfume_perfumers.filter((x) => x.perfume_id === p.id).map((x) => perfumers.get(x.perfumer_id)!).map(({ slug, name }) => ({ slug, name })),
-    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") }, notesEstimated: false,
+    notes: { top: at("top"), heart: at("heart"), base: at("base"), general: at("general") },
     longevity: p.longevity_score, sillage: p.sillage_score, sourceUrl: p.source_url,
   };
 }

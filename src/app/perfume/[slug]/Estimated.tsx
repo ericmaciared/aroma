@@ -33,7 +33,6 @@ export function Estimated({ season, occasion, popularity, price }: Estimates) {
           {occasion && <Band className={styles.day} names={["day", "evening"]} on={occasion.on} />}
         </div>
       )}
-      <p className="small mute">Our own estimate, not a vote.</p>
     </section>
   );
 }

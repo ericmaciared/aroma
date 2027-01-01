@@ -99,7 +99,7 @@ async function PerfumeDetails({ params }: Pick<PageProps<"/perfume/[slug]">, "pa
             </section>
           )}
 
-          <Notes notes={p.notes} estimated={p.notesEstimated} />
+          <Notes notes={p.notes} />
 
           <Estimated {...estimates(p)} />
 
@@ -166,7 +166,7 @@ function exactly({ variants }: NoteRef) {
   });
 }
 
-function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boolean }) {
+function Notes({ notes }: { notes: Perfume["notes"] }) {
   const tiers: [string, NoteRef[]][] = [["Top", notes.top], ["Heart", notes.heart], ["Base", notes.base], ["Notes", notes.general]];
   const shown = tiers.filter(([, list]) => list.length > 0);
   if (!shown.length) return null;
@@ -181,7 +181,6 @@ function Notes({ notes, estimated }: { notes: Perfume["notes"]; estimated: boole
           </div>
         ))}
       </dl>
-      {estimated && <p className="small mute">We found no published pyramid, so each note is where it usually sits.</p>}
     </section>
   );
 }

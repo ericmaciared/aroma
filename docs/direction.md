@@ -136,7 +136,7 @@ Only 2,030 of the 2,919 perfumes have notes, and about half of the pages checked
 base. Features that need notes or tiers need an answer for the rest.
 
 Asked for by Eric on 29 December 2026: **a perfume page shows a pyramid, not a loose list.** A published one always wins. When we
-find none, each note goes in the tier it usually has, and the page says so. Tested on 1,571 published pyramids, that puts 78% of
+find none, each note goes in the tier it usually has. The page doesn't say so (Eric, 1 January 2027). Tested on 1,571 published pyramids, that puts 78% of
 notes in the right tier and 2% at the opposite end. A list that would fill only one tier stays a list.
 
 ## Grades
@@ -148,7 +148,8 @@ the number of voters still sorts "Best known".
 
 ## Season, occasion, popularity and price
 
-Asked for by Eric on 31 December 2026: every perfume page shows **season, occasion, popularity and price as our own estimates**, below the notes, and says so.
+Asked for by Eric on 31 December 2026: every perfume page shows **season, occasion, popularity and price as our own estimates**, below the notes. "We'd wear it" is all
+that says whose view it is: no line under it (Eric, 1 January 2027).
 Season and occasion are worked out from the accords. Popularity is how
 widely worn a perfume is, from rare to everywhere, not how good it is. Price is one figure for 100 ml, rounded up to the next ten euros, left out
 when we have no figure for the house. None of them uses grades or votes.
